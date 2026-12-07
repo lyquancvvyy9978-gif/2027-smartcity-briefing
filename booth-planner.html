@@ -1,0 +1,3391 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2027 智慧城市展 — 攤位排位規劃系統</title>
+  <meta name="description" content="2027 智慧城市展互動式攤位排位規劃網頁，支援南港展覽館 2 館 1F/4F 平面圖、四大領域色彩分類與 1~42 攤位級距拖曳排位。" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-app: #f1f5f9;
+      --bg-panel: #ffffff;
+      --bg-subtle: #f8fafc;
+      --bg-hover: #f1f5f9;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --accent: #0f172a;
+      --accent-blue: #2563eb;
+      --danger: #dc2626;
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 14px;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 6px 18px rgba(15, 23, 42, 0.08), 0 1px 3px rgba(15, 23, 42, 0.05);
+      --shadow-lg: 0 14px 36px rgba(15, 23, 42, 0.14);
+
+      /* 4 Domains + Facility */
+      --c-gov: #2563eb;
+      --c-gov-bg: #eff6ff;
+      --c-ai: #ea580c;
+      --c-ai-bg: #fff7ed;
+      --c-safe: #dc2626;
+      --c-safe-bg: #fef2f2;
+      --c-energy: #059669;
+      --c-energy-bg: #ecfdf5;
+      --c-facility: #475569;
+      --c-facility-bg: #f1f5f9;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      font-family: 'Inter', 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg-app);
+      color: var(--text-primary);
+      -webkit-font-smoothing: antialiased;
+      user-select: none;
+    }
+
+    /* Layout Shell */
+    .app-shell {
+      display: flex;
+      flex-direction: column;
+      width: 100vw;
+      height: 100vh;
+    }
+
+    /* Top Header */
+    .topbar {
+      height: 56px;
+      background: var(--bg-panel);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 16px;
+      gap: 12px;
+      z-index: 30;
+      flex-shrink: 0;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+    .brand-mark {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #0f172a 0%, #334155 100%);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      font-size: 13px;
+      letter-spacing: -0.02em;
+      flex-shrink: 0;
+    }
+    .brand-title {
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+    }
+    .brand-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+      display: block;
+      margin-top: -1px;
+    }
+
+    .floor-switcher {
+      display: inline-flex;
+      background: var(--bg-app);
+      padding: 3px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      gap: 2px;
+    }
+    .floor-btn {
+      border: none;
+      background: transparent;
+      padding: 6px 12px;
+      border-radius: 7px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+    }
+    .floor-btn:hover { color: var(--text-primary); }
+    .floor-btn.active {
+      background: var(--bg-panel);
+      color: var(--text-primary);
+      box-shadow: var(--shadow-sm);
+    }
+    .floor-badge {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 1px 6px;
+      border-radius: 99px;
+      background: var(--bg-app);
+      color: var(--text-secondary);
+    }
+    .floor-btn.active .floor-badge {
+      background: #e0f2fe;
+      color: #0369a1;
+    }
+
+    .topbar-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: nowrap;
+    }
+
+    .ctrl-group {
+      display: inline-flex;
+      align-items: center;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 2px;
+      gap: 2px;
+    }
+
+    .icon-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      height: 30px;
+      min-width: 30px;
+      padding: 0 8px;
+      border-radius: 6px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      transition: all 0.14s ease;
+      white-space: nowrap;
+    }
+    .icon-btn:hover:not(:disabled) {
+      background: var(--bg-hover);
+      color: var(--text-primary);
+    }
+    .icon-btn.active {
+      background: #0f172a;
+      color: #fff;
+    }
+    .icon-btn:disabled {
+      opacity: 0.38;
+      cursor: not-allowed;
+    }
+    .zoom-readout {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      min-width: 44px;
+      text-align: center;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .btn-primary {
+      border: none;
+      background: #0f172a;
+      color: #fff;
+      height: 34px;
+      padding: 0 14px;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.15s ease, transform 0.1s ease;
+      white-space: nowrap;
+    }
+    .btn-primary:hover { background: #1e293b; }
+    .btn-primary:active { transform: translateY(1px); }
+
+    .btn-secondary {
+      border: 1px solid var(--border);
+      background: var(--bg-panel);
+      color: var(--text-primary);
+      height: 34px;
+      padding: 0 11px;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+    .btn-secondary:hover {
+      background: var(--bg-subtle);
+      border-color: var(--border-strong);
+    }
+
+    /* Main Workspace */
+    .workspace {
+      display: flex;
+      flex: 1;
+      min-height: 0;
+      position: relative;
+    }
+
+    /* Left Palette Sidebar */
+    .sidebar-left {
+      width: 304px;
+      background: var(--bg-panel);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      flex-shrink: 0;
+      z-index: 20;
+      overflow-y: auto;
+    }
+
+    .panel-section {
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border);
+    }
+    .panel-section:last-child { border-bottom: none; }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+    .section-title {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+    }
+    .section-hint {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    /* Domain Selector Cards */
+    .domain-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .domain-card {
+      border: 1.5px solid var(--border);
+      background: var(--bg-panel);
+      border-radius: 9px;
+      padding: 9px 11px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      transition: all 0.14s ease;
+      text-align: left;
+      font-family: inherit;
+      width: 100%;
+    }
+    .domain-card:hover {
+      border-color: var(--border-strong);
+      background: var(--bg-subtle);
+    }
+    .domain-card.active {
+      border-color: var(--domain-color);
+      background: var(--domain-bg);
+      box-shadow: 0 0 0 1px var(--domain-color) inset;
+    }
+    .domain-left {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+    }
+    .domain-swatch {
+      width: 14px;
+      height: 14px;
+      border-radius: 4px;
+      background: var(--domain-color);
+      flex-shrink: 0;
+      box-shadow: inset 0 0 0 1px rgba(0,0,0,0.12);
+    }
+    .domain-name {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+    .domain-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 1px;
+    }
+    .domain-count {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      font-variant-numeric: tabular-nums;
+      background: rgba(255,255,255,0.85);
+      padding: 2px 7px;
+      border-radius: 6px;
+      border: 1px solid rgba(15,23,42,0.08);
+    }
+
+    /* AI Sub-categories */
+    .subcat-wrap {
+      margin-top: 8px;
+      padding: 10px;
+      background: var(--c-ai-bg);
+      border: 1px solid #fed7aa;
+      border-radius: 9px;
+    }
+    .subcat-label {
+      font-size: 11px;
+      font-weight: 600;
+      color: #9a3412;
+      margin-bottom: 7px;
+      display: flex;
+      justify-content: space-between;
+    }
+    .subcat-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 5px;
+    }
+    .subcat-chip {
+      border: 1px solid #fdba74;
+      background: #fff;
+      color: #9a3412;
+      border-radius: 6px;
+      padding: 5px 4px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.12s ease;
+      text-align: center;
+    }
+    .subcat-chip:hover { background: #ffedd5; }
+    .subcat-chip.active {
+      background: var(--c-ai);
+      border-color: var(--c-ai);
+      color: #fff;
+    }
+
+    /* Quick Exhibitor Input */
+    .input-field {
+      width: 100%;
+      height: 34px;
+      padding: 0 10px;
+      border: 1px solid var(--border-strong);
+      border-radius: 7px;
+      font-family: inherit;
+      font-size: 13px;
+      color: var(--text-primary);
+      background: var(--bg-panel);
+      outline: none;
+      transition: border-color 0.14s ease, box-shadow 0.14s ease;
+    }
+    .input-field:focus {
+      border-color: var(--accent-blue);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+    }
+    .field-label {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-bottom: 5px;
+    }
+
+    /* Tier Grid (17 tiers) */
+    .tier-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+    }
+    .tier-btn {
+      position: relative;
+      border: 1.5px solid var(--border);
+      background: var(--bg-panel);
+      border-radius: 8px;
+      padding: 8px 4px 6px;
+      cursor: grab;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      font-family: inherit;
+      transition: all 0.14s ease;
+    }
+    .tier-btn:hover {
+      border-color: var(--active-domain-color, #2563eb);
+      background: var(--active-domain-bg, #eff6ff);
+      transform: translateY(-1px);
+      box-shadow: var(--shadow-sm);
+    }
+    .tier-btn:active { cursor: grabbing; transform: translateY(0); }
+    .tier-num {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text-primary);
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums;
+    }
+    .tier-dim {
+      font-size: 10px;
+      font-weight: 500;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+    }
+    .tier-dot {
+      position: absolute;
+      top: 5px;
+      right: 5px;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--active-domain-color, #2563eb);
+    }
+
+    /* Center Canvas Viewport */
+    .canvas-stage {
+      flex: 1;
+      position: relative;
+      overflow: hidden;
+      background: #e2e8f0;
+      cursor: grab;
+    }
+    .canvas-stage.panning { cursor: grabbing; }
+    .canvas-stage.drag-over { outline: 3px dashed #2563eb; outline-offset: -6px; }
+
+    .world {
+      position: absolute;
+      top: 0;
+      left: 0;
+      transform-origin: 0 0;
+      will-change: transform;
+      box-shadow: var(--shadow-lg);
+      background: #ffffff;
+    }
+
+    .floor-img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      user-select: none;
+      transition: opacity 0.15s ease;
+    }
+
+    .grid-overlay {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.15s ease;
+    }
+    .grid-overlay.visible { opacity: 1; }
+
+    .booths-layer {
+      position: absolute;
+      inset: 0;
+    }
+
+    /* Booth Block on Floor Plan */
+    .booth-el {
+      position: absolute;
+      border-radius: 4px;
+      cursor: move;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 3px;
+      color: #ffffff;
+      border: 2px solid rgba(255, 255, 255, 0.92);
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.24), inset 0 0 0 1px rgba(0, 0, 0, 0.14);
+      transition: box-shadow 0.12s ease, opacity 0.15s ease;
+      overflow: hidden;
+      z-index: 5;
+    }
+    .booth-el:hover {
+      z-index: 12;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.32), inset 0 0 0 1.5px rgba(255,255,255,0.9);
+    }
+    .booth-el.selected {
+      z-index: 20;
+      border-color: #0f172a;
+      box-shadow: 0 0 0 3px #ffffff, 0 0 0 5.5px #0f172a, 0 8px 20px rgba(15, 23, 42, 0.35);
+    }
+    .booth-el.overlapping {
+      border: 2.5px dashed #fef08a !important;
+      box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.9), 0 4px 12px rgba(220, 38, 38, 0.4) !important;
+    }
+    .booth-el.dimmed {
+      opacity: 0.18 !important;
+    }
+    .booth-el.locked {
+      cursor: pointer;
+    }
+    .booth-subgrid {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.26;
+      background-image:
+        linear-gradient(to right, rgba(255,255,255,0.75) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255,255,255,0.75) 1px, transparent 1px);
+    }
+    .booth-content {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      width: 100%;
+      pointer-events: none;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);
+    }
+    .booth-size-num {
+      font-weight: 800;
+      line-height: 1;
+      font-variant-numeric: tabular-nums;
+    }
+    .booth-label-text {
+      font-weight: 600;
+      line-height: 1.15;
+      max-width: 96%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .booth-sub-pill {
+      display: inline-block;
+      background: rgba(15, 23, 42, 0.42);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      border-radius: 4px;
+      padding: 1px 5px;
+      font-weight: 600;
+      line-height: 1.2;
+      white-space: nowrap;
+    }
+    .booth-lock-icon {
+      position: absolute;
+      top: 3px;
+      right: 4px;
+      font-size: 11px;
+      z-index: 3;
+      text-shadow: 0 1px 2px rgba(0,0,0,0.6);
+    }
+
+    /* Ghost preview during drag from sidebar */
+    .drag-ghost {
+      position: absolute;
+      border-radius: 4px;
+      border: 2px dashed #ffffff;
+      box-shadow: 0 0 0 2px rgba(15, 23, 42, 0.5);
+      pointer-events: none;
+      z-index: 40;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-weight: 800;
+      font-size: 18px;
+      text-shadow: 0 1px 3px rgba(0,0,0,0.5);
+    }
+
+    /* Floating Action Bar for Selected Booth */
+    .selection-toolbar {
+      position: absolute;
+      top: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(15, 23, 42, 0.94);
+      backdrop-filter: blur(8px);
+      color: #fff;
+      padding: 6px 10px;
+      border-radius: 10px;
+      display: none;
+      align-items: center;
+      gap: 6px;
+      box-shadow: var(--shadow-lg);
+      z-index: 28;
+      font-size: 12px;
+      white-space: nowrap;
+      max-width: calc(100% - 24px);
+    }
+    .selection-toolbar.visible { display: flex; }
+    .sel-tb-btn {
+      border: none;
+      background: rgba(255,255,255,0.1);
+      color: #f8fafc;
+      height: 28px;
+      padding: 0 9px;
+      border-radius: 6px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: background 0.12s ease;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .sel-tb-btn:hover { background: rgba(255,255,255,0.2); }
+    .sel-tb-btn.danger:hover { background: #dc2626; }
+    .sel-tb-sep { width: 1px; height: 18px; background: rgba(255,255,255,0.18); margin: 0 2px; flex-shrink: 0; }
+
+    /* Bottom Floating Stats & Filter Bar */
+    .bottom-bar {
+      position: absolute;
+      bottom: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 7px 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: var(--shadow-md);
+      z-index: 25;
+      max-width: calc(100% - 28px);
+      overflow-x: auto;
+    }
+    .stat-total {
+      display: flex;
+      align-items: baseline;
+      gap: 5px;
+      padding-right: 10px;
+      border-right: 1px solid var(--border);
+      white-space: nowrap;
+    }
+    .stat-total strong {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--text-primary);
+      font-variant-numeric: tabular-nums;
+    }
+    .stat-total span {
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+
+    .legend-pills {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .legend-pill {
+      border: 1px solid var(--border);
+      background: var(--bg-panel);
+      border-radius: 99px;
+      padding: 4px 10px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.14s ease;
+      white-space: nowrap;
+    }
+    .legend-pill:hover { background: var(--bg-subtle); border-color: var(--border-strong); }
+    .legend-pill.filtering {
+      background: #0f172a;
+      color: #fff;
+      border-color: #0f172a;
+    }
+    .legend-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    /* Right Inspector Sidebar */
+    .sidebar-right {
+      width: 284px;
+      background: var(--bg-panel);
+      border-left: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      flex-shrink: 0;
+      z-index: 20;
+      overflow-y: auto;
+    }
+
+    .inspector-empty {
+      padding: 16px;
+    }
+    .stats-bar-row {
+      margin-bottom: 10px;
+    }
+    .stats-bar-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+    .stats-track {
+      height: 7px;
+      background: var(--bg-app);
+      border-radius: 99px;
+      overflow: hidden;
+    }
+    .stats-fill {
+      height: 100%;
+      border-radius: 99px;
+      transition: width 0.25s ease;
+    }
+
+    .placed-list {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      margin-top: 8px;
+    }
+    .placed-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 7px 9px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--bg-panel);
+      cursor: pointer;
+      transition: all 0.12s ease;
+      font-size: 12.5px;
+    }
+    .placed-item:hover {
+      background: var(--bg-subtle);
+      border-color: var(--border-strong);
+    }
+    .placed-item-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+    .placed-item-name {
+      font-weight: 600;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .placed-item-meta {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+    .placed-item-size {
+      font-weight: 700;
+      font-size: 12px;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: var(--bg-app);
+      color: var(--text-primary);
+      flex-shrink: 0;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Form Controls in Inspector */
+    .form-row {
+      margin-bottom: 12px;
+    }
+    .select-field {
+      width: 100%;
+      height: 34px;
+      padding: 0 8px;
+      border: 1px solid var(--border-strong);
+      border-radius: 7px;
+      font-family: inherit;
+      font-size: 13px;
+      color: var(--text-primary);
+      background: var(--bg-panel);
+      outline: none;
+    }
+    .shape-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .shape-pill {
+      border: 1px solid var(--border-strong);
+      background: var(--bg-panel);
+      color: var(--text-primary);
+      padding: 5px 10px;
+      border-radius: 6px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.12s ease;
+    }
+    .shape-pill.active {
+      background: #0f172a;
+      color: #fff;
+      border-color: #0f172a;
+    }
+    .action-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7px;
+      margin-top: 8px;
+    }
+    .btn-danger-outline {
+      border: 1px solid #fecaca;
+      background: #fef2f2;
+      color: #dc2626;
+      height: 34px;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      transition: all 0.14s ease;
+    }
+    .btn-danger-outline:hover { background: #fee2e2; border-color: #fca5a5; }
+
+    .range-wrap {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 0 6px;
+    }
+    .range-wrap label {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+    .range-wrap input[type="range"] {
+      width: 66px;
+      accent-color: #0f172a;
+      cursor: pointer;
+    }
+
+    /* Toast Notification */
+    .toast {
+      position: fixed;
+      bottom: 68px;
+      left: 50%;
+      transform: translate(-50%, 6px);
+      background: #0f172a;
+      color: #fff;
+      padding: 8px 14px;
+      border-radius: 9px;
+      font-size: 12.5px;
+      font-weight: 500;
+      box-shadow: var(--shadow-lg);
+      z-index: 100;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+    .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+    .kbd {
+      display: inline-block;
+      padding: 1px 5px;
+      font-size: 10.5px;
+      font-weight: 600;
+      background: var(--bg-app);
+      border: 1px solid var(--border-strong);
+      border-radius: 4px;
+      color: var(--text-secondary);
+      font-family: monospace;
+    }
+    .shortcuts-box {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      line-height: 1.8;
+    }
+
+    /* Overlap alert pill */
+    .overlap-alert {
+      display: none;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 99px;
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      color: #b91c1c;
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .overlap-alert.visible { display: inline-flex; }
+
+    .canvas-stage { touch-action: none; }
+    .booth-el { touch-action: none; }
+
+    /* Mobile Drawer Backdrop & FABs (hidden on desktop) */
+    .mobile-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.42);
+      z-index: 44;
+    }
+    .mobile-backdrop.open { display: block; }
+    .mobile-fab-bar {
+      display: none;
+      position: fixed;
+      bottom: 64px;
+      left: 50%;
+      transform: translateX(-50%);
+      gap: 8px;
+      z-index: 35;
+    }
+    .mobile-fab {
+      border: 1px solid rgba(255,255,255,0.2);
+      background: #0f172a;
+      color: #fff;
+      height: 40px;
+      padding: 0 16px;
+      border-radius: 99px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: var(--shadow-lg);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .mobile-fab.secondary {
+      background: #ffffff;
+      color: #0f172a;
+      border-color: var(--border-strong);
+    }
+    .mobile-drawer-close {
+      display: none;
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      color: var(--text-primary);
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      font-size: 14px;
+      cursor: pointer;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 1120px) {
+      .sidebar-right { width: 248px; }
+      .sidebar-left { width: 272px; }
+      .brand-sub { display: none; }
+    }
+
+    @media (max-width: 920px) {
+      .topbar {
+        height: auto;
+        min-height: 52px;
+        flex-wrap: wrap;
+        padding: 8px 10px;
+        gap: 6px;
+      }
+      .brand-title { font-size: 13.5px; }
+      .brand-mark { width: 28px; height: 28px; font-size: 12px; }
+      .floor-switcher { order: 2; }
+      .floor-btn { padding: 5px 9px; font-size: 12px; }
+      .topbar-controls {
+        order: 3;
+        width: 100%;
+        overflow-x: auto;
+        padding-bottom: 2px;
+        -webkit-overflow-scrolling: touch;
+      }
+      .sidebar-left, .sidebar-right {
+        position: fixed;
+        top: 0;
+        bottom: 0;
+        width: min(86vw, 330px);
+        z-index: 50;
+        transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+        box-shadow: var(--shadow-lg);
+      }
+      .sidebar-left { left: 0; transform: translateX(-105%); }
+      .sidebar-left.drawer-open { transform: translateX(0); }
+      .sidebar-right { right: 0; transform: translateX(105%); }
+      .sidebar-right.drawer-open { transform: translateX(0); }
+      .mobile-fab-bar { display: flex; }
+      .mobile-drawer-close { display: inline-flex; }
+      .bottom-bar {
+        bottom: 10px;
+        padding: 5px 10px;
+        max-width: calc(100% - 16px);
+      }
+      .selection-toolbar {
+        top: 8px;
+        overflow-x: auto;
+        padding: 5px 8px;
+      }
+      .mapping-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    /* CSV Import Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.52);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 200;
+      padding: 20px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-card {
+      width: min(860px, 100%);
+      max-height: 88vh;
+      background: var(--bg-panel);
+      border-radius: 14px;
+      box-shadow: 0 24px 60px rgba(15, 23, 42, 0.28);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+    .modal-header {
+      padding: 15px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .modal-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+    .modal-body {
+      padding: 16px 20px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .modal-footer {
+      padding: 13px 20px;
+      border-top: 1px solid var(--border);
+      background: var(--bg-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .mapping-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 11px;
+    }
+    .csv-options-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 12px;
+      color: var(--text-secondary);
+      padding: 2px 2px 0;
+    }
+    .csv-options-row label {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      cursor: pointer;
+      font-weight: 500;
+    }
+    .csv-row-skipped {
+      background: #fffbeb;
+      color: #92400e;
+    }
+    .csv-summary-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 13px;
+      color: var(--text-secondary);
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 9px 12px;
+    }
+    .csv-table-wrap {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: auto;
+      max-height: 300px;
+    }
+    .csv-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+      text-align: left;
+    }
+    .csv-table th {
+      position: sticky;
+      top: 0;
+      background: #f1f5f9;
+      color: var(--text-secondary);
+      font-weight: 700;
+      padding: 8px 10px;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+    .csv-table td {
+      padding: 7px 10px;
+      border-bottom: 1px solid #f1f5f9;
+      vertical-align: middle;
+    }
+    .csv-table tr:last-child td { border-bottom: none; }
+    .floor-tag {
+      display: inline-block;
+      padding: 2px 7px;
+      border-radius: 5px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .floor-tag.f1 { background: #e0f2fe; color: #0369a1; }
+    .floor-tag.f4 { background: #fce7f3; color: #be185d; }
+    .domain-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 2px 8px;
+      border-radius: 99px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #fff;
+      white-space: nowrap;
+    }
+    .csv-mode-group {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-size: 12.5px;
+      color: var(--text-secondary);
+    }
+    .csv-mode-group label {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      cursor: pointer;
+      font-weight: 500;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark">27</div>
+        <div>
+          <h1 class="brand-title">2027 智慧城市展 攤位排位系統</h1>
+          <span class="brand-sub">南港展覽館 2 館 · 1F (P/Q區) &amp; 4F (R/S區)</span>
+        </div>
+      </div>
+
+      <div class="floor-switcher" role="tablist" aria-label="樓層切換">
+        <button id="tab-1f" class="floor-btn active" role="tab" aria-selected="true" onclick="switchFloor('1F')">
+          1F 平面圖 (P/Q區) <span id="badge-1f" class="floor-badge">0 格</span>
+        </button>
+        <button id="tab-4f" class="floor-btn" role="tab" aria-selected="false" onclick="switchFloor('4F')">
+          4F 平面圖 (R/S區) <span id="badge-4f" class="floor-badge">0 格</span>
+        </button>
+      </div>
+
+      <div class="topbar-controls">
+        <div class="ctrl-group">
+          <button id="btn-undo" class="icon-btn" title="復原 (Ctrl+Z)" onclick="undo()" disabled>↶</button>
+          <button id="btn-redo" class="icon-btn" title="重做 (Ctrl+Y)" onclick="redo()" disabled>↷</button>
+        </div>
+
+        <div class="ctrl-group">
+          <button class="icon-btn" title="縮小" onclick="zoomBy(0.85)">－</button>
+          <span id="zoom-readout" class="zoom-readout">100%</span>
+          <button class="icon-btn" title="放大" onclick="zoomBy(1.18)">＋</button>
+          <button class="icon-btn" title="適應視窗" onclick="fitToScreen()">適應</button>
+        </div>
+
+        <div class="ctrl-group">
+          <button id="btn-snap" class="icon-btn active" title="對齊 3m×3m 標準攤位格線" onclick="toggleSnap()">⊞ 格線對齊</button>
+          <div class="range-wrap" title="調整攤位區塊透明度，方便對照底圖柱位與編號">
+            <label for="booth-opacity">透明</label>
+            <input id="booth-opacity" type="range" min="35" max="100" value="84" oninput="setBoothOpacity(this.value)" />
+          </div>
+        </div>
+
+        <button class="btn-secondary" title="匯出 JSON 備份檔" onclick="exportJSON()">儲存</button>
+        <button class="btn-secondary" title="載入 JSON 備份檔" onclick="document.getElementById('import-file').click()">載入</button>
+        <input id="import-file" type="file" accept=".json" style="display:none" onchange="importJSON(event)" />
+        <button class="btn-secondary" title="匯入 CSV 攤位名單（支援 攤位數、4F展區、一樓展區）" onclick="document.getElementById('import-csv-file').click()">⬆ 匯入 CSV</button>
+        <input id="import-csv-file" type="file" accept=".csv,text/csv" style="display:none" onchange="handleCSVFileSelect(event)" />
+        <button class="btn-secondary" title="匯出 Excel CSV 清單" onclick="exportCSV()">匯出 CSV</button>
+        <button class="btn-primary" title="下載高解析度平面圖 PNG" onclick="exportPNG()">⬇ 匯出平面圖</button>
+      </div>
+    </header>
+
+    <!-- Main Workspace -->
+    <div class="workspace">
+      <div id="mobile-backdrop" class="mobile-backdrop" onclick="closeMobileDrawers()"></div>
+
+      <!-- Left Sidebar: Domains & Booth Tiers -->
+      <aside id="sidebar-left" class="sidebar-left">
+        <div class="panel-section">
+          <div class="section-header">
+            <span class="section-title">1. 選擇展出領域</span>
+            <div style="display:flex;align-items:center;gap:6px;">
+              <span class="section-hint">四大領域配色</span>
+              <button class="mobile-drawer-close" onclick="closeMobileDrawers()" aria-label="關閉">✕</button>
+            </div>
+          </div>
+          <div id="domain-list" class="domain-list"></div>
+          <div id="ai-subcat-box" class="subcat-wrap" style="display:none;">
+            <div class="subcat-label">
+              <span>AI應用 · 次領域分類</span>
+              <span id="ai-subcat-current">交通</span>
+            </div>
+            <div id="ai-subcat-grid" class="subcat-grid"></div>
+          </div>
+        </div>
+
+        <div class="panel-section">
+          <label class="field-label" for="quick-label">廠商名稱 / 備註（選填，拖曳或點擊新增時自動帶入）</label>
+          <input id="quick-label" class="input-field" type="text" placeholder="例如：中華電信、台北市政府、主舞台..." />
+        </div>
+
+        <div class="panel-section" style="flex:1;">
+          <div class="section-header">
+            <span class="section-title">2. 攤位數級距（17 種）</span>
+            <span class="section-hint">拖曳或點擊新增</span>
+          </div>
+          <div id="tier-grid" class="tier-grid"></div>
+        </div>
+
+        <div class="panel-section">
+          <div class="section-header" style="margin-bottom:6px;">
+            <span class="section-title">快捷操作</span>
+          </div>
+          <div class="shortcuts-box">
+            <span class="kbd">R</span> 旋轉 90° &nbsp;·&nbsp; <span class="kbd">Del</span> 刪除 &nbsp;·&nbsp; <span class="kbd">方向鍵</span> 微調 1 格<br />
+            <span class="kbd">Ctrl+D</span> 複製 &nbsp;·&nbsp; <span class="kbd">滾輪</span> 縮放 &nbsp;·&nbsp; <span class="kbd">拖曳空白處</span> 平移
+          </div>
+        </div>
+      </aside>
+
+      <!-- Center Floor Plan Stage -->
+      <main id="canvas-stage" class="canvas-stage">
+        <!-- Floating Selection Quick Toolbar -->
+        <div id="selection-toolbar" class="selection-toolbar">
+          <span id="sel-tb-info" style="font-weight:700;padding:0 4px;">36 格</span>
+          <div class="sel-tb-sep"></div>
+          <button class="sel-tb-btn" onclick="rotateSelected()" title="旋轉 90° (R)">↻ 旋轉</button>
+          <button id="sel-tb-shape-btn" class="sel-tb-btn" onclick="cycleSelectedShape()" title="切換長寬外型">⊞ 換外型</button>
+          <button class="sel-tb-btn" onclick="duplicateSelected()" title="複製攤位 (Ctrl+D)">⧉ 複製</button>
+          <button id="sel-tb-lock-btn" class="sel-tb-btn" onclick="toggleLockSelected()" title="鎖定/解鎖位置">🔓 鎖定</button>
+          <div class="sel-tb-sep"></div>
+          <button class="sel-tb-btn danger" onclick="deleteSelected()" title="刪除攤位 (Delete)">✕ 刪除</button>
+        </div>
+
+        <!-- Floor Plan World -->
+        <div id="world" class="world">
+          <img id="floor-img" class="floor-img" alt="南港展覽館 2 館平面圖" draggable="false" />
+          <div id="grid-overlay" class="grid-overlay"></div>
+          <div id="booths-layer" class="booths-layer"></div>
+          <div id="drag-ghost" class="drag-ghost"></div>
+        </div>
+
+        <!-- Bottom Stats & Filter Bar -->
+        <div class="bottom-bar">
+          <div class="stat-total">
+            <strong id="stat-floor-booths">0</strong>
+            <span>格（本層 <span id="stat-floor-blocks">0</span> 家 / 全館 <span id="stat-all-booths">0</span> 格）</span>
+          </div>
+          <div id="overlap-alert" class="overlap-alert">⚠ 有攤位重疊</div>
+          <div id="legend-pills" class="legend-pills"></div>
+        </div>
+      </main>
+
+      <!-- Right Sidebar: Inspector or Overview -->
+      <aside id="sidebar-right" class="sidebar-right">
+        <!-- When a booth is selected -->
+        <div id="inspector-selected" style="display:none;">
+          <div class="panel-section">
+            <div class="section-header">
+              <span class="section-title">編輯已選攤位</span>
+              <button class="icon-btn" style="height:24px;padding:0 6px;" onclick="selectBooth(null)">✕ 關閉</button>
+            </div>
+
+            <div class="form-row">
+              <label class="field-label" for="insp-label">廠商名稱 / 攤位標註</label>
+              <input id="insp-label" class="input-field" type="text" placeholder="輸入廠商名稱..." oninput="updateSelectedField('label', this.value)" />
+            </div>
+
+            <div class="form-row">
+              <label class="field-label" for="insp-domain">展出領域</label>
+              <select id="insp-domain" class="select-field" onchange="updateSelectedField('domain', this.value)"></select>
+            </div>
+
+            <div id="insp-subcat-row" class="form-row" style="display:none;">
+              <label class="field-label" for="insp-subcat">AI應用 次領域</label>
+              <select id="insp-subcat" class="select-field" onchange="updateSelectedField('subcat', this.value)"></select>
+            </div>
+
+            <div class="form-row">
+              <label class="field-label" for="insp-tier">攤位數級距</label>
+              <select id="insp-tier" class="select-field" onchange="updateSelectedTier(Number(this.value))"></select>
+            </div>
+
+            <div class="form-row">
+              <label class="field-label">長寬外型配置（格）</label>
+              <div id="insp-shapes" class="shape-pills"></div>
+            </div>
+
+            <div class="form-row" style="display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--text-secondary);background:var(--bg-subtle);padding:8px 10px;border-radius:8px;border:1px solid var(--border);">
+              <span>格線座標</span>
+              <strong id="insp-coords" style="font-variant-numeric:tabular-nums;">欄 0, 列 0</strong>
+            </div>
+
+            <div class="action-grid-2">
+              <button class="btn-secondary" style="justify-content:center;" onclick="rotateSelected()">↻ 旋轉 90°</button>
+              <button class="btn-secondary" style="justify-content:center;" onclick="duplicateSelected()">⧉ 複製攤位</button>
+            </div>
+            <div class="action-grid-2">
+              <button id="insp-lock-btn" class="btn-secondary" style="justify-content:center;" onclick="toggleLockSelected()">🔓 鎖定位置</button>
+              <button class="btn-danger-outline" onclick="deleteSelected()">✕ 刪除攤位</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- When nothing is selected: Domain stats + Placed Booths List -->
+        <div id="inspector-overview">
+          <div class="panel-section">
+            <div class="section-header">
+              <span class="section-title">本層各領域統計</span>
+              <button class="icon-btn" style="height:24px;color:#dc2626;" onclick="clearCurrentFloor()" title="清空目前樓層所有攤位">清空本層</button>
+            </div>
+            <div id="stats-bars"></div>
+            <div id="ai-subcat-stats" style="margin-top:10px;padding-top:10px;border-top:1px dashed var(--border);display:none;"></div>
+          </div>
+
+          <div class="panel-section" style="flex:1;">
+            <div class="section-header">
+              <span class="section-title">已排定攤位清單</span>
+              <span id="placed-count-badge" class="section-hint">0 筆</span>
+            </div>
+            <input id="search-placed" class="input-field" style="height:30px;font-size:12px;margin-bottom:8px;" type="text" placeholder="搜尋廠商或領域..." oninput="renderPlacedList()" />
+            <div id="placed-list" class="placed-list"></div>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <!-- Mobile Floating Drawer Buttons -->
+  <div class="mobile-fab-bar">
+    <button class="mobile-fab" onclick="openMobileDrawer('left')">＋ 新增攤位</button>
+    <button id="mobile-right-fab" class="mobile-fab secondary" onclick="openMobileDrawer('right')">📊 統計 / 編輯</button>
+  </div>
+
+  <!-- CSV Import Preview Modal -->
+  <div id="csv-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="csv-modal-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <div id="csv-modal-title" class="modal-title">匯入 CSV 攤位資料</div>
+          <div id="csv-file-name" style="font-size:12px;color:var(--text-muted);margin-top:2px;"></div>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <button class="btn-secondary" style="height:30px;font-size:12px;" onclick="downloadSampleCSV()">⬇ 下載範本 CSV</button>
+          <button class="icon-btn" onclick="closeCSVModal()" title="關閉">✕</button>
+        </div>
+      </div>
+
+      <div class="modal-body">
+        <div class="mapping-grid">
+          <div>
+            <label class="field-label" for="map-col-size">攤位數 欄位 *</label>
+            <select id="map-col-size" class="select-field" style="height:30px;font-size:12px;" onchange="rebuildCSVPreview()"></select>
+          </div>
+          <div>
+            <label class="field-label" for="map-col-1f">一樓展區 欄位</label>
+            <select id="map-col-1f" class="select-field" style="height:30px;font-size:12px;" onchange="rebuildCSVPreview()"></select>
+          </div>
+          <div>
+            <label class="field-label" for="map-col-4f">4F展區 欄位</label>
+            <select id="map-col-4f" class="select-field" style="height:30px;font-size:12px;" onchange="rebuildCSVPreview()"></select>
+          </div>
+          <div>
+            <label class="field-label" for="map-col-label">廠商名稱（選填）</label>
+            <select id="map-col-label" class="select-field" style="height:30px;font-size:12px;" onchange="rebuildCSVPreview()"></select>
+          </div>
+          <div>
+            <label class="field-label" for="map-col-domain">領域/類別（選填）</label>
+            <select id="map-col-domain" class="select-field" style="height:30px;font-size:12px;" onchange="rebuildCSVPreview()"></select>
+          </div>
+        </div>
+
+        <div class="csv-options-row">
+          <label><input id="opt-include-no-floor" type="checkbox" checked onchange="rebuildCSVPreview()" /> 未填 1F/4F 展區者，預設排入目前樓層（不略過）</label>
+          <label><input id="opt-default-size-1" type="checkbox" onchange="rebuildCSVPreview()" /> 攤位數空白或非數字者，預設為 1 格</label>
+          <label><input id="opt-show-skipped" type="checkbox" checked onchange="rebuildCSVPreview()" /> 顯示略過列與原因</label>
+        </div>
+
+        <div id="csv-summary-bar" class="csv-summary-bar"></div>
+
+        <div class="csv-table-wrap">
+          <table class="csv-table">
+            <thead>
+              <tr>
+                <th style="width:42px;">#</th>
+                <th style="width:62px;">樓層</th>
+                <th>廠商名稱 / 標註</th>
+                <th style="width:72px;">攤位數</th>
+                <th>原始展區欄位內容</th>
+                <th style="width:155px;">對應展出領域</th>
+              </tr>
+            </thead>
+            <tbody id="csv-preview-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <div class="csv-mode-group">
+          <label><input type="radio" name="csv-import-mode" value="append" checked /> 附加至現有排位</label>
+          <label><input type="radio" name="csv-import-mode" value="replace" /> 清空並取代現有排位</label>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <button class="btn-secondary" onclick="closeCSVModal()">取消</button>
+          <button id="btn-confirm-csv" class="btn-primary" onclick="confirmCSVImport()">確認匯入並排入平面圖</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    // =========================================================
+    // 1. FLOOR PLAN DATA & CALIBRATED 3m x 3m GRID PARAMETERS
+    // =========================================================
+    const FLOORS = {
+      '1F': {
+        id: '1F',
+        name: '2027 智慧城市展 1F 平面圖 (P區 / Q區)',
+        width: 1863,
+        height: 1672,
+        originX: 68,
+        originY: 88,
+        cellW: 39.375,
+        cellH: 39.29,
+        imgSrc: './assets/floor_1f.webp'
+      },
+      '4F': {
+        id: '4F',
+        name: '2027 智慧城市展 4F 平面圖 (R區 / S區)',
+        width: 1572,
+        height: 1440,
+        originX: 48,
+        originY: 84,
+        cellW: 33.575,
+        cellH: 33.526,
+        imgSrc: './assets/floor_4f.webp'
+      }
+    };
+
+    // =========================================================
+    // 2. DOMAINS & 17 BOOTH TIERS
+    // =========================================================
+    const DOMAINS = [
+      { id: 'gov',      name: '智慧治理', sub: '智慧城市與政府治理', color: '#2563eb', bg: '#eff6ff', dark: '#1d4ed8' },
+      { id: 'ai',       name: 'AI應用',   sub: '交通/醫療/建築/零售/物流/產學', color: '#ea580c', bg: '#fff7ed', dark: '#c2410c',
+        subcats: ['交通', '醫療', '建築', '零售', '物流', '產學共創'] },
+      { id: 'safe',     name: '安全城市', sub: '防救災與智慧安防', color: '#dc2626', bg: '#fef2f2', dark: '#b91c1c' },
+      { id: 'energy',   name: '能源轉型', sub: '綠能與淨零永續', color: '#059669', bg: '#ecfdf5', dark: '#047857' },
+      { id: 'facility', name: '大會設施', sub: '舞台 / 會議室 / 新創 / 公共區', color: '#475569', bg: '#f1f5f9', dark: '#334155' }
+    ];
+
+    const DOMAIN_MAP = Object.fromEntries(DOMAINS.map(d => [d.id, d]));
+
+    // All 17 required booth tiers with standard rectangular factorizations [cols, rows]
+    const TIERS = [
+      { size: 1,  shapes: [[1, 1]] },
+      { size: 2,  shapes: [[1, 2], [2, 1]] },
+      { size: 3,  shapes: [[1, 3], [3, 1]] },
+      { size: 4,  shapes: [[2, 2], [1, 4], [4, 1]] },
+      { size: 6,  shapes: [[2, 3], [3, 2], [1, 6]] },
+      { size: 8,  shapes: [[2, 4], [4, 2]] },
+      { size: 9,  shapes: [[3, 3]] },
+      { size: 12, shapes: [[4, 3], [3, 4], [2, 6], [6, 2]] },
+      { size: 15, shapes: [[5, 3], [3, 5]] },
+      { size: 16, shapes: [[4, 4], [2, 8], [8, 2]] },
+      { size: 20, shapes: [[5, 4], [4, 5], [10, 2]] },
+      { size: 24, shapes: [[6, 4], [4, 6], [8, 3], [3, 8]] },
+      { size: 25, shapes: [[5, 5]] },
+      { size: 30, shapes: [[6, 5], [5, 6], [10, 3]] },
+      { size: 36, shapes: [[6, 6], [9, 4], [4, 9]] },
+      { size: 40, shapes: [[8, 5], [5, 8], [10, 4]] },
+      { size: 42, shapes: [[7, 6], [6, 7]] }
+    ];
+    const TIER_MAP = Object.fromEntries(TIERS.map(t => [t.size, t]));
+
+    function getShapesForSize(size) {
+      if (TIER_MAP[size]) return TIER_MAP[size].shapes;
+      const n = Math.max(1, Math.round(Number(size) || 1));
+      const pairs = [];
+      for (let r = Math.floor(Math.sqrt(n)); r >= 1; r--) {
+        if (n % r === 0) {
+          const c = n / r;
+          pairs.push([c, r]);
+          if (c !== r) pairs.push([r, c]);
+        }
+      }
+      if (!pairs.length) {
+        const c = Math.ceil(Math.sqrt(n));
+        pairs.push([c, Math.ceil(n / c)]);
+      }
+      return pairs.slice(0, 4);
+    }
+
+    // =========================================================
+    // 3. APPLICATION STATE
+    // =========================================================
+    const STORAGE_KEY = 'smartcity_2027_booth_planner_v1';
+
+    let state = {
+      currentFloor: '1F',
+      activeDomain: 'gov',
+      activeSubcat: '交通',
+      filterDomain: null,
+      snapToGrid: true,
+      boothOpacity: 0.84,
+      selectedId: null,
+      floors: {
+        '1F': [],
+        '4F': []
+      }
+    };
+
+    let view = { scale: 0.5, panX: 40, panY: 20 };
+    let historyStack = [];
+    let historyIndex = -1;
+
+    // Interaction tracking
+    let isPanning = false;
+    let panStart = { x: 0, y: 0, panX: 0, panY: 0 };
+    let dragBooth = null; // { id, startClientX, startClientY, origX, origY, moved }
+    let paletteDrag = null; // { tier, w, h }
+
+    // DOM refs
+    const stageEl = document.getElementById('canvas-stage');
+    const worldEl = document.getElementById('world');
+    const floorImgEl = document.getElementById('floor-img');
+    const gridOverlayEl = document.getElementById('grid-overlay');
+    const boothsLayerEl = document.getElementById('booths-layer');
+    const dragGhostEl = document.getElementById('drag-ghost');
+
+    // =========================================================
+    // 4. INITIALIZATION
+    // =========================================================
+    function init() {
+      loadFromStorage();
+      initInspectorSelects();
+      renderDomainPalette();
+      renderTierPalette();
+      loadFloor(state.currentFloor, true);
+      pushHistory();
+      bindEvents();
+      renderAll();
+    }
+
+    function initInspectorSelects() {
+      const domSel = document.getElementById('insp-domain');
+      domSel.innerHTML = DOMAINS.map(d => `<option value="${d.id}">${d.name}</option>`).join('');
+
+      const subSel = document.getElementById('insp-subcat');
+      subSel.innerHTML = DOMAIN_MAP.ai.subcats.map(s => `<option value="${s}">${s}</option>`).join('');
+
+      const tierSel = document.getElementById('insp-tier');
+      tierSel.innerHTML = TIERS.map(t => `<option value="${t.size}">${t.size} 格 (${t.shapes[0][0]}×${t.shapes[0][1]})</option>`).join('');
+    }
+
+    function loadFloor(floorId, shouldFit) {
+      state.currentFloor = floorId;
+      const cfg = FLOORS[floorId];
+      worldEl.style.width = cfg.width + 'px';
+      worldEl.style.height = cfg.height + 'px';
+      floorImgEl.src = cfg.imgSrc;
+
+      // Calibrated CSS grid overlay
+      gridOverlayEl.style.backgroundSize = `${cfg.cellW}px ${cfg.cellH}px`;
+      gridOverlayEl.style.backgroundPosition = `${cfg.originX}px ${cfg.originY}px`;
+      gridOverlayEl.style.backgroundImage =
+        `linear-gradient(to right, rgba(37,99,235,0.12) 1px, transparent 1px),
+         linear-gradient(to bottom, rgba(37,99,235,0.12) 1px, transparent 1px)`;
+
+      document.getElementById('tab-1f').classList.toggle('active', floorId === '1F');
+      document.getElementById('tab-4f').classList.toggle('active', floorId === '4F');
+      document.getElementById('tab-1f').setAttribute('aria-selected', floorId === '1F');
+      document.getElementById('tab-4f').setAttribute('aria-selected', floorId === '4F');
+
+      if (shouldFit) {
+        requestAnimationFrame(fitToScreen);
+      }
+    }
+
+    function switchFloor(floorId) {
+      if (state.currentFloor === floorId) return;
+      state.selectedId = null;
+      loadFloor(floorId, true);
+      saveToStorage();
+      renderAll();
+    }
+
+    // =========================================================
+    // 5. CAMERA: PAN & ZOOM
+    // =========================================================
+    function applyTransform() {
+      worldEl.style.transform = `translate(${view.panX}px, ${view.panY}px) scale(${view.scale})`;
+      document.getElementById('zoom-readout').textContent = Math.round(view.scale * 100) + '%';
+    }
+
+    function fitToScreen() {
+      const cfg = FLOORS[state.currentFloor];
+      const rect = stageEl.getBoundingClientRect();
+      const padX = 48, padY = 86;
+      const scaleX = (rect.width - padX) / cfg.width;
+      const scaleY = (rect.height - padY) / cfg.height;
+      view.scale = Math.max(0.18, Math.min(1.5, Math.min(scaleX, scaleY)));
+      view.panX = (rect.width - cfg.width * view.scale) / 2;
+      view.panY = (rect.height - cfg.height * view.scale) / 2 - 10;
+      applyTransform();
+    }
+
+    function zoomBy(factor, clientX, clientY) {
+      const rect = stageEl.getBoundingClientRect();
+      const cx = clientX !== undefined ? clientX - rect.left : rect.width / 2;
+      const cy = clientY !== undefined ? clientY - rect.top : rect.height / 2;
+      const worldX = (cx - view.panX) / view.scale;
+      const worldY = (cy - view.panY) / view.scale;
+      const nextScale = Math.max(0.2, Math.min(3.0, view.scale * factor));
+      view.panX = cx - worldX * nextScale;
+      view.panY = cy - worldY * nextScale;
+      view.scale = nextScale;
+      applyTransform();
+    }
+
+    function clientToWorld(clientX, clientY) {
+      const rect = stageEl.getBoundingClientRect();
+      return {
+        x: (clientX - rect.left - view.panX) / view.scale,
+        y: (clientY - rect.top - view.panY) / view.scale
+      };
+    }
+
+    function snapWorldPos(wx, wy, cols, rows) {
+      const cfg = FLOORS[state.currentFloor];
+      const wPx = cols * cfg.cellW;
+      const hPx = rows * cfg.cellH;
+      let x = wx, y = wy;
+      if (state.snapToGrid) {
+        const col = Math.round((wx - cfg.originX) / cfg.cellW);
+        const row = Math.round((wy - cfg.originY) / cfg.cellH);
+        x = cfg.originX + col * cfg.cellW;
+        y = cfg.originY + row * cfg.cellH;
+      }
+      x = Math.max(0, Math.min(cfg.width - wPx, x));
+      y = Math.max(0, Math.min(cfg.height - hPx, y));
+      return { x, y };
+    }
+
+    // =========================================================
+    // 6. PALETTE RENDERING
+    // =========================================================
+    function renderDomainPalette() {
+      const list = document.getElementById('domain-list');
+      const currentBooths = state.floors[state.currentFloor];
+      const counts = {};
+      DOMAINS.forEach(d => counts[d.id] = 0);
+      currentBooths.forEach(b => counts[b.domain] = (counts[b.domain] || 0) + b.size);
+
+      list.innerHTML = DOMAINS.map(d => `
+        <button class="domain-card ${state.activeDomain === d.id ? 'active' : ''}"
+                style="--domain-color:${d.color};--domain-bg:${d.bg};"
+                onclick="selectActiveDomain('${d.id}')">
+          <div class="domain-left">
+            <span class="domain-swatch"></span>
+            <div>
+              <div class="domain-name">${d.name}</div>
+              <div class="domain-sub">${d.sub}</div>
+            </div>
+          </div>
+          <span class="domain-count">${counts[d.id]} 格</span>
+        </button>
+      `).join('');
+
+      const aiBox = document.getElementById('ai-subcat-box');
+      if (state.activeDomain === 'ai') {
+        aiBox.style.display = 'block';
+        document.getElementById('ai-subcat-current').textContent = state.activeSubcat;
+        document.getElementById('ai-subcat-grid').innerHTML = DOMAIN_MAP.ai.subcats.map(s => `
+          <button class="subcat-chip ${state.activeSubcat === s ? 'active' : ''}"
+                  onclick="selectActiveSubcat('${s}')">${s}</button>
+        `).join('');
+      } else {
+        aiBox.style.display = 'none';
+      }
+
+      const activeDom = DOMAIN_MAP[state.activeDomain];
+      const tierGrid = document.getElementById('tier-grid');
+      tierGrid.style.setProperty('--active-domain-color', activeDom.color);
+      tierGrid.style.setProperty('--active-domain-bg', activeDom.bg);
+    }
+
+    function selectActiveDomain(domainId) {
+      state.activeDomain = domainId;
+      renderDomainPalette();
+    }
+
+    function selectActiveSubcat(subcat) {
+      state.activeSubcat = subcat;
+      renderDomainPalette();
+    }
+
+    function renderTierPalette() {
+      const grid = document.getElementById('tier-grid');
+      grid.innerHTML = TIERS.map(t => {
+        const [cols, rows] = t.shapes[0];
+        return `
+          <button class="tier-btn"
+                  data-tier="${t.size}"
+                  title="拖曳至平面圖或點擊新增 ${t.size} 格攤位 (${cols}×${rows})"
+                  onpointerdown="startPaletteDrag(event, ${t.size})">
+            <span class="tier-dot"></span>
+            <span class="tier-num">${t.size}</span>
+            <span class="tier-dim">${cols}×${rows}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    // =========================================================
+    // 7. BOOTH CRUD & INTERACTION
+    // =========================================================
+    function hasCollisionAt(x, y, cols, rows) {
+      const cfg = FLOORS[state.currentFloor];
+      const eps = 3;
+      const ax1 = x + eps, ay1 = y + eps;
+      const ax2 = x + cols * cfg.cellW - eps, ay2 = y + rows * cfg.cellH - eps;
+      return state.floors[state.currentFloor].some(b => {
+        const bx1 = b.x + eps, by1 = b.y + eps;
+        const bx2 = b.x + b.cols * cfg.cellW - eps, by2 = b.y + b.rows * cfg.cellH - eps;
+        return ax1 < bx2 && ax2 > bx1 && ay1 < by2 && ay2 > by1;
+      });
+    }
+
+    function createBoothAt(size, wx, wy, avoidOverlap = false) {
+      const tier = TIER_MAP[size];
+      const [cols, rows] = tier.shapes[0];
+      const cfg = FLOORS[state.currentFloor];
+      let snapped = snapWorldPos(wx - (cols * cfg.cellW) / 2, wy - (rows * cfg.cellH) / 2, cols, rows);
+
+      if (avoidOverlap && hasCollisionAt(snapped.x, snapped.y, cols, rows)) {
+        const offsets = [
+          [cols + 1, 0], [-(cols + 1), 0], [0, rows + 1], [0, -(rows + 1)],
+          [cols + 1, rows + 1], [-(cols + 1), rows + 1], [cols + 1, -(rows + 1)], [-(cols + 1), -(rows + 1)],
+          [(cols + 1) * 2, 0], [-(cols + 1) * 2, 0], [0, (rows + 1) * 2], [0, -(rows + 1) * 2]
+        ];
+        for (const [dc, dr] of offsets) {
+          const cand = snapWorldPos(snapped.x + dc * cfg.cellW, snapped.y + dr * cfg.cellH, cols, rows);
+          if (!hasCollisionAt(cand.x, cand.y, cols, rows)) {
+            snapped = cand;
+            break;
+          }
+        }
+      }
+
+      const labelInput = document.getElementById('quick-label');
+      const customLabel = labelInput.value.trim();
+
+      const booth = {
+        id: 'b_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 6),
+        size,
+        cols,
+        rows,
+        x: snapped.x,
+        y: snapped.y,
+        domain: state.activeDomain,
+        subcat: state.activeDomain === 'ai' ? state.activeSubcat : '',
+        label: customLabel,
+        locked: false
+      };
+
+      state.floors[state.currentFloor].push(booth);
+      state.selectedId = booth.id;
+      if (customLabel) labelInput.value = '';
+      pushHistory();
+      saveToStorage();
+      renderAll();
+      showToast(`已新增 ${size} 格攤位（${DOMAIN_MAP[booth.domain].name}${booth.subcat ? '·' + booth.subcat : ''}）`);
+    }
+
+    function getSelectedBooth() {
+      if (!state.selectedId) return null;
+      return state.floors[state.currentFloor].find(b => b.id === state.selectedId) || null;
+    }
+
+    function selectBooth(id) {
+      state.selectedId = id;
+      renderBooths();
+      renderInspector();
+      renderSelectionToolbar();
+    }
+
+    function updateSelectedField(field, value) {
+      const b = getSelectedBooth();
+      if (!b) return;
+      b[field] = value;
+      if (field === 'domain') {
+        if (value === 'ai' && !b.subcat) b.subcat = '交通';
+        if (value !== 'ai') b.subcat = '';
+      }
+      pushHistory();
+      saveToStorage();
+      renderAll();
+    }
+
+    function updateSelectedTier(newSize) {
+      const b = getSelectedBooth();
+      if (!b) return;
+      const tier = TIER_MAP[newSize];
+      b.size = newSize;
+      b.cols = tier.shapes[0][0];
+      b.rows = tier.shapes[0][1];
+      const snapped = snapWorldPos(b.x, b.y, b.cols, b.rows);
+      b.x = snapped.x;
+      b.y = snapped.y;
+      pushHistory();
+      saveToStorage();
+      renderAll();
+    }
+
+    function setSelectedShape(cols, rows) {
+      const b = getSelectedBooth();
+      if (!b || b.locked) return;
+      b.cols = cols;
+      b.rows = rows;
+      const snapped = snapWorldPos(b.x, b.y, b.cols, b.rows);
+      b.x = snapped.x;
+      b.y = snapped.y;
+      pushHistory();
+      saveToStorage();
+      renderAll();
+    }
+
+    function rotateSelected() {
+      const b = getSelectedBooth();
+      if (!b) return;
+      if (b.locked) { showToast('此攤位已鎖定，請先解鎖'); return; }
+      if (b.cols === b.rows) {
+        showToast(`${b.size} 格 (${b.cols}×${b.rows}) 為正方形，旋轉外型相同`);
+        return;
+      }
+      const tmp = b.cols;
+      b.cols = b.rows;
+      b.rows = tmp;
+      const snapped = snapWorldPos(b.x, b.y, b.cols, b.rows);
+      b.x = snapped.x;
+      b.y = snapped.y;
+      pushHistory();
+      saveToStorage();
+      renderAll();
+    }
+
+    function cycleSelectedShape() {
+      const b = getSelectedBooth();
+      if (!b) return;
+      if (b.locked) { showToast('此攤位已鎖定，請先解鎖'); return; }
+      const shapes = getShapesForSize(b.size);
+      if (shapes.length <= 1) {
+        showToast(`${b.size} 格僅有 ${shapes[0][0]}×${shapes[0][1]} 一種外型`);
+        return;
+      }
+      const idx = shapes.findIndex(s => s[0] === b.cols && s[1] === b.rows);
+      const next = shapes[(idx + 1) % shapes.length];
+      setSelectedShape(next[0], next[1]);
+    }
+
+    function duplicateSelected() {
+      const b = getSelectedBooth();
+      if (!b) return;
+      const cfg = FLOORS[state.currentFloor];
+      const copy = {
+        ...b,
+        id: 'b_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 6),
+        locked: false
+      };
+      const snapped = snapWorldPos(b.x + cfg.cellW, b.y + cfg.cellH, copy.cols, copy.rows);
+      copy.x = snapped.x;
+      copy.y = snapped.y;
+      state.floors[state.currentFloor].push(copy);
+      state.selectedId = copy.id;
+      pushHistory();
+      saveToStorage();
+      renderAll();
+      showToast('已複製攤位');
+    }
+
+    function toggleLockSelected() {
+      const b = getSelectedBooth();
+      if (!b) return;
+      b.locked = !b.locked;
+      pushHistory();
+      saveToStorage();
+      renderAll();
+      showToast(b.locked ? '已鎖定攤位位置' : '已解除位置鎖定');
+    }
+
+    function deleteSelected() {
+      const b = getSelectedBooth();
+      if (!b) return;
+      state.floors[state.currentFloor] = state.floors[state.currentFloor].filter(item => item.id !== b.id);
+      state.selectedId = null;
+      pushHistory();
+      saveToStorage();
+      renderAll();
+      showToast('已刪除攤位');
+    }
+
+    function clearCurrentFloor() {
+      const list = state.floors[state.currentFloor];
+      if (!list.length) return;
+      if (!confirm(`確定要清空 ${state.currentFloor} 的全部 ${list.length} 個攤位區塊嗎？`)) return;
+      state.floors[state.currentFloor] = [];
+      state.selectedId = null;
+      pushHistory();
+      saveToStorage();
+      renderAll();
+      showToast(`已清空 ${state.currentFloor} 攤位`);
+    }
+
+    // =========================================================
+    // 8. OVERLAP DETECTION
+    // =========================================================
+    function getOverlappingIds(booths) {
+      const cfg = FLOORS[state.currentFloor];
+      const overlapSet = new Set();
+      const eps = 3; // 3px tolerance so touching borders don't trigger overlap
+      for (let i = 0; i < booths.length; i++) {
+        const a = booths[i];
+        const ax1 = a.x + eps, ay1 = a.y + eps;
+        const ax2 = a.x + a.cols * cfg.cellW - eps;
+        const ay2 = a.y + a.rows * cfg.cellH - eps;
+        for (let j = i + 1; j < booths.length; j++) {
+          const b = booths[j];
+          const bx1 = b.x + eps, by1 = b.y + eps;
+          const bx2 = b.x + b.cols * cfg.cellW - eps;
+          const by2 = b.y + b.rows * cfg.cellH - eps;
+          if (ax1 < bx2 && ax2 > bx1 && ay1 < by2 && ay2 > by1) {
+            overlapSet.add(a.id);
+            overlapSet.add(b.id);
+          }
+        }
+      }
+      return overlapSet;
+    }
+
+    // =========================================================
+    // 9. RENDERING ALL UI COMPONENTS
+    // =========================================================
+    function renderAll() {
+      renderDomainPalette();
+      renderBooths();
+      renderInspector();
+      renderSelectionToolbar();
+      renderBottomBar();
+      updateFloorBadges();
+    }
+
+    function renderBooths() {
+      const cfg = FLOORS[state.currentFloor];
+      const booths = state.floors[state.currentFloor];
+      const overlaps = getOverlappingIds(booths);
+
+      document.getElementById('overlap-alert').classList.toggle('visible', overlaps.size > 0);
+
+      boothsLayerEl.innerHTML = '';
+      booths.forEach(b => {
+        const dom = DOMAIN_MAP[b.domain] || DOMAINS[0];
+        const wPx = b.cols * cfg.cellW;
+        const hPx = b.rows * cfg.cellH;
+
+        const el = document.createElement('div');
+        el.className = 'booth-el';
+        el.dataset.id = b.id;
+        if (b.id === state.selectedId) el.classList.add('selected');
+        if (overlaps.has(b.id)) el.classList.add('overlapping');
+        if (b.locked) el.classList.add('locked');
+        if (state.filterDomain && b.domain !== state.filterDomain) el.classList.add('dimmed');
+
+        el.style.left = b.x + 'px';
+        el.style.top = b.y + 'px';
+        el.style.width = wPx + 'px';
+        el.style.height = hPx + 'px';
+        el.style.backgroundColor = hexToRgba(dom.color, state.boothOpacity);
+
+        // Adaptive typography based on physical booth dimensions
+        const minSide = Math.min(wPx, hPx);
+        const numSize = Math.max(13, Math.min(44, Math.round(minSide * 0.36)));
+        const lblSize = Math.max(10, Math.min(18, Math.round(minSide * 0.14)));
+        const subSize = Math.max(9, Math.min(13, Math.round(minSide * 0.11)));
+
+        const showSubgrid = b.size > 1;
+        const showLabel = b.label && (wPx >= 55 || hPx >= 55);
+        const showSubcat = b.subcat && (wPx >= 62 && hPx >= 54);
+
+        el.innerHTML = `
+          ${showSubgrid ? `<div class="booth-subgrid" style="background-size:${cfg.cellW}px ${cfg.cellH}px;"></div>` : ''}
+          ${b.locked ? `<span class="booth-lock-icon" title="已鎖定">🔒</span>` : ''}
+          <div class="booth-content">
+            <div class="booth-size-num" style="font-size:${numSize}px;">${b.size}</div>
+            ${showLabel ? `<div class="booth-label-text" style="font-size:${lblSize}px;">${escapeHtml(b.label)}</div>` : ''}
+            ${showSubcat ? `<span class="booth-sub-pill" style="font-size:${subSize}px;">AI·${escapeHtml(b.subcat)}</span>` : ''}
+          </div>
+        `;
+
+        el.addEventListener('pointerdown', (e) => startBoothDrag(e, b.id));
+        boothsLayerEl.appendChild(el);
+      });
+    }
+
+    function renderSelectionToolbar() {
+      const tb = document.getElementById('selection-toolbar');
+      const b = getSelectedBooth();
+      if (!b) {
+        tb.classList.remove('visible');
+        return;
+      }
+      tb.classList.add('visible');
+      const dom = DOMAIN_MAP[b.domain];
+      document.getElementById('sel-tb-info').textContent =
+        `${b.label ? b.label + ' · ' : ''}${b.size} 格 (${b.cols}×${b.rows}) · ${dom.name}`;
+      document.getElementById('sel-tb-lock-btn').textContent = b.locked ? '🔒 已鎖定' : '🔓 鎖定';
+      document.getElementById('sel-tb-shape-btn').style.display = getShapesForSize(b.size).length > 1 ? 'inline-flex' : 'none';
+    }
+
+    function renderInspector() {
+      const b = getSelectedBooth();
+      const selPanel = document.getElementById('inspector-selected');
+      const ovPanel = document.getElementById('inspector-overview');
+
+      if (b) {
+        selPanel.style.display = 'block';
+        ovPanel.style.display = 'none';
+
+        document.getElementById('insp-label').value = b.label || '';
+        document.getElementById('insp-domain').value = b.domain;
+        const subRow = document.getElementById('insp-subcat-row');
+        if (b.domain === 'ai') {
+          subRow.style.display = 'block';
+          document.getElementById('insp-subcat').value = b.subcat || '交通';
+        } else {
+          subRow.style.display = 'none';
+        }
+        const tierSel = document.getElementById('insp-tier');
+        const oldCustom = tierSel.querySelector('option[data-custom="1"]');
+        if (oldCustom) oldCustom.remove();
+        if (!TIER_MAP[b.size]) {
+          const opt = document.createElement('option');
+          opt.value = String(b.size);
+          opt.dataset.custom = '1';
+          opt.textContent = `${b.size} 格 (自訂)`;
+          tierSel.appendChild(opt);
+        }
+        tierSel.value = String(b.size);
+
+        const shapes = getShapesForSize(b.size);
+        document.getElementById('insp-shapes').innerHTML = shapes.map(([c, r]) => `
+          <button class="shape-pill ${(b.cols === c && b.rows === r) ? 'active' : ''}"
+                  onclick="setSelectedShape(${c}, ${r})">${c}×${r}</button>
+        `).join('');
+
+        const cfg = FLOORS[state.currentFloor];
+        const col = Math.round((b.x - cfg.originX) / cfg.cellW) + 1;
+        const row = Math.round((b.y - cfg.originY) / cfg.cellH) + 1;
+        document.getElementById('insp-coords').textContent = `第 ${col} 欄, 第 ${row} 列`;
+        document.getElementById('insp-lock-btn').textContent = b.locked ? '🔒 解除鎖定' : '🔓 鎖定位置';
+      } else {
+        selPanel.style.display = 'none';
+        ovPanel.style.display = 'block';
+        renderOverviewStats();
+        renderPlacedList();
+      }
+    }
+
+    function renderOverviewStats() {
+      const booths = state.floors[state.currentFloor];
+      const total = booths.reduce((sum, b) => sum + b.size, 0);
+      const container = document.getElementById('stats-bars');
+
+      container.innerHTML = DOMAINS.map(d => {
+        const count = booths.filter(b => b.domain === d.id).reduce((s, b) => s + b.size, 0);
+        const pct = total > 0 ? Math.round((count / total) * 100) : 0;
+        return `
+          <div class="stats-bar-row">
+            <div class="stats-bar-top">
+              <span style="display:inline-flex;align-items:center;gap:6px;">
+                <span class="legend-dot" style="background:${d.color};"></span>${d.name}
+              </span>
+              <span style="font-variant-numeric:tabular-nums;color:var(--text-secondary);">${count} 格 (${pct}%)</span>
+            </div>
+            <div class="stats-track">
+              <div class="stats-fill" style="width:${pct}%;background:${d.color};"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      const aiBooths = booths.filter(b => b.domain === 'ai');
+      const aiBox = document.getElementById('ai-subcat-stats');
+      if (aiBooths.length > 0) {
+        aiBox.style.display = 'block';
+        const items = DOMAIN_MAP.ai.subcats.map(s => {
+          const c = aiBooths.filter(b => b.subcat === s).reduce((sum, b) => sum + b.size, 0);
+          return `<span style="display:inline-flex;align-items:center;gap:4px;font-size:11.5px;background:#fff7ed;color:#9a3412;border:1px solid #fed7aa;border-radius:6px;padding:2px 7px;font-weight:600;">${s} <strong>${c}</strong></span>`;
+        }).join('');
+        aiBox.innerHTML = `<div style="font-size:11px;font-weight:700;color:#9a3412;margin-bottom:6px;">AI應用 次領域分佈（格數）</div><div style="display:flex;flex-wrap:wrap;gap:5px;">${items}</div>`;
+      } else {
+        aiBox.style.display = 'none';
+      }
+    }
+
+    function renderPlacedList() {
+      const booths = state.floors[state.currentFloor];
+      const q = (document.getElementById('search-placed').value || '').trim().toLowerCase();
+      const filtered = booths.filter(b => {
+        if (!q) return true;
+        const dom = DOMAIN_MAP[b.domain].name;
+        return (b.label || '').toLowerCase().includes(q) ||
+               dom.toLowerCase().includes(q) ||
+               (b.subcat || '').toLowerCase().includes(q) ||
+               String(b.size) === q;
+      });
+
+      document.getElementById('placed-count-badge').textContent = `${filtered.length} 筆`;
+      const listEl = document.getElementById('placed-list');
+
+      if (!filtered.length) {
+        listEl.innerHTML = `<div style="text-align:center;padding:22px 8px;color:var(--text-muted);font-size:12.5px;">尚無攤位資料<br/>請從左側拖曳或點擊攤位級距開始排位</div>`;
+        return;
+      }
+
+      listEl.innerHTML = filtered.slice().reverse().map(b => {
+        const dom = DOMAIN_MAP[b.domain];
+        return `
+          <div class="placed-item" onclick="focusBooth('${b.id}')">
+            <div class="placed-item-left">
+              <span class="domain-swatch" style="background:${dom.color};width:11px;height:11px;"></span>
+              <div style="min-width:0;">
+                <div class="placed-item-name">${escapeHtml(b.label || `${dom.name} ${b.size}格`)}</div>
+                <div class="placed-item-meta">${dom.name}${b.subcat ? ' · ' + b.subcat : ''} (${b.cols}×${b.rows})</div>
+              </div>
+            </div>
+            <span class="placed-item-size">${b.size} 格</span>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function focusBooth(id) {
+      const b = state.floors[state.currentFloor].find(item => item.id === id);
+      if (!b) return;
+      selectBooth(id);
+      const cfg = FLOORS[state.currentFloor];
+      const rect = stageEl.getBoundingClientRect();
+      const cx = b.x + (b.cols * cfg.cellW) / 2;
+      const cy = b.y + (b.rows * cfg.cellH) / 2;
+      view.panX = rect.width / 2 - cx * view.scale;
+      view.panY = rect.height / 2 - cy * view.scale;
+      applyTransform();
+    }
+
+    function renderBottomBar() {
+      const curBooths = state.floors[state.currentFloor];
+      const curTotal = curBooths.reduce((s, b) => s + b.size, 0);
+      const allTotal = state.floors['1F'].reduce((s, b) => s + b.size, 0) +
+                       state.floors['4F'].reduce((s, b) => s + b.size, 0);
+
+      document.getElementById('stat-floor-booths').textContent = curTotal;
+      document.getElementById('stat-floor-blocks').textContent = curBooths.length;
+      document.getElementById('stat-all-booths').textContent = allTotal;
+
+      const pillsEl = document.getElementById('legend-pills');
+      pillsEl.innerHTML = DOMAINS.map(d => {
+        const c = curBooths.filter(b => b.domain === d.id).reduce((s, b) => s + b.size, 0);
+        const active = state.filterDomain === d.id;
+        return `
+          <button class="legend-pill ${active ? 'filtering' : ''}"
+                  title="點擊篩選強調「${d.name}」攤位"
+                  onclick="toggleFilterDomain('${d.id}')">
+            <span class="legend-dot" style="background:${d.color};"></span>
+            ${d.name} ${c}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function toggleFilterDomain(domainId) {
+      state.filterDomain = state.filterDomain === domainId ? null : domainId;
+      renderBooths();
+      renderBottomBar();
+    }
+
+    function updateFloorBadges() {
+      const c1 = state.floors['1F'].reduce((s, b) => s + b.size, 0);
+      const c4 = state.floors['4F'].reduce((s, b) => s + b.size, 0);
+      document.getElementById('badge-1f').textContent = `${c1} 格`;
+      document.getElementById('badge-4f').textContent = `${c4} 格`;
+    }
+
+    // =========================================================
+    // 10. POINTER DRAG (FROM PALETTE & EXISTING BOOTHS & PAN)
+    // =========================================================
+    function startPaletteDrag(e, size) {
+      if (e.button !== 0) return;
+      e.preventDefault();
+      const tier = TIER_MAP[size];
+      const [cols, rows] = tier.shapes[0];
+      paletteDrag = {
+        size,
+        cols,
+        rows,
+        startX: e.clientX,
+        startY: e.clientY,
+        hasDragged: false
+      };
+    }
+
+    function startBoothDrag(e, id) {
+      if (e.button !== 0) return;
+      e.stopPropagation();
+      selectBooth(id);
+      const b = getSelectedBooth();
+      if (!b || b.locked) return;
+      dragBooth = {
+        id,
+        startClientX: e.clientX,
+        startClientY: e.clientY,
+        origX: b.x,
+        origY: b.y,
+        moved: false
+      };
+      gridOverlayEl.classList.toggle('visible', state.snapToGrid);
+    }
+
+    function bindEvents() {
+      // Pan on stage background
+      stageEl.addEventListener('pointerdown', (e) => {
+        if (e.target === stageEl || e.target === worldEl || e.target === boothsLayerEl || e.target === floorImgEl) {
+          if (state.selectedId) selectBooth(null);
+          isPanning = true;
+          stageEl.classList.add('panning');
+          panStart = { x: e.clientX, y: e.clientY, panX: view.panX, panY: view.panY };
+        }
+      });
+
+      window.addEventListener('pointermove', (e) => {
+        // 1. Panning viewport
+        if (isPanning) {
+          view.panX = panStart.panX + (e.clientX - panStart.x);
+          view.panY = panStart.panY + (e.clientY - panStart.y);
+          applyTransform();
+          return;
+        }
+
+        // 2. Dragging an existing booth
+        if (dragBooth) {
+          const dx = (e.clientX - dragBooth.startClientX) / view.scale;
+          const dy = (e.clientY - dragBooth.startClientY) / view.scale;
+          if (Math.abs(dx) > 2 || Math.abs(dy) > 2) dragBooth.moved = true;
+          const b = state.floors[state.currentFloor].find(item => item.id === dragBooth.id);
+          if (!b) return;
+          const snapped = snapWorldPos(dragBooth.origX + dx, dragBooth.origY + dy, b.cols, b.rows);
+          b.x = snapped.x;
+          b.y = snapped.y;
+          const el = boothsLayerEl.querySelector(`[data-id="${b.id}"]`);
+          if (el) {
+            el.style.left = b.x + 'px';
+            el.style.top = b.y + 'px';
+          }
+          return;
+        }
+
+        // 3. Dragging new booth from left tier palette
+        if (paletteDrag) {
+          const dist = Math.hypot(e.clientX - paletteDrag.startX, e.clientY - paletteDrag.startY);
+          if (dist > 6) paletteDrag.hasDragged = true;
+          if (!paletteDrag.hasDragged) return;
+
+          const rect = stageEl.getBoundingClientRect();
+          const inside = e.clientX >= rect.left && e.clientX <= rect.right &&
+                         e.clientY >= rect.top && e.clientY <= rect.bottom;
+          if (inside) {
+            const cfg = FLOORS[state.currentFloor];
+            const wPos = clientToWorld(e.clientX, e.clientY);
+            const wPx = paletteDrag.cols * cfg.cellW;
+            const hPx = paletteDrag.rows * cfg.cellH;
+            const snapped = snapWorldPos(wPos.x - wPx / 2, wPos.y - hPx / 2, paletteDrag.cols, paletteDrag.rows);
+            const dom = DOMAIN_MAP[state.activeDomain];
+
+            dragGhostEl.style.display = 'flex';
+            dragGhostEl.style.left = snapped.x + 'px';
+            dragGhostEl.style.top = snapped.y + 'px';
+            dragGhostEl.style.width = wPx + 'px';
+            dragGhostEl.style.height = hPx + 'px';
+            dragGhostEl.style.backgroundColor = hexToRgba(dom.color, 0.72);
+            dragGhostEl.textContent = paletteDrag.size;
+            gridOverlayEl.classList.toggle('visible', state.snapToGrid);
+          } else {
+            dragGhostEl.style.display = 'none';
+          }
+        }
+      });
+
+      window.addEventListener('pointerup', (e) => {
+        if (isPanning) {
+          isPanning = false;
+          stageEl.classList.remove('panning');
+        }
+
+        if (dragBooth) {
+          const moved = dragBooth.moved;
+          dragBooth = null;
+          gridOverlayEl.classList.remove('visible');
+          if (moved) {
+            pushHistory();
+            saveToStorage();
+            renderAll();
+          }
+        }
+
+        if (paletteDrag) {
+          const pd = paletteDrag;
+          paletteDrag = null;
+          dragGhostEl.style.display = 'none';
+          gridOverlayEl.classList.remove('visible');
+
+          if (pd.hasDragged) {
+            const rect = stageEl.getBoundingClientRect();
+            const inside = e.clientX >= rect.left && e.clientX <= rect.right &&
+                           e.clientY >= rect.top && e.clientY <= rect.bottom;
+            if (inside) {
+              const wPos = clientToWorld(e.clientX, e.clientY);
+              createBoothAt(pd.size, wPos.x, wPos.y);
+            }
+          } else {
+            // Clicked the tier button -> spawn in center of current viewport (avoid overlap)
+            const rect = stageEl.getBoundingClientRect();
+            const center = clientToWorld(rect.left + rect.width / 2, rect.top + rect.height / 2);
+            createBoothAt(pd.size, center.x, center.y, true);
+          }
+        }
+      });
+
+      // Mouse wheel zoom
+      stageEl.addEventListener('wheel', (e) => {
+        e.preventDefault();
+        const factor = e.deltaY < 0 ? 1.1 : 0.9;
+        zoomBy(factor, e.clientX, e.clientY);
+      }, { passive: false });
+
+      // Keyboard shortcuts
+      window.addEventListener('keydown', (e) => {
+        const tag = document.activeElement.tagName;
+        if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+
+        if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') {
+          e.preventDefault();
+          if (e.shiftKey) redo(); else undo();
+          return;
+        }
+        if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'y') {
+          e.preventDefault();
+          redo();
+          return;
+        }
+        if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'd') {
+          e.preventDefault();
+          duplicateSelected();
+          return;
+        }
+        if (e.key === 'Escape') {
+          selectBooth(null);
+          return;
+        }
+        if (!state.selectedId) return;
+
+        if (e.key.toLowerCase() === 'r') {
+          e.preventDefault();
+          rotateSelected();
+        } else if (e.key === 'Delete' || e.key === 'Backspace') {
+          e.preventDefault();
+          deleteSelected();
+        } else if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(e.key)) {
+          e.preventDefault();
+          const b = getSelectedBooth();
+          if (!b || b.locked) return;
+          const cfg = FLOORS[state.currentFloor];
+          const stepX = state.snapToGrid ? cfg.cellW : 5;
+          const stepY = state.snapToGrid ? cfg.cellH : 5;
+          let nx = b.x, ny = b.y;
+          if (e.key === 'ArrowLeft') nx -= stepX;
+          if (e.key === 'ArrowRight') nx += stepX;
+          if (e.key === 'ArrowUp') ny -= stepY;
+          if (e.key === 'ArrowDown') ny += stepY;
+          const snapped = snapWorldPos(nx, ny, b.cols, b.rows);
+          b.x = snapped.x;
+          b.y = snapped.y;
+          pushHistory();
+          saveToStorage();
+          renderAll();
+        }
+      });
+
+      window.addEventListener('resize', fitToScreen);
+    }
+
+    // =========================================================
+    // 11. CONTROLS, HISTORY & STORAGE
+    // =========================================================
+    function toggleSnap() {
+      state.snapToGrid = !state.snapToGrid;
+      document.getElementById('btn-snap').classList.toggle('active', state.snapToGrid);
+      showToast(state.snapToGrid ? '已開啟 3m×3m 標準格線對齊' : '已切換為自由微調模式');
+    }
+
+    function setBoothOpacity(val) {
+      state.boothOpacity = Number(val) / 100;
+      renderBooths();
+    }
+
+    function pushHistory() {
+      const snapshot = JSON.stringify(state.floors);
+      if (historyIndex >= 0 && historyStack[historyIndex] === snapshot) return;
+      historyStack = historyStack.slice(0, historyIndex + 1);
+      historyStack.push(snapshot);
+      if (historyStack.length > 50) historyStack.shift();
+      historyIndex = historyStack.length - 1;
+      updateHistoryButtons();
+    }
+
+    function undo() {
+      if (historyIndex <= 0) return;
+      historyIndex--;
+      state.floors = JSON.parse(historyStack[historyIndex]);
+      state.selectedId = null;
+      saveToStorage();
+      updateHistoryButtons();
+      renderAll();
+    }
+
+    function redo() {
+      if (historyIndex >= historyStack.length - 1) return;
+      historyIndex++;
+      state.floors = JSON.parse(historyStack[historyIndex]);
+      state.selectedId = null;
+      saveToStorage();
+      updateHistoryButtons();
+      renderAll();
+    }
+
+    function updateHistoryButtons() {
+      document.getElementById('btn-undo').disabled = historyIndex <= 0;
+      document.getElementById('btn-redo').disabled = historyIndex >= historyStack.length - 1;
+    }
+
+    function saveToStorage() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          currentFloor: state.currentFloor,
+          floors: state.floors
+        }));
+      } catch (e) {}
+    }
+
+    function loadFromStorage() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        if (parsed && parsed.floors) {
+          state.floors['1F'] = Array.isArray(parsed.floors['1F']) ? parsed.floors['1F'] : [];
+          state.floors['4F'] = Array.isArray(parsed.floors['4F']) ? parsed.floors['4F'] : [];
+          if (parsed.currentFloor && FLOORS[parsed.currentFloor]) {
+            state.currentFloor = parsed.currentFloor;
+          }
+        }
+      } catch (e) {}
+    }
+
+    // =========================================================
+    // 12. EXPORT: PNG, JSON, CSV
+    // =========================================================
+    function exportPNG() {
+      const cfg = FLOORS[state.currentFloor];
+      const booths = state.floors[state.currentFloor];
+      const headerH = 96;
+      const canvas = document.createElement('canvas');
+      canvas.width = cfg.width;
+      canvas.height = cfg.height + headerH;
+      const ctx = canvas.getContext('2d');
+
+      // White background
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      // Header bar
+      ctx.fillStyle = '#0f172a';
+      ctx.fillRect(0, 0, canvas.width, headerH);
+      ctx.fillStyle = '#ffffff';
+      ctx.font = 'bold 34px "Noto Sans TC", "Inter", sans-serif';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(cfg.name, 36, headerH / 2 - 12);
+
+      const totalBooths = booths.reduce((s, b) => s + b.size, 0);
+      ctx.fillStyle = '#94a3b8';
+      ctx.font = '500 20px "Noto Sans TC", "Inter", sans-serif';
+      const today = new Date().toISOString().slice(0, 10);
+      ctx.fillText(`總計 ${totalBooths} 格（${booths.length} 個區塊） · 匯出日期 ${today}`, 36, headerH / 2 + 22);
+
+      // Domain legend on right of header
+      let lx = canvas.width - 36;
+      ctx.textAlign = 'right';
+      DOMAINS.slice().reverse().forEach(d => {
+        const c = booths.filter(b => b.domain === d.id).reduce((s, b) => s + b.size, 0);
+        const text = `${d.name} (${c})`;
+        ctx.font = '600 20px "Noto Sans TC", "Inter", sans-serif';
+        const tw = ctx.measureText(text).width;
+        ctx.fillStyle = '#f8fafc';
+        ctx.fillText(text, lx, headerH / 2);
+        ctx.fillStyle = d.color;
+        ctx.beginPath();
+        ctx.roundRect(lx - tw - 28, headerH / 2 - 10, 20, 20, 4);
+        ctx.fill();
+        lx -= (tw + 52);
+      });
+      ctx.textAlign = 'left';
+
+      // Draw floor plan image
+      ctx.drawImage(floorImgEl, 0, headerH, cfg.width, cfg.height);
+
+      // Draw placed booths
+      booths.forEach(b => {
+        const dom = DOMAIN_MAP[b.domain] || DOMAINS[0];
+        const x = b.x;
+        const y = b.y + headerH;
+        const w = b.cols * cfg.cellW;
+        const h = b.rows * cfg.cellH;
+
+        ctx.save();
+        ctx.fillStyle = hexToRgba(dom.color, state.boothOpacity);
+        ctx.strokeStyle = '#ffffff';
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.roundRect(x, y, w, h, 4);
+        ctx.fill();
+        ctx.stroke();
+
+        // Subtle inner grid
+        if (b.size > 1) {
+          ctx.strokeStyle = 'rgba(255,255,255,0.28)';
+          ctx.lineWidth = 1;
+          for (let c = 1; c < b.cols; c++) {
+            ctx.beginPath();
+            ctx.moveTo(x + c * cfg.cellW, y);
+            ctx.lineTo(x + c * cfg.cellW, y + h);
+            ctx.stroke();
+          }
+          for (let r = 1; r < b.rows; r++) {
+            ctx.beginPath();
+            ctx.moveTo(x, y + r * cfg.cellH);
+            ctx.lineTo(x + w, y + r * cfg.cellH);
+            ctx.stroke();
+          }
+        }
+
+        // Labels
+        const minSide = Math.min(w, h);
+        const numSize = Math.max(15, Math.min(44, Math.round(minSide * 0.36)));
+        const lblSize = Math.max(11, Math.min(18, Math.round(minSide * 0.14)));
+        ctx.fillStyle = '#ffffff';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.shadowColor = 'rgba(0,0,0,0.45)';
+        ctx.shadowBlur = 3;
+
+        const hasLabel = Boolean(b.label && (w >= 55 || h >= 55));
+        const hasSub = Boolean(b.subcat && w >= 62 && h >= 54);
+        const lines = 1 + (hasLabel ? 1 : 0) + (hasSub ? 1 : 0);
+        let cy = y + h / 2 - (lines > 1 ? (lines - 1) * (lblSize * 0.6) : 0);
+
+        ctx.font = `800 ${numSize}px "Inter", sans-serif`;
+        ctx.fillText(String(b.size), x + w / 2, cy);
+        if (hasLabel) {
+          cy += numSize * 0.65;
+          ctx.font = `600 ${lblSize}px "Noto Sans TC", sans-serif`;
+          ctx.fillText(b.label, x + w / 2, cy, w - 8);
+        }
+        if (hasSub) {
+          cy += lblSize * 1.25;
+          ctx.font = `600 ${Math.max(10, lblSize - 2)}px "Noto Sans TC", sans-serif`;
+          ctx.fillText(`AI·${b.subcat}`, x + w / 2, cy, w - 8);
+        }
+        ctx.restore();
+      });
+
+      const a = document.createElement('a');
+      a.download = `2027智慧城市展_${state.currentFloor}_攤位規劃_${today}.png`;
+      a.href = canvas.toDataURL('image/png');
+      a.click();
+      showToast(`已匯出 ${state.currentFloor} 平面圖 PNG`);
+    }
+
+    function exportJSON() {
+      const payload = {
+        version: 1,
+        exportedAt: new Date().toISOString(),
+        floors: state.floors
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.download = `2027智慧城市展_攤位規劃_${new Date().toISOString().slice(0, 10)}.json`;
+      a.href = URL.createObjectURL(blob);
+      a.click();
+      showToast('已下載 JSON 排位設定檔');
+    }
+
+    function importJSON(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(reader.result);
+          if (!parsed.floors || (!parsed.floors['1F'] && !parsed.floors['4F'])) {
+            throw new Error('格式不符');
+          }
+          state.floors['1F'] = parsed.floors['1F'] || [];
+          state.floors['4F'] = parsed.floors['4F'] || [];
+          state.selectedId = null;
+          pushHistory();
+          saveToStorage();
+          renderAll();
+          showToast('已成功載入攤位規劃檔');
+        } catch (err) {
+          alert('載入失敗：檔案格式不正確');
+        }
+      };
+      reader.readAsText(file);
+      e.target.value = '';
+    }
+
+    function exportCSV() {
+      const rows = [['樓層', '廠商名稱/標註', '展出領域', 'AI子領域', '攤位數', '配置尺寸', '格線欄', '格線列']];
+      ['1F', '4F'].forEach(fId => {
+        const cfg = FLOORS[fId];
+        state.floors[fId].forEach(b => {
+          const dom = DOMAIN_MAP[b.domain]?.name || b.domain;
+          const col = Math.round((b.x - cfg.originX) / cfg.cellW) + 1;
+          const row = Math.round((b.y - cfg.originY) / cfg.cellH) + 1;
+          rows.push([fId, b.label || '', dom, b.subcat || '', b.size, `${b.cols}x${b.rows}`, col, row]);
+        });
+      });
+      const csv = '\uFEFF' + rows.map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(',')).join('\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const a = document.createElement('a');
+      a.download = `2027智慧城市展_攤位清單_${new Date().toISOString().slice(0, 10)}.csv`;
+      a.href = URL.createObjectURL(blob);
+      a.click();
+      showToast('已匯出 Excel CSV 清單');
+    }
+
+    // =========================================================
+    // 12B. CSV IMPORT (支援欄位：攤位數、一樓展區、4F展區、廠商名稱)
+    // =========================================================
+    let csvImportState = {
+      headers: [],
+      rows: [],
+      parsedItems: []
+    };
+
+    function detectDelimiter(cleanText) {
+      const firstLines = cleanText.split(/\r?\n/).slice(0, 5).join('\n');
+      const counts = {
+        ',': (firstLines.match(/,/g) || []).length,
+        '\t': (firstLines.match(/\t/g) || []).length,
+        ';': (firstLines.match(/;/g) || []).length
+      };
+      if (counts['\t'] > counts[','] && counts['\t'] >= counts[';']) return '\t';
+      if (counts[';'] > counts[','] && counts[';'] > counts['\t']) return ';';
+      return ',';
+    }
+
+    function parseCSVText(text) {
+      const clean = text.replace(/^\uFEFF/, '');
+      const delim = detectDelimiter(clean);
+      const rows = [];
+      let row = [];
+      let field = '';
+      let inQuotes = false;
+
+      for (let i = 0; i < clean.length; i++) {
+        const ch = clean[i];
+        const next = clean[i + 1];
+        if (inQuotes) {
+          if (ch === '"' && next === '"') {
+            field += '"';
+            i++;
+          } else if (ch === '"') {
+            inQuotes = false;
+          } else {
+            field += ch;
+          }
+        } else {
+          if (ch === '"') {
+            inQuotes = true;
+          } else if (ch === delim) {
+            row.push(field.trim());
+            field = '';
+          } else if (ch === '\r' && next === '\n') {
+            row.push(field.trim());
+            rows.push(row);
+            row = [];
+            field = '';
+            i++;
+          } else if (ch === '\n' || ch === '\r') {
+            row.push(field.trim());
+            rows.push(row);
+            row = [];
+            field = '';
+          } else {
+            field += ch;
+          }
+        }
+      }
+      if (field.length > 0 || row.length > 0) {
+        row.push(field.trim());
+        rows.push(row);
+      }
+      return rows.filter(r => r.some(cell => cell !== ''));
+    }
+
+    function findHeaderRowIndex(matrix) {
+      const maxScan = Math.min(matrix.length, 10);
+      const headerHints = [/攤位數/, /一樓展區/, /4F展區/i, /1F展區/i, /攤位/, /展區/, /廠商/, /領域/];
+      let bestIdx = 0;
+      let bestScore = -1;
+      for (let i = 0; i < maxScan; i++) {
+        const rowText = matrix[i].join(' ');
+        let score = 0;
+        headerHints.forEach(rx => { if (rx.test(rowText)) score++; });
+        if (score > bestScore) {
+          bestScore = score;
+          bestIdx = i;
+        }
+      }
+      return bestScore >= 1 ? bestIdx : 0;
+    }
+
+    function normalizeDigits(str) {
+      return String(str || '').replace(/[０-９]/g, ch => String.fromCharCode(ch.charCodeAt(0) - 0xFEE0));
+    }
+
+    function decodeCSVBuffer(buffer) {
+      try {
+        return new TextDecoder('utf-8', { fatal: true }).decode(buffer);
+      } catch (e) {
+        try {
+          return new TextDecoder('big5').decode(buffer);
+        } catch (e2) {
+          return new TextDecoder('utf-8').decode(buffer);
+        }
+      }
+    }
+
+    function isBlankZoneValue(val) {
+      if (!val) return true;
+      const v = String(val).trim().toLowerCase();
+      return v === '' || v === '-' || v === '—' || v === '－' || v === '無' || v === 'none' || v === 'n/a' || v === 'false';
+    }
+
+    function parseDomainFromText(rawText) {
+      const t = String(rawText || '').trim();
+      const lower = t.toLowerCase();
+
+      // AI應用 + 6 sub-categories
+      const subcatMatchers = [
+        { sub: '交通', keys: ['交通', '車聯網', '運具', '移動', 'mobility'] },
+        { sub: '醫療', keys: ['醫療', '健康', '照護', '生技', '醫院', 'health', 'med'] },
+        { sub: '建築', keys: ['建築', '營建', '大樓', '空間', 'building'] },
+        { sub: '零售', keys: ['零售', '商業', '通路', '電商', 'retail'] },
+        { sub: '物流', keys: ['物流', '倉儲', '供應鏈', '冷鏈', 'logistics'] },
+        { sub: '產學共創', keys: ['產學', '共創', '大學', '學研', '學校', '研發'] }
+      ];
+      for (const m of subcatMatchers) {
+        if (m.keys.some(k => lower.includes(k))) {
+          return { domain: 'ai', subcat: m.sub, matched: true };
+        }
+      }
+      if (lower.includes('ai') || t.includes('人工智慧') || t.includes('物聯網')) {
+        return { domain: 'ai', subcat: '交通', matched: true };
+      }
+      if (t.includes('安全') || t.includes('防救災') || t.includes('防災') || t.includes('救災') || t.includes('安防') || t.includes('消防') || t.includes('治安')) {
+        return { domain: 'safe', subcat: '', matched: true };
+      }
+      if (t.includes('能源') || t.includes('淨零') || t.includes('綠能') || t.includes('儲能') || t.includes('永續') || t.includes('轉型') || t.includes('減碳') || lower.includes('vpp') || lower.includes('esg')) {
+        return { domain: 'energy', subcat: '', matched: true };
+      }
+      if (t.includes('治理') || t.includes('縣市') || t.includes('政府') || t.includes('市政') || t.includes('城市')) {
+        return { domain: 'gov', subcat: '', matched: true };
+      }
+      if (t.includes('舞台') || t.includes('會議') || t.includes('新創') || t.includes('設施') || t.includes('公共') || t.includes('媒合') || lower.includes('ssp')) {
+        return { domain: 'facility', subcat: '', matched: true };
+      }
+      return { domain: 'gov', subcat: '', matched: false };
+    }
+
+    function detectColumnIndex(headers, patterns) {
+      for (const pat of patterns) {
+        const idx = headers.findIndex(h => pat.test(h));
+        if (idx !== -1) return idx;
+      }
+      return -1;
+    }
+
+    function handleCSVFileSelect(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const text = decodeCSVBuffer(reader.result);
+          const matrix = parseCSVText(text);
+          if (matrix.length < 2) {
+            alert('CSV 檔案內容為空，或缺少標題列與資料列。');
+            return;
+          }
+          const hIdx = findHeaderRowIndex(matrix);
+          csvImportState.headers = matrix[hIdx];
+          csvImportState.rows = matrix.slice(hIdx + 1);
+          openCSVModal(file.name);
+        } catch (err) {
+          alert('CSV 解析失敗：' + err.message);
+        }
+      };
+      reader.readAsArrayBuffer(file);
+      e.target.value = '';
+    }
+
+    function openCSVModal(fileName) {
+      const headers = csvImportState.headers;
+      document.getElementById('csv-file-name').textContent = `檔案：${fileName}（共讀取 ${csvImportState.rows.length} 列資料）`;
+
+      const opts = `<option value="-1">— 不使用 —</option>` +
+        headers.map((h, i) => `<option value="${i}">${escapeHtml(h || `欄位 ${i + 1}`)}</option>`).join('');
+
+      const selSize = document.getElementById('map-col-size');
+      const sel1F = document.getElementById('map-col-1f');
+      const sel4F = document.getElementById('map-col-4f');
+      const selLabel = document.getElementById('map-col-label');
+      const selDom = document.getElementById('map-col-domain');
+
+      selSize.innerHTML = opts;
+      sel1F.innerHTML = opts;
+      sel4F.innerHTML = opts;
+      selLabel.innerHTML = opts;
+      selDom.innerHTML = opts;
+
+      // Auto-detect columns matching user's exact fields: 攤位數、4F展區、一樓展區 (+ optional 廠商名稱 & 領域)
+      const idxSize = detectColumnIndex(headers, [/^攤位數$/, /攤位數/, /格數/, /攤位/, /size/i, /booth/i]);
+      const idx1F = detectColumnIndex(headers, [/^一樓展區$/, /一樓展區/, /1F展區/i, /一樓/, /1F/i]);
+      const idx4F = detectColumnIndex(headers, [/^4F展區$/i, /4F展區/i, /四樓展區/, /4F/i, /四樓/]);
+      const idxLabel = detectColumnIndex(headers, [/廠商/, /公司/, /參展/, /單位/, /名稱/, /標註/, /name/i, /label/i]);
+      const idxDom = detectColumnIndex(headers, [/領域/, /類別/, /主題/, /產業/, /分類/, /domain/i]);
+
+      selSize.value = String(idxSize);
+      sel1F.value = String(idx1F);
+      sel4F.value = String(idx4F);
+      selLabel.value = String(idxLabel);
+      selDom.value = String(idxDom);
+
+      rebuildCSVPreview();
+      document.getElementById('csv-modal').classList.add('open');
+    }
+
+    function closeCSVModal() {
+      document.getElementById('csv-modal').classList.remove('open');
+    }
+
+    function rebuildCSVPreview() {
+      const idxSize = Number(document.getElementById('map-col-size').value);
+      const idx1F = Number(document.getElementById('map-col-1f').value);
+      const idx4F = Number(document.getElementById('map-col-4f').value);
+      const idxLabel = Number(document.getElementById('map-col-label').value);
+      const idxDom = Number(document.getElementById('map-col-domain').value);
+
+      const includeNoFloor = document.getElementById('opt-include-no-floor').checked;
+      const defaultSize1 = document.getElementById('opt-default-size-1').checked;
+      const showSkipped = document.getElementById('opt-show-skipped').checked;
+
+      const items = [];
+      const skippedRows = [];
+
+      const resolveDomain = (zoneText, fallbackDomText) => {
+        const p1 = parseDomainFromText(zoneText);
+        if (p1.matched) return p1;
+        if (fallbackDomText) {
+          const p2 = parseDomainFromText(fallbackDomText);
+          if (p2.matched) return p2;
+        }
+        return p1;
+      };
+
+      csvImportState.rows.forEach((row, rIdx) => {
+        const rawSize = idxSize >= 0 ? normalizeDigits(row[idxSize] || '') : '';
+        const sizeMatch = rawSize.match(/\d+/);
+        let size = sizeMatch ? parseInt(sizeMatch[0], 10) : 0;
+
+        const label = idxLabel >= 0 ? (row[idxLabel] || '').trim() : '';
+        const domFallback = idxDom >= 0 ? (row[idxDom] || '').trim() : '';
+        const val1F = idx1F >= 0 ? (row[idx1F] || '').trim() : '';
+        const val4F = idx4F >= 0 ? (row[idx4F] || '').trim() : '';
+
+        // Skip summary/total rows like "合計" or "總計" if label says so
+        const firstCell = (row[0] || '').trim();
+        if (/^(合計|總計|小計|total)$/i.test(label || firstCell)) {
+          skippedRows.push({ rowNum: rIdx + 2, label: label || firstCell, rawSize, rawZone: val1F || val4F, reason: '彙總列（自動略過）' });
+          return;
+        }
+
+        if (!size || size <= 0) {
+          if (defaultSize1 && (label || !isBlankZoneValue(val1F) || !isBlankZoneValue(val4F))) {
+            size = 1;
+          } else {
+            skippedRows.push({ rowNum: rIdx + 2, label, rawSize: rawSize || '(空)', rawZone: val1F || val4F || '(空)', reason: '攤位數為空或非數字' });
+            return;
+          }
+        }
+
+        const has1F = !isBlankZoneValue(val1F);
+        const has4F = !isBlankZoneValue(val4F);
+
+        if (has1F) {
+          const parsed = resolveDomain(val1F, domFallback);
+          items.push({
+            rowNum: rIdx + 2,
+            floor: '1F',
+            size,
+            label,
+            rawZone: val1F + (domFallback && !parseDomainFromText(val1F).matched ? ` (${domFallback})` : ''),
+            domain: parsed.domain,
+            subcat: parsed.subcat
+          });
+        }
+        if (has4F) {
+          const parsed = resolveDomain(val4F, domFallback);
+          items.push({
+            rowNum: rIdx + 2,
+            floor: '4F',
+            size,
+            label,
+            rawZone: val4F + (domFallback && !parseDomainFromText(val4F).matched ? ` (${domFallback})` : ''),
+            domain: parsed.domain,
+            subcat: parsed.subcat
+          });
+        }
+        if (!has1F && !has4F) {
+          if (includeNoFloor) {
+            const parsed = resolveDomain(domFallback, '');
+            items.push({
+              rowNum: rIdx + 2,
+              floor: state.currentFloor,
+              size,
+              label,
+              rawZone: domFallback ? `${domFallback}（未填樓層→${state.currentFloor}）` : `未填展區→${state.currentFloor}`,
+              domain: parsed.domain,
+              subcat: parsed.subcat
+            });
+          } else {
+            skippedRows.push({ rowNum: rIdx + 2, label, rawSize: String(size), rawZone: '(一樓與4F展區皆空)', reason: '未填寫一樓或4F展區' });
+          }
+        }
+      });
+
+      csvImportState.parsedItems = items;
+
+      const f1Items = items.filter(i => i.floor === '1F');
+      const f4Items = items.filter(i => i.floor === '4F');
+      const f1Booths = f1Items.reduce((s, i) => s + i.size, 0);
+      const f4Booths = f4Items.reduce((s, i) => s + i.size, 0);
+
+      document.getElementById('csv-summary-bar').innerHTML = `
+        <div>
+          原始 <strong>${csvImportState.rows.length}</strong> 列 → 可匯入 <strong>${items.length}</strong> 筆（共 <strong>${f1Booths + f4Booths}</strong> 格）
+          ${skippedRows.length > 0 ? `<span style="color:#b45309;font-weight:600;font-size:12px;"> · 略過 ${skippedRows.length} 列</span>` : `<span style="color:#059669;font-weight:600;font-size:12px;"> · 全部列皆可匯入</span>`}
+        </div>
+        <div style="display:flex;gap:8px;align-items:center;">
+          <span class="floor-tag f1">1F：${f1Items.length} 筆 / ${f1Booths} 格</span>
+          <span class="floor-tag f4">4F：${f4Items.length} 筆 / ${f4Booths} 格</span>
+        </div>
+      `;
+
+      const tbody = document.getElementById('csv-preview-tbody');
+      if (!items.length && !skippedRows.length) {
+        tbody.innerHTML = `<tr><td colspan="6" style="text-align:center;padding:24px;color:var(--text-muted);">未偵測到有效攤位資料，請確認上方欄位對應是否正確。</td></tr>`;
+      } else {
+        let html = items.map((item, i) => {
+          const dom = DOMAIN_MAP[item.domain];
+          return `
+            <tr>
+              <td style="color:var(--text-muted);">${i + 1}</td>
+              <td><span class="floor-tag ${item.floor === '1F' ? 'f1' : 'f4'}">${item.floor}</span></td>
+              <td style="font-weight:600;">${escapeHtml(item.label || '—')}</td>
+              <td style="font-weight:700;font-variant-numeric:tabular-nums;">${item.size} 格</td>
+              <td style="color:var(--text-secondary);">${escapeHtml(item.rawZone)}</td>
+              <td>
+                <span class="domain-tag" style="background:${dom.color};">
+                  ${dom.name}${item.subcat ? ' · ' + item.subcat : ''}
+                </span>
+              </td>
+            </tr>
+          `;
+        }).join('');
+
+        if (showSkipped && skippedRows.length) {
+          html += skippedRows.map(s => `
+            <tr class="csv-row-skipped">
+              <td>L${s.rowNum}</td>
+              <td><strong>略過</strong></td>
+              <td>${escapeHtml(s.label || '—')}</td>
+              <td>${escapeHtml(s.rawSize)}</td>
+              <td>${escapeHtml(s.rawZone)}</td>
+              <td style="font-weight:600;">⚠ ${escapeHtml(s.reason)}</td>
+            </tr>
+          `).join('');
+        }
+        tbody.innerHTML = html;
+      }
+
+      const confirmBtn = document.getElementById('btn-confirm-csv');
+      confirmBtn.disabled = items.length === 0;
+      confirmBtn.textContent = `確認匯入並排入平面圖 (${items.length} 筆)`;
+    }
+
+    function autoPackBoothsForFloor(floorId, newItems, replaceExisting) {
+      const cfg = FLOORS[floorId];
+      const existing = replaceExisting ? [] : state.floors[floorId].slice();
+
+      // Sort by domain order then size descending so large booths pack neatly first
+      const domainOrder = { gov: 0, ai: 1, safe: 2, energy: 3, facility: 4 };
+      const sorted = newItems.slice().sort((a, b) =>
+        (domainOrder[a.domain] ?? 9) - (domainOrder[b.domain] ?? 9) || b.size - a.size
+      );
+
+      const maxCols = 40;
+      const maxRows = 38;
+      const occupied = Array.from({ length: maxRows }, () => Array(maxCols).fill(false));
+
+      const markExisting = (b) => {
+        const c0 = Math.max(0, Math.round((b.x - cfg.originX) / cfg.cellW));
+        const r0 = Math.max(0, Math.round((b.y - cfg.originY) / cfg.cellH));
+        for (let r = r0; r < Math.min(maxRows, r0 + b.rows); r++) {
+          for (let c = c0; c < Math.min(maxCols, c0 + b.cols); c++) {
+            occupied[r][c] = true;
+          }
+        }
+      };
+      existing.forEach(markExisting);
+
+      const aisleRows = new Set([6, 7, 30, 31]);
+
+      const canPlace = (c0, r0, cols, rows, avoidAisles) => {
+        if (c0 < 0 || r0 < 0 || c0 + cols > maxCols || r0 + rows > maxRows) return false;
+        for (let r = r0; r < r0 + rows; r++) {
+          if (avoidAisles && aisleRows.has(r)) return false;
+          for (let c = c0; c < c0 + cols; c++) {
+            if (occupied[r][c]) return false;
+          }
+        }
+        return true;
+      };
+
+      const findSpot = (shapes, avoidAisles) => {
+        for (const [cols, rows] of shapes) {
+          for (let r = 0; r <= maxRows - rows; r++) {
+            for (let c = 0; c <= maxCols - cols; c++) {
+              if (canPlace(c, r, cols, rows, avoidAisles)) {
+                return { c, r, cols, rows };
+              }
+            }
+          }
+        }
+        return null;
+      };
+
+      const created = [];
+      let overflowIdx = 0;
+      sorted.forEach((item, idx) => {
+        const shapes = getShapesForSize(item.size);
+        let spot = findSpot(shapes, true) || findSpot(shapes, false);
+
+        let cols = shapes[0][0], rows = shapes[0][1];
+        let x, y;
+        if (spot) {
+          cols = spot.cols;
+          rows = spot.rows;
+          x = cfg.originX + spot.c * cfg.cellW;
+          y = cfg.originY + spot.r * cfg.cellH;
+          for (let r = spot.r; r < Math.min(maxRows, spot.r + rows); r++) {
+            for (let c = spot.c; c < Math.min(maxCols, spot.c + cols); c++) {
+              occupied[r][c] = true;
+            }
+          }
+        } else {
+          // Spread any overflow booths along bottom row instead of stacking at (0,0)
+          const oc = (overflowIdx * 2) % Math.max(1, maxCols - cols);
+          const or = Math.max(0, maxRows - rows - Math.floor((overflowIdx * 2) / Math.max(1, maxCols - cols)));
+          overflowIdx++;
+          x = cfg.originX + oc * cfg.cellW;
+          y = cfg.originY + or * cfg.cellH;
+        }
+
+        created.push({
+          id: 'b_' + Date.now().toString(36) + '_' + idx + '_' + Math.random().toString(36).slice(2, 6),
+          size: item.size,
+          cols,
+          rows,
+          x: Math.max(0, Math.min(cfg.width - cols * cfg.cellW, x)),
+          y: Math.max(0, Math.min(cfg.height - rows * cfg.cellH, y)),
+          domain: item.domain,
+          subcat: item.subcat,
+          label: item.label,
+          locked: false
+        });
+      });
+
+      state.floors[floorId] = existing.concat(created);
+      return created.length;
+    }
+
+    function confirmCSVImport() {
+      const items = csvImportState.parsedItems;
+      if (!items.length) return;
+      const mode = document.querySelector('input[name="csv-import-mode"]:checked').value;
+      const replace = mode === 'replace';
+
+      const f1Items = items.filter(i => i.floor === '1F');
+      const f4Items = items.filter(i => i.floor === '4F');
+
+      if (replace) {
+        state.floors['1F'] = [];
+        state.floors['4F'] = [];
+      }
+
+      const n1 = f1Items.length ? autoPackBoothsForFloor('1F', f1Items, false) : 0;
+      const n4 = f4Items.length ? autoPackBoothsForFloor('4F', f4Items, false) : 0;
+
+      if (state.currentFloor === '1F' && n1 === 0 && n4 > 0) {
+        loadFloor('4F', true);
+      } else if (state.currentFloor === '4F' && n4 === 0 && n1 > 0) {
+        loadFloor('1F', true);
+      }
+
+      state.selectedId = null;
+      closeCSVModal();
+      pushHistory();
+      saveToStorage();
+      renderAll();
+      showToast(`已成功匯入 ${n1 + n4} 筆攤位（1F: ${n1} 筆，4F: ${n4} 筆）`);
+    }
+
+    function downloadSampleCSV() {
+      const sampleRows = [
+        ['廠商名稱', '攤位數', '一樓展區', '4F展區'],
+        ['台北市政府', '36', '智慧治理', ''],
+        ['智慧交通館', '20', 'AI應用-交通', ''],
+        ['智慧醫療聯盟', '16', 'AI應用-醫療', ''],
+        ['防災科技館', '12', '安全城市(防救災)', ''],
+        ['綠能儲能館', '24', '', '能源轉型'],
+        ['產學共創基地', '9', '', 'AI應用-產學共創'],
+        ['智慧建築示範區', '8', 'AI應用-建築', ''],
+        ['智慧零售新創', '6', '', 'AI應用-零售']
+      ];
+      const csv = '\uFEFF' + sampleRows.map(r => r.map(v => `"${v}"`).join(',')).join('\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const a = document.createElement('a');
+      a.download = '2027智慧城市展_匯入範本.csv';
+      a.href = URL.createObjectURL(blob);
+      a.click();
+      showToast('已下載 CSV 匯入範本');
+    }
+
+    // =========================================================
+    // 13. HELPERS
+    // =========================================================
+    function hexToRgba(hex, alpha) {
+      const clean = hex.replace('#', '');
+      const r = parseInt(clean.slice(0, 2), 16);
+      const g = parseInt(clean.slice(2, 4), 16);
+      const b = parseInt(clean.slice(4, 6), 16);
+      return `rgba(${r}, ${g}, ${b}, ${alpha})`;
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, m => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[m]));
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
+    }
+
+    // =========================================================
+    // 14. MOBILE DRAWERS & TWO-FINGER PINCH ZOOM
+    // =========================================================
+    function openMobileDrawer(side) {
+      closeMobileDrawers();
+      const target = document.getElementById(side === 'left' ? 'sidebar-left' : 'sidebar-right');
+      if (target) target.classList.add('drawer-open');
+      document.getElementById('mobile-backdrop').classList.add('open');
+    }
+
+    function closeMobileDrawers() {
+      document.getElementById('sidebar-left')?.classList.remove('drawer-open');
+      document.getElementById('sidebar-right')?.classList.remove('drawer-open');
+      document.getElementById('mobile-backdrop')?.classList.remove('open');
+    }
+
+    // Wrap selectBooth & createBoothAt for mobile UX polish
+    const _origSelectBooth = selectBooth;
+    selectBooth = function(id) {
+      _origSelectBooth(id);
+      const fab = document.getElementById('mobile-right-fab');
+      if (fab) fab.textContent = id ? '✏ 編輯已選攤位' : '📊 統計 / 清單';
+    };
+
+    const _origCreateBoothAt = createBoothAt;
+    createBoothAt = function(size, wx, wy, avoidOverlap) {
+      _origCreateBoothAt(size, wx, wy, avoidOverlap);
+      if (window.innerWidth <= 920) closeMobileDrawers();
+    };
+
+    // Two-finger pinch-to-zoom on mobile / tablet touchscreens
+    let pinchState = null;
+    stageEl.addEventListener('touchstart', (e) => {
+      if (e.touches.length === 2) {
+        isPanning = false;
+        dragBooth = null;
+        const [t1, t2] = e.touches;
+        pinchState = {
+          dist: Math.hypot(t2.clientX - t1.clientX, t2.clientY - t1.clientY),
+          midX: (t1.clientX + t2.clientX) / 2,
+          midY: (t1.clientY + t2.clientY) / 2
+        };
+      }
+    }, { passive: true });
+
+    stageEl.addEventListener('touchmove', (e) => {
+      if (e.touches.length === 2 && pinchState) {
+        e.preventDefault();
+        const [t1, t2] = e.touches;
+        const dist = Math.hypot(t2.clientX - t1.clientX, t2.clientY - t1.clientY);
+        const midX = (t1.clientX + t2.clientX) / 2;
+        const midY = (t1.clientY + t2.clientY) / 2;
+        if (pinchState.dist > 10) {
+          const factor = dist / pinchState.dist;
+          zoomBy(factor, midX, midY);
+        }
+        view.panX += (midX - pinchState.midX);
+        view.panY += (midY - pinchState.midY);
+        applyTransform();
+        pinchState = { dist, midX, midY };
+      }
+    }, { passive: false });
+
+    stageEl.addEventListener('touchend', (e) => {
+      if (e.touches.length < 2) pinchState = null;
+    }, { passive: true });
+
+    init();
+  </script>
+</body>
+</html>
