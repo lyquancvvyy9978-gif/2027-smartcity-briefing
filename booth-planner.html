@@ -525,31 +525,44 @@
       position: absolute;
       background: repeating-linear-gradient(
         -45deg,
-        rgba(220, 38, 38, 0.11) 0px,
-        rgba(220, 38, 38, 0.11) 10px,
-        rgba(254, 226, 226, 0.16) 10px,
-        rgba(254, 226, 226, 0.16) 20px
+        rgba(220, 38, 38, 0.10) 0px,
+        rgba(220, 38, 38, 0.10) 10px,
+        rgba(254, 226, 226, 0.14) 10px,
+        rgba(254, 226, 226, 0.14) 20px
       );
-      border-left: 2px dashed rgba(220, 38, 38, 0.55);
-      border-right: 2px dashed rgba(220, 38, 38, 0.55);
       display: flex;
-      flex-direction: column;
       align-items: center;
       justify-content: space-around;
       pointer-events: none;
     }
+    .aisle-zone.vertical {
+      flex-direction: column;
+      border-left: 2px dashed rgba(220, 38, 38, 0.55);
+      border-right: 2px dashed rgba(220, 38, 38, 0.55);
+    }
+    .aisle-zone.horizontal {
+      flex-direction: row;
+      border-top: 2px dashed rgba(220, 38, 38, 0.55);
+      border-bottom: 2px dashed rgba(220, 38, 38, 0.55);
+    }
     .aisle-badge {
-      writing-mode: vertical-rl;
-      text-orientation: upright;
       background: rgba(185, 28, 28, 0.86);
       color: #ffffff;
       font-size: 13px;
       font-weight: 700;
-      letter-spacing: 2px;
-      padding: 10px 5px;
       border-radius: 6px;
       box-shadow: 0 2px 6px rgba(185, 28, 28, 0.35);
       white-space: nowrap;
+    }
+    .aisle-zone.vertical .aisle-badge {
+      writing-mode: vertical-rl;
+      text-orientation: upright;
+      letter-spacing: 2px;
+      padding: 10px 5px;
+    }
+    .aisle-zone.horizontal .aisle-badge {
+      letter-spacing: 1px;
+      padding: 5px 12px;
     }
     .booth-el.aisle-blocked,
     .drag-ghost.aisle-blocked {
@@ -1587,8 +1600,10 @@
         cellH: 39.29,
         imgSrc: './assets/floor_1f.webp',
         restrictedAisles: [
-          { name: 'Q1000 / P1000 六米走道', topLabel: 'Q1000 六米走道禁排', bottomLabel: 'P1000 六米走道禁排', col: 10, cols: 2, row: 0, rows: 38 },
-          { name: 'Q500 / P500 六米走道',   topLabel: 'Q500 六米走道禁排',  bottomLabel: 'P500 六米走道禁排',  col: 26, cols: 2, row: 0, rows: 38 }
+          { orientation: 'vertical',   name: 'Q1000 / P1000 六米走道', labels: ['Q1000 六米走道禁排', 'P1000 六米走道禁排'], col: 10, cols: 2, row: 0, rows: 38 },
+          { orientation: 'vertical',   name: 'Q500 / P500 六米走道',   labels: ['Q500 六米走道禁排',  'P500 六米走道禁排'],  col: 26, cols: 2, row: 0, rows: 38 },
+          { orientation: 'horizontal', name: 'Q區主走道（六米走道）',  labels: ['Q區主走道（禁排）', 'Q區主走道（禁排）'], col: 0, cols: 40, row: 6, rows: 2 },
+          { orientation: 'horizontal', name: 'P區主走道（六米走道）',  labels: ['P區主走道（禁排）', 'P區主走道（禁排）'], col: 0, cols: 40, row: 30, rows: 2 }
         ]
       },
       '4F': {
@@ -1602,8 +1617,10 @@
         cellH: 33.526,
         imgSrc: './assets/floor_4f.webp',
         restrictedAisles: [
-          { name: 'S1000 / R1000 六米走道', topLabel: 'S1000 六米走道禁排', bottomLabel: 'R1000 六米走道禁排', col: 10, cols: 2, row: 0, rows: 38 },
-          { name: 'S500 / R500 六米走道',   topLabel: 'S500 六米走道禁排',  bottomLabel: 'R500 六米走道禁排',  col: 26, cols: 2, row: 0, rows: 38 }
+          { orientation: 'vertical',   name: 'S1000 / R1000 六米走道', labels: ['S1000 六米走道禁排', 'R1000 六米走道禁排'], col: 10, cols: 2, row: 0, rows: 38 },
+          { orientation: 'vertical',   name: 'S500 / R500 六米走道',   labels: ['S500 六米走道禁排',  'R500 六米走道禁排'],  col: 26, cols: 2, row: 0, rows: 38 },
+          { orientation: 'horizontal', name: 'S區主走道（六米走道）',  labels: ['S區主走道（禁排）', 'S區主走道（禁排）'], col: 0, cols: 40, row: 6, rows: 2 },
+          { orientation: 'horizontal', name: 'R區主走道（六米走道）',  labels: ['R區主走道（禁排）', 'R區主走道（禁排）'], col: 0, cols: 40, row: 30, rows: 2 }
         ]
       }
     };
@@ -1734,10 +1751,11 @@
         const top = cfg.originY + a.row * cfg.cellH;
         const width = a.cols * cfg.cellW;
         const height = a.rows * cfg.cellH;
+        const orient = a.orientation || 'vertical';
+        const badges = (a.labels || []).map(lbl => `<span class="aisle-badge">${escapeHtml(lbl)}</span>`).join('');
         return `
-          <div class="aisle-zone" style="left:${left}px;top:${top}px;width:${width}px;height:${height}px;" title="${escapeHtml(a.name)}（不可放置攤位）">
-            <span class="aisle-badge">${escapeHtml(a.topLabel)}</span>
-            <span class="aisle-badge">${escapeHtml(a.bottomLabel)}</span>
+          <div class="aisle-zone ${orient}" style="left:${left}px;top:${top}px;width:${width}px;height:${height}px;" title="${escapeHtml(a.name)}（不可放置攤位）">
+            ${badges}
           </div>
         `;
       }).join('');
@@ -1940,21 +1958,32 @@
     }
 
     function nudgeOutOfRestrictedAisle(x, y, cols, rows) {
-      const hit = getRestrictedAisleHit(x, y, cols, rows);
-      if (!hit) return { x, y, blocked: false };
+      let cx = x, cy = y;
       const cfg = FLOORS[state.currentFloor];
-      const leftCand = snapWorldPos(cfg.originX + (hit.col - cols) * cfg.cellW, y, cols, rows);
-      const rightCand = snapWorldPos(cfg.originX + (hit.col + hit.cols) * cfg.cellW, y, cols, rows);
-      const leftOk = !getRestrictedAisleHit(leftCand.x, leftCand.y, cols, rows);
-      const rightOk = !getRestrictedAisleHit(rightCand.x, rightCand.y, cols, rows);
-      if (leftOk && rightOk) {
-        return Math.abs(leftCand.x - x) <= Math.abs(rightCand.x - x)
-          ? { ...leftCand, blocked: false }
-          : { ...rightCand, blocked: false };
+      for (let pass = 0; pass < 2; pass++) {
+        const hit = getRestrictedAisleHit(cx, cy, cols, rows);
+        if (!hit) return { x: cx, y: cy, blocked: false };
+        const candidates = [];
+        if (hit.orientation === 'horizontal') {
+          candidates.push(snapWorldPos(cx, cfg.originY + (hit.row - rows) * cfg.cellH, cols, rows));
+          candidates.push(snapWorldPos(cx, cfg.originY + (hit.row + hit.rows) * cfg.cellH, cols, rows));
+        } else {
+          candidates.push(snapWorldPos(cfg.originX + (hit.col - cols) * cfg.cellW, cy, cols, rows));
+          candidates.push(snapWorldPos(cfg.originX + (hit.col + hit.cols) * cfg.cellW, cy, cols, rows));
+        }
+        // Prefer candidate that clears the current hit (and ideally all hits) with minimum distance
+        const valid = candidates.filter(c => {
+          const h2 = getRestrictedAisleHit(c.x, c.y, cols, rows);
+          return !h2 || h2.name !== hit.name;
+        });
+        if (!valid.length) return { x, y, blocked: true, hit };
+        valid.sort((a, b) => Math.hypot(a.x - cx, a.y - cy) - Math.hypot(b.x - cx, b.y - cy));
+        cx = valid[0].x;
+        cy = valid[0].y;
       }
-      if (leftOk) return { ...leftCand, blocked: false };
-      if (rightOk) return { ...rightCand, blocked: false };
-      return { x, y, blocked: true, hit };
+      const finalHit = getRestrictedAisleHit(cx, cy, cols, rows);
+      if (finalHit) return { x, y, blocked: true, hit: finalHit };
+      return { x: cx, y: cy, blocked: false };
     }
 
     function createBoothAt(size, wx, wy, avoidOverlap = false) {
@@ -2674,10 +2703,14 @@
           let snapped = snapWorldPos(nx, ny, b.cols, b.rows);
           const hit = getRestrictedAisleHit(snapped.x, snapped.y, b.cols, b.rows);
           if (hit) {
-            if (e.key === 'ArrowRight') {
+            if (e.key === 'ArrowRight' && hit.orientation !== 'horizontal') {
               snapped = snapWorldPos(cfg.originX + (hit.col + hit.cols) * cfg.cellW, ny, b.cols, b.rows);
-            } else if (e.key === 'ArrowLeft') {
+            } else if (e.key === 'ArrowLeft' && hit.orientation !== 'horizontal') {
               snapped = snapWorldPos(cfg.originX + (hit.col - b.cols) * cfg.cellW, ny, b.cols, b.rows);
+            } else if (e.key === 'ArrowDown' && hit.orientation === 'horizontal') {
+              snapped = snapWorldPos(nx, cfg.originY + (hit.row + hit.rows) * cfg.cellH, b.cols, b.rows);
+            } else if (e.key === 'ArrowUp' && hit.orientation === 'horizontal') {
+              snapped = snapWorldPos(nx, cfg.originY + (hit.row - b.rows) * cfg.cellH, b.cols, b.rows);
             }
             if (getRestrictedAisleHit(snapped.x, snapped.y, b.cols, b.rows)) {
               showToast(`⛔ 此處為 ${hit.name}，不可放置攤位`);
