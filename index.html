@@ -165,7 +165,7 @@
 
       <!-- Perspective Switcher + Prominent Dice Quick Jump -->
       <div class="flex items-center gap-2 flex-wrap">
-        <div class="inline-flex rounded-lg border border-[var(--border)] bg-[var(--card)] p-0.5 text-xs" role="group" aria-label="手冊視角切換">
+        <div id="role-switcher" class="inline-flex rounded-lg border border-[var(--border)] bg-[var(--card)] p-0.5 text-xs" role="group" aria-label="手冊視角切換">
           <button id="role-vendor-btn" onclick="setRole('vendor')" class="px-3 py-1.5 rounded-md font-semibold transition-colors">
             廠商說明版
           </button>
@@ -194,7 +194,7 @@
       <button data-tab="agenda" onclick="switchTab('agenda')" class="nav-tab px-4 py-2.5 font-semibold border-b-2 transition-colors">
         議程與圈選順序
       </button>
-      <button data-tab="staff" onclick="switchTab('staff')" class="nav-tab px-4 py-2.5 font-semibold border-b-2 transition-colors">
+      <button id="nav-tab-staff" data-tab="staff" onclick="switchTab('staff')" class="nav-tab hidden px-4 py-2.5 font-semibold border-b-2 transition-colors">
         分工與場布檢核
       </button>
     </nav>
@@ -655,7 +655,10 @@ const CHECKLIST_ITEMS = [
 ];
 
 // ==================== NAVIGATION & ROLE ====================
+let lockedExhibitorMode = false;
+
 function switchTab(tabId) {
+  if (tabId === 'staff' && currentRole !== 'staff') tabId = 'overview';
   currentTab = tabId;
   document.querySelectorAll('.tab-panel').forEach(el => el.classList.add('hidden'));
   const target = document.getElementById('tab-' + tabId);
@@ -676,6 +679,7 @@ function switchTab(tabId) {
 }
 
 function setRole(role) {
+  if (lockedExhibitorMode) role = 'vendor';
   currentRole = role;
   const vBtn = document.getElementById('role-vendor-btn');
   const sBtn = document.getElementById('role-staff-btn');
@@ -689,6 +693,11 @@ function setRole(role) {
   document.getElementById('overview-role-tag').textContent =
     role === 'vendor' ? '目前檢視：廠商說明版' : '目前檢視：工作人員說明版';
   document.getElementById('staff-overview-alert').classList.toggle('hidden', role !== 'staff');
+  document.getElementById('nav-tab-staff').classList.toggle('hidden', role !== 'staff');
+
+  if (role !== 'staff' && currentTab === 'staff') {
+    switchTab('overview');
+  }
 
   renderAgenda();
   renderIsoMap();
@@ -1403,7 +1412,16 @@ window.addEventListener('themechange', () => {
 // ==================== INIT ====================
 buildDieDOM(document.getElementById('die-1'));
 buildDieDOM(document.getElementById('die-2'));
-setRole('vendor');
+const urlMode = new URLSearchParams(window.location.search).get('mode');
+if (urlMode === 'exhibitor' || urlMode === 'vendor') {
+  lockedExhibitorMode = true;
+  document.getElementById('role-switcher').classList.add('hidden');
+  setRole('vendor');
+} else if (urlMode === 'staff') {
+  setRole('staff');
+} else {
+  setRole('vendor');
+}
 setMapMode('selection');
 setMapAngle('iso45');
 resetDiceSession();
