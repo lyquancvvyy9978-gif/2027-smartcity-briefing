@@ -515,6 +515,62 @@
     }
     .grid-overlay.visible { opacity: 1; }
 
+    .aisles-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 3;
+    }
+    .aisle-zone {
+      position: absolute;
+      background: repeating-linear-gradient(
+        -45deg,
+        rgba(220, 38, 38, 0.10) 0px,
+        rgba(220, 38, 38, 0.10) 10px,
+        rgba(254, 226, 226, 0.14) 10px,
+        rgba(254, 226, 226, 0.14) 20px
+      );
+      display: flex;
+      align-items: center;
+      justify-content: space-around;
+      pointer-events: none;
+    }
+    .aisle-zone.vertical {
+      flex-direction: column;
+      border-left: 2px dashed rgba(220, 38, 38, 0.55);
+      border-right: 2px dashed rgba(220, 38, 38, 0.55);
+    }
+    .aisle-zone.horizontal {
+      flex-direction: row;
+      border-top: 2px dashed rgba(220, 38, 38, 0.55);
+      border-bottom: 2px dashed rgba(220, 38, 38, 0.55);
+    }
+    .aisle-badge {
+      background: rgba(185, 28, 28, 0.86);
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 700;
+      border-radius: 6px;
+      box-shadow: 0 2px 6px rgba(185, 28, 28, 0.35);
+      white-space: nowrap;
+    }
+    .aisle-zone.vertical .aisle-badge {
+      writing-mode: vertical-rl;
+      text-orientation: upright;
+      letter-spacing: 2px;
+      padding: 10px 5px;
+    }
+    .aisle-zone.horizontal .aisle-badge {
+      letter-spacing: 1px;
+      padding: 5px 12px;
+    }
+    .booth-el.aisle-blocked,
+    .drag-ghost.aisle-blocked {
+      background-color: rgba(220, 38, 38, 0.86) !important;
+      border: 3px dashed #fef08a !important;
+      box-shadow: 0 0 0 4px rgba(220, 38, 38, 0.65) !important;
+    }
+
     .booths-layer {
       position: absolute;
       inset: 0;
@@ -1353,6 +1409,7 @@
         <div id="world" class="world">
           <img id="floor-img" class="floor-img" alt="南港展覽館 2 館平面圖" draggable="false" />
           <div id="grid-overlay" class="grid-overlay"></div>
+          <div id="aisles-layer" class="aisles-layer"></div>
           <div id="booths-layer" class="booths-layer"></div>
           <div id="drag-ghost" class="drag-ghost"></div>
         </div>
@@ -1541,7 +1598,13 @@
         originY: 88,
         cellW: 39.375,
         cellH: 39.29,
-        imgSrc: './assets/floor_1f.webp'
+        imgSrc: './assets/floor_1f.webp',
+        restrictedAisles: [
+          { orientation: 'vertical',   name: 'Q1000 / P1000 六米走道', labels: ['Q1000 六米走道禁排', 'P1000 六米走道禁排'], col: 10, cols: 2, row: 0, rows: 38 },
+          { orientation: 'vertical',   name: 'Q500 / P500 六米走道',   labels: ['Q500 六米走道禁排',  'P500 六米走道禁排'],  col: 26, cols: 2, row: 0, rows: 38 },
+          { orientation: 'horizontal', name: 'Q區主走道（六米走道）',  labels: ['Q區主走道（禁排）', 'Q區主走道（禁排）'], col: 0, cols: 40, row: 6, rows: 2 },
+          { orientation: 'horizontal', name: 'P區主走道（六米走道）',  labels: ['P區主走道（禁排）', 'P區主走道（禁排）'], col: 0, cols: 40, row: 30, rows: 2 }
+        ]
       },
       '4F': {
         id: '4F',
@@ -1552,7 +1615,13 @@
         originY: 84,
         cellW: 33.575,
         cellH: 33.526,
-        imgSrc: './assets/floor_4f.webp'
+        imgSrc: './assets/floor_4f.webp',
+        restrictedAisles: [
+          { orientation: 'vertical',   name: 'S1000 / R1000 六米走道', labels: ['S1000 六米走道禁排', 'R1000 六米走道禁排'], col: 10, cols: 2, row: 0, rows: 38 },
+          { orientation: 'vertical',   name: 'S500 / R500 六米走道',   labels: ['S500 六米走道禁排',  'R500 六米走道禁排'],  col: 26, cols: 2, row: 0, rows: 38 },
+          { orientation: 'horizontal', name: 'S區主走道（六米走道）',  labels: ['S區主走道（禁排）', 'S區主走道（禁排）'], col: 0, cols: 40, row: 6, rows: 2 },
+          { orientation: 'horizontal', name: 'R區主走道（六米走道）',  labels: ['R區主走道（禁排）', 'R區主走道（禁排）'], col: 0, cols: 40, row: 30, rows: 2 }
+        ]
       }
     };
 
@@ -1672,6 +1741,44 @@
       tierSel.innerHTML = TIERS.map(t => `<option value="${t.size}">${t.size} 格 (${t.shapes[0][0]}×${t.shapes[0][1]})</option>`).join('');
     }
 
+    function renderRestrictedAisles() {
+      const cfg = FLOORS[state.currentFloor];
+      const layer = document.getElementById('aisles-layer');
+      if (!layer) return;
+      const aisles = cfg.restrictedAisles || [];
+      layer.innerHTML = aisles.map(a => {
+        const left = cfg.originX + a.col * cfg.cellW;
+        const top = cfg.originY + a.row * cfg.cellH;
+        const width = a.cols * cfg.cellW;
+        const height = a.rows * cfg.cellH;
+        const orient = a.orientation || 'vertical';
+        const badges = (a.labels || []).map(lbl => `<span class="aisle-badge">${escapeHtml(lbl)}</span>`).join('');
+        return `
+          <div class="aisle-zone ${orient}" style="left:${left}px;top:${top}px;width:${width}px;height:${height}px;" title="${escapeHtml(a.name)}（不可放置攤位）">
+            ${badges}
+          </div>
+        `;
+      }).join('');
+    }
+
+    function getRestrictedAisleHit(x, y, cols, rows, floorId = state.currentFloor) {
+      const cfg = FLOORS[floorId];
+      const aisles = cfg.restrictedAisles || [];
+      const eps = 3;
+      const ax1 = x + eps, ay1 = y + eps;
+      const ax2 = x + cols * cfg.cellW - eps, ay2 = y + rows * cfg.cellH - eps;
+      for (const a of aisles) {
+        const bx1 = cfg.originX + a.col * cfg.cellW + eps;
+        const by1 = cfg.originY + a.row * cfg.cellH + eps;
+        const bx2 = cfg.originX + (a.col + a.cols) * cfg.cellW - eps;
+        const by2 = cfg.originY + (a.row + a.rows) * cfg.cellH - eps;
+        if (ax1 < bx2 && ax2 > bx1 && ay1 < by2 && ay2 > by1) {
+          return a;
+        }
+      }
+      return null;
+    }
+
     function loadFloor(floorId, shouldFit) {
       state.currentFloor = floorId;
       const cfg = FLOORS[floorId];
@@ -1685,6 +1792,8 @@
       gridOverlayEl.style.backgroundImage =
         `linear-gradient(to right, rgba(37,99,235,0.12) 1px, transparent 1px),
          linear-gradient(to bottom, rgba(37,99,235,0.12) 1px, transparent 1px)`;
+
+      renderRestrictedAisles();
 
       document.getElementById('tab-1f').classList.toggle('active', floorId === '1F');
       document.getElementById('tab-4f').classList.toggle('active', floorId === '4F');
@@ -1834,27 +1943,68 @@
     // =========================================================
     // 7. BOOTH CRUD & INTERACTION
     // =========================================================
-    function hasCollisionAt(x, y, cols, rows) {
+    function hasCollisionAt(x, y, cols, rows, ignoreId = null) {
+      if (getRestrictedAisleHit(x, y, cols, rows)) return true;
       const cfg = FLOORS[state.currentFloor];
       const eps = 3;
       const ax1 = x + eps, ay1 = y + eps;
       const ax2 = x + cols * cfg.cellW - eps, ay2 = y + rows * cfg.cellH - eps;
       return state.floors[state.currentFloor].some(b => {
+        if (ignoreId && b.id === ignoreId) return false;
         const bx1 = b.x + eps, by1 = b.y + eps;
         const bx2 = b.x + b.cols * cfg.cellW - eps, by2 = b.y + b.rows * cfg.cellH - eps;
         return ax1 < bx2 && ax2 > bx1 && ay1 < by2 && ay2 > by1;
       });
     }
 
+    function nudgeOutOfRestrictedAisle(x, y, cols, rows) {
+      let cx = x, cy = y;
+      const cfg = FLOORS[state.currentFloor];
+      for (let pass = 0; pass < 2; pass++) {
+        const hit = getRestrictedAisleHit(cx, cy, cols, rows);
+        if (!hit) return { x: cx, y: cy, blocked: false };
+        const candidates = [];
+        if (hit.orientation === 'horizontal') {
+          candidates.push(snapWorldPos(cx, cfg.originY + (hit.row - rows) * cfg.cellH, cols, rows));
+          candidates.push(snapWorldPos(cx, cfg.originY + (hit.row + hit.rows) * cfg.cellH, cols, rows));
+        } else {
+          candidates.push(snapWorldPos(cfg.originX + (hit.col - cols) * cfg.cellW, cy, cols, rows));
+          candidates.push(snapWorldPos(cfg.originX + (hit.col + hit.cols) * cfg.cellW, cy, cols, rows));
+        }
+        // Prefer candidate that clears the current hit (and ideally all hits) with minimum distance
+        const valid = candidates.filter(c => {
+          const h2 = getRestrictedAisleHit(c.x, c.y, cols, rows);
+          return !h2 || h2.name !== hit.name;
+        });
+        if (!valid.length) return { x, y, blocked: true, hit };
+        valid.sort((a, b) => Math.hypot(a.x - cx, a.y - cy) - Math.hypot(b.x - cx, b.y - cy));
+        cx = valid[0].x;
+        cy = valid[0].y;
+      }
+      const finalHit = getRestrictedAisleHit(cx, cy, cols, rows);
+      if (finalHit) return { x, y, blocked: true, hit: finalHit };
+      return { x: cx, y: cy, blocked: false };
+    }
+
     function createBoothAt(size, wx, wy, avoidOverlap = false) {
-      const tier = TIER_MAP[size];
-      const [cols, rows] = tier.shapes[0];
+      const shapes = getShapesForSize(size);
+      const [cols, rows] = shapes[0];
       const cfg = FLOORS[state.currentFloor];
       let snapped = snapWorldPos(wx - (cols * cfg.cellW) / 2, wy - (rows * cfg.cellH) / 2, cols, rows);
+
+      // Direct drag-and-drop onto a 6m aisle -> block with clear toast
+      if (!avoidOverlap) {
+        const aisleHit = getRestrictedAisleHit(snapped.x, snapped.y, cols, rows);
+        if (aisleHit) {
+          showToast(`⛔ 此處為 ${aisleHit.name}，不可放置攤位`);
+          return;
+        }
+      }
 
       if (avoidOverlap && hasCollisionAt(snapped.x, snapped.y, cols, rows)) {
         const offsets = [
           [cols + 1, 0], [-(cols + 1), 0], [0, rows + 1], [0, -(rows + 1)],
+          [cols + 2, 0], [-(cols + 2), 0], [cols + 3, 0], [-(cols + 3), 0],
           [cols + 1, rows + 1], [-(cols + 1), rows + 1], [cols + 1, -(rows + 1)], [-(cols + 1), -(rows + 1)],
           [(cols + 1) * 2, 0], [-(cols + 1) * 2, 0], [0, (rows + 1) * 2], [0, -(rows + 1) * 2]
         ];
@@ -1866,6 +2016,15 @@
           }
         }
       }
+
+      // Final safeguard for click-to-add so it never lands in a 6m aisle
+      const nudged = nudgeOutOfRestrictedAisle(snapped.x, snapped.y, cols, rows);
+      if (nudged.blocked) {
+        showToast(`⛔ 無法放置於 ${nudged.hit.name}`);
+        return;
+      }
+      snapped.x = nudged.x;
+      snapped.y = nudged.y;
 
       const labelInput = document.getElementById('quick-label');
       const customLabel = labelInput.value.trim();
@@ -1920,13 +2079,21 @@
     function updateSelectedTier(newSize) {
       const b = getSelectedBooth();
       if (!b) return;
-      const tier = TIER_MAP[newSize];
+      const shapes = getShapesForSize(newSize);
+      const nextCols = shapes[0][0];
+      const nextRows = shapes[0][1];
+      const snapped = snapWorldPos(b.x, b.y, nextCols, nextRows);
+      const nudged = nudgeOutOfRestrictedAisle(snapped.x, snapped.y, nextCols, nextRows);
+      if (nudged.blocked) {
+        showToast(`⛔ 變更後會跨入 ${nudged.hit.name}，請先移動位置`);
+        renderInspector();
+        return;
+      }
       b.size = newSize;
-      b.cols = tier.shapes[0][0];
-      b.rows = tier.shapes[0][1];
-      const snapped = snapWorldPos(b.x, b.y, b.cols, b.rows);
-      b.x = snapped.x;
-      b.y = snapped.y;
+      b.cols = nextCols;
+      b.rows = nextRows;
+      b.x = nudged.x;
+      b.y = nudged.y;
       pushHistory();
       saveToStorage();
       renderAll();
@@ -1935,11 +2102,16 @@
     function setSelectedShape(cols, rows) {
       const b = getSelectedBooth();
       if (!b || b.locked) return;
+      const snapped = snapWorldPos(b.x, b.y, cols, rows);
+      const nudged = nudgeOutOfRestrictedAisle(snapped.x, snapped.y, cols, rows);
+      if (nudged.blocked) {
+        showToast(`⛔ 切換外型後會跨入 ${nudged.hit.name}`);
+        return;
+      }
       b.cols = cols;
       b.rows = rows;
-      const snapped = snapWorldPos(b.x, b.y, b.cols, b.rows);
-      b.x = snapped.x;
-      b.y = snapped.y;
+      b.x = nudged.x;
+      b.y = nudged.y;
       pushHistory();
       saveToStorage();
       renderAll();
@@ -1953,12 +2125,18 @@
         showToast(`${b.size} 格 (${b.cols}×${b.rows}) 為正方形，旋轉外型相同`);
         return;
       }
-      const tmp = b.cols;
-      b.cols = b.rows;
-      b.rows = tmp;
-      const snapped = snapWorldPos(b.x, b.y, b.cols, b.rows);
-      b.x = snapped.x;
-      b.y = snapped.y;
+      const nextCols = b.rows;
+      const nextRows = b.cols;
+      const snapped = snapWorldPos(b.x, b.y, nextCols, nextRows);
+      const nudged = nudgeOutOfRestrictedAisle(snapped.x, snapped.y, nextCols, nextRows);
+      if (nudged.blocked) {
+        showToast(`⛔ 旋轉後會跨入 ${nudged.hit.name}`);
+        return;
+      }
+      b.cols = nextCols;
+      b.rows = nextRows;
+      b.x = nudged.x;
+      b.y = nudged.y;
       pushHistory();
       saveToStorage();
       renderAll();
@@ -1988,8 +2166,9 @@
         locked: false
       };
       const snapped = snapWorldPos(b.x + cfg.cellW, b.y + cfg.cellH, copy.cols, copy.rows);
-      copy.x = snapped.x;
-      copy.y = snapped.y;
+      const nudged = nudgeOutOfRestrictedAisle(snapped.x, snapped.y, copy.cols, copy.rows);
+      copy.x = nudged.x;
+      copy.y = nudged.y;
       state.floors[state.currentFloor].push(copy);
       state.selectedId = copy.id;
       pushHistory();
@@ -2379,6 +2558,8 @@
           if (el) {
             el.style.left = b.x + 'px';
             el.style.top = b.y + 'px';
+            const hit = getRestrictedAisleHit(b.x, b.y, b.cols, b.rows);
+            el.classList.toggle('aisle-blocked', Boolean(hit));
           }
           return;
         }
@@ -2399,6 +2580,7 @@
             const hPx = paletteDrag.rows * cfg.cellH;
             const snapped = snapWorldPos(wPos.x - wPx / 2, wPos.y - hPx / 2, paletteDrag.cols, paletteDrag.rows);
             const dom = DOMAIN_MAP[state.activeDomain];
+            const hit = getRestrictedAisleHit(snapped.x, snapped.y, paletteDrag.cols, paletteDrag.rows);
 
             dragGhostEl.style.display = 'flex';
             dragGhostEl.style.left = snapped.x + 'px';
@@ -2406,7 +2588,8 @@
             dragGhostEl.style.width = wPx + 'px';
             dragGhostEl.style.height = hPx + 'px';
             dragGhostEl.style.backgroundColor = hexToRgba(dom.color, 0.72);
-            dragGhostEl.textContent = paletteDrag.size;
+            dragGhostEl.classList.toggle('aisle-blocked', Boolean(hit));
+            dragGhostEl.textContent = hit ? '⛔ 禁排' : paletteDrag.size;
             gridOverlayEl.classList.toggle('visible', state.snapToGrid);
           } else {
             dragGhostEl.style.display = 'none';
@@ -2421,13 +2604,24 @@
         }
 
         if (dragBooth) {
-          const moved = dragBooth.moved;
+          const db = dragBooth;
           dragBooth = null;
           gridOverlayEl.classList.remove('visible');
-          if (moved) {
-            pushHistory();
-            saveToStorage();
-            renderAll();
+          if (db.moved) {
+            const b = state.floors[state.currentFloor].find(item => item.id === db.id);
+            if (b) {
+              const hit = getRestrictedAisleHit(b.x, b.y, b.cols, b.rows);
+              if (hit) {
+                b.x = db.origX;
+                b.y = db.origY;
+                renderAll();
+                showToast(`⛔ 此處為 ${hit.name}，不可放置攤位`);
+              } else {
+                pushHistory();
+                saveToStorage();
+                renderAll();
+              }
+            }
           }
         }
 
@@ -2435,6 +2629,7 @@
           const pd = paletteDrag;
           paletteDrag = null;
           dragGhostEl.style.display = 'none';
+          dragGhostEl.classList.remove('aisle-blocked');
           gridOverlayEl.classList.remove('visible');
 
           if (pd.hasDragged) {
@@ -2505,7 +2700,23 @@
           if (e.key === 'ArrowRight') nx += stepX;
           if (e.key === 'ArrowUp') ny -= stepY;
           if (e.key === 'ArrowDown') ny += stepY;
-          const snapped = snapWorldPos(nx, ny, b.cols, b.rows);
+          let snapped = snapWorldPos(nx, ny, b.cols, b.rows);
+          const hit = getRestrictedAisleHit(snapped.x, snapped.y, b.cols, b.rows);
+          if (hit) {
+            if (e.key === 'ArrowRight' && hit.orientation !== 'horizontal') {
+              snapped = snapWorldPos(cfg.originX + (hit.col + hit.cols) * cfg.cellW, ny, b.cols, b.rows);
+            } else if (e.key === 'ArrowLeft' && hit.orientation !== 'horizontal') {
+              snapped = snapWorldPos(cfg.originX + (hit.col - b.cols) * cfg.cellW, ny, b.cols, b.rows);
+            } else if (e.key === 'ArrowDown' && hit.orientation === 'horizontal') {
+              snapped = snapWorldPos(nx, cfg.originY + (hit.row + hit.rows) * cfg.cellH, b.cols, b.rows);
+            } else if (e.key === 'ArrowUp' && hit.orientation === 'horizontal') {
+              snapped = snapWorldPos(nx, cfg.originY + (hit.row - b.rows) * cfg.cellH, b.cols, b.rows);
+            }
+            if (getRestrictedAisleHit(snapped.x, snapped.y, b.cols, b.rows)) {
+              showToast(`⛔ 此處為 ${hit.name}，不可放置攤位`);
+              return;
+            }
+          }
           b.x = snapped.x;
           b.y = snapped.y;
           pushHistory();
@@ -3168,6 +3379,15 @@
         }
       };
       existing.forEach(markExisting);
+
+      // Permanently block 6m restricted aisles (P1000/Q1000, P500/Q500, R1000/S1000, R500/S500)
+      (cfg.restrictedAisles || []).forEach(a => {
+        for (let r = a.row; r < Math.min(maxRows, a.row + a.rows); r++) {
+          for (let c = a.col; c < Math.min(maxCols, a.col + a.cols); c++) {
+            occupied[r][c] = true;
+          }
+        }
+      });
 
       const aisleRows = new Set([6, 7, 30, 31]);
 
