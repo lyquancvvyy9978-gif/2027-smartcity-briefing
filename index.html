@@ -3,1471 +3,1413 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>2027 智慧城市展｜展前說明會電子手冊</title>
+  <title>2027 智慧城市展 展前說明會 電子手冊</title>
+  <meta name="description" content="2027 智慧城市展展前說明會電子手冊：45度立體平面圖、3D電子骰子抽籤決定圈選順序、議程與現場分工檢核。" />
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
+  :root {
+    --background: #f8fafc;
+    --card: #ffffff;
+    --foreground: #0f172a;
+    --muted-foreground: #475569;
+    --border: #e2e8f0;
+    --primary: #0284c7;
+  }
+  @media (prefers-color-scheme: dark) {
     :root {
-      --background: #f8fafc;
-      --card: #ffffff;
-      --border: #e2e8f0;
-      --foreground: #0f172a;
-      --muted-foreground: #64748b;
-      --primary: #2563eb;
-      --primary-foreground: #ffffff;
-      --secondary: #f1f5f9;
-      --secondary-foreground: #1e293b;
-      --link: #2563eb;
-      --success: #16a34a;
-      --warning: #d97706;
-      --error: #dc2626;
-      --chart-2: #0284c7;
+      --background: #0f172a;
+      --card: #1e293b;
+      --foreground: #f8fafc;
+      --muted-foreground: #94a3b8;
+      --border: #334155;
+      --primary: #38bdf8;
     }
-    @media (prefers-color-scheme: dark) {
-      :root {
-        --background: #0f172a;
-        --card: #1e293b;
-        --border: #334155;
-        --foreground: #f8fafc;
-        --muted-foreground: #94a3b8;
-        --primary: #3b82f6;
-        --primary-foreground: #ffffff;
-        --secondary: #334155;
-        --secondary-foreground: #f8fafc;
-        --link: #60a5fa;
-        --success: #22c55e;
-        --warning: #f59e0b;
-        --error: #ef4444;
-        --chart-2: #38bdf8;
-      }
-    }
-  </style>
+  }
+</style>
   <style>
     * { box-sizing: border-box; }
-    .tab-btn {
-      transition: color 0.18s ease, border-color 0.18s ease, background-color 0.18s ease;
+    html { scroll-behavior: smooth; }
+
+    /* 3D Dice Scene */
+    .dice-stage-scene {
+      perspective: 900px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 28px;
+      padding: 16px 0;
     }
-    .iso-interactive {
+    .dice-cube {
+      width: 112px;
+      height: 112px;
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 1.25s cubic-bezier(0.18, 0.89, 0.28, 1.08);
+      transform: rotateX(-24deg) rotateY(32deg);
+    }
+    .dice-cube.rolling {
+      transition: transform 1.25s cubic-bezier(0.16, 0.86, 0.24, 1.05);
+    }
+    .dice-face {
+      position: absolute;
+      width: 112px;
+      height: 112px;
+      border-radius: 18px;
+      background: linear-gradient(145deg, #ffffff 0%, #f1f5f9 65%, #e2e8f0 100%);
+      border: 2px solid #cbd5e1;
+      box-shadow: inset 0 0 14px rgba(15, 23, 42, 0.08);
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-template-rows: repeat(3, 1fr);
+      padding: 16px;
+      gap: 6px;
+      backface-visibility: hidden;
+    }
+    .dice-face.front  { transform: rotateY(0deg) translateZ(56px); }
+    .dice-face.back   { transform: rotateY(180deg) translateZ(56px); }
+    .dice-face.right  { transform: rotateY(90deg) translateZ(56px); }
+    .dice-face.left   { transform: rotateY(-90deg) translateZ(56px); }
+    .dice-face.top    { transform: rotateX(90deg) translateZ(56px); }
+    .dice-face.bottom { transform: rotateX(-90deg) translateZ(56px); }
+
+    .pip {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #334155, #0f172a);
+      box-shadow: inset 0 2px 3px rgba(0,0,0,0.45);
+      align-self: center;
+      justify-self: center;
+    }
+    .pip.red {
+      background: radial-gradient(circle at 35% 35%, #ef4444, #b91c1c);
+      width: 24px;
+      height: 24px;
+    }
+    .pip.red-sm {
+      background: radial-gradient(circle at 35% 35%, #ef4444, #b91c1c);
+    }
+
+    /* Fullscreen Dice Projection Mode */
+    .dice-projection-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      overflow-y: auto;
+      padding: 20px;
+    }
+
+    /* Isometric SVG interactive hover */
+    .iso-hotspot {
       cursor: pointer;
       transition: filter 0.18s ease, opacity 0.18s ease;
     }
-    .iso-interactive:hover {
+    .iso-hotspot:hover {
       filter: brightness(1.12);
     }
-    @keyframes dashFlow {
+    .iso-hotspot.selected {
+      filter: drop-shadow(0 0 8px rgba(245, 158, 11, 0.75));
+    }
+
+    /* Animated flow dash */
+    @keyframes flowDash {
       to { stroke-dashoffset: -28; }
     }
-    .flow-arrow {
+    .flow-arrow-path {
       stroke-dasharray: 8 6;
-      animation: dashFlow 1.1s linear infinite;
+      animation: flowDash 1.1s linear infinite;
     }
-    @keyframes popIn {
-      0% { opacity: 0; transform: scale(0.92) translateY(8px); }
-      100% { opacity: 1; transform: scale(1) translateY(0); }
+
+    /* Winner pop animation */
+    @keyframes winnerPop {
+      0% { transform: scale(0.86); opacity: 0; }
+      60% { transform: scale(1.04); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
     }
-    .pop-in {
-      animation: popIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    .winner-pop {
+      animation: winnerPop 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
-    @keyframes slotPulse {
-      0%, 100% { transform: scale(1); }
-      50% { transform: scale(1.03); }
+
+    @media (max-width: 640px) {
+      .dice-cube { width: 88px; height: 88px; }
+      .dice-face { width: 88px; height: 88px; padding: 12px; border-radius: 14px; }
+      .dice-face.front  { transform: rotateY(0deg) translateZ(44px); }
+      .dice-face.back   { transform: rotateY(180deg) translateZ(44px); }
+      .dice-face.right  { transform: rotateY(90deg) translateZ(44px); }
+      .dice-face.left   { transform: rotateY(-90deg) translateZ(44px); }
+      .dice-face.top    { transform: rotateX(90deg) translateZ(44px); }
+      .dice-face.bottom { transform: rotateX(-90deg) translateZ(44px); }
+      .pip { width: 15px; height: 15px; }
+      .pip.red { width: 19px; height: 19px; }
     }
-    .slot-shuffling {
-      animation: slotPulse 0.18s ease-in-out infinite;
-    }
-    /* Hide scrollbar on tab strip while keeping scrollability */
-    .no-scrollbar::-webkit-scrollbar { display: none; }
-    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
   </style>
 </head>
-<body class="bg-[var(--background)] text-[var(--foreground)] antialiased min-h-screen m-0 p-0">
-  <div class="max-w-6xl mx-auto px-3 sm:px-6 py-4 sm:py-6 space-y-5">
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
 
-    <!-- Top Header -->
-    <header class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-6">
-      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
-        <div class="space-y-1.5 min-w-0">
-          <div class="flex flex-wrap items-center gap-2 text-xs text-[var(--muted-foreground)] font-medium">
-            <span class="px-2 py-0.5 rounded bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)]">2027 智慧城市展</span>
-            <span>台北市電腦公會 (TCA)</span>
-          </div>
-          <h1 class="text-xl sm:text-2xl font-bold tracking-tight text-[var(--foreground)]">
-            2027 展前說明會電子手冊
+  <!-- Sticky Header -->
+  <header class="sticky top-0 z-40 border-b border-[var(--border)] bg-[var(--background)]/95 backdrop-blur">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-10 h-10 rounded-xl bg-sky-600 text-white font-bold flex items-center justify-center shrink-0 text-sm tracking-tight shadow-sm">
+          2027
+        </div>
+        <div class="min-w-0">
+          <h1 class="text-base sm:text-lg font-bold tracking-tight truncate">
+            2027 智慧城市展 展前說明會電子手冊
           </h1>
-          <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs sm:text-sm text-[var(--muted-foreground)]">
-            <span class="inline-flex items-center gap-1.5">
-              <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
-              2027/01/21 (四) 13:00–16:30（工作人員 10:00 進場）
-            </span>
-            <span class="inline-flex items-center gap-1.5">
-              <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M12 21s-6-5.33-6-10a6 6 0 1 1 12 0c0 4.67-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg>
-              台北市電腦公會 B1 會議室（B101、B102、B103）
-            </span>
-          </div>
-        </div>
-
-        <!-- Quick Mode Switcher (Exhibitor vs Staff) -->
-        <div class="flex items-center gap-2 shrink-0 self-start md:self-center">
-          <div class="inline-flex rounded-lg border border-[var(--border)] bg-[var(--background)] p-1 text-xs">
-            <button id="role-exhibitor" onclick="setAudienceMode('exhibitor')" class="px-3 py-1.5 rounded-md font-medium transition-colors">
-              廠商視角
-            </button>
-            <button id="role-staff" onclick="setAudienceMode('staff')" class="px-3 py-1.5 rounded-md font-medium transition-colors">
-              工作人員視角
-            </button>
-          </div>
+          <p class="text-xs text-[var(--muted-foreground)] truncate">
+            2027/1/21 (四) · 台北市電腦公會 B1 會議室 (B101–B103)
+          </p>
         </div>
       </div>
 
-      <!-- Navigation Tabs -->
-      <nav class="mt-5 pt-3 border-t border-[var(--border)] flex gap-1.5 overflow-x-auto no-scrollbar" aria-label="主導覽">
-        <button data-tab="overview" onclick="switchTab('overview')" class="tab-btn whitespace-nowrap px-3.5 py-2 rounded-lg text-sm font-medium flex items-center gap-2">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>
-          活動議程與須知
-        </button>
-        <button data-tab="floorplan" onclick="switchTab('floorplan')" class="tab-btn whitespace-nowrap px-3.5 py-2 rounded-lg text-sm font-medium flex items-center gap-2">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
-          45° 立體平面圖
-        </button>
-        <button data-tab="lottery" onclick="switchTab('lottery')" class="tab-btn whitespace-nowrap px-3.5 py-2 rounded-lg text-sm font-medium flex items-center gap-2">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="M3.27 6.96L12 12.01l8.73-5.05M12 22.08V12"/></svg>
-          電子抽籤系統
-        </button>
-        <button data-tab="checklist" onclick="switchTab('checklist')" class="tab-btn whitespace-nowrap px-3.5 py-2 rounded-lg text-sm font-medium flex items-center gap-2">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
-          分工與籌備檢核
-        </button>
-      </nav>
-    </header>
-
-    <!-- =================================================================== -->
-    <!-- TAB 1: OVERVIEW & SCHEDULE -->
-    <!-- =================================================================== -->
-    <section id="panel-overview" class="space-y-5">
-      <!-- Quick Info Cards -->
-      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
-        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-1">
-          <div class="text-xs text-[var(--muted-foreground)] font-medium">廠商出席必備</div>
-          <div class="text-base font-semibold text-[var(--foreground)]">攜帶 2 張名片</div>
-          <p class="text-xs text-[var(--muted-foreground)]">報到簽到繳交 1 張；攤位圈選唱名至 ➊ 繳交 1 張。</p>
-        </div>
-        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-1">
-          <div class="text-xs text-[var(--muted-foreground)] font-medium">報到領取物資（公會藍袋）</div>
-          <div class="text-base font-semibold text-[var(--foreground)]">A4 平面圖＋手冊 QR＋參觀券</div>
-          <p class="text-xs text-[var(--muted-foreground)]">每攤位配發 30 張參觀券，請於報到台確認領取數量。</p>
-        </div>
-        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-1">
-          <div class="text-xs text-[var(--muted-foreground)] font-medium">圈選人數與確認單</div>
-          <div class="text-base font-semibold text-[var(--foreground)]">每家至多 2 位代表上台</div>
-          <p class="text-xs text-[var(--muted-foreground)]">其餘人員請於座位等候；完成圈選後請妥善收執【攤位號碼確認單】。</p>
-        </div>
-      </div>
-
-      <!-- 4-Step Booth Selection Flow Banner -->
-      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-3">
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <h2 class="text-base font-semibold text-[var(--foreground)]">攤位圈選標準四步驟</h2>
-          <button onclick="switchTab('floorplan')" class="text-xs font-medium text-[var(--link)] hover:underline">
-            查看 45° 現場動線圖 →
+      <!-- Perspective Switcher + Prominent Dice Quick Jump -->
+      <div class="flex items-center gap-2 flex-wrap">
+        <div class="inline-flex rounded-lg border border-[var(--border)] bg-[var(--card)] p-0.5 text-xs" role="group" aria-label="手冊視角切換">
+          <button id="role-vendor-btn" onclick="setRole('vendor')" class="px-3 py-1.5 rounded-md font-semibold transition-colors">
+            廠商說明版
+          </button>
+          <button id="role-staff-btn" onclick="setRole('staff')" class="px-3 py-1.5 rounded-md font-semibold transition-colors">
+            工作人員版
           </button>
         </div>
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-          <div class="p-3.5 rounded-lg border border-[var(--border)] bg-[var(--background)] space-y-1">
-            <div class="flex items-center gap-2">
-              <span class="w-6 h-6 rounded-full bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-bold inline-flex items-center justify-center">1</span>
-              <span class="text-sm font-semibold">唱名繳交名片</span>
+        <button id="header-dice-cta" onclick="switchTab('dice')" class="px-3.5 py-2 rounded-lg bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold text-xs sm:text-sm shadow-sm transition-all flex items-center gap-1.5 cursor-pointer">
+          <span>🎲</span>
+          <span>電子骰子抽籤</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Section Navigation Tabs -->
+    <nav class="max-w-7xl mx-auto px-4 sm:px-6 flex gap-1 overflow-x-auto whitespace-nowrap border-t border-[var(--border)]/60 text-xs sm:text-sm" aria-label="手冊章節">
+      <button data-tab="overview" onclick="switchTab('overview')" class="nav-tab px-4 py-2.5 font-semibold border-b-2 transition-colors">
+        總覽與重點須知
+      </button>
+      <button data-tab="floorplan" onclick="switchTab('floorplan')" class="nav-tab px-4 py-2.5 font-semibold border-b-2 transition-colors">
+        45° 立體平面圖
+      </button>
+      <button data-tab="dice" onclick="switchTab('dice')" class="nav-tab px-4 py-2.5 font-bold border-b-2 transition-colors flex items-center gap-1.5">
+        <span>🎲</span> 電子骰子抽籤（決定圈選順位）
+      </button>
+      <button data-tab="agenda" onclick="switchTab('agenda')" class="nav-tab px-4 py-2.5 font-semibold border-b-2 transition-colors">
+        議程與圈選順序
+      </button>
+      <button data-tab="staff" onclick="switchTab('staff')" class="nav-tab px-4 py-2.5 font-semibold border-b-2 transition-colors">
+        分工與場布檢核
+      </button>
+    </nav>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 py-6 space-y-6">
+
+    <!-- ==================== TAB 1: OVERVIEW ==================== -->
+    <section id="tab-overview" class="tab-panel space-y-6">
+      <!-- Hero Banner -->
+      <div class="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-5 sm:p-7">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+          <div class="lg:col-span-7 space-y-4">
+            <div class="flex flex-wrap items-center gap-2 text-xs font-semibold">
+              <span class="px-2.5 py-1 rounded-md bg-sky-600/15 text-sky-600 dark:text-sky-400">2027/1/21 (四) 13:00–16:30</span>
+              <span class="px-2.5 py-1 rounded-md bg-[var(--background)] border border-[var(--border)] text-[var(--muted-foreground)]">台北市電腦公會 B1 會議室</span>
+              <span id="overview-role-tag" class="px-2.5 py-1 rounded-md bg-emerald-600/15 text-emerald-700 dark:text-emerald-400">目前檢視：廠商說明版</span>
             </div>
-            <p class="text-xs text-[var(--muted-foreground)]">聽到唱名後，前往 B103 右側站點 ➊ 繳交名片 1 張核對身分。</p>
+            <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight leading-snug">
+              2027 智慧城市展 展前說明會<br class="hidden sm:inline" /> 現場指引與攤位圈選電子手冊
+            </h2>
+            <p class="text-sm text-[var(--muted-foreground)] leading-relaxed">
+              整合 2027 展前說明會簡報、B101–B103 45° 立體現場配置圖、4F／1F 攤位圈選動線，並內建高能見度電子骰子抽籤系統，供現場投影即時抽出優先圈選順位。
+            </p>
+            <div class="flex flex-wrap gap-3 pt-1">
+              <button onclick="switchTab('dice')" class="px-5 py-3 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 font-extrabold text-sm shadow-sm transition-all flex items-center gap-2 cursor-pointer">
+                <span class="text-lg">🎲</span>
+                <span>開啟電子骰子抽籤（抽出誰先圈選）</span>
+              </button>
+              <button onclick="switchTab('floorplan')" class="px-4 py-3 rounded-xl border border-[var(--border)] bg-[var(--background)] hover:bg-[var(--card)] font-semibold text-sm transition-colors flex items-center gap-2 cursor-pointer">
+                <span>🗺️</span>
+                <span>檢視 45° 立體平面圖</span>
+              </button>
+            </div>
           </div>
-          <div class="p-3.5 rounded-lg border border-[var(--border)] bg-[var(--background)] space-y-1">
-            <div class="flex items-center gap-2">
-              <span class="w-6 h-6 rounded-full bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-bold inline-flex items-center justify-center">2</span>
-              <span class="text-sm font-semibold">白板圈選攤位</span>
+
+          <!-- Quick Facts Card -->
+          <div class="lg:col-span-5 grid grid-cols-2 gap-3">
+            <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-4">
+              <div class="text-xs text-[var(--muted-foreground)]">說明會日期</div>
+              <div class="text-lg font-bold mt-1 tabular-nums">2027/1/21</div>
+              <div class="text-xs text-[var(--muted-foreground)] mt-0.5">星期四 13:00 報到</div>
             </div>
-            <p class="text-xs text-[var(--muted-foreground)]">移至 B102 站點 ➋ 平面圖白板，由工作人員協助完成攤位圈選與唱號。</p>
-          </div>
-          <div class="p-3.5 rounded-lg border border-[var(--border)] bg-[var(--background)] space-y-1">
-            <div class="flex items-center gap-2">
-              <span class="w-6 h-6 rounded-full bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-bold inline-flex items-center justify-center">3</span>
-              <span class="text-sm font-semibold">簽收確認單</span>
+            <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-4">
+              <div class="text-xs text-[var(--muted-foreground)]">會議場地</div>
+              <div class="text-lg font-bold mt-1">B101–B103</div>
+              <div class="text-xs text-[var(--muted-foreground)] mt-0.5">TCA 會議中心 B1（120席）</div>
             </div>
-            <p class="text-xs text-[var(--muted-foreground)]">移至 B101 站點 ➌ 核對攤位編號，簽名並領取【攤位號碼確認單】收執聯。</p>
-          </div>
-          <div class="p-3.5 rounded-lg border border-[var(--border)] bg-[var(--background)] space-y-1">
-            <div class="flex items-center gap-2">
-              <span class="w-6 h-6 rounded-full bg-[var(--success)] text-[var(--primary-foreground)] text-xs font-bold inline-flex items-center justify-center">4</span>
-              <span class="text-sm font-semibold">圈選完成</span>
+            <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-4">
+              <div class="text-xs text-[var(--muted-foreground)]">4F 攤位圈選</div>
+              <div class="text-lg font-bold mt-1 tabular-nums">14:00–14:30</div>
+              <div class="text-xs text-[var(--muted-foreground)] mt-0.5">淨零 → 韌性 → 新創 → 特色</div>
             </div>
-            <p class="text-xs text-[var(--muted-foreground)]">請收好收執聯返回座位或至交流區互動；若有同時報名爭議以電子抽籤決定順位。</p>
+            <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-4">
+              <div class="text-xs text-[var(--muted-foreground)]">1F 攤位圈選</div>
+              <div class="text-lg font-bold mt-1 tabular-nums">14:30–16:00</div>
+              <div class="text-xs text-amber-600 dark:text-amber-400 font-semibold mt-0.5">🎲 電子骰子抽籤決定順位</div>
+            </div>
           </div>
         </div>
       </div>
 
-      <!-- Booth Selection Zone Order -->
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
-        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-3">
+      <!-- Booth Selection 4-Step Flow & Notices -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <div class="lg:col-span-7 rounded-2xl border border-[var(--border)] bg-[var(--card)] p-5 space-y-4">
           <div class="flex items-center justify-between gap-2">
-            <h3 class="text-sm font-semibold text-[var(--foreground)]">4F 攤位圈選順序（14:00–14:30）</h3>
-            <span class="text-xs text-[var(--muted-foreground)]">共 4 大展區</span>
+            <h3 class="text-base font-bold">攤位圈選 4 步驟（上台動線 ➊ → ➋ → ➌）</h3>
+            <button onclick="switchTab('floorplan')" class="text-xs font-semibold text-sky-600 dark:text-sky-400 hover:underline cursor-pointer">在 45° 平面圖查看位置 →</button>
           </div>
-          <div class="flex flex-wrap items-center gap-2 text-xs">
-            <span class="px-2.5 py-1 rounded-md border border-[var(--border)] bg-[var(--background)] font-medium">1. 國家亮點政策</span>
-            <span class="text-[var(--muted-foreground)]">→</span>
-            <span class="px-2.5 py-1 rounded-md border border-[var(--border)] bg-[var(--background)] font-medium">2. 國際願景館</span>
-            <span class="text-[var(--muted-foreground)]">→</span>
-            <span class="px-2.5 py-1 rounded-md border border-[var(--border)] bg-[var(--background)] font-medium">3. 特色主題區</span>
-            <span class="text-[var(--muted-foreground)]">→</span>
-            <span class="px-2.5 py-1 rounded-md border border-[var(--border)] bg-[var(--background)] font-medium">4. 新創區</span>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-4 flex gap-3">
+              <div class="w-8 h-8 rounded-full bg-amber-500 text-slate-950 font-black flex items-center justify-center shrink-0 text-sm">1</div>
+              <div>
+                <div class="font-bold text-sm">唱名並繳交名片</div>
+                <p class="text-xs text-[var(--muted-foreground)] mt-1">聽到唱名後，至舞台右側 <strong>➊ 站點</strong> 繳交名片 1 張並確認身分。</p>
+              </div>
+            </div>
+            <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-4 flex gap-3">
+              <div class="w-8 h-8 rounded-full bg-sky-600 text-white font-black flex items-center justify-center shrink-0 text-sm">2</div>
+              <div>
+                <div class="font-bold text-sm">白板區攤位圈選</div>
+                <p class="text-xs text-[var(--muted-foreground)] mt-1">移至舞台中央 <strong>➋ 平面圖（白板）</strong>，由工作人員協助完成攤位圈選與編號唱名。</p>
+              </div>
+            </div>
+            <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-4 flex gap-3">
+              <div class="w-8 h-8 rounded-full bg-emerald-600 text-white font-black flex items-center justify-center shrink-0 text-sm">3</div>
+              <div>
+                <div class="font-bold text-sm">編號確認與簽收</div>
+                <p class="text-xs text-[var(--muted-foreground)] mt-1">移至舞台左側 <strong>➌ 站點</strong> 核對攤位編號，並簽收【攤位號碼確認單】。</p>
+              </div>
+            </div>
+            <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-4 flex gap-3">
+              <div class="w-8 h-8 rounded-full bg-slate-700 text-white font-black flex items-center justify-center shrink-0 text-sm">4</div>
+              <div>
+                <div class="font-bold text-sm">完成圈選！</div>
+                <p class="text-xs text-[var(--muted-foreground)] mt-1">請自行妥善收好【攤位號碼確認單】（廠商收執聯）後返回座位。</p>
+              </div>
+            </div>
           </div>
         </div>
-        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-3">
-          <div class="flex items-center justify-between gap-2">
-            <h3 class="text-sm font-semibold text-[var(--foreground)]">1F 智慧城市展圈選順序（14:30–16:00）</h3>
-            <button onclick="switchTab('lottery')" class="text-xs font-medium text-[var(--link)] hover:underline">同批次電子抽籤 →</button>
+
+        <div class="lg:col-span-5 rounded-2xl border border-[var(--border)] bg-[var(--card)] p-5 space-y-4">
+          <h3 class="text-base font-bold">重要注意事項</h3>
+          <ul class="space-y-3 text-sm">
+            <li class="flex items-start gap-2.5">
+              <span class="mt-0.5 w-5 h-5 rounded-full bg-amber-500/20 text-amber-600 dark:text-amber-400 font-bold text-xs flex items-center justify-center shrink-0">1</span>
+              <span><strong>出席請攜帶 2 張名片</strong>：報到台簽到繳交 1 張、上台圈選攤位時於 ➊ 站點繳交 1 張。</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="mt-0.5 w-5 h-5 rounded-full bg-amber-500/20 text-amber-600 dark:text-amber-400 font-bold text-xs flex items-center justify-center shrink-0">2</span>
+              <span><strong>上台人數限制</strong>：一間參展商至多派 <strong>2 位人員</strong> 上台圈選攤位，其餘人員請於座位上等待。</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="mt-0.5 w-5 h-5 rounded-full bg-amber-500/20 text-amber-600 dark:text-amber-400 font-bold text-xs flex items-center justify-center shrink-0">3</span>
+              <span><strong>報到領取資料（公會藍袋）</strong>：內含 A4 平面圖、參展手冊 QR Code、參觀券（每攤位 30 張）。</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="mt-0.5 w-5 h-5 rounded-full bg-amber-500/20 text-amber-600 dark:text-amber-400 font-bold text-xs flex items-center justify-center shrink-0">4</span>
+              <span><strong>收執聯保管</strong>：完成攤位圈選後，請自行收好【攤位號碼確認單】。</span>
+            </li>
+          </ul>
+          <div id="staff-overview-alert" class="hidden rounded-xl border border-amber-500/40 bg-amber-500/10 p-3.5 text-xs space-y-1">
+            <div class="font-bold text-amber-700 dark:text-amber-300">工作人員專屬提醒</div>
+            <p class="text-[var(--foreground)]">簡報與攤位圈選階段皆<strong>務必全程錄音／錄影並確認電池狀況</strong>；簡報前平面圖先貼白板「面向牆」，11:00 同仁便當送達。</p>
           </div>
-          <div class="flex flex-wrap items-center gap-1.5 text-xs">
-            <span class="px-2 py-1 rounded-md border border-[var(--border)] bg-[var(--background)] font-medium">1. 智慧治理</span>
-            <span class="text-[var(--muted-foreground)]">→</span>
-            <span class="px-2 py-1 rounded-md border border-[var(--border)] bg-[var(--background)] font-medium">2. 智慧低碳交通</span>
-            <span class="text-[var(--muted-foreground)]">→</span>
-            <span class="px-2 py-1 rounded-md border border-[var(--border)] bg-[var(--background)] font-medium">3. 能源轉型</span>
-            <span class="text-[var(--muted-foreground)]">→</span>
-            <span class="px-2 py-1 rounded-md border border-[var(--border)] bg-[var(--background)] font-medium">4. 智慧建築</span>
-            <span class="text-[var(--muted-foreground)]">→</span>
-            <span class="px-2 py-1 rounded-md border border-[var(--border)] bg-[var(--background)] font-medium">5. 智慧安防</span>
-            <span class="text-[var(--muted-foreground)]">→</span>
-            <span class="px-2 py-1 rounded-md border border-[var(--border)] bg-[var(--background)] font-medium">6. 淨零產業生態</span>
-            <span class="text-[var(--muted-foreground)]">→</span>
-            <span class="px-2 py-1 rounded-md border border-[var(--border)] bg-[var(--background)] font-medium">7. 物聯網</span>
-            <span class="text-[var(--muted-foreground)]">→</span>
-            <span class="px-2 py-1 rounded-md border border-[var(--border)] bg-[var(--background)] font-medium">8. AI 應用</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: 45° ISOMETRIC FLOOR PLAN ==================== -->
+    <section id="tab-floorplan" class="tab-panel hidden space-y-5">
+      <div class="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-4 sm:p-6 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-lg sm:text-xl font-bold">現場配置圖（45° 立體等角呈現）</h2>
+            <p class="text-xs text-[var(--muted-foreground)] mt-0.5">
+              以 45° 立體軸測視角重新繪製原簡報配置圖，點擊圖上各站點可檢視詳細說明與負責同仁。
+            </p>
           </div>
+
+          <!-- Map Mode Switcher -->
+          <div class="flex flex-wrap items-center gap-2">
+            <div class="inline-flex rounded-lg border border-[var(--border)] bg-[var(--background)] p-0.5 text-xs">
+              <button id="map-mode-selection" onclick="setMapMode('selection')" class="px-3 py-1.5 rounded-md font-semibold transition-colors">
+                攤位圈選配置
+              </button>
+              <button id="map-mode-briefing" onclick="setMapMode('briefing')" class="px-3 py-1.5 rounded-md font-semibold transition-colors">
+                簡報模式配置
+              </button>
+              <button id="map-mode-venue" onclick="setMapMode('venue')" class="px-3 py-1.5 rounded-md font-semibold transition-colors">
+                TCA B1 全區圖
+              </button>
+            </div>
+            <div class="inline-flex rounded-lg border border-[var(--border)] bg-[var(--background)] p-0.5 text-xs">
+              <button id="angle-iso45" onclick="setMapAngle('iso45')" class="px-2.5 py-1.5 rounded-md font-semibold transition-colors">
+                45° 立體
+              </button>
+              <button id="angle-iso45flip" onclick="setMapAngle('iso45flip')" class="px-2.5 py-1.5 rounded-md font-semibold transition-colors">
+                45° 反向
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Floor Plan Canvas + Detail Sidebar -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+          <div class="lg:col-span-8 rounded-xl border border-[var(--border)] bg-[var(--background)] p-2 sm:p-4 overflow-x-auto">
+            <div class="flex items-center justify-between text-xs text-[var(--muted-foreground)] px-2 pb-2">
+              <span id="map-caption" class="font-semibold text-[var(--foreground)]">B101–B103 攤位圈選 45° 立體配置圖</span>
+              <span class="tabular-nums">視角：45° 等角投影 (Isometric)</span>
+            </div>
+            <div id="iso-map-container" class="w-full min-w-[540px]"></div>
+            <!-- Legend -->
+            <div id="map-legend" class="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-[var(--muted-foreground)] pt-3 px-2 border-t border-[var(--border)]/60"></div>
+          </div>
+
+          <!-- Interactive Hotspot Info Panel -->
+          <div class="lg:col-span-4 space-y-3">
+            <div id="hotspot-detail-card" class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-4 space-y-2.5">
+              <div class="text-xs font-semibold text-sky-600 dark:text-sky-400">站點資訊（點擊平面圖切換）</div>
+              <div id="hotspot-title" class="text-base font-bold">➊ 唱名與名片繳交區</div>
+              <p id="hotspot-desc" class="text-xs text-[var(--muted-foreground)] leading-relaxed"></p>
+              <div id="hotspot-staff-box" class="hidden pt-2 border-t border-[var(--border)] text-xs">
+                <span class="text-[var(--muted-foreground)]">負責同仁：</span>
+                <span id="hotspot-staff" class="font-bold text-[var(--foreground)]"></span>
+              </div>
+            </div>
+
+            <!-- Quick Station List -->
+            <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-4 space-y-2">
+              <div class="text-xs font-bold text-[var(--muted-foreground)]">快速定位站點</div>
+              <div id="hotspot-quick-list" class="grid grid-cols-2 lg:grid-cols-1 gap-1.5"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: ELECTRONIC DICE LOTTERY ==================== -->
+    <section id="tab-dice" class="tab-panel hidden space-y-5">
+      <div id="dice-main-wrapper" class="rounded-2xl border-2 border-amber-500/60 bg-[var(--card)] p-4 sm:p-6 space-y-5 shadow-sm">
+        <!-- Prominent Top Header -->
+        <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-[var(--border)]">
+          <div class="flex items-center gap-3">
+            <div class="w-12 h-12 rounded-2xl bg-amber-500 text-slate-950 text-2xl flex items-center justify-center font-black shadow-sm shrink-0">
+              🎲
+            </div>
+            <div>
+              <h2 class="text-xl sm:text-2xl font-black tracking-tight">電子骰子抽籤系統 — 決定誰先圈選</h2>
+              <p class="text-xs sm:text-sm text-[var(--muted-foreground)]">
+                適用於 1F 智慧城市展攤位圈選與各主題區／廠商順位抽籤，支援大螢幕投影與空白鍵快速擲骰
+              </p>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <button id="sound-toggle-btn" onclick="toggleSound()" class="px-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)] text-xs font-semibold cursor-pointer">
+              🔊 音效：開
+            </button>
+            <button id="dice-count-btn" onclick="toggleDiceCount()" class="px-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)] text-xs font-semibold cursor-pointer">
+              骰子數：2 顆（2–12點）
+            </button>
+            <button id="fullscreen-dice-btn" onclick="toggleDiceProjection()" class="px-3.5 py-2 rounded-lg bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold cursor-pointer">
+              🖥️ 大螢幕投影模式
+            </button>
+          </div>
+        </div>
+
+        <!-- Pure Dice Stage & Leaderboard -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+          <!-- Left: Big Dice Stage (7 cols) -->
+          <div class="lg:col-span-7 rounded-2xl border border-[var(--border)] bg-[var(--background)] p-5 sm:p-6 flex flex-col items-center text-center space-y-5">
+            <!-- Current Status Banner -->
+            <div id="dice-turn-banner" class="w-full rounded-xl bg-amber-500/15 border border-amber-500/40 px-4 py-3">
+              <div class="text-xs font-semibold text-amber-700 dark:text-amber-300">目前擲骰順位</div>
+              <div id="current-roller-name" class="text-2xl sm:text-3xl font-black mt-0.5 tracking-tight">準備第 1 位擲骰</div>
+            </div>
+
+            <!-- 3D Dice Container -->
+            <div class="dice-stage-scene py-4" id="dice-stage">
+              <div class="dice-cube" id="die-1"></div>
+              <div class="dice-cube" id="die-2"></div>
+            </div>
+
+            <!-- Big Result Readout -->
+            <div id="dice-result-display" class="w-full min-h-[88px] flex flex-col items-center justify-center rounded-xl border border-[var(--border)] bg-[var(--card)] px-4 py-3">
+              <div class="text-xs text-[var(--muted-foreground)]">擲骰結果</div>
+              <div id="dice-result-text" class="text-2xl sm:text-4xl font-black tabular-nums mt-0.5">
+                請按下「擲骰子」
+              </div>
+              <div id="dice-result-sub" class="text-xs text-[var(--muted-foreground)] mt-1">
+                點數大者優先圈選｜也可按鍵盤 <kbd class="px-1.5 py-0.5 rounded border border-[var(--border)] bg-[var(--background)] font-mono">Space</kbd> 空白鍵擲骰
+              </div>
+            </div>
+
+            <!-- Prominent Roll Button -->
+            <div class="w-full flex flex-col sm:flex-row gap-3">
+              <button id="roll-dice-btn" onclick="rollDice()" class="flex-1 py-4 px-6 rounded-2xl bg-amber-500 hover:bg-amber-600 active:scale-[0.98] text-slate-950 font-black text-lg sm:text-xl shadow-md transition-all cursor-pointer flex items-center justify-center gap-2.5">
+                <span class="text-2xl">🎲</span>
+                <span id="roll-btn-label">第 1 位擲骰子！</span>
+              </button>
+              <button onclick="resetDiceSession()" class="py-4 px-5 rounded-2xl border border-[var(--border)] bg-[var(--card)] hover:bg-[var(--background)] font-bold text-sm cursor-pointer">
+                🔄 清空重來
+              </button>
+            </div>
+          </div>
+
+          <!-- Right: Live Point Ranking Leaderboard (5 cols) -->
+          <div class="lg:col-span-5">
+            <div class="rounded-2xl border border-[var(--border)] bg-[var(--background)] p-4 sm:p-5 space-y-3">
+              <div class="flex items-center justify-between gap-2">
+                <h3 class="text-base font-bold flex items-center gap-1.5">
+                  <span>🏆</span> 圈選順位排行（點數大者優先）
+                </h3>
+                <button onclick="copyDrawResults()" class="text-xs font-semibold text-sky-600 dark:text-sky-400 hover:underline cursor-pointer">
+                  複製結果
+                </button>
+              </div>
+              <div id="tie-alert" class="hidden rounded-lg bg-rose-500/15 border border-rose-500/40 px-3 py-2 text-xs font-semibold text-rose-600 dark:text-rose-400">
+                偵測到同點數！可點擊右側「同點加賽」進行 PK。
+              </div>
+              <div id="ranking-list" class="space-y-2"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: AGENDA & SELECTION ORDER ==================== -->
+    <section id="tab-agenda" class="tab-panel hidden space-y-5">
+      <!-- Selection Order Summary -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-5 space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="text-base font-bold">4F 攤位圈選順序</h3>
+            <span class="text-xs font-bold tabular-nums px-2.5 py-1 rounded-md bg-sky-600/15 text-sky-600 dark:text-sky-400">14:00–14:30</span>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 text-xs sm:text-sm font-semibold">
+            <span class="px-3 py-1.5 rounded-lg bg-[var(--background)] border border-[var(--border)]">1. 淨零永續</span>
+            <span class="text-[var(--muted-foreground)]">→</span>
+            <span class="px-3 py-1.5 rounded-lg bg-[var(--background)] border border-[var(--border)]">2. 韌性城市</span>
+            <span class="text-[var(--muted-foreground)]">→</span>
+            <span class="px-3 py-1.5 rounded-lg bg-[var(--background)] border border-[var(--border)]">3. 新創主題區</span>
+            <span class="text-[var(--muted-foreground)]">→</span>
+            <span class="px-3 py-1.5 rounded-lg bg-[var(--background)] border border-[var(--border)]">4. 特色主題區</span>
+          </div>
+        </div>
+
+        <div class="rounded-2xl border border-amber-500/40 bg-[var(--card)] p-5 space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="text-base font-bold">1F 智慧城市展 圈選順序</h3>
+            <span class="text-xs font-bold tabular-nums px-2.5 py-1 rounded-md bg-amber-500/20 text-amber-700 dark:text-amber-300">14:30–16:00 · 🎲 電子抽籤</span>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 text-xs sm:text-sm font-semibold">
+            <span class="px-3 py-1.5 rounded-lg bg-[var(--background)] border border-[var(--border)]">智慧治理</span>
+            <span class="text-[var(--muted-foreground)]">→</span>
+            <span class="px-3 py-1.5 rounded-lg bg-[var(--background)] border border-[var(--border)]">能源轉型</span>
+            <span class="text-[var(--muted-foreground)]">→</span>
+            <span class="px-3 py-1.5 rounded-lg bg-[var(--background)] border border-[var(--border)]">安全城市</span>
+            <span class="text-[var(--muted-foreground)]">→</span>
+            <span class="px-3 py-1.5 rounded-lg bg-[var(--background)] border border-[var(--border)]">AI 應用</span>
+          </div>
+          <button onclick="switchTab('dice')" class="text-xs font-bold text-amber-600 dark:text-amber-400 hover:underline cursor-pointer">
+            前往電子骰子抽籤決定順序 →
+          </button>
         </div>
       </div>
 
       <!-- Full Schedule Table -->
-      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl overflow-hidden">
-        <div class="p-4 sm:p-5 border-b border-[var(--border)] flex flex-wrap items-center justify-between gap-2">
-          <div>
-            <h2 class="text-base font-semibold text-[var(--foreground)]">說明會流程時間表</h2>
-            <p id="schedule-subtitle" class="text-xs text-[var(--muted-foreground)] mt-0.5">顯示廠商正式議程（切換右上角「工作人員視角」可查看 10:00 前置作業與詳細分工）</p>
-          </div>
-          <span class="text-xs px-2.5 py-1 rounded bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] font-mono">2027/01/21 (四)</span>
-        </div>
-        <div class="overflow-x-auto">
-          <table class="w-full text-left border-collapse text-sm">
-            <thead>
-              <tr class="border-b border-[var(--border)] text-xs text-[var(--muted-foreground)] bg-[var(--background)]">
-                <th class="py-2.5 px-4 font-medium whitespace-nowrap w-32">時間</th>
-                <th class="py-2.5 px-4 font-medium">議程項目</th>
-                <th class="py-2.5 px-4 font-medium">說明 / 內容</th>
-                <th class="py-2.5 px-4 font-medium whitespace-nowrap staff-only-col">負責同仁 / 備註</th>
-              </tr>
-            </thead>
-            <tbody id="schedule-tbody" class="divide-y divide-[var(--border)]"></tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-
-    <!-- =================================================================== -->
-    <!-- TAB 2: 45-DEGREE ISOMETRIC FLOOR PLAN -->
-    <!-- =================================================================== -->
-    <section id="panel-floorplan" class="hidden space-y-4">
-      <!-- Map Controls Bar -->
-      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
-        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
-          <div>
-            <h2 class="text-base font-semibold text-[var(--foreground)]">TCA 會議中心 B1 現場配置圖（45° 等角立體視角）</h2>
-            <p class="text-xs text-[var(--muted-foreground)]">點擊圖面上任一站點、會議室或設施可查看詳細說明與人員配置。</p>
-          </div>
-          <!-- Mode Buttons -->
-          <div class="flex flex-wrap items-center gap-1.5">
-            <button id="map-mode-exhibitor" onclick="setMapMode('exhibitor')" class="px-3 py-1.5 rounded-lg text-xs font-medium border transition-colors">
-              攤位圈選（廠商版）
-            </button>
-            <button id="map-mode-staff" onclick="setMapMode('staff')" class="px-3 py-1.5 rounded-lg text-xs font-medium border transition-colors">
-              攤位圈選（工作人員版）
-            </button>
-            <button id="map-mode-briefing" onclick="setMapMode('briefing')" class="px-3 py-1.5 rounded-lg text-xs font-medium border transition-colors">
-              簡報階段配置
-            </button>
-          </div>
-        </div>
-
-        <!-- Secondary Controls: Angle Slider & Step Highlight -->
-        <div class="pt-3 border-t border-[var(--border)] flex flex-wrap items-center justify-between gap-3 text-xs">
-          <div class="flex flex-wrap items-center gap-3">
-            <label class="inline-flex items-center gap-2 text-[var(--muted-foreground)]">
-              <span>視角角度：</span>
-              <input id="iso-angle-slider" type="range" min="30" max="60" value="45" oninput="updateIsoAngle(this.value)" class="w-24 accent-[var(--primary)]" />
-              <span id="iso-angle-label" class="font-mono font-semibold text-[var(--foreground)] w-8">45°</span>
-            </label>
-            <button onclick="resetIsoAngle()" class="px-2 py-1 rounded border border-[var(--border)] hover:bg-[var(--secondary)] text-[var(--muted-foreground)]">
-              重設 45°
-            </button>
-          </div>
-          <div id="flow-step-controls" class="flex flex-wrap items-center gap-1.5">
-            <span class="text-[var(--muted-foreground)] mr-1">動線演示：</span>
-            <button onclick="highlightStep(0)" data-step="0" class="step-pill px-2.5 py-1 rounded border border-[var(--border)] font-medium">全覽</button>
-            <button onclick="highlightStep(1)" data-step="1" class="step-pill px-2.5 py-1 rounded border border-[var(--border)] font-medium">➊ 收名片</button>
-            <button onclick="highlightStep(2)" data-step="2" class="step-pill px-2.5 py-1 rounded border border-[var(--border)] font-medium">➋ 攤位圈選</button>
-            <button onclick="highlightStep(3)" data-step="3" class="step-pill px-2.5 py-1 rounded border border-[var(--border)] font-medium">➌ 確認簽收</button>
-          </div>
-        </div>
-      </div>
-
-      <!-- Main Map + Inspector Grid -->
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
-        <!-- SVG Canvas Container -->
-        <div class="lg:col-span-8 bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 sm:p-4 overflow-x-auto">
-          <div class="min-w-[600px]">
-            <svg id="iso-floorplan-svg" viewBox="0 0 920 560" class="w-full h-auto block select-none" role="img" aria-label="TCA B1 會議中心 45度角立體平面圖"></svg>
-          </div>
-          <!-- Legend -->
-          <div class="mt-3 pt-3 border-t border-[var(--border)] flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-[var(--muted-foreground)]">
-            <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm inline-block" style="background: var(--primary);"></span>主要作業站點 / 講台</span>
-            <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm inline-block" style="background: var(--chart-2, #0ea5e9);"></span>平面圖白板 / 投影幕</span>
-            <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm inline-block" style="background: var(--warning);"></span>報到台 / 詢問處</span>
-            <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm inline-block" style="background: var(--success);"></span>出入口 / 動線引導</span>
-            <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm inline-block border border-[var(--border)]" style="background: var(--secondary);"></span>120 席座位區</span>
-          </div>
-        </div>
-
-        <!-- Right Side Inspector & Notes -->
-        <div class="lg:col-span-4 space-y-4">
-          <div id="map-inspector" class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
-            <!-- Populated dynamically -->
-          </div>
-          <div id="map-notes-box" class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-2.5">
-            <!-- Populated dynamically based on mapMode -->
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- =================================================================== -->
-    <!-- TAB 3: ELECTRONIC LOTTERY SYSTEM -->
-    <!-- =================================================================== -->
-    <section id="panel-lottery" class="hidden space-y-4">
-      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5">
-        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-          <div>
-            <h2 class="text-base font-semibold text-[var(--foreground)]">攤位圈選順序・電子抽籤系統</h2>
-            <p class="text-xs text-[var(--muted-foreground)] mt-0.5">
-              適用於同批次／同時報名之參展廠商，採用瀏覽器加密級亂數（<code class="font-mono">crypto.getRandomValues</code>）公平抽出圈選順位，並支援現場即時勾選進度。
-            </p>
-          </div>
-          <div class="flex flex-wrap items-center gap-2 shrink-0">
-            <select id="lottery-preset-select" onchange="loadLotteryPreset(this.value)" class="text-xs px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)]">
-              <option value="">套用範例名單…</option>
-              <option value="1f_gov">範例：1F 智慧治理（同日同時報名 6 家）</option>
-              <option value="1f_ai">範例：1F AI 應用（同批次報名 8 家）</option>
-              <option value="4f_theme">範例：4F 特色主題區（同日報名 5 家）</option>
-            </select>
-            <button onclick="clearLotteryAll()" class="text-xs px-2.5 py-1.5 rounded-lg border border-[var(--border)] hover:bg-[var(--secondary)] text-[var(--muted-foreground)]">
-              清空名單
-            </button>
-          </div>
-        </div>
-      </div>
-
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
-        <!-- Left: Input & Participant Management -->
-        <div class="lg:col-span-5 bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-4">
-          <div class="space-y-2">
-            <label for="lottery-group-title" class="block text-xs font-medium text-[var(--muted-foreground)]">抽籤場次 / 展區組別名稱</label>
-            <input id="lottery-group-title" type="text" value="1F 智慧治理區｜同時報名廠商抽籤" class="w-full px-3 py-2 text-sm rounded-lg border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]" />
-          </div>
-
-          <!-- Single Add -->
-          <div class="space-y-2">
-            <label class="block text-xs font-medium text-[var(--muted-foreground)]">新增待抽廠商</label>
-            <div class="flex gap-2">
-              <input id="new-company-input" type="text" placeholder="輸入廠商名稱（例：宏碁智通）" onkeydown="if(event.key==='Enter') addCompany()" class="flex-1 min-w-0 px-3 py-2 text-sm rounded-lg border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]" />
-              <button onclick="addCompany()" class="px-3.5 py-2 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold hover:opacity-90 shrink-0">
-                加入
-              </button>
-            </div>
-          </div>
-
-          <!-- Bulk Add Toggle -->
-          <details class="rounded-lg border border-[var(--border)] bg-[var(--background)] p-3">
-            <summary class="text-xs font-medium text-[var(--foreground)] cursor-pointer select-none">批次貼上多筆廠商名單（每行一家）</summary>
-            <div class="mt-2.5 space-y-2">
-              <textarea id="bulk-company-textarea" rows="4" placeholder="每行輸入一家廠商名稱，例如：&#10;中華電信&#10;遠傳電信&#10;台灣大哥大" class="w-full p-2.5 text-xs rounded-md border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]"></textarea>
-              <button onclick="addBulkCompanies()" class="w-full py-1.5 rounded-md bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] text-xs font-medium hover:opacity-90">
-                匯入名單
-              </button>
-            </div>
-          </details>
-
-          <!-- Current Pool List -->
-          <div class="space-y-2">
-            <div class="flex items-center justify-between text-xs">
-              <span class="font-medium text-[var(--foreground)]">待抽廠商池</span>
-              <span id="pool-count-badge" class="font-mono text-[var(--muted-foreground)]">0 家待抽</span>
-            </div>
-            <div id="lottery-pool-list" class="max-h-64 overflow-y-auto divide-y divide-[var(--border)] border border-[var(--border)] rounded-lg bg-[var(--background)]">
-              <!-- Populated by JS -->
-            </div>
-          </div>
-        </div>
-
-        <!-- Right: Live Draw Stage & Ranked Results -->
-        <div class="lg:col-span-7 space-y-4">
-          <!-- Draw Stage Card -->
-          <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-6 space-y-4">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <span id="stage-group-label" class="text-xs font-medium text-[var(--muted-foreground)]">1F 智慧治理區｜同時報名廠商抽籤</span>
-              <span id="draw-timestamp" class="text-xs font-mono text-[var(--muted-foreground)]">尚未開始抽籤</span>
-            </div>
-
-            <!-- Big Live Spotlight Box -->
-            <div id="lottery-spotlight" class="rounded-xl border-2 border-dashed border-[var(--border)] bg-[var(--background)] py-7 px-4 text-center space-y-2">
-              <div id="spotlight-rank" class="text-xs font-semibold tracking-wider uppercase text-[var(--muted-foreground)]">準備抽籤</div>
-              <div id="spotlight-name" class="text-2xl sm:text-3xl font-bold text-[var(--foreground)] min-h-[2.25rem]">
-                點擊下方按鈕抽出圈選順位
-              </div>
-              <div id="spotlight-sub" class="text-xs text-[var(--muted-foreground)]">支援「逐一抽出」營造現場揭曉感，或「一次抽出全部順位」快速排序</div>
-            </div>
-
-            <!-- Action Buttons -->
-            <div class="flex flex-wrap items-center gap-2.5">
-              <button id="btn-draw-one" onclick="drawNextOne()" class="flex-1 sm:flex-none px-4 py-2.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-sm font-semibold hover:opacity-90 disabled:opacity-40 transition-opacity">
-                逐一抽出下一順位
-              </button>
-              <button id="btn-draw-all" onclick="drawAllAtOnce()" class="flex-1 sm:flex-none px-4 py-2.5 rounded-lg bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] text-sm font-semibold hover:opacity-90 disabled:opacity-40 transition-opacity">
-                一次抽出全部順位
-              </button>
-              <button onclick="resetDrawOnly()" class="px-3.5 py-2.5 rounded-lg border border-[var(--border)] text-xs font-medium text-[var(--muted-foreground)] hover:bg-[var(--secondary)]">
-                重新抽籤
-              </button>
-            </div>
-          </div>
-
-          <!-- Results Ranking Table -->
-          <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl overflow-hidden">
-            <div class="p-4 border-b border-[var(--border)] flex flex-wrap items-center justify-between gap-2">
-              <div class="flex items-center gap-2">
-                <h3 class="text-sm font-semibold text-[var(--foreground)]">抽籤順位與現場圈選追蹤</h3>
-                <span id="drawn-count-badge" class="text-xs font-mono px-2 py-0.5 rounded bg-[var(--secondary)] text-[var(--secondary-foreground)]">0 筆</span>
-              </div>
-              <div class="flex items-center gap-2">
-                <button onclick="copyDrawResults()" class="text-xs px-2.5 py-1 rounded border border-[var(--border)] hover:bg-[var(--secondary)] text-[var(--foreground)]">
-                  複製結果
-                </button>
-                <button onclick="exportDrawCSV()" class="text-xs px-2.5 py-1 rounded border border-[var(--border)] hover:bg-[var(--secondary)] text-[var(--foreground)]">
-                  匯出 CSV
-                </button>
-              </div>
-            </div>
-            <div id="lottery-results-container" class="divide-y divide-[var(--border)]">
-              <div class="p-6 text-center text-xs text-[var(--muted-foreground)]">
-                尚無抽籤結果。抽出順位後，可於此勾選「已完成圈選」並記錄廠商選定的攤位編號。
-              </div>
-            </div>
-          </div>
-
-          <!-- Audit Log -->
-          <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-2">
-            <div class="flex items-center justify-between">
-              <h3 class="text-xs font-semibold text-[var(--muted-foreground)]">抽籤公平性紀錄（本機暫存）</h3>
-              <button onclick="clearHistoryLog()" class="text-xs text-[var(--muted-foreground)] hover:underline">清除紀錄</button>
-            </div>
-            <div id="lottery-history-log" class="text-xs text-[var(--muted-foreground)] space-y-1 max-h-32 overflow-y-auto font-mono">
-              <div>尚無抽籤紀錄</div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- =================================================================== -->
-    <!-- TAB 4: STAFF CHECKLIST & ROLE DIRECTORY -->
-    <!-- =================================================================== -->
-    <section id="panel-checklist" class="hidden space-y-5">
-      <!-- Progress Summary -->
-      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-3">
+      <div class="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-5 space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h2 class="text-base font-semibold text-[var(--foreground)]">10:00–13:30 現場籌備檢核表</h2>
-            <p class="text-xs text-[var(--muted-foreground)]">依據原簡報前置準備與報到清單整理，勾選狀態會自動儲存於瀏覽器。</p>
+            <h2 class="text-lg font-bold">2027/1/21 (四) 完整議程表</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">台北市電腦公會 B1 會議室（B101、B102、B103）</p>
           </div>
-          <div class="flex items-center gap-3">
-            <span id="checklist-progress-text" class="text-sm font-mono font-semibold text-[var(--foreground)]">0 / 0</span>
-            <button onclick="resetChecklist()" class="text-xs px-2.5 py-1 rounded border border-[var(--border)] text-[var(--muted-foreground)] hover:bg-[var(--secondary)]">重設勾選</button>
-          </div>
+          <a href="https://youtu.be/5xBRh2jcr0Q?si=kxWw_gy-UbEkdcfQ" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] text-sky-600 dark:text-sky-400 hover:underline">
+            ▶ 展會入場影片 (YouTube)
+          </a>
         </div>
-        <div class="w-full h-2 rounded-full bg-[var(--secondary)] overflow-hidden">
-          <div id="checklist-progress-bar" class="h-full bg-[var(--primary)] transition-all duration-300" style="width: 0%;"></div>
-        </div>
-        <div id="checklist-items" class="grid grid-cols-1 md:grid-cols-2 gap-2.5 pt-1"></div>
-      </div>
 
-      <!-- Staff Assignment Tables (Briefing vs Booth Selection) -->
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
-        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl overflow-hidden">
-          <div class="p-4 border-b border-[var(--border)]">
-            <h3 class="text-sm font-semibold text-[var(--foreground)]">簡報階段分工（13:30–14:00）</h3>
-          </div>
-          <table class="w-full text-left text-xs sm:text-sm border-collapse">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
             <thead>
-              <tr class="border-b border-[var(--border)] bg-[var(--background)] text-xs text-[var(--muted-foreground)]">
-                <th class="py-2 px-4 font-medium">任務</th>
-                <th class="py-2 px-4 font-medium">負責同仁</th>
+              <tr class="border-b border-[var(--border)] text-[var(--muted-foreground)]">
+                <th class="py-2.5 pr-4 font-semibold whitespace-nowrap">時間</th>
+                <th class="py-2.5 pr-4 font-semibold whitespace-nowrap">議程項目</th>
+                <th class="py-2.5 pr-4 font-semibold">詳細內容</th>
+                <th class="py-2.5 font-semibold whitespace-nowrap staff-col">負責同仁</th>
               </tr>
             </thead>
-            <tbody class="divide-y divide-[var(--border)]">
-              <tr><td class="py-2.5 px-4 font-medium">司儀</td><td class="py-2.5 px-4 text-[var(--muted-foreground)]">恩汝</td></tr>
-              <tr><td class="py-2.5 px-4 font-medium">簡報主講</td><td class="py-2.5 px-4 text-[var(--muted-foreground)]">RAY、麥可、Sam、Sophie</td></tr>
-              <tr><td class="py-2.5 px-4 font-medium">電腦操控 / 簡報播放</td><td class="py-2.5 px-4 text-[var(--muted-foreground)]">麥可、LONG</td></tr>
-              <tr><td class="py-2.5 px-4 font-medium">燈光、照相與錄影</td><td class="py-2.5 px-4 text-[var(--muted-foreground)]">LONG、麥可</td></tr>
-              <tr><td class="py-2.5 px-4 font-medium">廠商詢問 / 現場機動</td><td class="py-2.5 px-4 text-[var(--muted-foreground)]">Ray、恩汝</td></tr>
-              <tr><td class="py-2.5 px-4 font-medium">報到台留守</td><td class="py-2.5 px-4 text-[var(--muted-foreground)]">薰範</td></tr>
-            </tbody>
+            <tbody id="agenda-tbody" class="divide-y divide-[var(--border)]/60"></tbody>
           </table>
         </div>
-
-        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl overflow-hidden">
-          <div class="p-4 border-b border-[var(--border)] flex items-center justify-between">
-            <h3 class="text-sm font-semibold text-[var(--foreground)]">攤位圈選階段分工（14:00–16:00）</h3>
-            <span class="text-xs px-2 py-0.5 rounded bg-[var(--secondary)] text-[var(--secondary-foreground)]">總控：Betty</span>
-          </div>
-          <table class="w-full text-left text-xs sm:text-sm border-collapse">
-            <thead>
-              <tr class="border-b border-[var(--border)] bg-[var(--background)] text-xs text-[var(--muted-foreground)]">
-                <th class="py-2 px-4 font-medium">站點 / 任務</th>
-                <th class="py-2 px-4 font-medium">負責同仁</th>
-              </tr>
-            </thead>
-            <tbody class="divide-y divide-[var(--border)]">
-              <tr><td class="py-2.5 px-4 font-medium">➊ 唱名＋名片確認</td><td class="py-2.5 px-4 text-[var(--muted-foreground)]">嘉容</td></tr>
-              <tr><td class="py-2.5 px-4 font-medium">廠商動線引導</td><td class="py-2.5 px-4 text-[var(--muted-foreground)]">支援 (1→2)、Amy (2→3)</td></tr>
-              <tr><td class="py-2.5 px-4 font-medium">➋ 協助攤位圈選（總控）</td><td class="py-2.5 px-4 text-[var(--muted-foreground)]">Jerry、Betty</td></tr>
-              <tr><td class="py-2.5 px-4 font-medium">攤位編號唱名</td><td class="py-2.5 px-4 text-[var(--muted-foreground)]">Henry</td></tr>
-              <tr><td class="py-2.5 px-4 font-medium">➌ 攤位簽名確認、廠商收執聯</td><td class="py-2.5 px-4 text-[var(--muted-foreground)]">支援、麥可</td></tr>
-              <tr><td class="py-2.5 px-4 font-medium">全程拍照、確認錄影電池</td><td class="py-2.5 px-4 text-[var(--muted-foreground)]">LONG</td></tr>
-              <tr><td class="py-2.5 px-4 font-medium">廠商詢問、機動支援</td><td class="py-2.5 px-4 text-[var(--muted-foreground)]">Ray、恩汝</td></tr>
-              <tr><td class="py-2.5 px-4 font-medium">報到台留守</td><td class="py-2.5 px-4 text-[var(--muted-foreground)]">薰範</td></tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-
-      <!-- Useful Links -->
-      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 flex flex-wrap items-center justify-between gap-3 text-xs">
-        <div class="space-y-0.5">
-          <div class="font-semibold text-[var(--foreground)]">入場播放展會影片連結</div>
-          <div class="text-[var(--muted-foreground)]">13:00–13:30 廠商報到期間場內循環播放（負責：麥可）</div>
-        </div>
-        <a href="https://youtu.be/5xBRh2jcr0Q?si=kxWw_gy-UbEkdcfQ" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] text-[var(--link)] font-medium hover:underline">
-          開啟 YouTube 展會影片 ↗
-        </a>
       </div>
     </section>
 
-  </div>
+    <!-- ==================== TAB 5: STAFF & CHECKLIST ==================== -->
+    <section id="tab-staff" class="tab-panel hidden space-y-5">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <!-- Staff Division Tables -->
+        <div class="lg:col-span-6 space-y-5">
+          <div class="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-5 space-y-3">
+            <h3 class="text-base font-bold">攤位圈選階段 — 工作人員分工（總控：Betty）</h3>
+            <div class="divide-y divide-[var(--border)]/60 text-xs sm:text-sm" id="staff-selection-list"></div>
+          </div>
+
+          <div class="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-5 space-y-3">
+            <h3 class="text-base font-bold">簡報階段 — 工作人員分工</h3>
+            <div class="divide-y divide-[var(--border)]/60 text-xs sm:text-sm" id="staff-briefing-list"></div>
+          </div>
+        </div>
+
+        <!-- Interactive Pre-Event Checklist -->
+        <div class="lg:col-span-6 rounded-2xl border border-[var(--border)] bg-[var(--card)] p-5 space-y-4">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <h3 class="text-base font-bold">前置準備與場布檢核清單</h3>
+              <p class="text-xs text-[var(--muted-foreground)]">勾選進度自動儲存在本機瀏覽器</p>
+            </div>
+            <div class="text-right">
+              <div id="checklist-progress-text" class="text-sm font-black tabular-nums text-sky-600 dark:text-sky-400">0 / 0</div>
+              <button onclick="resetChecklist()" class="text-xs text-[var(--muted-foreground)] hover:underline cursor-pointer">重設</button>
+            </div>
+          </div>
+          <div class="w-full h-2 rounded-full bg-[var(--background)] overflow-hidden">
+            <div id="checklist-progress-bar" class="h-full bg-sky-600 transition-all duration-300" style="width: 0%"></div>
+          </div>
+          <div id="checklist-container" class="space-y-2"></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
 
   <!-- Toast Notification -->
-  <div id="toast" class="fixed bottom-4 right-4 z-50 px-4 py-2.5 rounded-lg bg-[var(--foreground)] text-[var(--background)] text-xs font-medium shadow-lg opacity-0 pointer-events-none transition-opacity duration-200"></div>
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden px-4 py-2.5 rounded-xl bg-slate-900 text-white text-xs font-semibold shadow-lg"></div>
 
-  <script>
-    // =========================================================================
-    // STATE & DATA
-    // =========================================================================
-    let currentTab = 'overview';
-    let audienceMode = 'exhibitor'; // 'exhibitor' | 'staff'
-    let mapMode = 'exhibitor';      // 'exhibitor' | 'staff' | 'briefing'
-    let isoAngleDeg = 45;
-    let activeStepHighlight = 0;    // 0 = all, 1, 2, 3
-    let selectedZoneId = 'station2';
+<script>
+// ==================== GLOBAL STATE ====================
+let currentRole = 'vendor'; // 'vendor' | 'staff'
+let currentTab = 'overview';
+let currentMapMode = 'selection'; // 'selection' | 'briefing' | 'venue'
+let currentMapAngle = 'iso45'; // 'iso45' | 'iso45flip'
+let selectedHotspotId = 'st1';
 
-    const SCHEDULE_DATA = [
-      { time: '10:00-11:00', title: '前置準備', detail: '設備測試（筆電*2、簡報筆、錄影機、磁鐵、X展架*2、輸出板*4）、120張桌椅與平面圖布置、報到台物資與電子抽籤測試、茶水餐點。', staff: 'RAY、LONG、JERRY、HENRY、恩汝、薰範、嘉容、麥可', staffOnly: true },
-      { time: '11:00-11:30', title: '簡報彩排', detail: '主講人投影片走位與簡報切換測試。', staff: 'Sam、Sophie', staffOnly: true },
-      { time: '11:30-12:30', title: '工作說明 & 午餐', detail: '同仁便當（11:00 送達），參考電子手冊核對各站點動線與分工。', staff: 'ALL（便當：薰範）', staffOnly: true },
-      { time: '12:30-13:00', title: '最終場布確認', detail: '平面圖先貼白板面向牆、確認電視投影、確認錄音錄影電池電量。', staff: 'ALL', staffOnly: true },
-      { time: '13:00-13:30', title: '廠商報到＋領取參展資料', detail: '繳交名片 1 張簽到；領取公會藍袋（A4 平面圖＋手冊 QR Code＋參觀券每攤位 30 張）；現場提供茶水咖啡並播放展會影片。', staff: '報到台：薰範｜引導：Ray、恩汝｜播放：麥可｜拍照：LONG', staffOnly: false },
-      { time: '13:30-14:00', title: '專題簡報說明（共 4 項）', detail: '1. 展覽重要事項說明（RAY）\n2. 廣告刊登、Smart City Online 介紹（麥可）\n3. 展覽宣傳（聯合）規劃（Sam）\n4. B2B 媒合系統介紹（Sophie）', staff: '司儀：恩汝｜控場：麥可/LONG｜留守：薰範', staffOnly: false },
-      { time: '14:00-14:30', title: '4F 攤位圈選', detail: '圈選順序：國家亮點政策 → 國際願景館 → 特色主題區 → 新創區。每家至多派 2 位上台。', staff: '總控：Betty｜➊嘉容｜➋Jerry/Betty｜唱號：Henry｜➌支援/麥可', staffOnly: false },
-      { time: '14:30-16:00', title: '1F 攤位圈選（含電子抽籤）', detail: '圈選順序：智慧治理 → 智慧低碳交通 → 能源轉型 → 智慧建築 → 智慧安防 → 淨零產業生態 → 物聯網 → AI 應用。同批次報名現場電子抽籤決定順位。', staff: '總控：Betty｜錄影：LONG｜詢問：Ray、恩汝', staffOnly: false },
-      { time: '16:00-16:30', title: '交流時間', detail: '參展廠商自由交流與個別問題諮詢。', staff: 'ALL', staffOnly: false },
-      { time: '16:30-17:00', title: '場地復原', detail: '器材收拾、白板與桌椅復原、清點收執聯與確認表。', staff: 'ALL', staffOnly: true }
-    ];
+// Dice State
+let diceCount = 2;
+let soundEnabled = true;
+let isRolling = false;
+let isProjectionMode = false;
+let rollHistory = []; // [{ id, num, label, roll1, roll2, total }]
+let nextRollSeq = 1;
+let rerollTargetId = null;
 
-    const CHECKLIST_DATA = [
-      { id: 'c1', text: '設備測試：簡報試播＋智慧城市展入場影片、筆電*2、簡報筆、延長線', owner: '麥可' },
-      { id: 'c2', text: '錄影／錄音設備測試：務必全程錄影錄音並確認備用電池電量', owner: '麥可 / LONG' },
-      { id: 'c3', text: '場地布置：排設 120 張椅子、磁鐵數個、X展架*2、輸出板*4、牆面海報', owner: '嘉容、恩汝、薰範、Long' },
-      { id: 'c4', text: '平面圖準備：先貼於白板上並面向牆面，待圈選階段翻轉使用', owner: '場布組' },
-      { id: 'c5', text: '電子抽籤系統與現場電視投影畫面測試完成', owner: '嘉容、恩汝、麥可' },
-      { id: 'c6', text: '報到台物資：桌牌、簽到表（備註參觀券張數）、文具箱、名片籃、手冊 QR 立牌*2', owner: '嘉容、恩汝、薰範、Long' },
-      { id: 'c7', text: '公會藍袋裝袋完成：A4 平面圖＋手冊 QR Code＋參觀券（每攤位 30 張）', owner: '報到組' },
-      { id: 'c8', text: '攤位圈選表單：A3 攤位確認表、廠商收執聯（攤位號碼確認單）備齊', owner: '報到組' },
-      { id: 'c9', text: '紙杯、茶水咖啡與同仁午餐便當（11:00 送達）確認', owner: '薰範' },
-      { id: 'c10', text: '簡報主講人彩排完成（11:00–11:30）', owner: 'Sam、Sophie' }
-    ];
+// ==================== DATA FROM PPTX ====================
+const AGENDA_DATA = [
+  { time: '10:00–11:00', title: '前置準備', detail: '設備測試（筆電×2、簡報筆、延長線、磁鐵、X展架×2、輸出板×4、錄影機）、120張桌椅場布、報到台設置（公會藍袋、A4平面圖、QR Code立牌×2、參觀券、A3攤位確認表）、電子抽籤測試。', staff: 'Ray、Long、Jerry、Henry、恩汝、薰範、嘉容、麥可', staffOnly: true },
+  { time: '11:00–11:30', title: '簡報彩排', detail: '簡報試播、投影切換與麥克風測試（同仁便當 11:00 送達）。', staff: 'Sam、Sophie（便當：薰範）', staffOnly: true },
+  { time: '11:30–12:30', title: '工作說明 & 午餐', detail: '參考 AI 電子手冊確認分工、最終場布檢查（12:00–13:00 最終場布）。', staff: 'ALL', staffOnly: true },
+  { time: '13:00–13:30', title: '廠商報到 + 領取資料', detail: '報到簽到（繳交名片 1 張）、領取公會藍袋（A4 平面圖 + 手冊 QR Code + 參觀券每攤位 30 張）、提供茶水咖啡；場內播放展會影片並引導入座。', staff: '報到台：薰範｜場內：麥可、Ray、恩汝、Long', staffOnly: false },
+  { time: '13:30–14:00', title: '展覽重要事項與簡報說明', detail: '1. 展覽重要事項說明（RAY）\n2. 廣告刊登、Smart City Online 介紹（麥可）\n3. 展覽宣傳(聯合)規劃（Sam）\n4. B2B 媒合系統介紹（Sophie）', staff: '司儀：恩汝｜電控：麥可/Long｜燈光拍照：Long/麥可｜報到台：薰範', staffOnly: false },
+  { time: '14:00–14:30', title: '4F 攤位圈選', detail: '圈選順序：淨零永續 → 韌性城市 → 新創主題區 → 特色主題區。依 ➊ 繳名片 → ➋ 白板圈選 → ➌ 簽收確認單 進行。', staff: '總控：Betty｜唱名：嘉容｜圈選：Jerry、Betty｜編號唱名：Henry｜引導：支援、Amy｜簽收：支援、麥可｜錄影：Long', staffOnly: false },
+  { time: '14:30–16:00', title: '1F 攤位圈選（電子抽籤）', detail: '透過電子骰子抽籤決定圈選順序：智慧治理、能源轉型、安全城市、AI 應用。', staff: '同 4F 圈選分工（全程錄影確認電池）', staffOnly: false },
+  { time: '16:00–16:30', title: '交流時間', detail: '參展廠商現場諮詢、攤位確認問題排解與自由交流。', staff: 'Ray、恩汝、全體支援', staffOnly: false },
+  { time: '16:30–17:00', title: '場地復原', detail: '撤除海報、X展架、白板平面圖、設備清點與會議室復原。', staff: 'ALL', staffOnly: true }
+];
 
-    // =========================================================================
-    // TAB & AUDIENCE SWITCHING
-    // =========================================================================
-    function switchTab(tab) {
-      currentTab = tab;
-      ['overview', 'floorplan', 'lottery', 'checklist'].forEach(t => {
-        const panel = document.getElementById('panel-' + t);
-        const btn = document.querySelector(`[data-tab="${t}"]`);
-        if (t === tab) {
-          panel.classList.remove('hidden');
-          btn.className = 'tab-btn whitespace-nowrap px-3.5 py-2 rounded-lg text-sm font-semibold flex items-center gap-2 bg-[var(--primary)] text-[var(--primary-foreground)]';
-        } else {
-          panel.classList.add('hidden');
-          btn.className = 'tab-btn whitespace-nowrap px-3.5 py-2 rounded-lg text-sm font-medium flex items-center gap-2 text-[var(--muted-foreground)] hover:bg-[var(--secondary)] hover:text-[var(--foreground)]';
-        }
+const STAFF_SELECTION = [
+  { role: '總控', person: 'Betty' },
+  { role: '唱名 + 名片確認', person: '嘉容' },
+  { role: '協助攤位圈選', person: 'Jerry、Betty' },
+  { role: '攤位編號唱名', person: 'Henry' },
+  { role: '廠商動線引導', person: '支援（➊→➋）、Amy（➋→➌）' },
+  { role: '攤位簽名確認、廠商收執聯', person: '支援、麥可' },
+  { role: '照相、確認全程錄影', person: 'Long（務必確認電池狀況）' },
+  { role: '廠商詢問、機動', person: 'Ray、恩汝' },
+  { role: '報到台留守', person: '薰範' }
+];
+
+const STAFF_BRIEFING = [
+  { role: '司儀', person: '恩汝' },
+  { role: '電腦操作', person: 'Long / 麥可' },
+  { role: '廠商詢問 / 引導入座 / 機動', person: 'Ray、恩汝' },
+  { role: '燈光、照相、全程錄音', person: '麥可 / Long（務必確認電池狀況）' },
+  { role: '報到台留守', person: '薰範' }
+];
+
+const CHECKLIST_ITEMS = [
+  { id: 'c1', text: '設備測試：簡報試播 + 智慧城市展影片、筆電×2、簡報筆、延長線、錄影機', owner: '麥可' },
+  { id: 'c2', text: '場地布置：排設 120 張桌椅、海報張貼牆面、擺放 X 展架×2、輸出板×4、磁鐵數個', owner: '嘉容、恩汝、薰範、Long' },
+  { id: 'c3', text: '平面圖先貼在白板上（簡報階段先面向牆面）、確認電視與 3 面投影幕畫面', owner: '場布組' },
+  { id: 'c4', text: '電子骰子抽籤系統上大螢幕測試確認', owner: '麥可、Long' },
+  { id: 'c5', text: '報到台設置：桌牌、簽到表（備註參觀券張數）、文具箱、名片籃、手冊 QR Code 立牌×2', owner: '嘉容、恩汝、薰範、Long' },
+  { id: 'c6', text: '廠商參展資料裝袋：公會藍袋、A4 平面圖、手冊 QR Code、參觀券（每攤位 30 張）', owner: '報到台組' },
+  { id: 'c7', text: '攤位圈選文件備妥：A3 攤位確認表、廠商收執聯【攤位號碼確認單】', owner: '支援、麥可' },
+  { id: 'c8', text: '餐飲準備：紙杯、茶水咖啡、11:00 同仁便當送達確認', owner: '薰範' },
+  { id: 'c9', text: '錄音／錄影設備全程開機並確認備用電池電量充足', owner: 'Long、麥可' }
+];
+
+// ==================== NAVIGATION & ROLE ====================
+function switchTab(tabId) {
+  currentTab = tabId;
+  document.querySelectorAll('.tab-panel').forEach(el => el.classList.add('hidden'));
+  const target = document.getElementById('tab-' + tabId);
+  if (target) target.classList.remove('hidden');
+
+  document.querySelectorAll('.nav-tab').forEach(btn => {
+    const active = btn.dataset.tab === tabId;
+    btn.classList.toggle('border-sky-600', active && tabId !== 'dice');
+    btn.classList.toggle('border-amber-500', active && tabId === 'dice');
+    btn.classList.toggle('text-sky-600', active && tabId !== 'dice');
+    btn.classList.toggle('text-amber-600', active && tabId === 'dice');
+    btn.classList.toggle('border-transparent', !active);
+    btn.classList.toggle('text-[var(--muted-foreground)]', !active);
+  });
+
+  if (tabId === 'floorplan') renderIsoMap();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function setRole(role) {
+  currentRole = role;
+  const vBtn = document.getElementById('role-vendor-btn');
+  const sBtn = document.getElementById('role-staff-btn');
+  vBtn.className = role === 'vendor'
+    ? 'px-3 py-1.5 rounded-md font-bold bg-sky-600 text-white transition-colors cursor-pointer'
+    : 'px-3 py-1.5 rounded-md font-semibold text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition-colors cursor-pointer';
+  sBtn.className = role === 'staff'
+    ? 'px-3 py-1.5 rounded-md font-bold bg-amber-500 text-slate-950 transition-colors cursor-pointer'
+    : 'px-3 py-1.5 rounded-md font-semibold text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition-colors cursor-pointer';
+
+  document.getElementById('overview-role-tag').textContent =
+    role === 'vendor' ? '目前檢視：廠商說明版' : '目前檢視：工作人員說明版';
+  document.getElementById('staff-overview-alert').classList.toggle('hidden', role !== 'staff');
+
+  renderAgenda();
+  renderIsoMap();
+}
+
+// ==================== 45° ISOMETRIC FLOOR PLAN ENGINE ====================
+function setMapMode(mode) {
+  currentMapMode = mode;
+  ['selection', 'briefing', 'venue'].forEach(m => {
+    const btn = document.getElementById('map-mode-' + m);
+    btn.className = m === mode
+      ? 'px-3 py-1.5 rounded-md font-bold bg-sky-600 text-white transition-colors cursor-pointer'
+      : 'px-3 py-1.5 rounded-md font-semibold text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition-colors cursor-pointer';
+  });
+  const defaults = { selection: 'st1', briefing: 'podium', venue: 'rooms' };
+  selectedHotspotId = defaults[mode];
+  renderIsoMap();
+}
+
+function setMapAngle(angle) {
+  currentMapAngle = angle;
+  ['iso45', 'iso45flip'].forEach(a => {
+    const btn = document.getElementById('angle-' + a);
+    btn.className = a === angle
+      ? 'px-2.5 py-1.5 rounded-md font-bold bg-amber-500 text-slate-950 transition-colors cursor-pointer'
+      : 'px-2.5 py-1.5 rounded-md font-semibold text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition-colors cursor-pointer';
+  });
+  renderIsoMap();
+}
+
+const HOTSPOTS = {
+  selection: [
+    { id: 'st1', label: '➊ 收名片／唱名區', desc: '位於 B103 舞台右側。廠商聽到唱名後先至此處繳交名片 1 張並確認身分，隨後依動線前往 ➋ 區。', staff: '嘉容（唱名+名片確認）、支援（引導 ➊→➋）' },
+    { id: 'st2', label: '➋ 平面圖白板／攤位圈選', desc: '位於 B102 舞台中央。參展商（每家至多 2 人上台）於白板平面圖上進行攤位圈選，並由專人進行攤位編號唱名。', staff: 'Jerry、Betty（總控/協助圈選）、Henry（攤位編號唱名）' },
+    { id: 'st3', label: '➌ 攤位確認表／收執聯', desc: '位於 B101 舞台左側。圈選完畢後至此核對攤位編號並簽收【攤位號碼確認單】廠商收執聯。', staff: '支援、麥可（簽名確認/收執聯）、Amy（引導 ➋→➌）' },
+    { id: 'ask', label: '廠商詢問／機動區', desc: '設置於 B101–B102 與 B102–B103 座位區走道，協助解答廠商攤位與參展疑問。', staff: 'Ray（左側走道）、恩汝（右側走道）' },
+    { id: 'rec', label: '全程錄影／拍照區', desc: '位於中央走道後方視野佳處，負責攤位圈選全程錄影存證與活動紀錄。', staff: 'Long（務必全程錄影 + 確認電池狀況）' },
+    { id: 'reg', label: '報到台（場外）', desc: '位於 B102 入口外。受理廠商簽到（繳交名片 1 張）、發放公會藍袋與參觀券，並提供茶水咖啡。', staff: '薰範（報到台留守）' }
+  ],
+  briefing: [
+    { id: 'podium', label: '講台與簡報人', desc: '位於 B102–B103 前方舞台，由 Ray、麥可、Sam、Sophie 依序進行展覽事項、廣告、宣傳與 B2B 媒合簡報。', staff: '司儀：恩汝｜簡報人：Ray、麥可、Sam、Sophie' },
+    { id: 'ctrl', label: '電腦操控桌', desc: '位於 B101–B102 前方舞台，控制三面投影幕簡報切換、展會影片播放與現場電視資訊。', staff: 'Long / 麥可（電腦操作）' },
+    { id: 'screens', label: '三面投影幕（B101–B103）', desc: 'B101、B102、B103 前牆各設一面大型投影幕，確保 120 席座位皆能清晰觀看簡報與電子骰子抽籤。', staff: '麥可（前置測試與投影確認）' },
+    { id: 'boards', label: '白板平面圖（先面向牆）', desc: '簡報階段先將攤位平面圖張貼於 B101 左側與 B103 右側白板上並「面向牆」，待圈選前再移至舞台中央。', staff: '場布組（嘉容、恩汝、薰範、Long）' },
+    { id: 'seats', label: '120 席座位與引導拍照', desc: 'B101–B103 合併排設 120 張椅子，後方設拍照點，全程錄音並引導廠商入座。', staff: 'Ray、恩汝（引導入座）、麥可（燈光照相）' },
+    { id: 'reg', label: '報到台（場外）', desc: '簡報期間留守受理晚到廠商報到與資料領取。', staff: '薰範（報到台留守）' }
+  ],
+  venue: [
+    { id: 'rooms', label: 'B101–B103 會議廳（主場地）', desc: '2027 智慧城市展展前說明會主會場，三廳打通可容納 120 位廠商代表，進行簡報與 4F／1F 攤位圈選。', staff: '全體工作人員進駐' },
+    { id: 'reg', label: '報到台（大廳入口處）', desc: '設於進入 B101–B103 前之廊道，簽到領取公會藍袋與茶水咖啡。', staff: '薰範' },
+    { id: 'lounge', label: '圓弧交流區 & 會客室', desc: '位於左側弧形空間，供 16:00–16:30 交流時間或貴賓短暫會談使用。', staff: '機動支援' },
+    { id: 'gate', label: '大門 & 往 1 樓樓梯／緊急出口', desc: '左下主入口樓梯與緊急出口，右側後門亦設有往 1 樓樓梯及緊急出口；下方中央為櫃台與男女洗手間。', staff: '入口動線標示與 X 展架引導' }
+  ]
+};
+
+function selectHotspot(id) {
+  selectedHotspotId = id;
+  const list = HOTSPOTS[currentMapMode];
+  const item = list.find(x => x.id === id) || list[0];
+  document.getElementById('hotspot-title').textContent = item.label;
+  document.getElementById('hotspot-desc').textContent = item.desc;
+  const staffBox = document.getElementById('hotspot-staff-box');
+  if (currentRole === 'staff') {
+    staffBox.classList.remove('hidden');
+    document.getElementById('hotspot-staff').textContent = item.staff;
+  } else {
+    staffBox.classList.add('hidden');
+  }
+  renderQuickHotspotList();
+  // Update SVG selected state
+  document.querySelectorAll('.iso-hotspot').forEach(el => {
+    el.classList.toggle('selected', el.dataset.hotspot === id);
+  });
+}
+
+function renderQuickHotspotList() {
+  const list = HOTSPOTS[currentMapMode];
+  const container = document.getElementById('hotspot-quick-list');
+  container.innerHTML = list.map(item => {
+    const active = item.id === selectedHotspotId;
+    return `<button onclick="selectHotspot('${item.id}')" class="w-full text-left px-3 py-2 rounded-lg text-xs font-semibold transition-colors cursor-pointer ${
+      active ? 'bg-sky-600 text-white' : 'bg-[var(--card)] hover:bg-sky-600/10 text-[var(--foreground)] border border-[var(--border)]/70'
+    }">${item.label}</button>`;
+  }).join('');
+}
+
+function renderIsoMap() {
+  const isLight = document.documentElement.classList.contains('light') ||
+    !window.matchMedia('(prefers-color-scheme: dark)').matches;
+  const cs = getComputedStyle(document.documentElement);
+  const fg = cs.getPropertyValue('--foreground').trim() || '#1e293b';
+  const muted = cs.getPropertyValue('--muted-foreground').trim() || '#64748b';
+  const cardBg = cs.getPropertyValue('--card').trim() || '#ffffff';
+
+  const captions = {
+    selection: 'B101–B103 攤位圈選 — 45° 立體配置圖（' + (currentRole === 'staff' ? '工作人員版' : '廠商說明版') + '）',
+    briefing: 'B101–B103 簡報模式 — 45° 立體配置圖',
+    venue: 'TCA 會議中心 B1 全區 — 45° 立體動線圖'
+  };
+  document.getElementById('map-caption').textContent = captions[currentMapMode];
+
+  // 45-degree true isometric projection helper
+  const COS45 = Math.SQRT1_2;
+  const SIN45 = Math.SQRT1_2;
+  const TILT = 0.56;
+  const flip = currentMapAngle === 'iso45flip';
+
+  function pt(x, y, z = 0) {
+    const rx = flip ? (420 - x) : x;
+    const ry = flip ? y : y;
+    const px = (rx - ry) * COS45;
+    const py = (rx + ry) * SIN45 * TILT - z;
+    return [px, py];
+  }
+
+  function poly(points) {
+    return points.map(p => `${p[0].toFixed(1)},${p[1].toFixed(1)}`).join(' ');
+  }
+
+  function isoFloor(x, y, w, d, fill, stroke = '#94a3b8', strokeW = 1, dash = '') {
+    const p1 = pt(x, y, 0);
+    const p2 = pt(x + w, y, 0);
+    const p3 = pt(x + w, y + d, 0);
+    const p4 = pt(x, y + d, 0);
+    return `<polygon points="${poly([p1, p2, p3, p4])}" fill="${fill}" stroke="${stroke}" stroke-width="${strokeW}" ${dash ? `stroke-dasharray="${dash}"` : ''} />`;
+  }
+
+  function isoBox(x, y, w, d, h, topC, leftC, rightC, stroke = 'rgba(15,23,42,0.28)') {
+    const b1 = pt(x, y, 0), b2 = pt(x + w, y, 0), b3 = pt(x + w, y + d, 0), b4 = pt(x, y + d, 0);
+    const t1 = pt(x, y, h), t2 = pt(x + w, y, h), t3 = pt(x + w, y + d, h), t4 = pt(x, y + d, h);
+    // Visible side faces depend on flip direction
+    const faceA = flip
+      ? `<polygon points="${poly([b1, b4, t4, t1])}" fill="${leftC}" stroke="${stroke}" stroke-width="0.9"/>`
+      : `<polygon points="${poly([b4, b3, t3, t4])}" fill="${leftC}" stroke="${stroke}" stroke-width="0.9"/>`;
+    const faceB = flip
+      ? `<polygon points="${poly([b4, b3, t3, t4])}" fill="${rightC}" stroke="${stroke}" stroke-width="0.9"/>`
+      : `<polygon points="${poly([b3, b2, t2, t3])}" fill="${rightC}" stroke="${stroke}" stroke-width="0.9"/>`;
+    const topF = `<polygon points="${poly([t1, t2, t3, t4])}" fill="${topC}" stroke="${stroke}" stroke-width="0.9"/>`;
+    return faceA + faceB + topF;
+  }
+
+  function isoLabel(x, y, z, text, bg, color = '#ffffff', fontSize = 12, subtext = '') {
+    const [px, py] = pt(x, y, z);
+    const w = Math.max(text.length * fontSize * 0.92 + 16, 48);
+    const h = subtext ? 34 : 22;
+    return `
+      <g transform="translate(${px.toFixed(1)}, ${py.toFixed(1)})">
+        <rect x="${(-w/2).toFixed(1)}" y="${(-h/2).toFixed(1)}" width="${w.toFixed(1)}" height="${h}" rx="6" fill="${bg}" stroke="rgba(255,255,255,0.25)" stroke-width="1"/>
+        <text x="0" y="${subtext ? -3 : 4}" text-anchor="middle" fill="${color}" font-size="${fontSize}" font-weight="700">${text}</text>
+        ${subtext ? `<text x="0" y="11" text-anchor="middle" fill="${color}" font-size="11" opacity="0.9">${subtext}</text>` : ''}
+      </g>`;
+  }
+
+  let svgContent = '';
+  let viewBox = '-240 -55 610 340';
+  let legendHtml = '';
+
+  if (currentMapMode === 'selection' || currentMapMode === 'briefing') {
+    // Base Hall Floor: B101 (0..130), B102 (135..265), B103 (270..400), Depth y: 0..240
+    svgContent += isoFloor(-12, -12, 424, 308, 'rgba(148,163,184,0.08)', 'rgba(148,163,184,0.35)', 1, '4 4');
+    // 3 Room Floors
+    svgContent += isoFloor(0, 0, 130, 225, 'rgba(14,165,233,0.09)', '#0284c7', 1.4);
+    svgContent += isoFloor(134, 0, 132, 225, 'rgba(14,165,233,0.13)', '#0284c7', 1.4);
+    svgContent += isoFloor(270, 0, 130, 225, 'rgba(14,165,233,0.09)', '#0284c7', 1.4);
+
+    // Back / Front Architectural Walls (y = 0)
+    svgContent += isoBox(0, -8, 400, 8, 28, '#cbd5e1', '#64748b', '#475569');
+    // Side Walls
+    svgContent += isoBox(-8, 0, 8, 225, 22, '#cbd5e1', '#64748b', '#475569');
+    svgContent += isoBox(400, 0, 8, 225, 22, '#cbd5e1', '#64748b', '#475569');
+
+    // Structural Pillars between B101/B102 and B102/B103
+    [130, 266].forEach(px => {
+      [0, 108, 214].forEach(py => {
+        svgContent += isoBox(px, py, 6, 10, 24, '#475569', '#334155', '#1e293b');
       });
-      if (tab === 'floorplan') renderIsoMap();
-    }
-
-    function setAudienceMode(mode) {
-      audienceMode = mode;
-      const btnEx = document.getElementById('role-exhibitor');
-      const btnSt = document.getElementById('role-staff');
-      if (mode === 'exhibitor') {
-        btnEx.className = 'px-3 py-1.5 rounded-md font-semibold bg-[var(--primary)] text-[var(--primary-foreground)]';
-        btnSt.className = 'px-3 py-1.5 rounded-md font-medium text-[var(--muted-foreground)] hover:text-[var(--foreground)]';
-        if (mapMode === 'staff') setMapMode('exhibitor');
-      } else {
-        btnSt.className = 'px-3 py-1.5 rounded-md font-semibold bg-[var(--primary)] text-[var(--primary-foreground)]';
-        btnEx.className = 'px-3 py-1.5 rounded-md font-medium text-[var(--muted-foreground)] hover:text-[var(--foreground)]';
-        if (mapMode === 'exhibitor') setMapMode('staff');
-      }
-      renderSchedule();
-    }
-
-    function renderSchedule() {
-      const tbody = document.getElementById('schedule-tbody');
-      const subtitle = document.getElementById('schedule-subtitle');
-      const isStaff = audienceMode === 'staff';
-      subtitle.textContent = isStaff
-        ? '目前顯示【工作人員完整流程】（含 10:00 前置作業、彩排、場復與分工）'
-        : '目前顯示【廠商正式議程】（切換右上角「工作人員視角」可查看 10:00 前置準備與分工）';
-
-      document.querySelectorAll('.staff-only-col').forEach(el => {
-        el.style.display = isStaff ? '' : 'none';
-      });
-
-      const rows = SCHEDULE_DATA.filter(r => isStaff || !r.staffOnly);
-      tbody.innerHTML = rows.map(r => `
-        <tr class="${r.staffOnly ? 'opacity-85' : ''} hover:bg-[var(--background)] transition-colors">
-          <td class="py-3 px-4 font-mono text-xs font-semibold whitespace-nowrap align-top text-[var(--foreground)]">${r.time}</td>
-          <td class="py-3 px-4 font-semibold align-top text-[var(--foreground)] whitespace-nowrap">${r.title}</td>
-          <td class="py-3 px-4 text-xs sm:text-sm text-[var(--muted-foreground)] whitespace-pre-line align-top leading-relaxed">${r.detail}</td>
-          ${isStaff ? `<td class="py-3 px-4 text-xs text-[var(--muted-foreground)] align-top">${r.staff}</td>` : ''}
-        </tr>
-      `).join('');
-    }
-
-    // =========================================================================
-    // 45-DEGREE ISOMETRIC FLOOR PLAN ENGINE (SVG)
-    // =========================================================================
-    function getThemeColors() {
-      const style = getComputedStyle(document.documentElement);
-      const get = (v, fb) => (style.getPropertyValue(v) || '').trim() || fb;
-      const isLight = document.documentElement.classList.contains('light');
-      return {
-        bg: get('--background', isLight ? '#ffffff' : '#0f172a'),
-        card: get('--card', isLight ? '#f8fafc' : '#1e293b'),
-        border: get('--border', isLight ? '#cbd5e1' : '#334155'),
-        fg: get('--foreground', isLight ? '#0f172a' : '#f8fafc'),
-        muted: get('--muted-foreground', isLight ? '#64748b' : '#94a3b8'),
-        primary: get('--primary', '#2563eb'),
-        primaryFg: get('--primary-foreground', '#ffffff'),
-        secondary: get('--secondary', isLight ? '#e2e8f0' : '#334155'),
-        success: get('--success', '#16a34a'),
-        warning: get('--warning', '#d97706'),
-        info: get('--chart-2', '#0284c7'),
-        floorMain: isLight ? '#f1f5f9' : '#1e293b',
-        floorSide: isLight ? '#e2e8f0' : '#162032',
-        floorHall: isLight ? '#f8fafc' : '#141c2b',
-        wallTop: isLight ? '#cbd5e1' : '#475569',
-        wallLeft: isLight ? '#94a3b8' : '#334155',
-        wallRight: isLight ? '#64748b' : '#1e293b',
-        seatTop: isLight ? '#cbd5e1' : '#334155',
-        seatSide: isLight ? '#94a3b8' : '#1e293b'
-      };
-    }
-
-    function isoProject(x, y, z = 0) {
-      // True rotatable 45-degree isometric projection
-      const rad = (isoAngleDeg * Math.PI) / 180;
-      const cos = Math.cos(rad);
-      const sin = Math.sin(rad);
-      const scale = 0.86;
-      const tilt = 0.56;
-      // Center around (360, 210)
-      const cx = x - 340;
-      const cy = y - 190;
-      const sx = 475 + (cx * cos - cy * sin) * scale;
-      const sy = 285 + (cx * sin + cy * cos) * scale * tilt - z * scale;
-      return [Number(sx.toFixed(1)), Number(sy.toFixed(1))];
-    }
-
-    function ptsStr(pts) {
-      return pts.map(p => p[0] + ',' + p[1]).join(' ');
-    }
-
-    function drawBox(x, y, w, d, h, topFill, leftFill, rightFill, strokeColor, attrs = '') {
-      // 8 corners of a 3D box at (x..x+w, y..y+d, 0..h)
-      const p000 = isoProject(x, y, 0);
-      const p100 = isoProject(x + w, y, 0);
-      const p110 = isoProject(x + w, y + d, 0);
-      const p010 = isoProject(x, y + d, 0);
-      const p001 = isoProject(x, y, h);
-      const p101 = isoProject(x + w, y, h);
-      const p111 = isoProject(x + w, y + d, h);
-      const p011 = isoProject(x, y + d, h);
-
-      // Visible front faces for angle 30-60 deg: (y+d face = front-left) and (x+w face = front-right)
-      const faceLeft = `<polygon points="${ptsStr([p010, p110, p111, p011])}" fill="${leftFill}" stroke="${strokeColor}" stroke-width="0.9" stroke-linejoin="round"/>`;
-      const faceRight = `<polygon points="${ptsStr([p100, p110, p111, p101])}" fill="${rightFill}" stroke="${strokeColor}" stroke-width="0.9" stroke-linejoin="round"/>`;
-      const faceTop = `<polygon points="${ptsStr([p001, p101, p111, p011])}" fill="${topFill}" stroke="${strokeColor}" stroke-width="1" stroke-linejoin="round"/>`;
-      return `<g ${attrs}>${faceLeft}${faceRight}${faceTop}</g>`;
-    }
-
-    function drawFlatPoly(coords, fill, stroke, strokeWidth = 1.2, dash = '') {
-      const pts = coords.map(([x, y, z = 0]) => isoProject(x, y, z));
-      return `<polygon points="${ptsStr(pts)}" fill="${fill}" stroke="${stroke}" stroke-width="${strokeWidth}" ${dash ? `stroke-dasharray="${dash}"` : ''} stroke-linejoin="round"/>`;
-    }
-
-    function drawPin(x, y, z, badgeText, labelText, color, fgColor, zoneId, isSelected, dimmed = false) {
-      const [px, py] = isoProject(x, y, z);
-      const opacity = dimmed ? '0.32' : '1';
-      const ring = isSelected ? `<circle cx="${px}" cy="${py - 18}" r="18" fill="none" stroke="${color}" stroke-width="2.2" stroke-dasharray="3 2"/>` : '';
-      return `
-        <g class="iso-interactive" style="opacity:${opacity}" onclick="selectZone('${zoneId}')">
-          <line x1="${px}" y1="${py}" x2="${px}" y2="${py - 12}" stroke="${color}" stroke-width="2"/>
-          <circle cx="${px}" cy="${py}" r="3.2" fill="${color}"/>
-          ${ring}
-          <circle cx="${px}" cy="${py - 18}" r="13" fill="${color}" stroke="${fgColor}" stroke-width="1.6"/>
-          <text x="${px}" y="${py - 14}" text-anchor="middle" fill="${fgColor}" font-size="12" font-weight="700">${badgeText}</text>
-          <rect x="${px - (labelText.length * 6.5 + 10)}" y="${py - 46}" width="${labelText.length * 13 + 20}" height="18" rx="4" fill="${color}" fill-opacity="0.92"/>
-          <text x="${px}" y="${py - 33.5}" text-anchor="middle" fill="${fgColor}" font-size="12" font-weight="600">${labelText}</text>
-        </g>
-      `;
-    }
-
-    const ZONE_DETAILS = {
-      station1: {
-        title: '站點 ➊ 唱名・收名片區（B103 右上方）',
-        exhibitor: '聽到主持唱名後，請至 B103 右側站點 ➊ 繳交名片 1 張核對身分，隨即依引導前往 ➋ 進行攤位圈選。',
-        staff: '負責同仁：嘉容（唱名＋名片確認）；動線支援同仁引導廠商從 ➊ 移動至 ➋。',
-        tag: '步驟 1'
-      },
-      station2: {
-        title: '站點 ➋ 平面圖白板・攤位圈選區（B102 正上方）',
-        exhibitor: '於平面圖白板前完成攤位圈選，每家廠商至多 2 位代表上台，其餘人員請於座位區等候。現場將同步唱名已選攤位編號。',
-        staff: '總控／協助攤位圈選：Jerry、Betty；攤位編號唱名：Henry；動線引導 (2→3)：Amy。',
-        tag: '步驟 2（核心）'
-      },
-      station3: {
-        title: '站點 ➌ 攤位確認表・廠商收執聯（B101 上方）',
-        exhibitor: '完成圈選後請移至 ➌ 核對攤位編號，簽名確認並領取【攤位號碼確認單】收執聯，請妥善保存。',
-        staff: '負責同仁：支援、麥可（核對 A3 攤位確認表、發放廠商收執聯）。',
-        tag: '步驟 3'
-      },
-      regdesk: {
-        title: '報到台（B101–B103 外側走廊）',
-        exhibitor: '13:00–13:30 開放報到：繳交名片 1 張簽到，領取公會藍袋（含 A4 平面圖、手冊 QR Code、每攤位 30 張參觀券）。',
-        staff: '留守同仁：薰範。物資含報到處桌牌、簽到表、名片籃、文具箱、手冊 QR 立牌*2、茶水咖啡。',
-        tag: '報到服務'
-      },
-      inquiry: {
-        title: '廠商詢問與現場機動點（B101/B102 及 B102/B103 走道）',
-        exhibitor: '對攤位規定、參展手冊或圈選流程有任何疑問，可隨時洽詢走道旁工作人員。',
-        staff: '負責同仁：Ray（左走道）、恩汝（右走道）機動協助廠商排解問題與引導入座。',
-        tag: '現場諮詢'
-      },
-      camera: {
-        title: '全程錄影與拍照點（B102/B103 中段走道）',
-        exhibitor: '為確保攤位圈選公平公正，現場全程錄影存證。',
-        staff: '負責同仁：LONG（拍照、確認錄影機運作與電池電量狀況）。',
-        tag: '公平存證'
-      },
-      entrance: {
-        title: 'B1 大門出入口（往 1 樓樓梯 / 交流區）',
-        exhibitor: '由 1 樓樓梯下行進入 TCA B1 會議中心，左側設有交流區與會客室，下方設有男女廁所。',
-        staff: '大門外與走廊擺放 X 展架*2 及活動指示海報，引導廠商至報到台。',
-        tag: '出入口'
-      },
-      stage: {
-        title: '簡報講台與三區投影幕（13:30–14:00）',
-        exhibitor: 'B101、B102、B103 三區同步投影簡報內容，依序說明展覽重要事項、廣告宣傳、聯合行銷與 B2B 媒合系統。',
-        staff: '簡報人：RAY、麥可、Sam、Sophie；司儀：恩汝；電腦操控桌：麥可/LONG；預備桌位於講台右側。',
-        tag: '簡報配置'
-      },
-      seating: {
-        title: '120 席參展商座位區（B101–B103）',
-        exhibitor: '三大會議室打通共安排 120 席座位，報到後請依工作人員引導入座。',
-        staff: '前置階段先排設 120 張椅子（B101/B102/B103 各 40 席），兩側白板先貼妥平面圖並面向牆面。',
-        tag: '座位區'
-      }
-    };
-
-    function setMapMode(mode) {
-      mapMode = mode;
-      ['exhibitor', 'staff', 'briefing'].forEach(m => {
-        const btn = document.getElementById('map-mode-' + m);
-        if (m === mode) {
-          btn.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold border border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)] transition-colors';
-        } else {
-          btn.className = 'px-3 py-1.5 rounded-lg text-xs font-medium border border-[var(--border)] bg-[var(--background)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition-colors';
-        }
-      });
-      const stepControls = document.getElementById('flow-step-controls');
-      stepControls.style.display = mode === 'briefing' ? 'none' : 'flex';
-      if (mode === 'briefing') {
-        selectedZoneId = 'stage';
-        activeStepHighlight = 0;
-      } else if (selectedZoneId === 'stage') {
-        selectedZoneId = 'station2';
-      }
-      updateStepPills();
-      renderIsoMap();
-      renderMapInspector();
-      renderMapNotes();
-    }
-
-    function updateIsoAngle(val) {
-      isoAngleDeg = Number(val);
-      document.getElementById('iso-angle-label').textContent = isoAngleDeg + '°';
-      renderIsoMap();
-    }
-
-    function resetIsoAngle() {
-      isoAngleDeg = 45;
-      document.getElementById('iso-angle-slider').value = 45;
-      document.getElementById('iso-angle-label').textContent = '45°';
-      renderIsoMap();
-    }
-
-    function highlightStep(step) {
-      activeStepHighlight = step;
-      if (step === 1) selectedZoneId = 'station1';
-      if (step === 2) selectedZoneId = 'station2';
-      if (step === 3) selectedZoneId = 'station3';
-      updateStepPills();
-      renderIsoMap();
-      renderMapInspector();
-    }
-
-    function updateStepPills() {
-      document.querySelectorAll('.step-pill').forEach(btn => {
-        const s = Number(btn.dataset.step);
-        if (s === activeStepHighlight) {
-          btn.className = 'step-pill px-2.5 py-1 rounded border border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold';
-        } else {
-          btn.className = 'step-pill px-2.5 py-1 rounded border border-[var(--border)] bg-[var(--background)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] font-medium';
-        }
-      });
-    }
-
-    function selectZone(id) {
-      selectedZoneId = id;
-      renderIsoMap();
-      renderMapInspector();
-    }
-
-    function renderMapInspector() {
-      const box = document.getElementById('map-inspector');
-      const z = ZONE_DETAILS[selectedZoneId] || ZONE_DETAILS.station2;
-      const showStaff = mapMode === 'staff' || audienceMode === 'staff';
-      box.innerHTML = `
-        <div class="flex items-center justify-between gap-2">
-          <span class="text-xs font-semibold px-2 py-0.5 rounded bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)]">${z.tag}</span>
-          <span class="text-xs text-[var(--muted-foreground)] font-mono">${isoAngleDeg}° 等角視圖</span>
-        </div>
-        <h3 class="text-sm font-bold text-[var(--foreground)]">${z.title}</h3>
-        <div class="space-y-2 text-xs leading-relaxed">
-          <div class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--border)]">
-            <div class="font-semibold text-[var(--foreground)] mb-0.5">廠商說明</div>
-            <p class="text-[var(--muted-foreground)]">${z.exhibitor}</p>
-          </div>
-          ${showStaff || mapMode === 'briefing' ? `
-          <div class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--border)]">
-            <div class="font-semibold text-[var(--foreground)] mb-0.5">工作人員分工</div>
-            <p class="text-[var(--muted-foreground)]">${z.staff}</p>
-          </div>` : ''}
-        </div>
-      `;
-    }
-
-    function renderMapNotes() {
-      const box = document.getElementById('map-notes-box');
-      if (mapMode === 'exhibitor') {
-        box.innerHTML = `
-          <h4 class="text-xs font-semibold text-[var(--foreground)]">廠商圈選注意事項</h4>
-          <ul class="text-xs text-[var(--muted-foreground)] space-y-1.5 list-disc pl-4">
-            <li>出席請攜帶 <strong>2 張名片</strong>（報到 1 張、圈選唱名 1 張）。</li>
-            <li>一間參展商至多派 <strong>2 位人員</strong>上台圈選攤位，其餘人員請於座位上等待。</li>
-            <li>完成攤位圈選後，請務必自行收好<strong>【攤位號碼確認單】</strong>。</li>
-            <li>若遇同日同時報名廠商，將透過本手冊<strong>電子抽籤系統</strong>抽出圈選先後順序。</li>
-          </ul>
-        `;
-      } else if (mapMode === 'staff') {
-        box.innerHTML = `
-          <h4 class="text-xs font-semibold text-[var(--foreground)]">工作人員圈選階段須知</h4>
-          <ul class="text-xs text-[var(--muted-foreground)] space-y-1.5 list-disc pl-4">
-            <li><strong>務必全程錄影＋確認電池狀況</strong>（LONG 負責）。</li>
-            <li>總控由 <strong>Betty</strong> 統籌，Jerry 協同白板圈選，Henry 負責攤位編號唱名。</li>
-            <li>動線維持單向：➊ 嘉容收名片 → 支援引導 → ➋ 白板圈選 → Amy 引導 → ➌ 支援/麥可確認簽收。</li>
-          </ul>
-        `;
-      } else {
-        box.innerHTML = `
-          <h4 class="text-xs font-semibold text-[var(--foreground)]">簡報階段場布注意事項</h4>
-          <ul class="text-xs text-[var(--muted-foreground)] space-y-1.5 list-disc pl-4">
-            <li>務必全程錄音＋確認電池狀況，並確認電視投影畫面正常。</li>
-            <li>先排設 <strong>120 張椅子</strong>，擺放 X 展架並將海報張貼牆面。</li>
-            <li>兩側<strong>平面圖白板</strong>先貼妥平面圖並<strong>面向牆面</strong>，避免提前曝光。</li>
-          </ul>
-        `;
-      }
-    }
-
-    function renderIsoMap() {
-      const svg = document.getElementById('iso-floorplan-svg');
-      if (!svg) return;
-      const c = getThemeColors();
-      let html = '';
-
-      // Defs for arrow markers
-      html += `
-        <defs>
-          <marker id="arrowPrimary" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-            <path d="M 0 1 L 10 5 L 0 9 z" fill="${c.primary}"/>
-          </marker>
-          <marker id="arrowSuccess" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-            <path d="M 0 1 L 10 5 L 0 9 z" fill="${c.success}"/>
-          </marker>
-        </defs>
-      `;
-
-      // 1. Base Floor Slab: Main Hall (B101: 120..300, B102: 300..480, B103: 480..660, y: 20..310)
-      // Plus Left Networking Area (交流區 & 會客室: x: -10..120, y: 40..330)
-      // Plus Front Corridor (走廊 & 報到台: x: 40..660, y: 310..410)
-      html += drawFlatPoly([[120, 20], [660, 20], [660, 310], [120, 310]], c.floorMain, c.border, 1.5);
-      // Corridor
-      html += drawFlatPoly([[30, 310], [660, 310], [660, 405], [30, 405]], c.floorHall, c.border, 1.2);
-      // Left 交流區 & 會客室 (slanted architectural profile matching TCA B1 plan)
-      html += drawFlatPoly([[120, 20], [120, 310], [15, 310], [35, 160], [70, 65]], c.floorSide, c.border, 1.2);
-
-      // Room dividers (dashed lines between B101, B102, B103)
-      const d1a = isoProject(300, 20, 0), d1b = isoProject(300, 310, 0);
-      const d2a = isoProject(480, 20, 0), d2b = isoProject(480, 310, 0);
-      html += `<line x1="${d1a[0]}" y1="${d1a[1]}" x2="${d1b[0]}" y2="${d1b[1]}" stroke="${c.border}" stroke-width="1.2" stroke-dasharray="5 4"/>`;
-      html += `<line x1="${d2a[0]}" y1="${d2a[1]}" x2="${d2b[0]}" y2="${d2b[1]}" stroke="${c.border}" stroke-width="1.2" stroke-dasharray="5 4"/>`;
-
-      // 2. Back Architectural Wall (extruded 3D along y=12..20, x=120..660, height=34)
-      html += drawBox(120, 10, 540, 10, 36, c.wallTop, c.wallLeft, c.wallRight, c.border);
-      // Right Wall (x=660..670, y=10..310, height=30)
-      html += drawBox(660, 10, 10, 300, 28, c.wallTop, c.wallLeft, c.wallRight, c.border);
-
-      // Structural Pillars (matching TCA B1 image1.jpg)
-      [[300, 155], [480, 155], [300, 302], [480, 302], [116, 155], [116, 302]].forEach(([px, py]) => {
-        html += drawBox(px - 6, py - 6, 12, 12, 26, c.wallTop, c.wallLeft, c.wallRight, c.border);
-      });
-
-      // Room Labels on Floor (B101, B102, B103, 交流區, 會客室)
-      const roomLabels = [
-        { x: 210, y: 286, txt: 'B101' },
-        { x: 390, y: 286, txt: 'B102' },
-        { x: 570, y: 286, txt: 'B103' },
-        { x: 68, y: 225, txt: '交流區' },
-        { x: 86, y: 105, txt: '會客室' }
-      ];
-      roomLabels.forEach(r => {
-        const [lx, ly] = isoProject(r.x, r.y, 1);
-        html += `<text x="${lx}" y="${ly}" text-anchor="middle" fill="${c.muted}" font-size="13" font-weight="700" letter-spacing="0.5">${r.txt}</text>`;
-      });
-
-      // 3. 120 Seating Blocks (3 rooms x 2 columns x 5 rows of compact 3D isometric chair blocks)
-      const seatRooms = [148, 328, 508];
-      const seatOpacity = activeStepHighlight > 0 ? 0.45 : 0.92;
-      html += `<g class="iso-interactive" style="opacity:${seatOpacity}" onclick="selectZone('seating')">`;
-      seatRooms.forEach(rx => {
-        [0, 74].forEach(colOff => {
-          for (let row = 0; row < 5; row++) {
-            const sx = rx + colOff;
-            const sy = 135 + row * 28;
-            html += drawBox(sx, sy, 52, 11, 7, c.seatTop, c.seatSide, c.wallRight, c.border);
-          }
-        });
-      });
-      html += `</g>`;
-
-      // 4. Registration Desk (報到台) in front hallway
-      html += drawBox(295, 345, 170, 26, 16, c.warning, '#b45309', '#92400e', c.border, `class="iso-interactive" onclick="selectZone('regdesk')"`);
-      const [regX, regY] = isoProject(380, 358, 18);
-      html += `<text x="${regX}" y="${regY + 3}" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="700" style="pointer-events:none">報到台${mapMode === 'staff' || mapMode === 'briefing' ? '（薰範）' : ''}</text>`;
-
-      // Entrance (大門 / 門口)
-      html += drawBox(75, 352, 72, 20, 6, c.success, '#15803d', '#166534', c.border, `class="iso-interactive" onclick="selectZone('entrance')"`);
-      const [entX, entY] = isoProject(111, 362, 10);
-      html += `<text x="${entX}" y="${entY + 3}" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="700" style="pointer-events:none">大門入口</text>`;
-
-      // 5. Mode-Specific 3D Furniture, Flow & Pins
-      if (mapMode === 'briefing') {
-        // 3 Projection Screens on Back Wall (B101, B102, B103)
-        [170, 350, 530].forEach(sx => {
-          html += drawBox(sx, 22, 82, 5, 28, c.info, '#0369a1', '#075985', c.border, `class="iso-interactive" onclick="selectZone('stage')"`);
-        });
-        const [scX, scY] = isoProject(391, 24, 34);
-        html += `<text x="${scX}" y="${scY}" text-anchor="middle" fill="${c.fg}" font-size="12" font-weight="700">三區同步投影幕</text>`;
-
-        // Podium (講台), Computer Control Desk (電腦操控桌), Prep Table (預備桌)
-        html += drawBox(245, 62, 72, 22, 16, c.primary, '#1d4ed8', '#1e40af', c.border, `class="iso-interactive" onclick="selectZone('stage')"`);
-        html += drawBox(385, 60, 44, 24, 22, c.primary, '#1d4ed8', '#1e40af', c.border, `class="iso-interactive" onclick="selectZone('stage')"`);
-        html += drawBox(480, 62, 72, 22, 16, c.secondary, c.wallLeft, c.wallRight, c.border, `class="iso-interactive" onclick="selectZone('stage')"`);
-
-        // Side Whiteboards facing wall
-        html += drawBox(126, 38, 12, 62, 26, c.info, '#0369a1', '#075985', c.border, `class="iso-interactive" onclick="selectZone('seating')"`);
-        html += drawBox(644, 38, 12, 62, 26, c.info, '#0369a1', '#075985', c.border, `class="iso-interactive" onclick="selectZone('seating')"`);
-
-        // Pins for briefing mode
-        html += drawPin(281, 73, 18, '控', '電腦操控桌', c.primary, c.primaryFg, 'stage', selectedZoneId === 'stage');
-        html += drawPin(407, 72, 24, '講', '講台／簡報人', c.primary, c.primaryFg, 'stage', selectedZoneId === 'stage');
-        html += drawPin(472, 268, 10, '拍', '拍照／錄影', c.info, '#ffffff', 'camera', selectedZoneId === 'camera');
-        html += drawPin(482, 200, 10, '導', '引導入座', c.success, '#ffffff', 'inquiry', selectedZoneId === 'inquiry');
-      } else {
-        // Booth Selection Mode (Exhibitor or Staff)
-        // Station 1 Table (B103 top-right: 收名片)
-        const dim1 = activeStepHighlight > 0 && activeStepHighlight !== 1;
-        const dim2 = activeStepHighlight > 0 && activeStepHighlight !== 2;
-        const dim3 = activeStepHighlight > 0 && activeStepHighlight !== 3;
-
-        // Station 1: x=565..645, y=42..68
-        html += drawBox(565, 42, 78, 26, 16, c.primary, '#1d4ed8', '#1e40af', c.border, `class="iso-interactive" style="opacity:${dim1 ? 0.35 : 1}" onclick="selectZone('station1')"`);
-
-        // Station 2: Whiteboard (平面圖白板) + Booth Selection Desk at B102 front
-        html += drawBox(335, 26, 118, 10, 32, c.info, '#0369a1', '#075985', c.border, `class="iso-interactive" style="opacity:${dim2 ? 0.35 : 1}" onclick="selectZone('station2')"`);
-        html += drawBox(345, 52, 98, 24, 15, c.primary, '#1d4ed8', '#1e40af', c.border, `class="iso-interactive" style="opacity:${dim2 ? 0.35 : 1}" onclick="selectZone('station2')"`);
-
-        // Station 3: Confirmation Table (攤位確認表、收執聯) at B101 front
-        html += drawBox(172, 46, 102, 26, 16, c.primary, '#1d4ed8', '#1e40af', c.border, `class="iso-interactive" style="opacity:${dim3 ? 0.35 : 1}" onclick="selectZone('station3')"`);
-
-        // Animated 3D Flow Arrows: Station 1 -> Station 2 -> Station 3
-        const f1a = isoProject(560, 75, 10);
-        const f1b = isoProject(452, 75, 10);
-        const f2a = isoProject(338, 75, 10);
-        const f2b = isoProject(280, 75, 10);
-        html += `<path d="M ${f1a[0]} ${f1a[1]} Q ${(f1a[0]+f1b[0])/2} ${(f1a[1]+f1b[1])/2 + 24} ${f1b[0]} ${f1b[1]}" fill="none" stroke="${c.primary}" stroke-width="2.8" class="flow-arrow" marker-end="url(#arrowPrimary)" style="opacity:${activeStepHighlight === 3 ? 0.25 : 1}"/>`;
-        html += `<path d="M ${f2a[0]} ${f2a[1]} Q ${(f2a[0]+f2b[0])/2} ${(f2a[1]+f2b[1])/2 + 24} ${f2b[0]} ${f2b[1]}" fill="none" stroke="${c.primary}" stroke-width="2.8" class="flow-arrow" marker-end="url(#arrowPrimary)" style="opacity:${activeStepHighlight === 1 ? 0.25 : 1}"/>`;
-
-        // Station Pins
-        const s1Label = mapMode === 'staff' ? '嘉容｜唱名收名片' : '唱名・收名片';
-        const s2Label = mapMode === 'staff' ? 'Jerry/Betty｜白板圈選' : '平面圖白板・攤位圈選';
-        const s3Label = mapMode === 'staff' ? '支援/麥可｜確認收執聯' : '確認表・收執聯';
-
-        html += drawPin(604, 55, 18, '1', s1Label, c.primary, c.primaryFg, 'station1', selectedZoneId === 'station1', dim1);
-        html += drawPin(394, 58, 22, '2', s2Label, c.primary, c.primaryFg, 'station2', selectedZoneId === 'station2', dim2);
-        html += drawPin(223, 59, 18, '3', s3Label, c.primary, c.primaryFg, 'station3', selectedZoneId === 'station3', dim3);
-
-        // Staff-specific / Inquiry Pins
-        if (mapMode === 'staff') {
-          html += drawPin(318, 92, 10, '唱', 'Henry 編號唱名', c.info, '#ffffff', 'station2', selectedZoneId === 'station2', dim2);
-          html += drawPin(295, 118, 8, '導', 'Amy (2→3)', c.success, '#ffffff', 'station3', selectedZoneId === 'station3', dim3);
-          html += drawPin(496, 178, 8, '錄', 'LONG 錄影拍照', c.info, '#ffffff', 'camera', selectedZoneId === 'camera', activeStepHighlight > 0);
-          html += drawPin(298, 232, 8, '詢', 'Ray 詢問', c.warning, '#ffffff', 'inquiry', selectedZoneId === 'inquiry', activeStepHighlight > 0);
-          html += drawPin(486, 232, 8, '詢', '恩汝 詢問', c.warning, '#ffffff', 'inquiry', selectedZoneId === 'inquiry', activeStepHighlight > 0);
-        } else {
-          html += drawPin(298, 232, 8, '?', '廠商詢問處', c.warning, '#ffffff', 'inquiry', selectedZoneId === 'inquiry', activeStepHighlight > 0);
-          html += drawPin(486, 232, 8, '?', '廠商詢問處', c.warning, '#ffffff', 'inquiry', selectedZoneId === 'inquiry', activeStepHighlight > 0);
-        }
-      }
-
-      // Compass / 45° Indicator badge in top-right of SVG
-      html += `
-        <g transform="translate(808, 24)">
-          <rect x="0" y="0" width="94" height="32" rx="6" fill="${c.card}" stroke="${c.border}" stroke-width="1"/>
-          <text x="47" y="20" text-anchor="middle" fill="${c.fg}" font-size="12" font-weight="600">視角 ${isoAngleDeg}°</text>
-        </g>
-      `;
-
-      svg.innerHTML = html;
-    }
-
-    // =========================================================================
-    // ELECTRONIC LOTTERY SYSTEM
-    // =========================================================================
-    const LOTTERY_PRESETS = {
-      '1f_gov': {
-        title: '1F 智慧治理區｜同日同時報名廠商抽籤',
-        companies: ['中華電信股份有限公司', '遠傳電信股份有限公司', '台灣大哥大股份有限公司', '宏碁智通股份有限公司', '凌群電腦股份有限公司', '大同世界科技股份有限公司']
-      },
-      '1f_ai': {
-        title: '1F AI 應用區｜同批次報名廠商抽籤',
-        companies: ['華碩雲端股份有限公司', '研華股份有限公司', '神通資訊科技股份有限公司', '精誠資訊股份有限公司', '緯創軟體股份有限公司', '威強電工業電腦', '技嘉科技股份有限公司', '台達電子工業股份有限公司']
-      },
-      '4f_theme': {
-        title: '4F 特色主題區｜同時報名廠商抽籤',
-        companies: ['工研院智慧系統所', '資策會數位轉型院', '台灣智慧城市產業聯盟', '高雄智慧城市推動辦', '台北市智慧城市專案辦']
-      }
-    };
-
-    let lotteryPool = [...LOTTERY_PRESETS['1f_gov'].companies];
-    let drawnResults = []; // { rank, name, booth, done, time }
-    let isDrawing = false;
-    let drawHistory = [];
-
-    function cryptoRandomInt(max) {
-      const arr = new Uint32Array(1);
-      window.crypto.getRandomValues(arr);
-      return arr[0] % max;
-    }
-
-    function loadLotteryPreset(key) {
-      if (!key || !LOTTERY_PRESETS[key]) return;
-      document.getElementById('lottery-group-title').value = LOTTERY_PRESETS[key].title;
-      document.getElementById('stage-group-label').textContent = LOTTERY_PRESETS[key].title;
-      lotteryPool = [...LOTTERY_PRESETS[key].companies];
-      drawnResults = [];
-      resetSpotlight();
-      renderLotteryUI();
-      showToast('已載入範例名單（' + lotteryPool.length + ' 家）');
-    }
-
-    function addCompany() {
-      const input = document.getElementById('new-company-input');
-      const name = input.value.trim();
-      if (!name) return;
-      if (lotteryPool.includes(name) || drawnResults.some(r => r.name === name)) {
-        showToast('名單中已存在相同廠商名稱');
-        return;
-      }
-      lotteryPool.push(name);
-      input.value = '';
-      renderLotteryUI();
-    }
-
-    function addBulkCompanies() {
-      const ta = document.getElementById('bulk-company-textarea');
-      const lines = ta.value.split(/\r?\n/).map(s => s.trim()).filter(Boolean);
-      if (!lines.length) return;
-      let added = 0;
-      lines.forEach(name => {
-        if (!lotteryPool.includes(name) && !drawnResults.some(r => r.name === name)) {
-          lotteryPool.push(name);
-          added++;
-        }
-      });
-      ta.value = '';
-      renderLotteryUI();
-      showToast(`已批次加入 ${added} 家廠商`);
-    }
-
-    function removePoolCompany(idx) {
-      lotteryPool.splice(idx, 1);
-      renderLotteryUI();
-    }
-
-    function clearLotteryAll() {
-      lotteryPool = [];
-      drawnResults = [];
-      resetSpotlight();
-      renderLotteryUI();
-      showToast('已清空待抽名單與結果');
-    }
-
-    function resetDrawOnly() {
-      const all = [...drawnResults.map(r => r.name), ...lotteryPool];
-      lotteryPool = all;
-      drawnResults = [];
-      resetSpotlight();
-      renderLotteryUI();
-      showToast('已將所有廠商放回待抽池，可重新抽籤');
-    }
-
-    function resetSpotlight() {
-      document.getElementById('spotlight-rank').textContent = '準備抽籤';
-      document.getElementById('spotlight-name').textContent = '點擊下方按鈕抽出圈選順位';
-      document.getElementById('spotlight-sub').textContent = '支援「逐一抽出」營造現場揭曉感，或「一次抽出全部順位」快速排序';
-      document.getElementById('draw-timestamp').textContent = '尚未開始抽籤';
-    }
-
-    function nowTimeStr() {
-      const d = new Date();
-      return d.toLocaleTimeString('zh-TW', { hour12: false });
-    }
-
-    function drawNextOne() {
-      if (isDrawing || lotteryPool.length === 0) return;
-      isDrawing = true;
-      updateDrawButtons();
-
-      const groupTitle = document.getElementById('lottery-group-title').value.trim() || '攤位圈選抽籤';
-      document.getElementById('stage-group-label').textContent = groupTitle;
-
-      const nextRank = drawnResults.length + 1;
-      const spotlight = document.getElementById('lottery-spotlight');
-      const nameEl = document.getElementById('spotlight-name');
-      const rankEl = document.getElementById('spotlight-rank');
-      const subEl = document.getElementById('spotlight-sub');
-
-      spotlight.classList.add('slot-shuffling');
-      rankEl.textContent = `正在抽出 第 ${nextRank} 順位…`;
-      subEl.textContent = '加密亂數洗牌中';
-
-      let ticks = 0;
-      const totalTicks = lotteryPool.length === 1 ? 4 : 14;
-      const timer = setInterval(() => {
-        const previewIdx = cryptoRandomInt(lotteryPool.length);
-        nameEl.textContent = lotteryPool[previewIdx];
-        ticks++;
-        if (ticks >= totalTicks) {
-          clearInterval(timer);
-          spotlight.classList.remove('slot-shuffling');
-          const winIdx = cryptoRandomInt(lotteryPool.length);
-          const winner = lotteryPool.splice(winIdx, 1)[0];
-          const ts = nowTimeStr();
-
-          drawnResults.push({ rank: nextRank, name: winner, booth: '', done: false, time: ts });
-          rankEl.textContent = `恭喜抽出｜第 ${nextRank} 順位圈選`;
-          nameEl.textContent = winner;
-          subEl.textContent = lotteryPool.length > 0
-            ? `剩餘 ${lotteryPool.length} 家待抽，可繼續抽出下一順位`
-            : '所有廠商皆已抽出順位！';
-          document.getElementById('draw-timestamp').textContent = '最後抽籤：' + ts;
-
-          drawHistory.unshift(`[${ts}] ${groupTitle}｜第 ${nextRank} 順位：${winner}`);
-          isDrawing = false;
-          renderLotteryUI();
-        }
-      }, 65);
-    }
-
-    function drawAllAtOnce() {
-      if (isDrawing || lotteryPool.length === 0) return;
-      isDrawing = true;
-      updateDrawButtons();
-
-      const groupTitle = document.getElementById('lottery-group-title').value.trim() || '攤位圈選抽籤';
-      document.getElementById('stage-group-label').textContent = groupTitle;
-
-      const spotlight = document.getElementById('lottery-spotlight');
-      const nameEl = document.getElementById('spotlight-name');
-      const rankEl = document.getElementById('spotlight-rank');
-      const subEl = document.getElementById('spotlight-sub');
-
-      spotlight.classList.add('slot-shuffling');
-      rankEl.textContent = '批次加密隨機排序中…';
-      subEl.textContent = `正在為剩餘 ${lotteryPool.length} 家廠商決定順位`;
-
-      let ticks = 0;
-      const timer = setInterval(() => {
-        nameEl.textContent = lotteryPool[cryptoRandomInt(lotteryPool.length)];
-        ticks++;
-        if (ticks >= 12) {
-          clearInterval(timer);
-          spotlight.classList.remove('slot-shuffling');
-
-          // Fisher-Yates shuffle using crypto.getRandomValues
-          const shuffled = [...lotteryPool];
-          for (let i = shuffled.length - 1; i > 0; i--) {
-            const j = cryptoRandomInt(i + 1);
-            [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
-          }
-          const ts = nowTimeStr();
-          const startRank = drawnResults.length + 1;
-          shuffled.forEach((name, idx) => {
-            drawnResults.push({ rank: startRank + idx, name, booth: '', done: false, time: ts });
-          });
-          lotteryPool = [];
-
-          rankEl.textContent = `排序完成｜第 ${startRank} 順位優先圈選`;
-          nameEl.textContent = shuffled[0];
-          subEl.textContent = `已一次抽出 ${shuffled.length} 家廠商順位（完整清單見下方）`;
-          document.getElementById('draw-timestamp').textContent = '抽籤時間：' + ts;
-
-          drawHistory.unshift(`[${ts}] ${groupTitle}｜批次抽出 ${shuffled.length} 家（第1順位：${shuffled[0]}）`);
-          isDrawing = false;
-          renderLotteryUI();
-        }
-      }, 60);
-    }
-
-    function toggleResultDone(idx) {
-      drawnResults[idx].done = !drawnResults[idx].done;
-      renderLotteryResults();
-    }
-
-    function updateResultBooth(idx, val) {
-      drawnResults[idx].booth = val;
-    }
-
-    function updateDrawButtons() {
-      const disabled = isDrawing || lotteryPool.length === 0;
-      document.getElementById('btn-draw-one').disabled = disabled;
-      document.getElementById('btn-draw-all').disabled = disabled;
-    }
-
-    function renderLotteryUI() {
-      // Pool
-      const poolEl = document.getElementById('lottery-pool-list');
-      document.getElementById('pool-count-badge').textContent = `${lotteryPool.length} 家待抽`;
-      if (lotteryPool.length === 0) {
-        poolEl.innerHTML = `<div class="p-4 text-center text-xs text-[var(--muted-foreground)]">待抽池目前為空</div>`;
-      } else {
-        poolEl.innerHTML = lotteryPool.map((name, i) => `
-          <div class="px-3 py-2 flex items-center justify-between gap-2 text-xs sm:text-sm">
-            <span class="truncate text-[var(--foreground)]"><span class="font-mono text-[var(--muted-foreground)] mr-2">${i + 1}.</span>${escapeHtml(name)}</span>
-            <button onclick="removePoolCompany(${i})" class="text-xs text-[var(--muted-foreground)] hover:text-[var(--error)] px-1.5 py-0.5 rounded" title="移除">✕</button>
-          </div>
-        `).join('');
-      }
-      updateDrawButtons();
-      renderLotteryResults();
-      renderHistoryLog();
-    }
-
-    function renderLotteryResults() {
-      const container = document.getElementById('lottery-results-container');
-      document.getElementById('drawn-count-badge').textContent = `${drawnResults.length} 筆`;
-      if (drawnResults.length === 0) {
-        container.innerHTML = `<div class="p-6 text-center text-xs text-[var(--muted-foreground)]">尚無抽籤結果。抽出順位後，可於此勾選「已完成圈選」並記錄廠商選定的攤位編號。</div>`;
-        return;
-      }
-      container.innerHTML = drawnResults.map((r, i) => `
-        <div class="pop-in px-4 py-2.5 flex flex-wrap sm:flex-nowrap items-center justify-between gap-2.5 ${r.done ? 'opacity-60' : ''}">
-          <div class="flex items-center gap-3 min-w-0">
-            <span class="w-7 h-7 rounded-full text-xs font-bold font-mono inline-flex items-center justify-center shrink-0 ${
-              r.rank === 1 ? 'bg-[var(--warning)] text-white' :
-              r.rank <= 3 ? 'bg-[var(--primary)] text-[var(--primary-foreground)]' :
-              'bg-[var(--secondary)] text-[var(--secondary-foreground)]'
-            }">${r.rank}</span>
-            <div class="min-w-0">
-              <div class="text-sm font-semibold text-[var(--foreground)] truncate ${r.done ? 'line-through' : ''}">${escapeHtml(r.name)}</div>
-              <div class="text-xs text-[var(--muted-foreground)] font-mono">第 ${r.rank} 順位 · ${r.time}</div>
-            </div>
-          </div>
-          <div class="flex items-center gap-2 shrink-0 ml-auto">
-            <input type="text" value="${escapeHtml(r.booth)}" onchange="updateResultBooth(${i}, this.value)" placeholder="攤位編號" class="w-24 px-2 py-1 text-xs rounded border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] font-mono" />
-            <label class="inline-flex items-center gap-1.5 text-xs text-[var(--muted-foreground)] cursor-pointer select-none">
-              <input type="checkbox" ${r.done ? 'checked' : ''} onchange="toggleResultDone(${i})" class="accent-[var(--success)] w-3.5 h-3.5" />
-              已圈選
-            </label>
-          </div>
-        </div>
-      `).join('');
-    }
-
-    function renderHistoryLog() {
-      const el = document.getElementById('lottery-history-log');
-      if (!drawHistory.length) {
-        el.innerHTML = '<div>尚無抽籤紀錄</div>';
-        return;
-      }
-      el.innerHTML = drawHistory.map(h => `<div>${escapeHtml(h)}</div>`).join('');
-    }
-
-    function clearHistoryLog() {
-      drawHistory = [];
-      renderHistoryLog();
-    }
-
-    function copyDrawResults() {
-      if (!drawnResults.length) { showToast('尚無抽籤結果可複製'); return; }
-      const title = document.getElementById('lottery-group-title').value.trim();
-      const lines = [title, '---', ...drawnResults.map(r => `第 ${r.rank} 順位：${r.name}${r.booth ? '（攤位：' + r.booth + '）' : ''}${r.done ? ' [已圈選]' : ''}`)];
-      navigator.clipboard.writeText(lines.join('\n')).then(() => showToast('已複製抽籤結果至剪貼簿'));
-    }
-
-    function exportDrawCSV() {
-      if (!drawnResults.length) { showToast('尚無抽籤結果可匯出'); return; }
-      const title = document.getElementById('lottery-group-title').value.trim() || 'lottery';
-      const header = '順位,廠商名稱,抽出時間,選定攤位編號,完成狀態\n';
-      const rows = drawnResults.map(r => `${r.rank},"${r.name.replace(/"/g, '""')}",${r.time},"${(r.booth || '').replace(/"/g, '""')}",${r.done ? '已圈選' : '待圈選'}`).join('\n');
-      const blob = new Blob(['\uFEFF' + header + rows], { type: 'text/csv;charset=utf-8;' });
-      const a = document.createElement('a');
-      a.href = URL.createObjectURL(blob);
-      a.download = `${title}_抽籤結果.csv`;
-      a.click();
-      showToast('已匯出 CSV 檔案');
-    }
-
-    // =========================================================================
-    // CHECKLIST (WITH LOCALSTORAGE)
-    // =========================================================================
-    const CHECK_STORAGE_KEY = 'expo2027_checklist_v1';
-    let checkedMap = {};
-    try {
-      checkedMap = JSON.parse(localStorage.getItem(CHECK_STORAGE_KEY) || '{}');
-    } catch (e) { checkedMap = {}; }
-
-    function toggleCheck(id) {
-      checkedMap[id] = !checkedMap[id];
-      try { localStorage.setItem(CHECK_STORAGE_KEY, JSON.stringify(checkedMap)); } catch (e) {}
-      renderChecklist();
-    }
-
-    function resetChecklist() {
-      checkedMap = {};
-      try { localStorage.removeItem(CHECK_STORAGE_KEY); } catch (e) {}
-      renderChecklist();
-      showToast('已重設檢核表勾選狀態');
-    }
-
-    function renderChecklist() {
-      const container = document.getElementById('checklist-items');
-      const doneCount = CHECKLIST_DATA.filter(item => checkedMap[item.id]).length;
-      const pct = Math.round((doneCount / CHECKLIST_DATA.length) * 100);
-      document.getElementById('checklist-progress-text').textContent = `${doneCount} / ${CHECKLIST_DATA.length} (${pct}%)`;
-      document.getElementById('checklist-progress-bar').style.width = pct + '%';
-
-      container.innerHTML = CHECKLIST_DATA.map(item => {
-        const checked = !!checkedMap[item.id];
-        return `
-          <label class="flex items-start gap-2.5 p-3 rounded-lg border border-[var(--border)] bg-[var(--background)] cursor-pointer hover:border-[var(--primary)] transition-colors ${checked ? 'opacity-65' : ''}">
-            <input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleCheck('${item.id}')" class="mt-0.5 accent-[var(--primary)] w-4 h-4 shrink-0" />
-            <div class="space-y-0.5 min-w-0">
-              <div class="text-xs sm:text-sm text-[var(--foreground)] leading-snug ${checked ? 'line-through' : ''}">${item.text}</div>
-              <div class="text-xs text-[var(--muted-foreground)]">負責：${item.owner}</div>
-            </div>
-          </label>
-        `;
-      }).join('');
-    }
-
-    // =========================================================================
-    // UTILS & INIT
-    // =========================================================================
-    function escapeHtml(s) {
-      return String(s).replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
-    }
-
-    let toastTimer;
-    function showToast(msg) {
-      const t = document.getElementById('toast');
-      t.textContent = msg;
-      t.style.opacity = '1';
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => { t.style.opacity = '0'; }, 2200);
-    }
-
-    // Re-render isometric SVG when host theme changes
-    window.addEventListener('themechange', () => {
-      if (currentTab === 'floorplan') renderIsoMap();
     });
 
-    // Live sync group title
-    document.getElementById('lottery-group-title').addEventListener('input', (e) => {
-      document.getElementById('stage-group-label').textContent = e.target.value.trim() || '攤位圈選抽籤';
-    });
+    // Room Labels on Back Wall
+    svgContent += isoLabel(65, -8, 38, 'B101', '#0f172a', '#ffffff', 12);
+    svgContent += isoLabel(200, -8, 38, 'B102', '#0f172a', '#ffffff', 12);
+    svgContent += isoLabel(335, -8, 38, 'B103', '#0f172a', '#ffffff', 12);
 
-    // Initial render
-    setAudienceMode('exhibitor');
-    setMapMode('exhibitor');
-    renderLotteryUI();
-    renderChecklist();
-    switchTab('overview');
-  </script>
+    // Seating Blocks (120 chairs represented as 3D rows)
+    const seatBlocks = [
+      { x: 18, w: 94 }, { x: 152, w: 96 }, { x: 288, w: 94 }
+    ];
+    svgContent += `<g class="iso-hotspot ${selectedHotspotId==='seats'?'selected':''}" data-hotspot="seats" onclick="selectHotspot('${currentMapMode==='briefing'?'seats':'ask'}')">`;
+    seatBlocks.forEach(b => {
+      for (let row = 0; row < 5; row++) {
+        const ry = 88 + row * 24;
+        svgContent += isoBox(b.x, ry, b.w, 12, 7, '#bae6fd', '#38bdf8', '#0284c7');
+      }
+    });
+    svgContent += `</g>`;
+
+    // Corridor & Entrance / Registration Desk outside (y = 246)
+    svgContent += `<g class="iso-hotspot ${selectedHotspotId==='reg'?'selected':''}" data-hotspot="reg" onclick="selectHotspot('reg')">`;
+    svgContent += isoBox(152, 250, 96, 20, 14, '#fde68a', '#f59e0b', '#d97706');
+    svgContent += isoLabel(200, 260, 26, '報到台', '#b45309', '#ffffff', 12, currentRole === 'staff' ? '薰範' : '');
+    svgContent += `</g>`;
+
+    // Door & Emergency Exit (bottom left)
+    svgContent += isoBox(18, 252, 34, 14, 6, '#86efac', '#22c55e', '#15803d');
+    svgContent += isoLabel(35, 259, 20, '門口／出口', '#15803d', '#ffffff', 12);
+
+    if (currentMapMode === 'selection') {
+      // Station 1 (Right / B103 front): 唱名 + 收名片
+      svgContent += `<g class="iso-hotspot ${selectedHotspotId==='st1'?'selected':''}" data-hotspot="st1" onclick="selectHotspot('st1')">`;
+      svgContent += isoBox(318, 22, 62, 22, 14, '#fef08a', '#eab308', '#ca8a04');
+      svgContent += isoLabel(349, 33, 34, '➊ 唱名/收名片', '#b45309', '#ffffff', 12, currentRole === 'staff' ? '嘉容・支援' : '繳交名片1張');
+      svgContent += `</g>`;
+
+      // Station 2 (Center / B102 front): 白板平面圖 + 攤位圈選
+      svgContent += `<g class="iso-hotspot ${selectedHotspotId==='st2'?'selected':''}" data-hotspot="st2" onclick="selectHotspot('st2')">`;
+      // Standing Whiteboard
+      svgContent += isoBox(162, 10, 76, 8, 32, '#f8fafc', '#e2e8f0', '#94a3b8');
+      // Table in front
+      svgContent += isoBox(166, 30, 68, 20, 13, '#7dd3fc', '#0ea5e9', '#0369a1');
+      svgContent += isoLabel(200, 22, 46, '➋ 平面圖白板・圈選', '#0369a1', '#ffffff', 12, currentRole === 'staff' ? 'Jerry/Betty・Henry唱名' : '攤位圈選');
+      svgContent += `</g>`;
+
+      // Station 3 (Left / B101 front): 攤位確認表、收執聯
+      svgContent += `<g class="iso-hotspot ${selectedHotspotId==='st3'?'selected':''}" data-hotspot="st3" onclick="selectHotspot('st3')">`;
+      svgContent += isoBox(24, 22, 74, 22, 14, '#a7f3d0', '#10b981', '#047857');
+      svgContent += isoLabel(61, 33, 34, '➌ 攤位確認/收執聯', '#047857', '#ffffff', 12, currentRole === 'staff' ? '支援/麥可・Amy引導' : '簽收確認單');
+      svgContent += `</g>`;
+
+      // Animated Flow Path: ➊ -> ➋ -> ➌
+      const f1 = pt(315, 56, 6);
+      const f2 = pt(245, 56, 6);
+      const f3 = pt(160, 56, 6);
+      const f4 = pt(100, 56, 6);
+      svgContent += `
+        <path d="M ${f1[0]} ${f1[1]} L ${f2[0]} ${f2[1]}" stroke="#f59e0b" stroke-width="3.5" fill="none" class="flow-arrow-path"/>
+        <path d="M ${f3[0]} ${f3[1]} L ${f4[0]} ${f4[1]}" stroke="#10b981" stroke-width="3.5" fill="none" class="flow-arrow-path"/>
+      `;
+
+      // Aisle Inquiry Stations
+      svgContent += `<g class="iso-hotspot ${selectedHotspotId==='ask'?'selected':''}" data-hotspot="ask" onclick="selectHotspot('ask')">`;
+      svgContent += isoBox(122, 152, 16, 16, 12, '#fed7aa', '#fb923c', '#ea580c');
+      svgContent += isoBox(260, 152, 16, 16, 12, '#fed7aa', '#fb923c', '#ea580c');
+      svgContent += isoLabel(130, 160, 26, currentRole === 'staff' ? '詢問：Ray' : '廠商詢問', '#c2410c', '#ffffff', 12);
+      svgContent += isoLabel(268, 160, 26, currentRole === 'staff' ? '詢問：恩汝' : '廠商詢問', '#c2410c', '#ffffff', 12);
+      svgContent += `</g>`;
+
+      // Recording Station (Staff Highlight)
+      svgContent += `<g class="iso-hotspot ${selectedHotspotId==='rec'?'selected':''}" data-hotspot="rec" onclick="selectHotspot('rec')">`;
+      svgContent += isoBox(254, 108, 18, 18, 16, '#fecdd3', '#f43f5e', '#be123c');
+      svgContent += isoLabel(263, 117, 30, currentRole === 'staff' ? '錄影：Long' : '全程錄影', '#be123c', '#ffffff', 12);
+      svgContent += `</g>`;
+
+      legendHtml = `
+        <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-amber-500 inline-block"></span>➊ 唱名收名片</span>
+        <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-sky-600 inline-block"></span>➋ 白板圈選區</span>
+        <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-emerald-600 inline-block"></span>➌ 確認簽收區</span>
+        <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-orange-500 inline-block"></span>廠商詢問</span>
+        <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-rose-600 inline-block"></span>全程錄影</span>
+      `;
+    } else {
+      // BRIEFING MODE (Slide 4)
+      // 3 Projection Screens on front wall
+      svgContent += `<g class="iso-hotspot ${selectedHotspotId==='screens'?'selected':''}" data-hotspot="screens" onclick="selectHotspot('screens')">`;
+      [25, 160, 295].forEach(sx => {
+        svgContent += isoBox(sx, 2, 80, 4, 24, '#e0f2fe', '#38bdf8', '#0284c7');
+      });
+      svgContent += isoLabel(200, 4, 34, '投影幕 × 3', '#0369a1', '#ffffff', 12);
+      svgContent += `</g>`;
+
+      // Side whiteboards facing wall
+      svgContent += `<g class="iso-hotspot ${selectedHotspotId==='boards'?'selected':''}" data-hotspot="boards" onclick="selectHotspot('boards')">`;
+      svgContent += isoBox(2, 24, 6, 58, 22, '#f8fafc', '#cbd5e1', '#94a3b8');
+      svgContent += isoBox(392, 24, 6, 58, 22, '#f8fafc', '#cbd5e1', '#94a3b8');
+      svgContent += isoLabel(14, 52, 34, '白板(面牆)', '#475569', '#ffffff', 12);
+      svgContent += isoLabel(386, 52, 34, '白板(面牆)', '#475569', '#ffffff', 12);
+      svgContent += `</g>`;
+
+      // Computer Control Desk
+      svgContent += `<g class="iso-hotspot ${selectedHotspotId==='ctrl'?'selected':''}" data-hotspot="ctrl" onclick="selectHotspot('ctrl')">`;
+      svgContent += isoBox(122, 34, 56, 20, 13, '#bae6fd', '#0ea5e9', '#0369a1');
+      svgContent += isoLabel(150, 44, 28, '電腦操控桌', '#0369a1', '#ffffff', 12, currentRole === 'staff' ? 'Long / 麥可' : '');
+      svgContent += `</g>`;
+
+      // Podium + Prep Desk
+      svgContent += `<g class="iso-hotspot ${selectedHotspotId==='podium'?'selected':''}" data-hotspot="podium" onclick="selectHotspot('podium')">`;
+      svgContent += isoBox(212, 34, 32, 20, 18, '#fde68a', '#f59e0b', '#b45309');
+      svgContent += isoBox(268, 34, 54, 20, 13, '#e2e8f0', '#94a3b8', '#64748b');
+      svgContent += isoLabel(228, 44, 34, '講台/簡報人', '#b45309', '#ffffff', 12, currentRole === 'staff' ? '司儀：恩汝' : '');
+      svgContent += isoLabel(295, 44, 26, '預備桌', '#475569', '#ffffff', 12);
+      svgContent += `</g>`;
+
+      // Rear Photo Spot & 120 Chairs Label
+      svgContent += isoLabel(200, 152, 22, '120 席座位區', '#0284c7', '#ffffff', 12, currentRole === 'staff' ? '引導：Ray/恩汝' : '');
+      svgContent += isoLabel(200, 214, 20, currentRole === 'staff' ? '拍照：麥可' : '拍照區', '#be123c', '#ffffff', 12);
+
+      legendHtml = `
+        <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-sky-500 inline-block"></span>三面投影幕 / 電控桌</span>
+        <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-amber-500 inline-block"></span>講台 / 報到台</span>
+        <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-slate-400 inline-block"></span>側邊白板（先面向牆）</span>
+      `;
+    }
+  } else {
+    // TCA B1 FULL VENUE 45° ISOMETRIC MAP (Matches Slide 1 image1.jpg)
+    viewBox = '-250 -45 620 350';
+    // Main Floor Slab
+    svgContent += isoFloor(0, 0, 400, 260, 'rgba(148,163,184,0.09)', '#64748b', 1.2);
+
+    // Top-Right: B101, B102, B103 Meeting Rooms
+    svgContent += `<g class="iso-hotspot ${selectedHotspotId==='rooms'?'selected':''}" data-hotspot="rooms" onclick="selectHotspot('rooms')">`;
+    svgContent += isoBox(150, 8, 76, 118, 22, '#bae6fd', '#38bdf8', '#0284c7');
+    svgContent += isoBox(232, 8, 76, 118, 22, '#7dd3fc', '#0ea5e9', '#0369a1');
+    svgContent += isoBox(314, 8, 76, 118, 22, '#bae6fd', '#38bdf8', '#0284c7');
+    svgContent += isoLabel(188, 64, 34, 'B101', '#0369a1', '#ffffff', 12);
+    svgContent += isoLabel(270, 64, 34, 'B102 (主廳)', '#0c4a6e', '#ffffff', 12);
+    svgContent += isoLabel(352, 64, 34, 'B103', '#0369a1', '#ffffff', 12);
+    svgContent += `</g>`;
+
+    // Left: 會客室 & 交流區
+    svgContent += `<g class="iso-hotspot ${selectedHotspotId==='lounge'?'selected':''}" data-hotspot="lounge" onclick="selectHotspot('lounge')">`;
+    svgContent += isoBox(74, 18, 64, 48, 16, '#e2e8f0', '#cbd5e1', '#94a3b8');
+    svgContent += isoLabel(106, 42, 28, '會客室', '#334155', '#ffffff', 12);
+    svgContent += isoBox(26, 78, 112, 74, 12, '#e0f2fe', '#93c5fd', '#60a5fa');
+    svgContent += isoLabel(82, 115, 24, '交流區', '#1d4ed8', '#ffffff', 12);
+    svgContent += `</g>`;
+
+    // Registration Desk outside B101-B102
+    svgContent += `<g class="iso-hotspot ${selectedHotspotId==='reg'?'selected':''}" data-hotspot="reg" onclick="selectHotspot('reg')">`;
+    svgContent += isoBox(198, 138, 74, 18, 14, '#fde68a', '#f59e0b', '#d97706');
+    svgContent += isoLabel(235, 147, 28, '報到台', '#b45309', '#ffffff', 12);
+    svgContent += `</g>`;
+
+    // Counter & Restrooms (bottom center)
+    svgContent += isoBox(140, 174, 52, 46, 12, '#f1f5f9', '#cbd5e1', '#94a3b8');
+    svgContent += isoLabel(166, 197, 22, '櫃台', '#475569', '#ffffff', 12);
+    svgContent += isoBox(118, 228, 78, 28, 12, '#e2e8f0', '#94a3b8', '#64748b');
+    svgContent += isoLabel(157, 242, 22, '男廁 / 女廁', '#334155', '#ffffff', 12);
+
+    // Storage / AV Room (bottom right)
+    svgContent += isoBox(318, 142, 72, 54, 16, '#e2e8f0', '#94a3b8', '#64748b');
+    svgContent += isoLabel(354, 169, 26, '倉庫/音控室', '#334155', '#ffffff', 12);
+
+    // Entrances & Exits
+    svgContent += `<g class="iso-hotspot ${selectedHotspotId==='gate'?'selected':''}" data-hotspot="gate" onclick="selectHotspot('gate')">`;
+    svgContent += isoBox(18, 168, 72, 34, 10, '#bbf7d0', '#4ade80', '#16a34a');
+    svgContent += isoLabel(54, 185, 24, '大門 / 樓梯(往1F)', '#15803d', '#ffffff', 12);
+    svgContent += isoBox(280, 206, 108, 26, 10, '#bbf7d0', '#4ade80', '#16a34a');
+    svgContent += isoLabel(334, 219, 24, '後門 / 緊急出口', '#15803d', '#ffffff', 12);
+    svgContent += `</g>`;
+
+    legendHtml = `
+      <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-sky-500 inline-block"></span>B101–B103 說明會主場地</span>
+      <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-amber-500 inline-block"></span>報到台</span>
+      <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-emerald-500 inline-block"></span>大門／後門／緊急出口</span>
+    `;
+  }
+
+  // Compass / 45° Indicator Badge inside SVG
+  const svgHtml = `
+    <svg viewBox="${viewBox}" class="w-full h-auto select-none" role="img" aria-label="45度立體平面圖">
+      ${svgContent}
+    </svg>
+  `;
+  document.getElementById('iso-map-container').innerHTML = svgHtml;
+  document.getElementById('map-legend').innerHTML = legendHtml;
+  selectHotspot(selectedHotspotId);
+}
+
+// ==================== 3D ELECTRONIC DICE LOTTERY ====================
+const PIP_LAYOUTS = {
+  1: [4],
+  2: [0, 8],
+  3: [0, 4, 8],
+  4: [0, 2, 6, 8],
+  5: [0, 2, 4, 6, 8],
+  6: [0, 2, 3, 5, 6, 8]
+};
+
+// Rotations so each value faces front
+const FACE_ROTATIONS = {
+  1: { x: 0,   y: 0 },
+  2: { x: 0,   y: -90 },
+  3: { x: 0,   y: 180 },
+  4: { x: 0,   y: 90 },
+  5: { x: -90, y: 0 },
+  6: { x: 90,  y: 0 }
+};
+
+function buildDieDOM(el) {
+  const faces = [
+    { cls: 'front',  val: 1 },
+    { cls: 'right',  val: 2 },
+    { cls: 'back',   val: 3 },
+    { cls: 'left',   val: 4 },
+    { cls: 'top',    val: 5 },
+    { cls: 'bottom', val: 6 }
+  ];
+  el.innerHTML = faces.map(f => {
+    const activePips = PIP_LAYOUTS[f.val];
+    let cells = '';
+    for (let i = 0; i < 9; i++) {
+      if (activePips.includes(i)) {
+        const pipCls = f.val === 1 ? 'pip red' : (f.val === 4 ? 'pip red-sm' : 'pip');
+        cells += `<span class="${pipCls}"></span>`;
+      } else {
+        cells += `<span></span>`;
+      }
+    }
+    return `<div class="dice-face ${f.cls}">${cells}</div>`;
+  }).join('');
+}
+
+let diceSpinCount = [0, 0];
+function spinDieTo(dieIndex, value) {
+  const el = document.getElementById('die-' + (dieIndex + 1));
+  diceSpinCount[dieIndex] += 2 + Math.floor(Math.random() * 2);
+  const rot = FACE_ROTATIONS[value];
+  const rx = rot.x + diceSpinCount[dieIndex] * 360;
+  const ry = rot.y + (diceSpinCount[dieIndex] + 1) * 360;
+  el.style.transform = `rotateX(${rx}deg) rotateY(${ry}deg)`;
+}
+
+// Web Audio API synthesized dice rattle + win chime (no external audio files needed)
+let audioCtx = null;
+function playDiceSound() {
+  if (!soundEnabled) return;
+  try {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    const now = audioCtx.currentTime;
+    for (let i = 0; i < 7; i++) {
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(180 + Math.random() * 260, now + i * 0.11);
+      gain.gain.setValueAtTime(0.08, now + i * 0.11);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.11 + 0.07);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(now + i * 0.11);
+      osc.stop(now + i * 0.11 + 0.08);
+    }
+  } catch (e) {}
+}
+
+function playWinChime() {
+  if (!soundEnabled) return;
+  try {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    const now = audioCtx.currentTime;
+    [523.25, 659.25, 783.99, 1046.5].forEach((freq, idx) => {
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(freq, now + idx * 0.08);
+      gain.gain.setValueAtTime(0.09, now + idx * 0.08);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.08 + 0.35);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(now + idx * 0.08);
+      osc.stop(now + idx * 0.08 + 0.36);
+    });
+  } catch (e) {}
+}
+
+function toggleSound() {
+  soundEnabled = !soundEnabled;
+  document.getElementById('sound-toggle-btn').textContent = soundEnabled ? '🔊 音效：開' : '🔇 音效：關';
+}
+
+function toggleDiceCount() {
+  diceCount = diceCount === 2 ? 1 : 2;
+  document.getElementById('die-2').style.display = diceCount === 2 ? 'block' : 'none';
+  document.getElementById('dice-count-btn').textContent =
+    diceCount === 2 ? '骰子數：2 顆（2–12點）' : '骰子數：1 顆（1–6點）';
+}
+
+function toggleDiceProjection() {
+  isProjectionMode = !isProjectionMode;
+  const wrapper = document.getElementById('dice-main-wrapper');
+  const btn = document.getElementById('fullscreen-dice-btn');
+  wrapper.classList.toggle('dice-projection-overlay', isProjectionMode);
+  btn.textContent = isProjectionMode ? '✕ 退出投影模式' : '🖥️ 大螢幕投影模式';
+}
+
+function resetDiceSession() {
+  rollHistory = [];
+  nextRollSeq = 1;
+  rerollTargetId = null;
+  document.getElementById('dice-result-text').textContent = '請按下「擲骰子」';
+  document.getElementById('dice-result-sub').textContent = '點數大者優先圈選｜也可按鍵盤 Space 空白鍵擲骰';
+  updateDiceUI();
+}
+
+function rollDice() {
+  if (isRolling) return;
+  isRolling = true;
+  document.getElementById('roll-dice-btn').disabled = true;
+  document.getElementById('dice-result-text').textContent = '🎲 骰子滾動中...';
+  document.getElementById('dice-result-sub').textContent = '即將揭曉結果';
+  playDiceSound();
+
+  const v1 = 1 + Math.floor(Math.random() * 6);
+  const v2 = diceCount === 2 ? (1 + Math.floor(Math.random() * 6)) : 0;
+  spinDieTo(0, v1);
+  if (diceCount === 2) spinDieTo(1, v2);
+
+  setTimeout(() => {
+    isRolling = false;
+    document.getElementById('roll-dice-btn').disabled = false;
+    const total = v1 + v2;
+    const resEl = document.getElementById('dice-result-text');
+    resEl.classList.remove('winner-pop');
+    void resEl.offsetWidth;
+    resEl.classList.add('winner-pop');
+
+    let targetLabel = '';
+    if (rerollTargetId) {
+      const existing = rollHistory.find(r => r.id === rerollTargetId);
+      if (existing) {
+        existing.roll1 = v1;
+        existing.roll2 = diceCount === 2 ? v2 : null;
+        existing.total = total;
+        targetLabel = existing.label + '（加賽）';
+      }
+      rerollTargetId = null;
+    } else {
+      const num = nextRollSeq++;
+      targetLabel = `第 ${num} 位`;
+      rollHistory.push({
+        id: 'r-' + num,
+        num,
+        label: targetLabel,
+        roll1: v1,
+        roll2: diceCount === 2 ? v2 : null,
+        total
+      });
+    }
+
+    playWinChime();
+    resEl.textContent = `${targetLabel} 擲出 ${total} 點！`;
+    document.getElementById('dice-result-sub').textContent =
+      diceCount === 2 ? `骰子點數：${v1} + ${v2} = ${total} 點` : `骰子點數：${v1} 點`;
+
+    updateDiceUI();
+  }, 1280);
+}
+
+function rerollSingle(id) {
+  if (isRolling) return;
+  rerollTargetId = id;
+  rollDice();
+}
+
+function updateDiceUI() {
+  const bannerName = document.getElementById('current-roller-name');
+  const btnLabel = document.getElementById('roll-btn-label');
+  const rankingEl = document.getElementById('ranking-list');
+  const tieAlert = document.getElementById('tie-alert');
+
+  if (rollHistory.length === 0) {
+    bannerName.textContent = '準備第 1 位擲骰';
+    btnLabel.textContent = '第 1 位擲骰子！';
+    tieAlert.classList.add('hidden');
+    rankingEl.innerHTML = `
+      <div class="rounded-xl border border-dashed border-[var(--border)] p-6 text-center text-xs text-[var(--muted-foreground)]">
+        尚未開始擲骰。<br/>點擊左側「擲骰子」後，系統會自動依點數由大到小排列圈選順位。
+      </div>
+    `;
+    return;
+  }
+
+  const counts = {};
+  rollHistory.forEach(r => { counts[r.total] = (counts[r.total] || 0) + 1; });
+  const hasTie = Object.values(counts).some(c => c > 1);
+  tieAlert.classList.toggle('hidden', !hasTie);
+
+  const sorted = [...rollHistory].sort((a, b) => b.total - a.total || a.num - b.num);
+  const top = sorted[0];
+  const topTied = counts[top.total] > 1;
+
+  bannerName.textContent = topTied
+    ? `目前最高並列 ${top.total} 點（請同點加賽）`
+    : `🏆 目前最高：${top.label}（${top.total} 點）優先圈選`;
+  btnLabel.textContent = `第 ${nextRollSeq} 位擲骰子！`;
+
+  rankingEl.innerHTML = sorted.map((r, idx) => {
+    const isTie = counts[r.total] > 1;
+    const isFirst = idx === 0 && !isTie;
+    return `
+      <div class="flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl border ${
+        isFirst ? 'border-amber-500 bg-amber-500/15' : 'border-[var(--border)] bg-[var(--card)]'
+      }">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <span class="w-7 h-7 rounded-lg flex items-center justify-center text-xs font-black shrink-0 ${
+            isFirst ? 'bg-amber-500 text-slate-950' : 'bg-sky-600/15 text-sky-600 dark:text-sky-400'
+          }">${idx + 1}</span>
+          <div class="min-w-0">
+            <div class="font-bold text-sm truncate">${r.label}</div>
+            ${isFirst ? '<div class="text-xs font-bold text-amber-600 dark:text-amber-400">優先圈選順位</div>' : ''}
+          </div>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <span class="text-sm font-black tabular-nums text-[var(--foreground)]">${r.total} 點</span>
+          ${isTie ? `<button onclick="rerollSingle('${r.id}')" class="px-2 py-1 rounded-md bg-rose-600 text-white text-xs font-bold cursor-pointer">同點加賽</button>` : ''}
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+function copyDrawResults() {
+  if (!rollHistory.length) { showToast('尚未有抽籤紀錄'); return; }
+  const sorted = [...rollHistory].sort((a, b) => b.total - a.total || a.num - b.num);
+  const lines = ['【2027 智慧城市展 攤位圈選電子骰子順位】'];
+  sorted.forEach((r, i) => lines.push(`第 ${i + 1} 順位：${r.label}（${r.total} 點）`));
+  navigator.clipboard?.writeText(lines.join('\n')).then(() => showToast('已複製圈選順位結果！')).catch(() => showToast('複製完成'));
+}
+
+// ==================== AGENDA & STAFF CHECKLIST ====================
+function renderAgenda() {
+  const tbody = document.getElementById('agenda-tbody');
+  const rows = currentRole === 'staff' ? AGENDA_DATA : AGENDA_DATA.filter(r => !r.staffOnly);
+  document.querySelectorAll('.staff-col').forEach(el => el.classList.toggle('hidden', currentRole !== 'staff'));
+
+  tbody.innerHTML = rows.map(r => `
+    <tr class="align-top">
+      <td class="py-3 pr-4 font-bold tabular-nums whitespace-nowrap text-sky-600 dark:text-sky-400">${r.time}</td>
+      <td class="py-3 pr-4 font-bold whitespace-nowrap">${r.title}</td>
+      <td class="py-3 pr-4 text-[var(--muted-foreground)] whitespace-pre-line leading-relaxed">${r.detail}</td>
+      <td class="py-3 text-xs font-semibold ${currentRole === 'staff' ? '' : 'hidden'}">${r.staff}</td>
+    </tr>
+  `).join('');
+}
+
+function renderStaffLists() {
+  document.getElementById('staff-selection-list').innerHTML = STAFF_SELECTION.map(s => `
+    <div class="py-2.5 flex items-center justify-between gap-3">
+      <span class="text-[var(--muted-foreground)]">${s.role}</span>
+      <span class="font-bold text-right">${s.person}</span>
+    </div>
+  `).join('');
+
+  document.getElementById('staff-briefing-list').innerHTML = STAFF_BRIEFING.map(s => `
+    <div class="py-2.5 flex items-center justify-between gap-3">
+      <span class="text-[var(--muted-foreground)]">${s.role}</span>
+      <span class="font-bold text-right">${s.person}</span>
+    </div>
+  `).join('');
+}
+
+let checkedState = {};
+function loadChecklist() {
+  try {
+    checkedState = JSON.parse(localStorage.getItem('scse2027_checklist') || '{}');
+  } catch (e) { checkedState = {}; }
+  renderChecklist();
+}
+
+function toggleCheck(id) {
+  checkedState[id] = !checkedState[id];
+  try { localStorage.setItem('scse2027_checklist', JSON.stringify(checkedState)); } catch (e) {}
+  renderChecklist();
+}
+
+function resetChecklist() {
+  checkedState = {};
+  try { localStorage.removeItem('scse2027_checklist'); } catch (e) {}
+  renderChecklist();
+}
+
+function renderChecklist() {
+  const container = document.getElementById('checklist-container');
+  const doneCount = CHECKLIST_ITEMS.filter(i => checkedState[i.id]).length;
+  const pct = Math.round((doneCount / CHECKLIST_ITEMS.length) * 100);
+  document.getElementById('checklist-progress-text').textContent = `${doneCount} / ${CHECKLIST_ITEMS.length}`;
+  document.getElementById('checklist-progress-bar').style.width = pct + '%';
+
+  container.innerHTML = CHECKLIST_ITEMS.map(item => {
+    const checked = !!checkedState[item.id];
+    return `
+      <label class="flex items-start gap-3 p-3 rounded-xl border border-[var(--border)] bg-[var(--background)] cursor-pointer hover:border-sky-500/60 transition-colors">
+        <input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleCheck('${item.id}')" class="mt-0.5 w-4 h-4 accent-sky-600 rounded cursor-pointer shrink-0" />
+        <div class="min-w-0 flex-1">
+          <div class="text-xs sm:text-sm ${checked ? 'line-through text-[var(--muted-foreground)]' : 'font-medium'}">${item.text}</div>
+          <div class="text-xs text-[var(--muted-foreground)] mt-0.5">負責：${item.owner}</div>
+        </div>
+      </label>
+    `;
+  }).join('');
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.remove('hidden');
+  clearTimeout(window._toastTimer);
+  window._toastTimer = setTimeout(() => t.classList.add('hidden'), 2400);
+}
+
+// Spacebar shortcut when on Dice tab
+window.addEventListener('keydown', e => {
+  if (currentTab === 'dice' && e.code === 'Space' && document.activeElement.tagName !== 'TEXTAREA' && document.activeElement.tagName !== 'INPUT') {
+    e.preventDefault();
+    rollDice();
+  }
+});
+
+// Live theme sync for SVG map
+window.addEventListener('themechange', () => {
+  if (currentTab === 'floorplan') renderIsoMap();
+});
+
+// ==================== INIT ====================
+buildDieDOM(document.getElementById('die-1'));
+buildDieDOM(document.getElementById('die-2'));
+setRole('vendor');
+setMapMode('selection');
+setMapAngle('iso45');
+resetDiceSession();
+renderStaffLists();
+loadChecklist();
+switchTab('overview');
+</script>
 </body>
 </html>
