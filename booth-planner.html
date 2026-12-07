@@ -1626,18 +1626,35 @@
     };
 
     // =========================================================
-    // 2. DOMAINS & 17 BOOTH TIERS
+    // 2. DOMAINS (1F / 4F 專屬四大領域) & 17 BOOTH TIERS
     // =========================================================
-    const DOMAINS = [
-      { id: 'gov',      name: '智慧治理', sub: '智慧城市與政府治理', color: '#2563eb', bg: '#eff6ff', dark: '#1d4ed8' },
-      { id: 'ai',       name: 'AI應用',   sub: '交通/醫療/建築/零售/物流/產學', color: '#ea580c', bg: '#fff7ed', dark: '#c2410c',
-        subcats: ['交通', '醫療', '建築', '零售', '物流', '產學共創'] },
-      { id: 'safe',     name: '安全城市', sub: '防救災與智慧安防', color: '#dc2626', bg: '#fef2f2', dark: '#b91c1c' },
-      { id: 'energy',   name: '能源轉型', sub: '綠能與淨零永續', color: '#059669', bg: '#ecfdf5', dark: '#047857' },
-      { id: 'facility', name: '大會設施', sub: '舞台 / 會議室 / 新創 / 公共區', color: '#475569', bg: '#f1f5f9', dark: '#334155' }
-    ];
+    const FLOOR_DOMAINS = {
+      '1F': [
+        { id: 'gov',      name: '智慧治理', sub: '智慧城市與政府治理', color: '#2563eb', bg: '#eff6ff', dark: '#1d4ed8' },
+        { id: 'ai',       name: 'AI應用',   sub: '交通/醫療/建築/零售/物流/產學', color: '#ea580c', bg: '#fff7ed', dark: '#c2410c',
+          subcats: ['交通', '醫療', '建築', '零售', '物流', '產學共創'] },
+        { id: 'safe',     name: '安全城市', sub: '防救災與智慧安防', color: '#dc2626', bg: '#fef2f2', dark: '#b91c1c' },
+        { id: 'energy',   name: '能源轉型', sub: '綠能與淨零永續', color: '#059669', bg: '#ecfdf5', dark: '#047857' },
+        { id: 'facility', name: '大會設施', sub: '舞台 / 會議室 / 服務台 / 公共區', color: '#475569', bg: '#f1f5f9', dark: '#334155' }
+      ],
+      '4F': [
+        { id: 'netzero',   name: '淨零永續',   sub: '淨零願景與永續生態', color: '#059669', bg: '#ecfdf5', dark: '#047857' },
+        { id: 'resilient', name: '韌性城市',   sub: '城市韌性與防災治理', color: '#0284c7', bg: '#f0f9ff', dark: '#0369a1' },
+        { id: 'startup',   name: '新創主題區', sub: 'SSP 新創與創業團隊', color: '#7c3aed', bg: '#f5f3ff', dark: '#6d28d9' },
+        { id: 'featured',  name: '特色主題區', sub: '國際特色與主題專館', color: '#d97706', bg: '#fffbeb', dark: '#b45309' },
+        { id: 'facility',  name: '大會設施',   sub: '大會主舞台 / 會議室 / 買主媒合區', color: '#475569', bg: '#f1f5f9', dark: '#334155' }
+      ]
+    };
 
-    const DOMAIN_MAP = Object.fromEntries(DOMAINS.map(d => [d.id, d]));
+    const ALL_DOMAINS = [
+      ...FLOOR_DOMAINS['1F'],
+      ...FLOOR_DOMAINS['4F'].filter(d => d.id !== 'facility')
+    ];
+    const DOMAIN_MAP = Object.fromEntries(ALL_DOMAINS.map(d => [d.id, d]));
+
+    function getFloorDomains(floorId = state.currentFloor) {
+      return FLOOR_DOMAINS[floorId] || FLOOR_DOMAINS['1F'];
+    }
 
     // All 17 required booth tiers with standard rectangular factorizations [cols, rows]
     const TIERS = [
@@ -1730,9 +1747,22 @@
       renderAll();
     }
 
-    function initInspectorSelects() {
+    function syncDomainSelectForFloor(floorId = state.currentFloor) {
+      const floorDoms = getFloorDomains(floorId);
       const domSel = document.getElementById('insp-domain');
-      domSel.innerHTML = DOMAINS.map(d => `<option value="${d.id}">${d.name}</option>`).join('');
+      if (domSel) {
+        domSel.innerHTML = floorDoms.map(d => `<option value="${d.id}">${d.name}</option>`).join('');
+      }
+      if (!floorDoms.some(d => d.id === state.activeDomain)) {
+        state.activeDomain = floorDoms[0].id;
+      }
+      if (state.filterDomain && !floorDoms.some(d => d.id === state.filterDomain)) {
+        state.filterDomain = null;
+      }
+    }
+
+    function initInspectorSelects() {
+      syncDomainSelectForFloor(state.currentFloor);
 
       const subSel = document.getElementById('insp-subcat');
       subSel.innerHTML = DOMAIN_MAP.ai.subcats.map(s => `<option value="${s}">${s}</option>`).join('');
@@ -1794,6 +1824,7 @@
          linear-gradient(to bottom, rgba(37,99,235,0.12) 1px, transparent 1px)`;
 
       renderRestrictedAisles();
+      syncDomainSelectForFloor(floorId);
 
       document.getElementById('tab-1f').classList.toggle('active', floorId === '1F');
       document.getElementById('tab-4f').classList.toggle('active', floorId === '4F');
@@ -1875,12 +1906,13 @@
     // =========================================================
     function renderDomainPalette() {
       const list = document.getElementById('domain-list');
+      const floorDoms = getFloorDomains();
       const currentBooths = state.floors[state.currentFloor];
       const counts = {};
-      DOMAINS.forEach(d => counts[d.id] = 0);
+      floorDoms.forEach(d => counts[d.id] = 0);
       currentBooths.forEach(b => counts[b.domain] = (counts[b.domain] || 0) + b.size);
 
-      list.innerHTML = DOMAINS.map(d => `
+      list.innerHTML = floorDoms.map(d => `
         <button class="domain-card ${state.activeDomain === d.id ? 'active' : ''}"
                 style="--domain-color:${d.color};--domain-bg:${d.bg};"
                 onclick="selectActiveDomain('${d.id}')">
@@ -2256,8 +2288,9 @@
       document.getElementById('overlap-alert').classList.toggle('visible', overlaps.size > 0);
 
       boothsLayerEl.innerHTML = '';
+      const floorDefaultDom = getFloorDomains()[0];
       booths.forEach(b => {
-        const dom = DOMAIN_MAP[b.domain] || DOMAINS[0];
+        const dom = DOMAIN_MAP[b.domain] || floorDefaultDom;
         const wPx = b.cols * cfg.cellW;
         const hPx = b.rows * cfg.cellH;
 
@@ -2369,7 +2402,7 @@
       const total = booths.reduce((sum, b) => sum + b.size, 0);
       const container = document.getElementById('stats-bars');
 
-      container.innerHTML = DOMAINS.map(d => {
+      container.innerHTML = getFloorDomains().map(d => {
         const count = booths.filter(b => b.domain === d.id).reduce((s, b) => s + b.size, 0);
         const pct = total > 0 ? Math.round((count / total) * 100) : 0;
         return `
@@ -2462,7 +2495,7 @@
       document.getElementById('stat-all-booths').textContent = allTotal;
 
       const pillsEl = document.getElementById('legend-pills');
-      pillsEl.innerHTML = DOMAINS.map(d => {
+      pillsEl.innerHTML = getFloorDomains().map(d => {
         const c = curBooths.filter(b => b.domain === d.id).reduce((s, b) => s + b.size, 0);
         const active = state.filterDomain === d.id;
         return `
@@ -2832,9 +2865,10 @@
       ctx.fillText(`總計 ${totalBooths} 格（${booths.length} 個區塊） · 匯出日期 ${today}`, 36, headerH / 2 + 22);
 
       // Domain legend on right of header
+      const floorDoms = getFloorDomains();
       let lx = canvas.width - 36;
       ctx.textAlign = 'right';
-      DOMAINS.slice().reverse().forEach(d => {
+      floorDoms.slice().reverse().forEach(d => {
         const c = booths.filter(b => b.domain === d.id).reduce((s, b) => s + b.size, 0);
         const text = `${d.name} (${c})`;
         ctx.font = '600 20px "Noto Sans TC", "Inter", sans-serif';
@@ -2854,7 +2888,7 @@
 
       // Draw placed booths
       booths.forEach(b => {
-        const dom = DOMAIN_MAP[b.domain] || DOMAINS[0];
+        const dom = DOMAIN_MAP[b.domain] || floorDoms[0];
         const x = b.x;
         const y = b.y + headerH;
         const w = b.cols * cfg.cellW;
@@ -3092,11 +3126,30 @@
       return v === '' || v === '-' || v === '—' || v === '－' || v === '無' || v === 'none' || v === 'n/a' || v === 'false';
     }
 
-    function parseDomainFromText(rawText) {
+    function parseDomainFromText(rawText, floorId = '1F') {
       const t = String(rawText || '').trim();
       const lower = t.toLowerCase();
 
-      // AI應用 + 6 sub-categories
+      if (floorId === '4F') {
+        if (t.includes('淨零') || t.includes('永續') || t.includes('綠能') || t.includes('能源') || t.includes('減碳') || lower.includes('esg') || lower.includes('net zero')) {
+          return { domain: 'netzero', subcat: '', matched: true };
+        }
+        if (t.includes('韌性') || t.includes('防災') || t.includes('防救災') || t.includes('安全') || t.includes('治理') || lower.includes('resilien')) {
+          return { domain: 'resilient', subcat: '', matched: true };
+        }
+        if (t.includes('新創') || t.includes('創業') || lower.includes('ssp') || lower.includes('startup')) {
+          return { domain: 'startup', subcat: '', matched: true };
+        }
+        if (t.includes('特色') || t.includes('主題') || t.includes('國際') || t.includes('願景') || t.includes('機器人') || lower.includes('robotics') || lower.includes('vision') || lower.includes('ai')) {
+          return { domain: 'featured', subcat: '', matched: true };
+        }
+        if (t.includes('舞台') || t.includes('會議') || t.includes('設施') || t.includes('公共') || t.includes('媒合') || t.includes('貴賓') || t.includes('奉茶')) {
+          return { domain: 'facility', subcat: '', matched: true };
+        }
+        return { domain: 'netzero', subcat: '', matched: false };
+      }
+
+      // 1F: AI應用 + 6 sub-categories
       const subcatMatchers = [
         { sub: '交通', keys: ['交通', '車聯網', '運具', '移動', 'mobility'] },
         { sub: '醫療', keys: ['醫療', '健康', '照護', '生技', '醫院', 'health', 'med'] },
@@ -3214,11 +3267,11 @@
       const items = [];
       const skippedRows = [];
 
-      const resolveDomain = (zoneText, fallbackDomText) => {
-        const p1 = parseDomainFromText(zoneText);
+      const resolveDomain = (zoneText, fallbackDomText, floorId) => {
+        const p1 = parseDomainFromText(zoneText, floorId);
         if (p1.matched) return p1;
         if (fallbackDomText) {
-          const p2 = parseDomainFromText(fallbackDomText);
+          const p2 = parseDomainFromText(fallbackDomText, floorId);
           if (p2.matched) return p2;
         }
         return p1;
@@ -3254,32 +3307,32 @@
         const has4F = !isBlankZoneValue(val4F);
 
         if (has1F) {
-          const parsed = resolveDomain(val1F, domFallback);
+          const parsed = resolveDomain(val1F, domFallback, '1F');
           items.push({
             rowNum: rIdx + 2,
             floor: '1F',
             size,
             label,
-            rawZone: val1F + (domFallback && !parseDomainFromText(val1F).matched ? ` (${domFallback})` : ''),
+            rawZone: val1F + (domFallback && !parseDomainFromText(val1F, '1F').matched ? ` (${domFallback})` : ''),
             domain: parsed.domain,
             subcat: parsed.subcat
           });
         }
         if (has4F) {
-          const parsed = resolveDomain(val4F, domFallback);
+          const parsed = resolveDomain(val4F, domFallback, '4F');
           items.push({
             rowNum: rIdx + 2,
             floor: '4F',
             size,
             label,
-            rawZone: val4F + (domFallback && !parseDomainFromText(val4F).matched ? ` (${domFallback})` : ''),
+            rawZone: val4F + (domFallback && !parseDomainFromText(val4F, '4F').matched ? ` (${domFallback})` : ''),
             domain: parsed.domain,
             subcat: parsed.subcat
           });
         }
         if (!has1F && !has4F) {
           if (includeNoFloor) {
-            const parsed = resolveDomain(domFallback, '');
+            const parsed = resolveDomain(domFallback, '', state.currentFloor);
             items.push({
               rowNum: rIdx + 2,
               floor: state.currentFloor,
@@ -3360,7 +3413,11 @@
       const existing = replaceExisting ? [] : state.floors[floorId].slice();
 
       // Sort by domain order then size descending so large booths pack neatly first
-      const domainOrder = { gov: 0, ai: 1, safe: 2, energy: 3, facility: 4 };
+      const domainOrder = {
+        gov: 0, ai: 1, safe: 2, energy: 3,
+        netzero: 0, resilient: 1, startup: 2, featured: 3,
+        facility: 4
+      };
       const sorted = newItems.slice().sort((a, b) =>
         (domainOrder[a.domain] ?? 9) - (domainOrder[b.domain] ?? 9) || b.size - a.size
       );
@@ -3498,10 +3555,10 @@
         ['智慧交通館', '20', 'AI應用-交通', ''],
         ['智慧醫療聯盟', '16', 'AI應用-醫療', ''],
         ['防災科技館', '12', '安全城市(防救災)', ''],
-        ['綠能儲能館', '24', '', '能源轉型'],
-        ['產學共創基地', '9', '', 'AI應用-產學共創'],
-        ['智慧建築示範區', '8', 'AI應用-建築', ''],
-        ['智慧零售新創', '6', '', 'AI應用-零售']
+        ['綠能儲能館', '24', '', '淨零永續'],
+        ['韌性城市示範館', '16', '', '韌性城市'],
+        ['SSP 新創團隊', '9', '', '新創主題區'],
+        ['國際特色專館', '12', '', '特色主題區']
       ];
       const csv = '\uFEFF' + sampleRows.map(r => r.map(v => `"${v}"`).join(',')).join('\n');
       const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
