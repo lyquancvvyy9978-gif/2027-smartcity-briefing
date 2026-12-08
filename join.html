@@ -1537,7 +1537,11 @@
 <body>
 
   <div class="preview-banner" role="note">
-    <strong>內部預覽版</strong> 本頁面僅供內部團隊審閱與測試使用，尚未正式對外公開（表單送出僅產生本機測試回執）。
+    <strong>內部預覽版</strong>
+    <span id="gas-banner-status">尚未綁定 Google Apps Script（目前僅產生本機測試回執）</span>
+    <button type="button" id="open-gas-modal-btn" style="margin-left:10px;padding:3px 10px;border-radius:6px;border:1px solid #d4a359;background:#ffffff;color:#7c4a03;font-size:12px;font-weight:700;cursor:pointer;">
+      設定收件網址
+    </button>
   </div>
 
   <!-- ================= HEADER ================= -->
@@ -2338,13 +2342,13 @@
     <div class="modal-box">
       <div class="modal-head">
         <div>
-          <span class="success-pill">✓ 已完成參與意向登記</span>
+          <span id="receipt-pill" class="success-pill">✓ 已完成參與意向登記</span>
           <h3 id="receipt-title">感謝您的登記</h3>
         </div>
         <button type="button" id="modal-close-btn" class="modal-close" aria-label="關閉視窗">×</button>
       </div>
 
-      <p style="margin:0;font-size:14px;color:var(--ink-secondary);">
+      <p id="receipt-desc" style="margin:0;font-size:14px;color:var(--ink-secondary);">
         以下為本次登記摘要，您可以複製文字或下載回執存檔，主辦單位窗口將盡速與您聯繫確認後續展務細節。
       </p>
 
@@ -2358,8 +2362,36 @@
     </div>
   </div>
 
+  <!-- ================= GAS CONFIG MODAL ================= -->
+  <div id="gas-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="gas-modal-title">
+    <div class="modal-box">
+      <div class="modal-head">
+        <div>
+          <h3 id="gas-modal-title">Google Apps Script 收件設定</h3>
+        </div>
+        <button type="button" id="gas-modal-close-btn" class="modal-close" aria-label="關閉視窗">×</button>
+      </div>
+      <p style="margin:0 0 14px;font-size:13.5px;color:var(--ink-secondary);line-height:1.6;">
+        部署專案中的 <code>google-apps-script/join-register.gs</code> 為「網頁應用程式（所有人可存取）」後，將網址貼於下方即可即時測試寫入 Google 試算表與寄信功能。正式上線時也可直接寫入 <code>join.html</code> 的 <code>GAS_WEB_APP_URL</code>。
+      </p>
+      <div class="field" style="margin-bottom:14px;">
+        <label for="gas-url-input">Google Apps Script 網頁應用程式網址</label>
+        <input type="text" id="gas-url-input" placeholder="https://script.google.com/macros/s/.../exec" />
+        <span id="gas-test-result" class="field-hint" style="margin-top:4px;"></span>
+      </div>
+      <div class="modal-actions">
+        <button type="button" id="gas-clear-btn" class="btn-ghost">清除（回到本機測試）</button>
+        <button type="button" id="gas-test-btn" class="btn-ghost">測試連線</button>
+        <button type="button" id="gas-save-btn" class="header-cta">儲存網址</button>
+      </div>
+    </div>
+  </div>
+
   <script>
     (function () {
+      // 【正式上線設定】部署 google-apps-script/join-register.gs 後，將「網頁應用程式網址」貼於下方引號內
+      const GAS_WEB_APP_URL = '';
+      const GAS_STORAGE_KEY = 'smartcity2027_resilient_health_gas_url_v1';
       const STORAGE_KEY = 'smartcity2027_resilient_health_join_draft_v1';
 
       const PLAN_CONFIG = {
@@ -2595,7 +2627,35 @@
         });
       });
 
-      form.addEventListener('submit', (e) => {
+      // Google Apps Script URL helpers
+      function getGasUrl() {
+        if (GAS_WEB_APP_URL && GAS_WEB_APP_URL.trim()) return GAS_WEB_APP_URL.trim();
+        try {
+          const fromQuery = new URLSearchParams(window.location.search).get('gas');
+          if (fromQuery && fromQuery.startsWith('https://script.google.com/')) {
+            localStorage.setItem(GAS_STORAGE_KEY, fromQuery.trim());
+            return fromQuery.trim();
+          }
+          return (localStorage.getItem(GAS_STORAGE_KEY) || '').trim();
+        } catch (_) {
+          return '';
+        }
+      }
+
+      function updateGasBanner() {
+        const statusEl = document.getElementById('gas-banner-status');
+        if (!statusEl) return;
+        const url = getGasUrl();
+        if (url) {
+          statusEl.textContent = '已連線 Google Apps Script（送出將寫入 Google 試算表並寄出通知信）';
+        } else {
+          statusEl.textContent = '尚未綁定 Google Apps Script（目前僅產生本機測試回執）';
+        }
+      }
+
+      const submitBtn = document.getElementById('submit-btn');
+
+      form.addEventListener('submit', async (e) => {
         e.preventDefault();
         let allValid = true;
         let firstInvalid = null;
@@ -2630,25 +2690,91 @@
         const now = new Date();
         const pad = n => String(n).padStart(2, '0');
         lastRegId = `SC27-${pad(now.getMonth() + 1)}${pad(now.getDate())}-${String(Math.floor(1000 + Math.random() * 9000))}`;
-        const timestamp = `${now.getFullYear()}/${pad(now.getMonth() + 1)}/${pad(now.getDate())} ${pad(now.getHours())}:${pad(now.getMinutes())}`;
+        let timestamp = `${now.getFullYear()}/${pad(now.getMonth() + 1)}/${pad(now.getDate())} ${pad(now.getHours())}:${pad(now.getMinutes())}`;
+
+        const payload = {
+          regId: lastRegId,
+          plan: planKey,
+          planName: cfg.name,
+          planPrice: cfg.price,
+          company: (fd.get('company') || '').trim(),
+          industry: fd.get('industry') || '',
+          taxId: (fd.get('taxId') || '').trim(),
+          contactName: (fd.get('contactName') || '').trim(),
+          jobTitle: (fd.get('jobTitle') || '').trim(),
+          email: (fd.get('email') || '').trim(),
+          phone: (fd.get('phone') || '').trim(),
+          showcaseTopic: cfg.showShowcase ? (fd.get('showcaseTopic') || '').trim() : '',
+          vipCount: cfg.showVip ? (fd.get('vipCount') || '0') : '',
+          visitSeats: cfg.showVisit ? (fd.get('visitSeats') || '0') : '',
+          speakerInfo: cfg.showSpeaker ? (fd.get('speakerInfo') || '').trim() : '',
+          forumAttendees: cfg.showAttendees ? (fd.get('forumAttendees') || '1') : '',
+          notes: (fd.get('notes') || '').trim()
+        };
+
+        const gasUrl = getGasUrl();
+        let gasResult = null;
+
+        if (gasUrl) {
+          submitBtn.disabled = true;
+          submitBtn.textContent = '資料傳送中…';
+          draftStatus.textContent = '正在寫入 Google 試算表並寄出通知信…';
+          try {
+            const res = await fetch(gasUrl, {
+              method: 'POST',
+              headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+              body: JSON.stringify(payload)
+            });
+            const data = await res.json();
+            if (!data || !data.ok) {
+              throw new Error((data && data.error) || '伺服器回傳錯誤，請稍後再試');
+            }
+            gasResult = data;
+            if (data.regId) lastRegId = data.regId;
+            if (data.timestamp) timestamp = data.timestamp;
+          } catch (err) {
+            submitBtn.disabled = false;
+            submitBtn.textContent = '送出參與登記';
+            draftStatus.textContent = `傳送失敗：${err.message || '請檢查網路或 GAS 部署設定'}`;
+            draftStatus.style.color = 'var(--danger)';
+            return;
+          } finally {
+            submitBtn.disabled = false;
+            submitBtn.textContent = '送出參與登記';
+          }
+        }
+
+        draftStatus.style.color = '';
 
         const rows = [
           ['登記編號', lastRegId],
           ['登記時間', timestamp],
           ['參與方案', `${cfg.name}（${cfg.price}）`],
-          ['公司／機構', fd.get('company')],
-          ['產業領域', fd.get('industry')],
-          ['聯絡人', `${fd.get('contactName')}（${fd.get('jobTitle')}）`],
-          ['聯絡方式', `${fd.get('email')} ｜ ${fd.get('phone')}`]
+          ['公司／機構', payload.company],
+          ['產業領域', payload.industry],
+          ['聯絡人', `${payload.contactName}（${payload.jobTitle}）`],
+          ['聯絡方式', `${payload.email} ｜ ${payload.phone}`]
         ];
 
-        if (fd.get('taxId')) rows.push(['統一編號', fd.get('taxId')]);
-        if (cfg.showShowcase && fd.get('showcaseTopic')) rows.push(['預計展示主題', fd.get('showcaseTopic')]);
-        if (cfg.showVip) rows.push(['海外貴賓住宿', `${fd.get('vipCount')} 名（1/20 前補齊名單）`]);
-        if (cfg.showVisit) rows.push(['3/18 場域參訪', `${fd.get('visitSeats')} 名`]);
-        if (cfg.showSpeaker && fd.get('speakerInfo')) rows.push(['論壇講者預備', fd.get('speakerInfo')]);
-        if (cfg.showAttendees) rows.push(['預計出席人數', `${fd.get('forumAttendees')} 位`]);
-        if (fd.get('notes')) rows.push(['備註事項', fd.get('notes')]);
+        if (payload.taxId) rows.push(['統一編號', payload.taxId]);
+        if (cfg.showShowcase && payload.showcaseTopic) rows.push(['預計展示主題', payload.showcaseTopic]);
+        if (cfg.showVip) rows.push(['海外貴賓住宿', `${payload.vipCount} 名（1/20 前補齊名單）`]);
+        if (cfg.showVisit) rows.push(['3/18 場域參訪', `${payload.visitSeats} 名`]);
+        if (cfg.showSpeaker && payload.speakerInfo) rows.push(['論壇講者預備', payload.speakerInfo]);
+        if (cfg.showAttendees) rows.push(['預計出席人數', `${payload.forumAttendees} 位`]);
+        if (payload.notes) rows.push(['備註事項', payload.notes]);
+
+        const receiptPill = document.getElementById('receipt-pill');
+        const receiptDesc = document.getElementById('receipt-desc');
+        if (gasResult) {
+          receiptPill.textContent = '✓ 已送出並寫入 Google 試算表';
+          receiptDesc.textContent = gasResult.applicantNotified
+            ? `已同步記錄至報名總表，並寄出確認回執信至 ${payload.email}（同時已通知承辦窗口）。`
+            : '已同步記錄至報名總表並通知承辦窗口，您可以複製或下載以下回執存檔。';
+        } else {
+          receiptPill.textContent = '✓ 本機預覽測試回執（尚未綁定試算表）';
+          receiptDesc.textContent = '目前尚未設定 Google Apps Script 收件網址，此為本機測試回執。部署 join-register.gs 並填入網址後即可正式寫入 Google 試算表與寄信。';
+        }
 
         const receiptGrid = document.getElementById('receipt-details');
         receiptGrid.innerHTML = rows
@@ -2688,6 +2814,64 @@
         if (e.target === modal) closeModal();
       });
 
+      // GAS Config Modal Controls
+      const gasModal = document.getElementById('gas-modal');
+      const gasUrlInput = document.getElementById('gas-url-input');
+      const gasTestResult = document.getElementById('gas-test-result');
+      function closeGasModal() {
+        gasModal.classList.remove('open');
+      }
+      document.getElementById('open-gas-modal-btn')?.addEventListener('click', () => {
+        gasUrlInput.value = getGasUrl();
+        gasTestResult.textContent = '';
+        gasModal.classList.add('open');
+      });
+      document.getElementById('gas-modal-close-btn').addEventListener('click', closeGasModal);
+      gasModal.addEventListener('click', (e) => {
+        if (e.target === gasModal) closeGasModal();
+      });
+      document.getElementById('gas-clear-btn').addEventListener('click', () => {
+        try { localStorage.removeItem(GAS_STORAGE_KEY); } catch (_) {}
+        gasUrlInput.value = '';
+        gasTestResult.textContent = '已清除本機設定，回到本機測試模式。';
+        gasTestResult.style.color = 'var(--ink-muted)';
+        updateGasBanner();
+      });
+      document.getElementById('gas-save-btn').addEventListener('click', () => {
+        const val = gasUrlInput.value.trim();
+        if (val && !val.startsWith('https://script.google.com/')) {
+          gasTestResult.textContent = '請輸入有效的 https://script.google.com/macros/s/.../exec 網址';
+          gasTestResult.style.color = 'var(--danger)';
+          return;
+        }
+        try { localStorage.setItem(GAS_STORAGE_KEY, val); } catch (_) {}
+        updateGasBanner();
+        closeGasModal();
+      });
+      document.getElementById('gas-test-btn').addEventListener('click', async () => {
+        const val = gasUrlInput.value.trim();
+        if (!val) {
+          gasTestResult.textContent = '請先貼上 Google Apps Script 網頁應用程式網址';
+          gasTestResult.style.color = 'var(--danger)';
+          return;
+        }
+        gasTestResult.textContent = '連線測試中…';
+        gasTestResult.style.color = 'var(--ink-muted)';
+        try {
+          const res = await fetch(val);
+          const data = await res.json();
+          if (data && data.ok) {
+            gasTestResult.textContent = `連線成功 ✓（${data.service || 'GAS 服務正常'}）`;
+            gasTestResult.style.color = 'var(--success)';
+          } else {
+            throw new Error('回傳格式不符');
+          }
+        } catch (err) {
+          gasTestResult.textContent = `連線失敗：${err.message || '請確認部署權限已設為「所有人」'}`;
+          gasTestResult.style.color = 'var(--danger)';
+        }
+      });
+
       document.getElementById('copy-receipt-btn').addEventListener('click', async (e) => {
         const btn = e.currentTarget;
         try {
@@ -2713,6 +2897,7 @@
 
       // Initialize
       updatePlanUI('pilot');
+      updateGasBanner();
       loadDraft();
     })();
   </script>
