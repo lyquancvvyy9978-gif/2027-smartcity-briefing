@@ -36,7 +36,7 @@ const DOC_ITEMS = [
   { code: '07', title: '申請設置音響設備', required: false },
   { code: '08', title: '申請重型車輛入場', required: false },
   { code: '09', title: '申請展期車輛及摩托車入場', required: false },
-  { code: '10', title: '申請包柱美化裝潢', required: true },
+  { code: '10', title: '申請包柱美化裝潢', required: false },
 ];
 
 /**
