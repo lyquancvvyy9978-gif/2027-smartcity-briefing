@@ -1,0 +1,2720 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>【內部預覽】2027 智慧城市展｜數位健康韌性醫療館 參與及報名頁面</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="description" content="2027 智慧城市展「數位健康韌性醫療館」合作夥伴招募與活動報名頁面（內部預覽版）。" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    .preview-banner {
+      background: #fffbeb;
+      border-bottom: 1px solid #f5d08a;
+      color: #7c4a03;
+      font-size: 13px;
+      font-weight: 600;
+      text-align: center;
+      padding: 8px 16px;
+      line-height: 1.5;
+    }
+    .preview-banner strong {
+      color: #5c3400;
+      margin-right: 6px;
+    }
+    :root {
+      --bg-page: #f4f7f9;
+      --bg-surface: #ffffff;
+      --bg-subtle: #eef3f6;
+      --bg-dark: #0d2133;
+      --bg-dark-elevated: #142d44;
+
+      --ink-primary: #0f2137;
+      --ink-secondary: #43576b;
+      --ink-muted: #687c91;
+      --ink-on-dark: #f4f8fb;
+      --ink-on-dark-muted: #a9bfd4;
+
+      --brand-teal: #0b6e75;
+      --brand-teal-hover: #08575d;
+      --brand-teal-soft: #e6f4f5;
+      --brand-teal-mid: #b8e0e3;
+
+      --accent-amber: #b4690e;
+      --accent-amber-soft: #fdf4e5;
+      --accent-amber-border: #edd3a4;
+
+      --border-light: #dde5ec;
+      --border-strong: #c5d2de;
+
+      --danger: #c4322a;
+      --danger-soft: #fdf0ef;
+      --success: #157347;
+      --success-soft: #e8f5ee;
+
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 18px;
+
+      --shadow-xs: 0 1px 2px rgba(15, 33, 55, 0.05);
+      --shadow-sm: 0 2px 8px rgba(15, 33, 55, 0.06), 0 1px 2px rgba(15, 33, 55, 0.04);
+      --shadow-md: 0 10px 28px rgba(15, 33, 55, 0.08), 0 2px 6px rgba(15, 33, 55, 0.04);
+      --shadow-lg: 0 20px 48px rgba(15, 33, 55, 0.14);
+
+      --font-sans: 'Plus Jakarta Sans', 'Noto Sans TC', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --container: 1120px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 76px;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background-color: var(--bg-page);
+      color: var(--ink-primary);
+      font-size: 15px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--container);
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* ================= HEADER ================= */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 66px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: var(--bg-dark);
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 13px;
+      letter-spacing: -0.02em;
+      flex-shrink: 0;
+    }
+
+    .brand-copy {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .brand-name {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink-primary);
+      line-height: 1.25;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-meta {
+      font-size: 12px;
+      color: var(--ink-muted);
+      line-height: 1.25;
+    }
+
+    .site-nav {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .nav-link {
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink-secondary);
+      transition: background-color 0.18s ease, color 0.18s ease;
+      white-space: nowrap;
+    }
+
+    .nav-link:hover,
+    .nav-link.active {
+      background: var(--bg-subtle);
+      color: var(--brand-teal);
+    }
+
+    .header-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 18px;
+      border-radius: var(--radius-sm);
+      background: var(--brand-teal);
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 700;
+      border: none;
+      cursor: pointer;
+      transition: background-color 0.18s ease, transform 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .header-cta:hover {
+      background: var(--brand-teal-hover);
+      transform: translateY(-1px);
+    }
+
+    .mobile-menu-btn {
+      display: none;
+      width: 40px;
+      height: 40px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-light);
+      background: var(--bg-surface);
+      color: var(--ink-primary);
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    /* ================= HERO ================= */
+    .hero {
+      background: linear-gradient(155deg, #0b1c2c 0%, #102a40 55%, #0c3d46 100%);
+      color: var(--ink-on-dark);
+      padding: 64px 0 56px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 82% 24%, rgba(20, 148, 156, 0.24), transparent 52%);
+      pointer-events: none;
+    }
+
+    .hero-grid {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.95fr);
+      gap: 40px;
+      align-items: center;
+    }
+
+    .hero-eyebrow {
+      display: inline-block;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #7cd4da;
+      margin-bottom: 14px;
+    }
+
+    .hero h1 {
+      margin: 0 0 18px;
+      font-size: clamp(30px, 4.2vw, 44px);
+      font-weight: 800;
+      line-height: 1.22;
+      letter-spacing: -0.02em;
+      color: #ffffff;
+    }
+
+    .hero-lead {
+      margin: 0 0 28px;
+      font-size: 16px;
+      line-height: 1.75;
+      color: var(--ink-on-dark-muted);
+      max-width: 580px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 32px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 24px;
+      border-radius: var(--radius-sm);
+      background: #14949c;
+      color: #ffffff;
+      font-size: 15px;
+      font-weight: 700;
+      border: none;
+      cursor: pointer;
+      transition: background-color 0.18s ease, transform 0.15s ease;
+    }
+
+    .btn-primary:hover {
+      background: #117f86;
+      transform: translateY(-1px);
+    }
+
+    .btn-outline-light {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 22px;
+      border-radius: var(--radius-sm);
+      background: rgba(255, 255, 255, 0.07);
+      color: #ffffff;
+      font-size: 15px;
+      font-weight: 600;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      cursor: pointer;
+      transition: background-color 0.18s ease, border-color 0.18s ease;
+    }
+
+    .btn-outline-light:hover {
+      background: rgba(255, 255, 255, 0.14);
+      border-color: rgba(255, 255, 255, 0.42);
+    }
+
+    .hero-meta-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      padding-top: 20px;
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+      font-size: 13.5px;
+      color: #d4e4f0;
+    }
+
+    .hero-meta-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .hero-meta-item svg {
+      color: #7cd4da;
+      flex-shrink: 0;
+    }
+
+    /* Hero Summary Panel */
+    .hero-panel {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: var(--radius-lg);
+      padding: 26px;
+      backdrop-filter: blur(8px);
+    }
+
+    .hero-panel-title {
+      margin: 0 0 16px;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: #9de0e4;
+    }
+
+    .hero-stat-list {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .hero-stat {
+      background: rgba(13, 33, 51, 0.52);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+    }
+
+    .hero-stat-num {
+      font-size: 24px;
+      font-weight: 800;
+      color: #ffffff;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+    }
+
+    .hero-stat-label {
+      font-size: 12.5px;
+      color: var(--ink-on-dark-muted);
+      margin-top: 4px;
+    }
+
+    .hero-deadline {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      background: rgba(217, 119, 6, 0.16);
+      border: 1px solid rgba(245, 158, 11, 0.34);
+      font-size: 13px;
+      color: #fde6bd;
+      line-height: 1.5;
+    }
+
+    .hero-deadline strong {
+      color: #ffffff;
+    }
+
+    /* ================= SECTIONS ================= */
+    section.section {
+      padding: 68px 0;
+    }
+
+    section.section-alt {
+      background: var(--bg-surface);
+      border-top: 1px solid var(--border-light);
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .section-header {
+      max-width: 680px;
+      margin-bottom: 36px;
+    }
+
+    .section-kicker {
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--brand-teal);
+      margin-bottom: 8px;
+    }
+
+    .section-title {
+      margin: 0 0 10px;
+      font-size: clamp(24px, 3vw, 31px);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.28;
+      color: var(--ink-primary);
+    }
+
+    .section-desc {
+      margin: 0;
+      font-size: 15px;
+      color: var(--ink-secondary);
+      line-height: 1.7;
+    }
+
+    /* ================= THREE PILLARS ================= */
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .pillar-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 26px 24px;
+      box-shadow: var(--shadow-xs);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .pillar-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .pillar-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .pillar-num {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--brand-teal);
+      background: var(--brand-teal-soft);
+      padding: 4px 10px;
+      border-radius: 6px;
+      letter-spacing: 0.04em;
+    }
+
+    .pillar-date {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink-muted);
+    }
+
+    .pillar-card h3 {
+      margin: 2px 0 0;
+      font-size: 19px;
+      font-weight: 700;
+      color: var(--ink-primary);
+      line-height: 1.35;
+    }
+
+    .pillar-card p {
+      margin: 0;
+      font-size: 14.5px;
+      color: var(--ink-secondary);
+      line-height: 1.65;
+    }
+
+    .pillar-points {
+      margin: 6px 0 0;
+      padding: 14px 0 0;
+      border-top: 1px solid var(--border-light);
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      font-size: 13.5px;
+      color: var(--ink-secondary);
+    }
+
+    .pillar-points li {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .pillar-points li::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--brand-teal);
+      margin-top: 8px;
+      flex-shrink: 0;
+    }
+
+    /* ================= SPONSORSHIP TIERS ================= */
+    .tiers-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+      align-items: stretch;
+    }
+
+    .tier-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 28px 24px 24px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    .tier-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .tier-card.featured {
+      border: 1.5px solid var(--brand-teal);
+      box-shadow: 0 12px 32px rgba(11, 110, 117, 0.12);
+    }
+
+    .tier-badge {
+      display: inline-block;
+      align-self: flex-start;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 6px;
+      margin-bottom: 14px;
+    }
+
+    .tier-badge.flagship {
+      background: var(--accent-amber-soft);
+      color: var(--accent-amber);
+      border: 1px solid var(--accent-amber-border);
+    }
+
+    .tier-badge.cocreate {
+      background: var(--brand-teal-soft);
+      color: var(--brand-teal);
+    }
+
+    .tier-badge.support {
+      background: var(--bg-subtle);
+      color: var(--ink-secondary);
+    }
+
+    .tier-name {
+      margin: 0;
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--ink-primary);
+    }
+
+    .tier-tagline {
+      margin: 4px 0 18px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--ink-muted);
+    }
+
+    .tier-price-row {
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+      margin-bottom: 6px;
+    }
+
+    .tier-currency {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink-secondary);
+    }
+
+    .tier-price {
+      font-size: 34px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: var(--ink-primary);
+      line-height: 1.1;
+    }
+
+    .tier-breakdown {
+      font-size: 12.5px;
+      color: var(--ink-muted);
+      padding-bottom: 18px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .tier-features {
+      list-style: none;
+      margin: 0 0 24px;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      flex: 1;
+    }
+
+    .tier-features li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 14px;
+      color: var(--ink-primary);
+      line-height: 1.5;
+    }
+
+    .tier-features li svg {
+      color: var(--brand-teal);
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .tier-features li small {
+      display: block;
+      font-size: 12px;
+      color: var(--ink-muted);
+      margin-top: 2px;
+    }
+
+    .tier-quota {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink-secondary);
+      margin-bottom: 12px;
+    }
+
+    .tier-btn {
+      width: 100%;
+      padding: 12px 16px;
+      border-radius: var(--radius-sm);
+      font-size: 14.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+    }
+
+    .tier-btn.primary {
+      background: var(--brand-teal);
+      color: #ffffff;
+      border: 1px solid var(--brand-teal);
+    }
+
+    .tier-btn.primary:hover {
+      background: var(--brand-teal-hover);
+    }
+
+    .tier-btn.secondary {
+      background: var(--bg-surface);
+      color: var(--ink-primary);
+      border: 1px solid var(--border-strong);
+    }
+
+    .tier-btn.secondary:hover {
+      background: var(--bg-subtle);
+      border-color: var(--brand-teal);
+      color: var(--brand-teal);
+    }
+
+    /* Comparison Table */
+    .comparison-wrap {
+      margin-top: 36px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      box-shadow: var(--shadow-xs);
+    }
+
+    .comparison-header {
+      padding: 18px 22px;
+      border-bottom: 1px solid var(--border-light);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      background: #fafcfd;
+    }
+
+    .comparison-header h3 {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .comparison-note {
+      font-size: 12.5px;
+      color: var(--ink-muted);
+    }
+
+    .table-scroll {
+      overflow-x: auto;
+    }
+
+    table.compare-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 640px;
+      font-size: 14px;
+    }
+
+    .compare-table th,
+    .compare-table td {
+      padding: 13px 18px;
+      text-align: left;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .compare-table thead th {
+      background: var(--bg-subtle);
+      font-weight: 700;
+      color: var(--ink-primary);
+      font-size: 13.5px;
+    }
+
+    .compare-table th:not(:first-child),
+    .compare-table td:not(:first-child) {
+      text-align: center;
+      width: 22%;
+    }
+
+    .compare-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    .compare-table tbody tr:hover {
+      background: #f9fbfc;
+    }
+
+    .check-mark {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--brand-teal-soft);
+      color: var(--brand-teal);
+      font-weight: 800;
+      font-size: 13px;
+    }
+
+    .dash-mark {
+      color: #a8b7c5;
+    }
+
+    .info-callout {
+      margin-top: 18px;
+      padding: 15px 18px;
+      border-radius: var(--radius-sm);
+      background: var(--accent-amber-soft);
+      border: 1px solid var(--accent-amber-border);
+      font-size: 13.5px;
+      color: #6b3f07;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      line-height: 1.6;
+    }
+
+    /* ================= AGENDA TABS ================= */
+    .agenda-tabs {
+      display: inline-flex;
+      background: var(--bg-subtle);
+      padding: 5px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-light);
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+
+    .agenda-tab-btn {
+      padding: 10px 20px;
+      border-radius: var(--radius-sm);
+      border: none;
+      background: transparent;
+      color: var(--ink-secondary);
+      font-size: 14.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .agenda-tab-btn.active {
+      background: var(--bg-surface);
+      color: var(--brand-teal);
+      box-shadow: var(--shadow-xs);
+    }
+
+    .agenda-panel {
+      display: none;
+    }
+
+    .agenda-panel.active {
+      display: block;
+    }
+
+    .agenda-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .agenda-banner {
+      padding: 24px 26px;
+      background: #f8fbfc;
+      border-bottom: 1px solid var(--border-light);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 18px;
+      align-items: flex-start;
+    }
+
+    .agenda-banner h3 {
+      margin: 0 0 8px;
+      font-size: 21px;
+      font-weight: 800;
+      color: var(--ink-primary);
+    }
+
+    .agenda-banner p {
+      margin: 0;
+      font-size: 14.5px;
+      color: var(--ink-secondary);
+      max-width: 660px;
+    }
+
+    .agenda-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .agenda-chip {
+      padding: 6px 12px;
+      border-radius: 6px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink-primary);
+    }
+
+    .schedule-list {
+      padding: 8px 26px 20px;
+    }
+
+    .schedule-row {
+      display: grid;
+      grid-template-columns: 136px minmax(0, 1fr) 190px;
+      gap: 16px;
+      padding: 15px 0;
+      border-bottom: 1px solid var(--border-light);
+      align-items: baseline;
+    }
+
+    .schedule-row:last-child {
+      border-bottom: none;
+    }
+
+    .schedule-time {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--brand-teal);
+    }
+
+    .schedule-topic {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--ink-primary);
+    }
+
+    .schedule-sub {
+      display: block;
+      font-size: 13px;
+      font-weight: 400;
+      color: var(--ink-muted);
+      margin-top: 2px;
+    }
+
+    .schedule-tag {
+      justify-self: end;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: var(--bg-subtle);
+      color: var(--ink-secondary);
+      text-align: right;
+    }
+
+    .schedule-tag.partner {
+      background: var(--accent-amber-soft);
+      color: var(--accent-amber);
+    }
+
+    .schedule-tag.venue {
+      background: var(--brand-teal-soft);
+      color: var(--brand-teal);
+    }
+
+    /* ================= TIMELINE ================= */
+    .timeline-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+
+    .milestone {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 20px 18px;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .milestone.highlight {
+      border-color: var(--brand-teal-mid);
+      background: #f5fbfb;
+    }
+
+    .milestone-date {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--brand-teal);
+    }
+
+    .milestone-title {
+      font-size: 15.5px;
+      font-weight: 700;
+      color: var(--ink-primary);
+      line-height: 1.35;
+    }
+
+    .milestone-desc {
+      font-size: 13px;
+      color: var(--ink-secondary);
+      line-height: 1.55;
+    }
+
+    /* ================= REGISTRATION FORM ================= */
+    .register-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.5fr) minmax(0, 0.9fr);
+      gap: 28px;
+      align-items: start;
+    }
+
+    .form-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 30px 28px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .form-section-title {
+      margin: 0 0 16px;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--ink-primary);
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .form-group-block {
+      margin-bottom: 26px;
+    }
+
+    .plan-selector {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .plan-option {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      padding: 14px 15px;
+      border-radius: var(--radius-md);
+      border: 1.5px solid var(--border-light);
+      background: var(--bg-surface);
+      cursor: pointer;
+      transition: border-color 0.16s ease, background-color 0.16s ease;
+    }
+
+    .plan-option:hover {
+      border-color: var(--border-strong);
+    }
+
+    .plan-option input[type="radio"] {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .plan-option.selected {
+      border-color: var(--brand-teal);
+      background: var(--brand-teal-soft);
+    }
+
+    .plan-option-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .plan-option-name {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--ink-primary);
+    }
+
+    .plan-option-price {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--brand-teal);
+    }
+
+    .plan-option-sub {
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field.full {
+      grid-column: 1 / -1;
+    }
+
+    .field label {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--ink-primary);
+    }
+
+    .req {
+      color: var(--danger);
+      margin-left: 2px;
+    }
+
+    .field input[type="text"],
+    .field input[type="email"],
+    .field input[type="tel"],
+    .field input[type="number"],
+    .field select,
+    .field textarea {
+      width: 100%;
+      padding: 10px 13px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-surface);
+      color: var(--ink-primary);
+      font-size: 14.5px;
+      transition: border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .field textarea {
+      min-height: 88px;
+      resize: vertical;
+    }
+
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
+      outline: none;
+      border-color: var(--brand-teal);
+      box-shadow: 0 0 0 3px rgba(11, 110, 117, 0.14);
+    }
+
+    .field.has-error input,
+    .field.has-error select,
+    .field.has-error textarea {
+      border-color: var(--danger);
+      background: var(--danger-soft);
+    }
+
+    .field-error {
+      display: none;
+      font-size: 12px;
+      color: var(--danger);
+      font-weight: 500;
+    }
+
+    .field.has-error .field-error {
+      display: block;
+    }
+
+    .field-hint {
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+
+    .conditional-box {
+      background: #f8fbfc;
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      margin-bottom: 24px;
+    }
+
+    .conditional-box h4 {
+      margin: 0 0 12px;
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--brand-teal);
+    }
+
+    .checkbox-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 13.5px;
+      color: var(--ink-secondary);
+      cursor: pointer;
+    }
+
+    .checkbox-row input[type="checkbox"] {
+      margin-top: 3px;
+      width: 16px;
+      height: 16px;
+      accent-color: var(--brand-teal);
+      flex-shrink: 0;
+    }
+
+    .form-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border-light);
+    }
+
+    .draft-status {
+      font-size: 12.5px;
+      color: var(--ink-muted);
+    }
+
+    .btn-submit {
+      padding: 13px 28px;
+      border-radius: var(--radius-sm);
+      background: var(--brand-teal);
+      color: #ffffff;
+      border: none;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.18s ease, transform 0.15s ease;
+    }
+
+    .btn-submit:hover {
+      background: var(--brand-teal-hover);
+      transform: translateY(-1px);
+    }
+
+    /* Sticky Summary Sidebar */
+    .summary-card {
+      position: sticky;
+      top: 84px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .summary-label {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      margin-bottom: 6px;
+    }
+
+    .summary-plan-title {
+      margin: 0 0 4px;
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--ink-primary);
+    }
+
+    .summary-plan-price {
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--brand-teal);
+      margin-bottom: 14px;
+    }
+
+    .summary-list {
+      list-style: none;
+      margin: 0 0 18px;
+      padding: 14px 0;
+      border-top: 1px solid var(--border-light);
+      border-bottom: 1px solid var(--border-light);
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      font-size: 13.5px;
+      color: var(--ink-secondary);
+    }
+
+    .summary-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .summary-list li::before {
+      content: "✓";
+      color: var(--brand-teal);
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .summary-contact {
+      font-size: 13px;
+      color: var(--ink-secondary);
+      line-height: 1.65;
+    }
+
+    .summary-contact strong {
+      display: block;
+      color: var(--ink-primary);
+      margin-bottom: 4px;
+    }
+
+    /* ================= RECEIPT MODAL ================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(13, 33, 51, 0.56);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      width: 100%;
+      max-width: 580px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: var(--bg-surface);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-lg);
+      padding: 28px;
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .success-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--success-soft);
+      color: var(--success);
+      font-size: 12.5px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .modal-box h3 {
+      margin: 0;
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--ink-primary);
+    }
+
+    .modal-close {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      border: 1px solid var(--border-light);
+      background: var(--bg-surface);
+      color: var(--ink-secondary);
+      font-size: 18px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .receipt-grid {
+      background: var(--bg-subtle);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      margin: 16px 0 20px;
+      display: grid;
+      grid-template-columns: 120px minmax(0, 1fr);
+      gap: 10px 14px;
+      font-size: 13.5px;
+    }
+
+    .receipt-k {
+      color: var(--ink-muted);
+      font-weight: 600;
+    }
+
+    .receipt-v {
+      color: var(--ink-primary);
+      font-weight: 600;
+      word-break: break-word;
+    }
+
+    .modal-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: flex-end;
+    }
+
+    .btn-ghost {
+      padding: 10px 16px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-surface);
+      color: var(--ink-primary);
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-ghost:hover {
+      background: var(--bg-subtle);
+    }
+
+    /* ================= FOOTER ================= */
+    .site-footer {
+      background: var(--bg-dark);
+      color: var(--ink-on-dark-muted);
+      padding: 36px 0;
+      font-size: 13.5px;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .footer-title {
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 15px;
+      margin-bottom: 4px;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+    }
+
+    .footer-links a:hover {
+      color: #ffffff;
+    }
+
+    /* ================= RESPONSIVE ================= */
+    @media (max-width: 960px) {
+      .hero-grid,
+      .register-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .pillars-grid,
+      .tiers-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .timeline-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .summary-card {
+        position: static;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .site-nav {
+        display: none;
+        position: absolute;
+        top: 66px;
+        left: 0;
+        right: 0;
+        background: var(--bg-surface);
+        border-bottom: 1px solid var(--border-light);
+        padding: 12px 20px 16px;
+        flex-direction: column;
+        align-items: stretch;
+        box-shadow: var(--shadow-md);
+      }
+
+      .site-nav.open {
+        display: flex;
+      }
+
+      .mobile-menu-btn {
+        display: inline-flex;
+      }
+
+      .header-cta {
+        display: none;
+      }
+
+      .hero {
+        padding: 44px 0 40px;
+      }
+
+      section.section {
+        padding: 48px 0;
+      }
+
+      .schedule-row {
+        grid-template-columns: 1fr;
+        gap: 6px;
+      }
+
+      .schedule-tag {
+        justify-self: start;
+        text-align: left;
+      }
+
+      .plan-selector,
+      .form-grid,
+      .timeline-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .form-card {
+        padding: 22px 18px;
+      }
+    }
+
+    @media print {
+      .site-header, .hero-actions, .tier-btn, .agenda-tabs, #register, .site-footer {
+        display: none !important;
+      }
+      body {
+        background: #ffffff;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="preview-banner" role="note">
+    <strong>內部預覽版</strong> 本頁面僅供內部團隊審閱與測試使用，尚未正式對外公開（表單送出僅產生本機測試回執）。
+  </div>
+
+  <!-- ================= HEADER ================= -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand">
+        <span class="brand-mark">2027</span>
+        <span class="brand-copy">
+          <span class="brand-name">數位健康韌性醫療館</span>
+          <span class="brand-meta">2027 智慧城市展 · 3/16–3/19</span>
+        </span>
+      </a>
+
+      <nav id="site-nav" class="site-nav" aria-label="主要導覽">
+        <a href="#pillars" class="nav-link">三大主軸</a>
+        <a href="#tiers" class="nav-link">參與方案</a>
+        <a href="#agenda" class="nav-link">論壇與參訪</a>
+        <a href="#timeline" class="nav-link">重要時程</a>
+        <a href="#register" class="nav-link">線上報名</a>
+      </nav>
+
+      <a href="#register" id="header-register-btn" class="header-cta">立即登記參與</a>
+
+      <button id="mobile-menu-btn" class="mobile-menu-btn" aria-label="開啟導覽選單" aria-expanded="false">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- ================= HERO ================= -->
+  <section id="top" class="hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="hero-eyebrow">2027 Smart City Summit &amp; Expo</div>
+        <h1>數位健康韌性醫療館<br />合作夥伴與活動參與報名</h1>
+        <p class="hero-lead">
+          以 AI 與智慧科技串聯醫院、社區與城市，打造「平時智慧照護、災時持續運作」的韌性醫療生態系。誠摯邀請醫療科技、遠距照護、電信通訊、能源備援與智慧健康業者共同參展、發表與國際對接。
+        </p>
+
+        <div class="hero-actions">
+          <a href="#tiers" class="btn-primary">查看合作參與方案</a>
+          <a href="#register" class="btn-outline-light">直接填寫報名表單</a>
+        </div>
+
+        <div class="hero-meta-bar tabular">
+          <div class="hero-meta-item">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="4" width="18" height="18" rx="2"></rect>
+              <line x1="16" y1="2" x2="16" y2="6"></line>
+              <line x1="8" y1="2" x2="8" y2="6"></line>
+              <line x1="3" y1="10" x2="21" y2="10"></line>
+            </svg>
+            <span>2027/3/16 (二) – 3/19 (五)</span>
+          </div>
+          <div class="hero-meta-item">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+              <circle cx="12" cy="10" r="3"></circle>
+            </svg>
+            <span>台北南港展覽館 2 館</span>
+          </div>
+        </div>
+      </div>
+
+      <aside class="hero-panel" aria-label="展館規模重點">
+        <div class="hero-panel-title">2027 主題館關鍵規模</div>
+        <div class="hero-stat-list tabular">
+          <div class="hero-stat">
+            <div class="hero-stat-num">9–12 攤</div>
+            <div class="hero-stat-label">主題館聯合展示規模</div>
+          </div>
+          <div class="hero-stat">
+            <div class="hero-stat-num">100 人</div>
+            <div class="hero-stat-label">3/17 韌性醫療高峰論壇</div>
+          </div>
+          <div class="hero-stat">
+            <div class="hero-stat-num">50 位</div>
+            <div class="hero-stat-label">3/18 國際首長場域參訪</div>
+          </div>
+          <div class="hero-stat">
+            <div class="hero-stat-num">3 晚</div>
+            <div class="hero-stat-label">海外貴賓展期免費住宿</div>
+          </div>
+        </div>
+        <div class="hero-deadline">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="flex-shrink:0;margin-top:2px;">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="12" y1="8" x2="12" y2="12"></line>
+            <line x1="12" y1="16" x2="12.01" y2="16"></line>
+          </svg>
+          <div>
+            <strong>海外貴賓住宿名單截止：2027/1/20 前</strong><br />
+            領航夥伴與共創夥伴享 3/15–3/17 大會配合飯店免費住宿名額，請及早確認席次。
+          </div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ================= THREE PILLARS ================= -->
+  <section id="pillars" class="section">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-kicker">Core Highlights</div>
+        <h2 class="section-title">一次參與，串聯展覽、論壇與國際首長交流</h2>
+        <p class="section-desc">
+          協會統籌主題館整體視覺設計、裝潢工程與國際媒合資源，讓參展企業專注展現核心解決方案，直通海內外醫療與城市決策者。
+        </p>
+      </div>
+
+      <div class="pillars-grid">
+        <article class="pillar-card">
+          <div class="pillar-top">
+            <span class="pillar-num">01 主題專館</span>
+            <span class="pillar-date tabular">3/16 – 3/19</span>
+          </div>
+          <h3>數位健康韌性醫療主題館</h3>
+          <p>規劃 9–12 攤整體聯展空間，以四大應用情境整合各家軟硬體方案，大幅降低個別廠商裝潢與設計成本。</p>
+          <ul class="pillar-points">
+            <li>協會統籌木作主牆、服務台與系統結構混搭裝潢</li>
+            <li>統一主視覺、展區識別與專屬文宣品露出</li>
+            <li>整合海外買主名單與現場商機媒合邀約</li>
+          </ul>
+        </article>
+
+        <article class="pillar-card">
+          <div class="pillar-top">
+            <span class="pillar-num">02 高峰論壇</span>
+            <span class="pillar-date tabular">3/17 下午</span>
+          </div>
+          <h3>韌性醫療高峰論壇</h3>
+          <p>於南港展覽館 2 館舉辦 100 人規模專題論壇，匯聚中央政策、指標醫院、社區照護與科技產業領袖深度對話。</p>
+          <ul class="pillar-points">
+            <li>領航夥伴專屬 20 分鐘產業專題演講席次</li>
+            <li>共創夥伴受邀擔任高峰對談與談人</li>
+            <li>涵蓋智慧醫療、通訊、能源備援與醫療供應鏈</li>
+          </ul>
+        </article>
+
+        <article class="pillar-card">
+          <div class="pillar-top">
+            <span class="pillar-num">03 場域參訪</span>
+            <span class="pillar-date tabular">3/18 下午</span>
+          </div>
+          <h3>國際貴賓場域參訪</h3>
+          <p>邀請約 50 位國際城市首長與貴賓，實地走訪雙和醫院地下替代醫療空間與行愛長照中心，展現台灣整合實力。</p>
+          <ul class="pillar-points">
+            <li>雙和醫院：韌性國家醫療整備計畫實地導覽</li>
+            <li>行愛長照中心：智慧長照服務模式現場體驗</li>
+            <li>領航夥伴專屬國際綜合交流與 5 分鐘簡報發表</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SPONSORSHIP TIERS ================= -->
+  <section id="tiers" class="section section-alt">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-kicker">Partnership Packages</div>
+        <h2 class="section-title">選擇適合貴公司的合作參與方案</h2>
+        <p class="section-desc">
+          三種層級對應不同品牌曝光、展位展示與國際商機拓展需求。點擊任一方案即可自動帶入下方報名表單。
+        </p>
+      </div>
+
+      <div class="tiers-grid">
+        <!-- Tier 1: 領航夥伴 -->
+        <article class="tier-card featured">
+          <span class="tier-badge flagship">旗艦推薦 · 國際拓展 × 產業領航</span>
+          <h3 class="tier-name">領航夥伴</h3>
+          <div class="tier-tagline">完整展位、專題演講與國際首長參訪最高權益</div>
+
+          <div class="tier-price-row tabular">
+            <span class="tier-currency">NT$</span>
+            <span class="tier-price">250,000</span>
+          </div>
+          <div class="tier-breakdown tabular">
+            含大會展示攤位費 $58,800 ＋ 實質活動贊助費 $191,200
+          </div>
+
+          <ul class="tier-features">
+            <li>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              <span><strong>主題館展示空間 1 席</strong>（含攤位費與整體裝潢設計）</span>
+            </li>
+            <li>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              <span><strong>高峰論壇專題演講 1 場</strong>（3/17 下午 20 分鐘發表）</span>
+            </li>
+            <li>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              <span><strong>海外貴賓 6 名免費住宿 3 晚</strong>
+                <small>3/15–3/17，須於 1/20 前提供名單並配合大會飯店</small>
+              </span>
+            </li>
+            <li>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              <span><strong>國際首長場域參訪 2 名 ＋ 發表 1 場</strong>
+                <small>3/18 雙和醫院 × 行愛長照中心，含 5 分鐘專題發表</small>
+              </span>
+            </li>
+            <li>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              <span>展示專區相關文宣品 LOGO 露出</span>
+            </li>
+          </ul>
+
+          <div class="tier-quota">目標募集：2 家以上</div>
+          <button type="button" class="tier-btn primary" data-select-plan="pilot">選擇領航夥伴方案</button>
+        </article>
+
+        <!-- Tier 2: 共創夥伴 -->
+        <article class="tier-card">
+          <span class="tier-badge cocreate">產品整合 × 商機共創</span>
+          <h3 class="tier-name">共創夥伴</h3>
+          <div class="tier-tagline">主題館實機展示、高峰對談與海外買主接待</div>
+
+          <div class="tier-price-row tabular">
+            <span class="tier-currency">NT$</span>
+            <span class="tier-price">150,000</span>
+          </div>
+          <div class="tier-breakdown tabular">
+            含大會展示攤位費 $58,800 ＋ 實質活動贊助費 $91,200
+          </div>
+
+          <ul class="tier-features">
+            <li>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              <span><strong>主題館展示空間 1 席</strong>（含攤位費與整體裝潢設計）</span>
+            </li>
+            <li>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              <span><strong>高峰論壇與談席次 1 場</strong>（3/17 高峰對談與談人）</span>
+            </li>
+            <li>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              <span><strong>海外貴賓 3 名免費住宿 3 晚</strong>
+                <small>3/15–3/17，須於 1/20 前提供名單並配合大會飯店</small>
+              </span>
+            </li>
+            <li>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              <span>展示專區相關文宣品 LOGO 露出</span>
+            </li>
+          </ul>
+
+          <div class="tier-quota">目標募集：3 家以上</div>
+          <button type="button" class="tier-btn secondary" data-select-plan="cocreate">選擇共創夥伴方案</button>
+        </article>
+
+        <!-- Tier 3: 支持夥伴 -->
+        <article class="tier-card">
+          <span class="tier-badge support">品牌曝光 × 產業支持</span>
+          <h3 class="tier-name">支持夥伴</h3>
+          <div class="tier-tagline">輕量門檻參與數位健康生態圈品牌聯名</div>
+
+          <div class="tier-price-row tabular">
+            <span class="tier-currency">NT$</span>
+            <span class="tier-price">30,000</span>
+          </div>
+          <div class="tier-breakdown tabular">
+            實質活動贊助費 $30,000（不含獨立展示攤位）
+          </div>
+
+          <ul class="tier-features">
+            <li>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              <span><strong>展示專區相關文宣品 LOGO 露出</strong></span>
+            </li>
+            <li>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              <span>優先受邀出席 3/17 韌性醫療高峰論壇與交流</span>
+            </li>
+            <li>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              <span>與主題館參展夥伴建立產業鏈結與品牌曝光</span>
+            </li>
+          </ul>
+
+          <div class="tier-quota">目標募集：5 家</div>
+          <button type="button" class="tier-btn secondary" data-select-plan="support">選擇支持夥伴方案</button>
+        </article>
+      </div>
+
+      <!-- Comparison Table -->
+      <div class="comparison-wrap">
+        <div class="comparison-header">
+          <h3>合作方案權益完整對照表</h3>
+          <span class="comparison-note">幣別：新台幣（NT$）</span>
+        </div>
+        <div class="table-scroll">
+          <table class="compare-table tabular">
+            <thead>
+              <tr>
+                <th>贊助回饋項目</th>
+                <th>領航夥伴</th>
+                <th>共創夥伴</th>
+                <th>支持夥伴</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>贊助總金額</strong></td>
+                <td><strong>250,000 元</strong></td>
+                <td><strong>150,000 元</strong></td>
+                <td><strong>30,000 元</strong></td>
+              </tr>
+              <tr>
+                <td>大會展示攤位費</td>
+                <td>58,800 元</td>
+                <td>58,800 元</td>
+                <td><span class="dash-mark">—</span></td>
+              </tr>
+              <tr>
+                <td>實質活動贊助費</td>
+                <td>191,200 元</td>
+                <td>91,200 元</td>
+                <td>30,000 元</td>
+              </tr>
+              <tr>
+                <td>主題館展示空間</td>
+                <td>1 席</td>
+                <td>1 席</td>
+                <td><span class="dash-mark">—</span></td>
+              </tr>
+              <tr>
+                <td>論壇活動發表</td>
+                <td>1 場（專題演講）</td>
+                <td>1 場（高峰與談）</td>
+                <td><span class="dash-mark">—</span></td>
+              </tr>
+              <tr>
+                <td>海外貴賓展期免費住宿（3 晚）</td>
+                <td>6 名</td>
+                <td>3 名</td>
+                <td><span class="dash-mark">—</span></td>
+              </tr>
+              <tr>
+                <td>場域參訪、國際首長交流</td>
+                <td>2 名（含發表 1 場）</td>
+                <td><span class="dash-mark">—</span></td>
+                <td><span class="dash-mark">—</span></td>
+              </tr>
+              <tr>
+                <td>展示專區相關文宣品 LOGO 露出</td>
+                <td><span class="check-mark" aria-label="包含">✓</span></td>
+                <td><span class="check-mark" aria-label="包含">✓</span></td>
+                <td><span class="check-mark" aria-label="包含">✓</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="info-callout">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="flex-shrink:0;margin-top:2px;">
+          <circle cx="12" cy="12" r="10"></circle>
+          <line x1="12" y1="16" x2="12" y2="12"></line>
+          <line x1="12" y1="8" x2="12.01" y2="8"></line>
+        </svg>
+        <div>
+          <strong>海外貴賓免費住宿須知：</strong>住宿期間為 2027/3/15–3/17（共 3 晚），須配合大會指定合作飯店，並於 <strong>2027/1/20 前</strong>提交邀請貴賓名單，以便主辦單位完成訂房與接待安排。
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= AGENDA (FORUM & SITE VISIT) ================= -->
+  <section id="agenda" class="section">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-kicker">Featured Programs</div>
+        <h2 class="section-title">展期兩大重點活動議程</h2>
+        <p class="section-desc">
+          除四天主題館實體展出外，展期第二天與第三天分別規劃高峰論壇與國際首長實地參訪，深化政策對話與跨國商機對接。
+        </p>
+      </div>
+
+      <div class="agenda-tabs" role="tablist" aria-label="重點活動議程切換">
+        <button type="button" id="tab-btn-forum" class="agenda-tab-btn active" role="tab" aria-selected="true" aria-controls="panel-forum">
+          3/17 (三) 韌性醫療高峰論壇
+        </button>
+        <button type="button" id="tab-btn-visit" class="agenda-tab-btn" role="tab" aria-selected="false" aria-controls="panel-visit">
+          3/18 (四) 國際貴賓場域參訪
+        </button>
+      </div>
+
+      <!-- Panel 1: Forum -->
+      <div id="panel-forum" class="agenda-panel active" role="tabpanel" aria-labelledby="tab-btn-forum">
+        <div class="agenda-card">
+          <div class="agenda-banner">
+            <div>
+              <h3>韌性醫療高峰論壇－智慧城市・韌性守護</h3>
+              <p>
+                匯聚政府、醫療、科技及產業專家，以 AI 與智慧科技串聯醫院與城市，打造平時智慧照護、災時持續運作的韌性醫療網絡。
+              </p>
+            </div>
+            <div class="agenda-chips tabular">
+              <span class="agenda-chip">2027/3/17 (三) 14:00–16:40</span>
+              <span class="agenda-chip">台北南港展覽館 2 館</span>
+              <span class="agenda-chip">規劃 100 人</span>
+            </div>
+          </div>
+
+          <div class="schedule-list tabular">
+            <div class="schedule-row">
+              <div class="schedule-time">13:45 – 14:00</div>
+              <div class="schedule-topic">來賓報到及交流</div>
+              <div class="schedule-tag">開放報到</div>
+            </div>
+            <div class="schedule-row">
+              <div class="schedule-time">14:00 – 14:20</div>
+              <div class="schedule-topic">開場致詞及貴賓合影</div>
+              <div class="schedule-tag">主辦單位／貴賓</div>
+            </div>
+            <div class="schedule-row">
+              <div class="schedule-time">14:20 – 14:40</div>
+              <div class="schedule-topic">專題演講一〈中央政府：政策方向〉</div>
+              <div class="schedule-tag">中央政策代表</div>
+            </div>
+            <div class="schedule-row">
+              <div class="schedule-time">14:40 – 15:00</div>
+              <div class="schedule-topic">專題演講二〈醫院：實戰經驗〉</div>
+              <div class="schedule-tag">指標醫院代表</div>
+            </div>
+            <div class="schedule-row">
+              <div class="schedule-time">15:00 – 15:20</div>
+              <div class="schedule-topic">專題演講三〈社區：實務分享〉</div>
+              <div class="schedule-tag">社區照護代表</div>
+            </div>
+            <div class="schedule-row">
+              <div class="schedule-time">15:20 – 15:40</div>
+              <div class="schedule-topic">
+                專題演講四〈產業：基礎韌性〉
+                <span class="schedule-sub">主題暫定｜展現通訊、能源備援與關鍵醫療基礎設施</span>
+              </div>
+              <div class="schedule-tag partner">領航夥伴發表</div>
+            </div>
+            <div class="schedule-row">
+              <div class="schedule-time">15:40 – 16:00</div>
+              <div class="schedule-topic">
+                專題演講五〈產業：智慧應用〉
+                <span class="schedule-sub">主題暫定｜展現 AI 醫療、遠距照護與健康數據整合</span>
+              </div>
+              <div class="schedule-tag partner">領航夥伴發表</div>
+            </div>
+            <div class="schedule-row">
+              <div class="schedule-time">16:00 – 16:30</div>
+              <div class="schedule-topic">
+                高峰對談：韌性醫療網絡－醫院、城市與產業如何聯手
+                <span class="schedule-sub">跨領域對談，聚焦平時照護與災時應變整合機制</span>
+              </div>
+              <div class="schedule-tag partner">共創夥伴與談（3 位）</div>
+            </div>
+            <div class="schedule-row">
+              <div class="schedule-time">16:30 – 16:40</div>
+              <div class="schedule-topic">結語與賦歸</div>
+              <div class="schedule-tag">圓滿落幕</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Panel 2: International Site Visit -->
+      <div id="panel-visit" class="agenda-panel" role="tabpanel" aria-labelledby="tab-btn-visit">
+        <div class="agenda-card">
+          <div class="agenda-banner">
+            <div>
+              <h3>國際貴賓場域參訪－從韌性醫院走向智慧長照</h3>
+              <p>
+                帶領國際首長與海外貴賓深入台灣指標醫療與智慧長照示範場域，實地見證緊急醫療整備與科技照護整合實力。
+              </p>
+            </div>
+            <div class="agenda-chips tabular">
+              <span class="agenda-chip">2027/3/18 (四) 13:30–17:20</span>
+              <span class="agenda-chip">雙和醫院 → 行愛長照中心</span>
+              <span class="agenda-chip">國際首長及貴賓約 50 位</span>
+            </div>
+          </div>
+
+          <div class="schedule-list tabular">
+            <div class="schedule-row">
+              <div class="schedule-time">14:00 – 14:10</div>
+              <div class="schedule-topic">貴賓歡迎及活動介紹</div>
+              <div class="schedule-tag venue">雙和醫院</div>
+            </div>
+            <div class="schedule-row">
+              <div class="schedule-time">14:10 – 14:30</div>
+              <div class="schedule-topic">韌性國家醫療整備計畫介紹</div>
+              <div class="schedule-tag venue">雙和醫院</div>
+            </div>
+            <div class="schedule-row">
+              <div class="schedule-time">14:30 – 15:00</div>
+              <div class="schedule-topic">地下替代醫療空間實地參訪</div>
+              <div class="schedule-tag venue">雙和醫院</div>
+            </div>
+            <div class="schedule-row">
+              <div class="schedule-time">15:00 – 15:40</div>
+              <div class="schedule-topic">專車接駁移動至行愛長照中心</div>
+              <div class="schedule-tag">接駁移動</div>
+            </div>
+            <div class="schedule-row">
+              <div class="schedule-time">15:40 – 16:00</div>
+              <div class="schedule-topic">智慧長照機構及服務模式介紹</div>
+              <div class="schedule-tag venue">行愛長照中心</div>
+            </div>
+            <div class="schedule-row">
+              <div class="schedule-time">16:00 – 16:30</div>
+              <div class="schedule-topic">智慧長照實地導覽</div>
+              <div class="schedule-tag venue">行愛長照中心</div>
+            </div>
+            <div class="schedule-row">
+              <div class="schedule-time">16:30 – 17:20</div>
+              <div class="schedule-topic">
+                國際綜合交流、領航夥伴發表與大合影
+                <span class="schedule-sub">領航夥伴各享 5 分鐘專題發表，與國際首長面對面交流</span>
+              </div>
+              <div class="schedule-tag partner">領航夥伴專屬（2 名）</div>
+            </div>
+            <div class="schedule-row">
+              <div class="schedule-time">17:20 –</div>
+              <div class="schedule-topic">賦歸</div>
+              <div class="schedule-tag">活動結束</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= TIMELINE ================= -->
+  <section id="timeline" class="section section-alt">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-kicker">Key Schedule</div>
+        <h2 class="section-title">籌備與參與重要時程</h2>
+        <p class="section-desc">掌握攤位圈選、海外貴賓名單繳交、論壇報名與展場進場時間節點，順利完成展前準備。</p>
+      </div>
+
+      <div class="timeline-grid tabular">
+        <div class="milestone">
+          <div class="milestone-date">2026/12 月</div>
+          <div class="milestone-title">合作方案確認與招商啟動</div>
+          <div class="milestone-desc">確認領航、共創、支持夥伴席次，啟動四大情境認領與產品整合。</div>
+        </div>
+        <div class="milestone highlight">
+          <div class="milestone-date">2027/1 月中 – 1/20</div>
+          <div class="milestone-title">展前說明會與貴賓名單截止</div>
+          <div class="milestone-desc">1 月中旬大會展前說明會與攤位圈選；1/20 前完成海外貴賓住宿名單提交。</div>
+        </div>
+        <div class="milestone">
+          <div class="milestone-date">2027/2 月 – 3/5</div>
+          <div class="milestone-title">視覺定稿與論壇線上報名</div>
+          <div class="milestone-desc">完成展區配置、主視覺輸出與海外買主媒合；2/15–3/5 開放高峰論壇線上報名。</div>
+        </div>
+        <div class="milestone highlight">
+          <div class="milestone-date">2027/3/14 – 3/19</div>
+          <div class="milestone-title">進場測試與正式展出</div>
+          <div class="milestone-desc">3/14–15 進場裝潢測試；3/16–19 正式開展（3/17 高峰論壇、3/18 國際場域參訪）。</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= REGISTRATION FORM ================= -->
+  <section id="register" class="section">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-kicker">Online Registration</div>
+        <h2 class="section-title">線上報名與合作意向登記</h2>
+        <p class="section-desc">
+          填寫以下資料即可送出參與登記；表單支援自動暫存，送出後將產生專屬登記回執供存檔或與主辦窗口對接。
+        </p>
+      </div>
+
+      <div class="register-layout">
+        <form id="join-form" class="form-card" novalidate>
+          <!-- Step 1: Plan Selection -->
+          <div class="form-group-block">
+            <h3 class="form-section-title">1. 選擇參與身分／合作方案</h3>
+            <div class="plan-selector" role="radiogroup" aria-label="參與方案選擇">
+              <label class="plan-option selected" data-plan-card="pilot">
+                <input type="radio" name="plan" value="pilot" checked />
+                <div class="plan-option-top">
+                  <span class="plan-option-name">領航夥伴</span>
+                  <span class="plan-option-price tabular">NT$ 250,000</span>
+                </div>
+                <span class="plan-option-sub">展位1席＋專題演講＋6名海外住宿＋首長參訪</span>
+              </label>
+
+              <label class="plan-option" data-plan-card="cocreate">
+                <input type="radio" name="plan" value="cocreate" />
+                <div class="plan-option-top">
+                  <span class="plan-option-name">共創夥伴</span>
+                  <span class="plan-option-price tabular">NT$ 150,000</span>
+                </div>
+                <span class="plan-option-sub">展位1席＋高峰與談＋3名海外住宿＋LOGO露出</span>
+              </label>
+
+              <label class="plan-option" data-plan-card="support">
+                <input type="radio" name="plan" value="support" />
+                <div class="plan-option-top">
+                  <span class="plan-option-name">支持夥伴</span>
+                  <span class="plan-option-price tabular">NT$ 30,000</span>
+                </div>
+                <span class="plan-option-sub">展示專區文宣品 LOGO 露出與品牌支持</span>
+              </label>
+
+              <label class="plan-option" data-plan-card="forum">
+                <input type="radio" name="plan" value="forum" />
+                <div class="plan-option-top">
+                  <span class="plan-option-name">高峰論壇來賓</span>
+                  <span class="plan-option-price">免費報名</span>
+                </div>
+                <span class="plan-option-sub">出席 2027/3/17 下午韌性醫療高峰論壇</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Step 2: Organization & Contact -->
+          <div class="form-group-block">
+            <h3 class="form-section-title">2. 企業／單位與聯絡人資料</h3>
+            <div class="form-grid">
+              <div class="field full">
+                <label for="company">公司／機構名稱 <span class="req">*</span></label>
+                <input type="text" id="company" name="company" placeholder="例：智慧韌性醫療科技股份有限公司" required />
+                <span class="field-error">請填寫公司或機構名稱</span>
+              </div>
+
+              <div class="field">
+                <label for="industry">所屬產業領域 <span class="req">*</span></label>
+                <select id="industry" name="industry" required>
+                  <option value="">請選擇產業領域</option>
+                  <option value="智慧醫療">智慧醫療與臨床科技</option>
+                  <option value="遠距照護">遠距照護與智慧長照</option>
+                  <option value="健康數據應用">AI 與健康數據應用</option>
+                  <option value="電信通訊">電信通訊與網路備援</option>
+                  <option value="智慧城市">智慧城市與防災系統</option>
+                  <option value="能源備援">能源備援與電力韌性</option>
+                  <option value="醫療供應鏈">醫療器材與供應鏈</option>
+                  <option value="政府醫療機構">政府單位／醫療院所／學研機構</option>
+                  <option value="其他">其他相關產業</option>
+                </select>
+                <span class="field-error">請選擇所屬產業領域</span>
+              </div>
+
+              <div class="field">
+                <label for="taxId">統一編號（選填）</label>
+                <input type="text" id="taxId" name="taxId" inputmode="numeric" maxlength="8" placeholder="8 碼統一編號，供後續開立收據" />
+              </div>
+
+              <div class="field">
+                <label for="contactName">聯絡人姓名 <span class="req">*</span></label>
+                <input type="text" id="contactName" name="contactName" placeholder="請輸入真實姓名" required />
+                <span class="field-error">請填寫聯絡人姓名</span>
+              </div>
+
+              <div class="field">
+                <label for="jobTitle">職稱／部門 <span class="req">*</span></label>
+                <input type="text" id="jobTitle" name="jobTitle" placeholder="例：產品行銷經理" required />
+                <span class="field-error">請填寫職稱或部門</span>
+              </div>
+
+              <div class="field">
+                <label for="email">電子信箱 <span class="req">*</span></label>
+                <input type="email" id="email" name="email" placeholder="name@company.com" required />
+                <span class="field-error">請輸入有效的電子信箱</span>
+              </div>
+
+              <div class="field">
+                <label for="phone">聯絡電話／手機 <span class="req">*</span></label>
+                <input type="tel" id="phone" name="phone" placeholder="例：0912-345-678 或 02-2345-6789" required />
+                <span class="field-error">請填寫聯絡電話</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Step 3: Dynamic Plan-Specific Fields -->
+          <div id="conditional-partner-fields" class="conditional-box">
+            <h4 id="conditional-title">3. 領航夥伴專屬配置意向</h4>
+            <div class="form-grid">
+              <div class="field full" id="field-showcase-wrap">
+                <label for="showcaseTopic">預計展示方案／情境整合方向</label>
+                <input type="text" id="showcaseTopic" name="showcaseTopic" placeholder="例：AI 急診分流系統、5G 行動遠距醫療車、醫院不斷電備援方案" />
+              </div>
+
+              <div class="field" id="field-vip-wrap">
+                <label for="vipCount">預計申請海外貴賓免費住宿人數</label>
+                <select id="vipCount" name="vipCount">
+                  <option value="0">暫不使用（後續再確認）</option>
+                  <option value="1">1 名</option>
+                  <option value="2">2 名</option>
+                  <option value="3">3 名</option>
+                  <option value="4">4 名</option>
+                  <option value="5">5 名</option>
+                  <option value="6">6 名（上限）</option>
+                </select>
+                <span class="field-hint">須於 2027/1/20 前補齊正式名單</span>
+              </div>
+
+              <div class="field" id="field-visit-wrap">
+                <label for="visitSeats">3/18 國際貴賓場域參訪出席人數</label>
+                <select id="visitSeats" name="visitSeats">
+                  <option value="2">2 名（含 5 分鐘專題發表）</option>
+                  <option value="1">1 名（含 5 分鐘專題發表）</option>
+                  <option value="0">暫不參加</option>
+                </select>
+              </div>
+
+              <div class="field full" id="field-speaker-wrap">
+                <label for="speakerInfo">3/17 論壇發表／與談代表預備人選（選填）</label>
+                <input type="text" id="speakerInfo" name="speakerInfo" placeholder="可先填寫預計出席之講者姓名、職稱或暫定議題" />
+              </div>
+
+              <div class="field" id="field-attendees-wrap" style="display:none;">
+                <label for="forumAttendees">預計出席人數</label>
+                <select id="forumAttendees" name="forumAttendees">
+                  <option value="1">1 位</option>
+                  <option value="2">2 位</option>
+                  <option value="3">3 位</option>
+                  <option value="4">4 位以上（請於備註說明）</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-group-block">
+            <div class="field full">
+              <label for="notes">補充需求或備註事項（選填）</label>
+              <textarea id="notes" name="notes" placeholder="例如：特殊電力／網路需求、希望安排展前說明或專人聯繫時段等"></textarea>
+            </div>
+          </div>
+
+          <div class="form-group-block">
+            <label class="checkbox-row">
+              <input type="checkbox" id="consent" name="consent" required />
+              <span>我同意主辦單位就「2027 智慧城市展－數位健康韌性醫療館」之參展招商、論壇通知與展務聯繫目的，蒐集並使用上述資料。</span>
+            </label>
+            <span id="consent-error" class="field-error" style="margin-top:6px;">請勾選同意聯繫授權後再送出</span>
+          </div>
+
+          <div class="form-actions">
+            <span id="draft-status" class="draft-status">表單內容將自動暫存於本機瀏覽器</span>
+            <button type="submit" id="submit-btn" class="btn-submit">送出參與登記</button>
+          </div>
+        </form>
+
+        <!-- Dynamic Sidebar Summary -->
+        <aside class="summary-card" aria-label="已選方案摘要">
+          <div class="summary-label">已選擇方案</div>
+          <h3 id="summary-plan-name" class="summary-plan-title">領航夥伴</h3>
+          <div id="summary-plan-price" class="summary-plan-price tabular">NT$ 250,000</div>
+
+          <ul id="summary-plan-benefits" class="summary-list">
+            <li>主題館展示空間 1 席（含攤位費與整體裝潢）</li>
+            <li>3/17 高峰論壇專題演講 1 場</li>
+            <li>海外貴賓 6 名免費住宿 3 晚（3/15–3/17）</li>
+            <li>3/18 國際首長場域參訪 2 名＋發表 1 場</li>
+            <li>展示專區相關文宣品 LOGO 露出</li>
+          </ul>
+
+          <div class="summary-contact">
+            <strong>送出後流程說明</strong>
+            1. 系統立即產生登記編號與確認回執。<br />
+            2. 主辦窗口將於 2 個工作天內聯繫，確認展位配置、合約或論壇席次。<br />
+            3. 領航／共創夥伴將同步提供 1/20 海外貴賓住宿名單填報表。
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <div class="footer-title">2027 智慧城市展｜數位健康韌性醫療館</div>
+        <div>2027/3/16 – 3/19 · 台北南港展覽館 2 館</div>
+      </div>
+      <div class="footer-links">
+        <a href="#pillars">三大主軸</a>
+        <a href="#tiers">合作方案</a>
+        <a href="#agenda">活動議程</a>
+        <a href="#timeline">籌備時程</a>
+        <a href="#register">線上報名</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ================= RECEIPT MODAL ================= -->
+  <div id="receipt-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="receipt-title">
+    <div class="modal-box">
+      <div class="modal-head">
+        <div>
+          <span class="success-pill">✓ 已完成參與意向登記</span>
+          <h3 id="receipt-title">感謝您的登記</h3>
+        </div>
+        <button type="button" id="modal-close-btn" class="modal-close" aria-label="關閉視窗">×</button>
+      </div>
+
+      <p style="margin:0;font-size:14px;color:var(--ink-secondary);">
+        以下為本次登記摘要，您可以複製文字或下載回執存檔，主辦單位窗口將盡速與您聯繫確認後續展務細節。
+      </p>
+
+      <div id="receipt-details" class="receipt-grid tabular"></div>
+
+      <div class="modal-actions">
+        <button type="button" id="copy-receipt-btn" class="btn-ghost">複製登記摘要</button>
+        <button type="button" id="download-receipt-btn" class="btn-ghost">下載回執 (.txt)</button>
+        <button type="button" id="done-receipt-btn" class="header-cta">完成</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = 'smartcity2027_resilient_health_join_draft_v1';
+
+      const PLAN_CONFIG = {
+        pilot: {
+          name: '領航夥伴',
+          price: 'NT$ 250,000',
+          condTitle: '3. 領航夥伴專屬配置意向',
+          vipMax: 6,
+          showShowcase: true,
+          showVip: true,
+          showVisit: true,
+          showSpeaker: true,
+          showAttendees: false,
+          benefits: [
+            '主題館展示空間 1 席（含攤位費與整體裝潢）',
+            '3/17 高峰論壇專題演講 1 場（20 分鐘）',
+            '海外貴賓 6 名免費住宿 3 晚（3/15–3/17）',
+            '3/18 國際首長場域參訪 2 名＋發表 1 場',
+            '展示專區相關文宣品 LOGO 露出'
+          ]
+        },
+        cocreate: {
+          name: '共創夥伴',
+          price: 'NT$ 150,000',
+          condTitle: '3. 共創夥伴專屬配置意向',
+          vipMax: 3,
+          showShowcase: true,
+          showVip: true,
+          showVisit: false,
+          showSpeaker: true,
+          showAttendees: false,
+          benefits: [
+            '主題館展示空間 1 席（含攤位費與整體裝潢）',
+            '3/17 高峰論壇高峰對談與談席次 1 場',
+            '海外貴賓 3 名免費住宿 3 晚（3/15–3/17）',
+            '展示專區相關文宣品 LOGO 露出'
+          ]
+        },
+        support: {
+          name: '支持夥伴',
+          price: 'NT$ 30,000',
+          condTitle: '3. 支持夥伴品牌露出資訊',
+          vipMax: 0,
+          showShowcase: false,
+          showVip: false,
+          showVisit: false,
+          showSpeaker: false,
+          showAttendees: true,
+          benefits: [
+            '展示專區相關文宣品 LOGO 露出',
+            '優先受邀出席 3/17 韌性醫療高峰論壇',
+            '串聯數位健康韌性醫療館產業生態圈'
+          ]
+        },
+        forum: {
+          name: '韌性醫療高峰論壇來賓',
+          price: '免費報名',
+          condTitle: '3. 3/17 高峰論壇出席資訊',
+          vipMax: 0,
+          showShowcase: false,
+          showVip: false,
+          showVisit: false,
+          showSpeaker: false,
+          showAttendees: true,
+          benefits: [
+            '2027/3/17 (三) 14:00–16:40 南港展覽館 2 館',
+            '完整參與五場產官醫專題演講與高峰對談',
+            '活動前（3/12）發送行前通知與報到資訊'
+          ]
+        }
+      };
+
+      // Mobile navigation toggle
+      const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+      const siteNav = document.getElementById('site-nav');
+      mobileMenuBtn.addEventListener('click', () => {
+        const isOpen = siteNav.classList.toggle('open');
+        mobileMenuBtn.setAttribute('aria-expanded', String(isOpen));
+      });
+      siteNav.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', () => {
+          siteNav.classList.remove('open');
+          mobileMenuBtn.setAttribute('aria-expanded', 'false');
+        });
+      });
+
+      // Agenda Tabs
+      const tabButtons = document.querySelectorAll('.agenda-tab-btn');
+      const agendaPanels = document.querySelectorAll('.agenda-panel');
+      tabButtons.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const targetId = btn.getAttribute('aria-controls');
+          tabButtons.forEach(b => {
+            const active = b === btn;
+            b.classList.toggle('active', active);
+            b.setAttribute('aria-selected', String(active));
+          });
+          agendaPanels.forEach(p => {
+            p.classList.toggle('active', p.id === targetId);
+          });
+        });
+      });
+
+      // Plan Selection & Dynamic Fields
+      const form = document.getElementById('join-form');
+      const planRadios = form.querySelectorAll('input[name="plan"]');
+      const planCards = form.querySelectorAll('.plan-option');
+      const condTitle = document.getElementById('conditional-title');
+      const wrapShowcase = document.getElementById('field-showcase-wrap');
+      const wrapVip = document.getElementById('field-vip-wrap');
+      const wrapVisit = document.getElementById('field-visit-wrap');
+      const wrapSpeaker = document.getElementById('field-speaker-wrap');
+      const wrapAttendees = document.getElementById('field-attendees-wrap');
+      const vipSelect = document.getElementById('vipCount');
+
+      const summaryName = document.getElementById('summary-plan-name');
+      const summaryPrice = document.getElementById('summary-plan-price');
+      const summaryBenefits = document.getElementById('summary-plan-benefits');
+
+      function updatePlanUI(planKey) {
+        const cfg = PLAN_CONFIG[planKey] || PLAN_CONFIG.pilot;
+
+        planCards.forEach(card => {
+          const isSelected = card.getAttribute('data-plan-card') === planKey;
+          card.classList.toggle('selected', isSelected);
+          const radio = card.querySelector('input[type="radio"]');
+          if (radio) radio.checked = isSelected;
+        });
+
+        condTitle.textContent = cfg.condTitle;
+        wrapShowcase.style.display = cfg.showShowcase ? 'flex' : 'none';
+        wrapVip.style.display = cfg.showVip ? 'flex' : 'none';
+        wrapVisit.style.display = cfg.showVisit ? 'flex' : 'none';
+        wrapSpeaker.style.display = cfg.showSpeaker ? 'flex' : 'none';
+        wrapAttendees.style.display = cfg.showAttendees ? 'flex' : 'none';
+
+        if (cfg.showVip) {
+          const prevVal = parseInt(vipSelect.value || '0', 10);
+          vipSelect.innerHTML = '<option value="0">暫不使用（後續再確認）</option>';
+          for (let i = 1; i <= cfg.vipMax; i++) {
+            const opt = document.createElement('option');
+            opt.value = String(i);
+            opt.textContent = i === cfg.vipMax ? `${i} 名（上限）` : `${i} 名`;
+            vipSelect.appendChild(opt);
+          }
+          vipSelect.value = String(Math.min(prevVal, cfg.vipMax));
+        }
+
+        summaryName.textContent = cfg.name;
+        summaryPrice.textContent = cfg.price;
+        summaryBenefits.innerHTML = cfg.benefits.map(b => `<li>${b}</li>`).join('');
+      }
+
+      planRadios.forEach(radio => {
+        radio.addEventListener('change', () => {
+          updatePlanUI(radio.value);
+          saveDraft();
+        });
+      });
+
+      // Tier card CTA buttons scroll to form & pre-select plan
+      document.querySelectorAll('[data-select-plan]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const planKey = btn.getAttribute('data-select-plan');
+          updatePlanUI(planKey);
+          saveDraft();
+          document.getElementById('register').scrollIntoView({ behavior: 'smooth' });
+          setTimeout(() => document.getElementById('company').focus({ preventScroll: true }), 450);
+        });
+      });
+
+      // Draft persistence
+      const draftStatus = document.getElementById('draft-status');
+      function saveDraft() {
+        try {
+          const data = new FormData(form);
+          const obj = {};
+          for (const [k, v] of data.entries()) obj[k] = v;
+          obj.consent = document.getElementById('consent').checked;
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(obj));
+          const now = new Date();
+          const hh = String(now.getHours()).padStart(2, '0');
+          const mm = String(now.getMinutes()).padStart(2, '0');
+          draftStatus.textContent = `已自動暫存草稿（${hh}:${mm}）`;
+        } catch (_) {}
+      }
+
+      function loadDraft() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return;
+          const obj = JSON.parse(raw);
+          if (obj.plan && PLAN_CONFIG[obj.plan]) {
+            updatePlanUI(obj.plan);
+          }
+          Object.entries(obj).forEach(([k, v]) => {
+            if (k === 'plan' || k === 'consent') return;
+            const el = form.elements.namedItem(k);
+            if (el && 'value' in el) el.value = v;
+          });
+          if (typeof obj.consent === 'boolean') {
+            document.getElementById('consent').checked = obj.consent;
+          }
+          draftStatus.textContent = '已載入上次暫存的表單草稿';
+        } catch (_) {}
+      }
+
+      form.addEventListener('input', saveDraft);
+      form.addEventListener('change', saveDraft);
+
+      // Validation & Submission
+      let lastReceiptText = '';
+      let lastRegId = '';
+
+      function validateField(el) {
+        const fieldWrap = el.closest('.field');
+        if (!fieldWrap) return true;
+        let valid = true;
+        const val = (el.value || '').trim();
+        if (el.hasAttribute('required') && !val) {
+          valid = false;
+        } else if (el.type === 'email' && val) {
+          valid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val);
+        }
+        fieldWrap.classList.toggle('has-error', !valid);
+        return valid;
+      }
+
+      form.querySelectorAll('input[required], select[required]').forEach(el => {
+        el.addEventListener('blur', () => validateField(el));
+        el.addEventListener('input', () => {
+          if (el.closest('.field')?.classList.contains('has-error')) validateField(el);
+        });
+      });
+
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        let allValid = true;
+        let firstInvalid = null;
+
+        form.querySelectorAll('input[required], select[required]').forEach(el => {
+          if (el.type === 'checkbox') return;
+          const ok = validateField(el);
+          if (!ok) {
+            allValid = false;
+            if (!firstInvalid) firstInvalid = el;
+          }
+        });
+
+        const consentEl = document.getElementById('consent');
+        const consentErr = document.getElementById('consent-error');
+        if (!consentEl.checked) {
+          allValid = false;
+          consentErr.style.display = 'block';
+          if (!firstInvalid) firstInvalid = consentEl;
+        } else {
+          consentErr.style.display = 'none';
+        }
+
+        if (!allValid) {
+          firstInvalid?.focus();
+          return;
+        }
+
+        const fd = new FormData(form);
+        const planKey = fd.get('plan') || 'pilot';
+        const cfg = PLAN_CONFIG[planKey];
+        const now = new Date();
+        const pad = n => String(n).padStart(2, '0');
+        lastRegId = `SC27-${pad(now.getMonth() + 1)}${pad(now.getDate())}-${String(Math.floor(1000 + Math.random() * 9000))}`;
+        const timestamp = `${now.getFullYear()}/${pad(now.getMonth() + 1)}/${pad(now.getDate())} ${pad(now.getHours())}:${pad(now.getMinutes())}`;
+
+        const rows = [
+          ['登記編號', lastRegId],
+          ['登記時間', timestamp],
+          ['參與方案', `${cfg.name}（${cfg.price}）`],
+          ['公司／機構', fd.get('company')],
+          ['產業領域', fd.get('industry')],
+          ['聯絡人', `${fd.get('contactName')}（${fd.get('jobTitle')}）`],
+          ['聯絡方式', `${fd.get('email')} ｜ ${fd.get('phone')}`]
+        ];
+
+        if (fd.get('taxId')) rows.push(['統一編號', fd.get('taxId')]);
+        if (cfg.showShowcase && fd.get('showcaseTopic')) rows.push(['預計展示主題', fd.get('showcaseTopic')]);
+        if (cfg.showVip) rows.push(['海外貴賓住宿', `${fd.get('vipCount')} 名（1/20 前補齊名單）`]);
+        if (cfg.showVisit) rows.push(['3/18 場域參訪', `${fd.get('visitSeats')} 名`]);
+        if (cfg.showSpeaker && fd.get('speakerInfo')) rows.push(['論壇講者預備', fd.get('speakerInfo')]);
+        if (cfg.showAttendees) rows.push(['預計出席人數', `${fd.get('forumAttendees')} 位`]);
+        if (fd.get('notes')) rows.push(['備註事項', fd.get('notes')]);
+
+        const receiptGrid = document.getElementById('receipt-details');
+        receiptGrid.innerHTML = rows
+          .map(([k, v]) => `<div class="receipt-k">${escapeHtml(k)}</div><div class="receipt-v">${escapeHtml(String(v))}</div>`)
+          .join('');
+
+        lastReceiptText = [
+          '【2027 智慧城市展－數位健康韌性醫療館 參與登記回執】',
+          '--------------------------------------------------',
+          ...rows.map(([k, v]) => `${k}：${v}`),
+          '--------------------------------------------------',
+          '主辦窗口將於 2 個工作天內聯繫確認後續展務與席次安排。'
+        ].join('\n');
+
+        document.getElementById('receipt-modal').classList.add('open');
+        try { localStorage.removeItem(STORAGE_KEY); } catch (_) {}
+        draftStatus.textContent = `已完成送出（編號：${lastRegId}）`;
+      });
+
+      function escapeHtml(str) {
+        return str
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      // Modal Controls
+      const modal = document.getElementById('receipt-modal');
+      function closeModal() {
+        modal.classList.remove('open');
+      }
+      document.getElementById('modal-close-btn').addEventListener('click', closeModal);
+      document.getElementById('done-receipt-btn').addEventListener('click', closeModal);
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) closeModal();
+      });
+
+      document.getElementById('copy-receipt-btn').addEventListener('click', async (e) => {
+        const btn = e.currentTarget;
+        try {
+          await navigator.clipboard.writeText(lastReceiptText);
+          btn.textContent = '已複製摘要 ✓';
+          setTimeout(() => { btn.textContent = '複製登記摘要'; }, 2000);
+        } catch (_) {
+          btn.textContent = '請改用下載回執';
+        }
+      });
+
+      document.getElementById('download-receipt-btn').addEventListener('click', () => {
+        const blob = new Blob([lastReceiptText], { type: 'text/plain;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `2027_數位健康韌性醫療館_參與回執_${lastRegId}.txt`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+      });
+
+      // Initialize
+      updatePlanUI('pilot');
+      loadDraft();
+    })();
+  </script>
+</body>
+</html>
