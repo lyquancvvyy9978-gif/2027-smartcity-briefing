@@ -1,0 +1,1208 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>智慧城市展暨淨零城市展 — 設計工作項目總表（GAS 即時同步版）</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --background: #f8fafc;
+      --card: #ffffff;
+      --foreground: #0f172a;
+      --muted-foreground: #475569;
+      --placeholder: #94a3b8;
+      --border: #e2e8f0;
+      --card-border: #e2e8f0;
+      --primary: #0284c7;
+      --primary-foreground: #ffffff;
+      --link: #0284c7;
+      --success: #16a34a;
+      --warning: #d97706;
+      --error: #dc2626;
+      --chart-1: #0ea5e9;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --background: #0f172a;
+        --card: #1e293b;
+        --foreground: #f8fafc;
+        --muted-foreground: #94a3b8;
+        --placeholder: #64748b;
+        --border: #334155;
+        --card-border: #334155;
+        --primary: #38bdf8;
+        --primary-foreground: #0f172a;
+        --link: #38bdf8;
+        --success: #4ade80;
+        --warning: #fbbf24;
+        --error: #f87171;
+        --chart-1: #38bdf8;
+      }
+    }
+  </style>
+  <style>
+    * { box-sizing: border-box; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .line-clamp-2 {
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+    .spin { animation: spin 0.9s linear infinite; }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0 min-h-screen">
+  <div id="app" class="max-w-7xl mx-auto px-4 sm:px-6 py-5 sm:py-7 space-y-5 min-w-0">
+
+    <!-- Header -->
+    <header class="flex flex-col lg:flex-row lg:items-end justify-between gap-3 pb-4 border-b border-[var(--border)]">
+      <div class="space-y-1 min-w-0">
+        <div class="flex flex-wrap items-center gap-2 text-xs font-medium text-[var(--muted-foreground)]">
+          <span id="source-title-label">2027設計大表</span>
+          <span>•</span>
+          <span id="header-year-label">目前檢視：2027 年</span>
+        </div>
+        <h1 class="text-xl sm:text-2xl font-bold tracking-tight text-[var(--foreground)]">
+          智慧城市展暨淨零城市展 — 設計工作項目總表
+        </h1>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2 shrink-0">
+        <!-- Sync Status Pill -->
+        <div id="sync-status-pill" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs border border-[var(--border)] bg-[var(--card)] text-[var(--muted-foreground)]">
+          <span id="sync-dot" class="w-2 h-2 rounded-full bg-[var(--warning)] shrink-0"></span>
+          <span id="sync-status-text">快照模式（可設定 GAS 即時同步）</span>
+        </div>
+
+        <button
+          id="btn-sync-now"
+          type="button"
+          class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 transition-opacity cursor-pointer"
+        >
+          <svg id="sync-icon" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+          </svg>
+          立即同步
+        </button>
+
+        <button
+          id="btn-open-sync-modal"
+          type="button"
+          class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] hover:opacity-85 transition-opacity cursor-pointer"
+        >
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/>
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+          </svg>
+          同步設定
+        </button>
+
+        <a
+          id="source-sheet-link"
+          href="https://docs.google.com/spreadsheets/d/1ZU3nSlOgZQ2n1ag3i11lEL4JfKo8PJAm/edit?gid=518441176#gid=518441176"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] hover:opacity-85 transition-opacity"
+        >
+          <svg class="w-3.5 h-3.5 text-[var(--link)]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/>
+          </svg>
+          原始試算表
+        </a>
+
+        <button
+          id="btn-export-csv"
+          type="button"
+          class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] hover:opacity-85 transition-opacity cursor-pointer"
+        >
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V3"/>
+          </svg>
+          匯出 CSV
+        </button>
+      </div>
+    </header>
+
+    <!-- Sync Error Banner (hidden by default) -->
+    <div id="sync-error-banner" class="hidden px-4 py-3 rounded-xl border border-[var(--error)] bg-[var(--card)] text-xs flex items-start justify-between gap-3">
+      <div class="space-y-0.5 min-w-0">
+        <div class="font-semibold text-[var(--error)]">即時同步發生錯誤（目前已維持顯示快取／快照資料）</div>
+        <div id="sync-error-msg" class="text-[var(--muted-foreground)] break-words"></div>
+      </div>
+      <button id="sync-error-close" type="button" class="text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer shrink-0">✕</button>
+    </div>
+
+    <!-- Year Selector Panel -->
+    <section aria-label="年份選擇" class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+        <div class="flex items-center gap-2 min-w-0">
+          <span class="text-xs font-semibold uppercase tracking-wider text-[var(--muted-foreground)] shrink-0">選擇年份</span>
+          <div id="year-buttons" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-0.5"></div>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <span class="text-xs text-[var(--muted-foreground)]">篩選模式：</span>
+          <div class="inline-flex rounded-lg border border-[var(--border)] p-0.5 bg-[var(--background)] text-xs">
+            <button id="mode-all" type="button" class="px-2.5 py-1 rounded-md font-medium transition-colors cursor-pointer">全部追蹤項目</button>
+            <button id="mode-explicit" type="button" class="px-2.5 py-1 rounded-md font-medium transition-colors cursor-pointer">僅含該年紀錄</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Progress bar & KPI Strip -->
+      <div class="pt-3 border-t border-[var(--card-border)] space-y-3">
+        <div id="kpi-grid" class="grid grid-cols-2 sm:grid-cols-5 gap-2.5"></div>
+        <div class="space-y-1">
+          <div class="flex items-center justify-between text-xs text-[var(--muted-foreground)]">
+            <span>完稿進度分布（點擊上方卡片可快速篩選狀態）</span>
+            <span id="progress-pct" class="font-mono tabular-nums font-medium text-[var(--foreground)]">0%</span>
+          </div>
+          <div id="progress-bar" class="w-full h-2 rounded-full bg-[var(--background)] border border-[var(--card-border)] overflow-hidden flex"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Year Owners Collapsible Banner -->
+    <section id="owners-panel" class="hidden bg-[var(--card)] border border-[var(--border)] rounded-xl overflow-hidden">
+      <button id="owners-toggle" type="button" class="w-full flex items-center justify-between px-4 py-3 text-left text-xs font-semibold text-[var(--foreground)] hover:opacity-85 transition-opacity cursor-pointer">
+        <span class="flex items-center gap-2">
+          <svg class="w-4 h-4 text-[var(--primary)]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/>
+          </svg>
+          <span id="owners-title">公設項目及對應負責人名單</span>
+        </span>
+        <span id="owners-chevron" class="text-[var(--muted-foreground)]">展開 ▾</span>
+      </button>
+      <div id="owners-body" class="hidden px-4 pb-4 pt-1 border-t border-[var(--card-border)]">
+        <div id="owners-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2 text-xs"></div>
+      </div>
+    </section>
+
+    <!-- Category Tabs & Toolbar -->
+    <section class="space-y-3">
+      <div id="sheet-tabs" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1 border-b border-[var(--border)]"></div>
+
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+        <div class="flex items-center gap-2 flex-1 min-w-0">
+          <div class="relative flex-1 min-w-0 max-w-md">
+            <svg class="w-4 h-4 text-[var(--muted-foreground)] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"/>
+            </svg>
+            <input
+              id="search-input"
+              type="text"
+              placeholder="搜尋項目名稱、區域、尺寸、文案、廠商或檔案..."
+              class="w-full pl-9 pr-8 py-2 rounded-lg text-xs bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)] placeholder:text-[var(--placeholder)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]"
+            />
+            <button id="search-clear" type="button" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-xs text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer">✕</button>
+          </div>
+          <button
+            id="mobile-filter-toggle"
+            type="button"
+            class="sm:hidden inline-flex items-center gap-1 px-3 py-2 rounded-lg text-xs font-medium bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)] shrink-0 cursor-pointer"
+          >
+            篩選
+            <span id="mobile-filter-badge" class="hidden px-1.5 py-0.2 rounded-full bg-[var(--primary)] text-[var(--primary-foreground)] text-xs"></span>
+          </button>
+        </div>
+
+        <div id="secondary-filters" class="hidden sm:flex flex-wrap items-center gap-2">
+          <select id="filter-status" class="px-2.5 py-2 rounded-lg text-xs bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]">
+            <option value="ALL">所有狀態</option>
+            <option value="已完成">已完成</option>
+            <option value="初稿/修改中">初稿/修改中</option>
+            <option value="待確認/規劃中">待確認/規劃中</option>
+            <option value="不需製作">不需製作</option>
+          </select>
+
+          <select id="filter-vendor" class="px-2.5 py-2 rounded-lg text-xs bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]">
+            <option value="ALL">所有廠商</option>
+          </select>
+
+          <div class="inline-flex rounded-lg border border-[var(--border)] p-0.5 bg-[var(--card)] text-xs">
+            <button id="view-cards" type="button" class="px-2.5 py-1.5 rounded-md font-medium transition-colors cursor-pointer">卡片</button>
+            <button id="view-table" type="button" class="px-2.5 py-1.5 rounded-md font-medium transition-colors cursor-pointer">表格</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-between text-xs text-[var(--muted-foreground)]">
+        <span id="result-count">顯示 0 筆工作項目</span>
+        <button id="btn-reset-filters" type="button" class="hidden text-[var(--link)] hover:underline cursor-pointer">重設所有篩選</button>
+      </div>
+    </section>
+
+    <!-- Main Content Area -->
+    <main id="content-area" class="min-w-0"></main>
+
+    <!-- Footer -->
+    <footer class="pt-4 border-t border-[var(--border)] flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-[var(--muted-foreground)]">
+      <span id="footer-summary">資料來源：Google 試算表「2027設計大表」（支援 Google Apps Script 即時同步）</span>
+      <span>點擊任意項目可檢視完整文案、規格尺寸與雲端檔案連結。</span>
+    </footer>
+  </div>
+
+  <!-- Item Detail Modal -->
+  <div id="detail-modal" class="hidden fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-black/50 backdrop-blur-[1px]">
+    <div class="w-full sm:max-w-2xl max-h-[88vh] flex flex-col bg-[var(--card)] border border-[var(--border)] rounded-t-2xl sm:rounded-2xl shadow-xl overflow-hidden">
+      <div class="flex items-start justify-between gap-3 px-5 py-4 border-b border-[var(--card-border)]">
+        <div class="space-y-1 min-w-0">
+          <div id="modal-badges" class="flex flex-wrap items-center gap-1.5 text-xs"></div>
+          <h2 id="modal-title" class="text-base sm:text-lg font-bold text-[var(--foreground)] break-words"></h2>
+        </div>
+        <button id="modal-close" type="button" class="p-1.5 rounded-lg text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--background)] cursor-pointer shrink-0" aria-label="關閉">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+      <div id="modal-body" class="p-5 overflow-y-auto space-y-4 text-xs sm:text-sm"></div>
+    </div>
+  </div>
+
+  <!-- GAS Sync Settings Modal -->
+  <div id="sync-modal" class="hidden fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-black/50 backdrop-blur-[1px]">
+    <div class="w-full sm:max-w-xl max-h-[90vh] flex flex-col bg-[var(--card)] border border-[var(--border)] rounded-t-2xl sm:rounded-2xl shadow-xl overflow-hidden">
+      <div class="flex items-center justify-between gap-3 px-5 py-4 border-b border-[var(--card-border)]">
+        <div class="space-y-0.5">
+          <h2 class="text-base font-bold text-[var(--foreground)]">Google Apps Script 即時同步設定</h2>
+          <p class="text-xs text-[var(--muted-foreground)]">貼上部署後的 Web App 網址，即可從 Google 試算表即時拉取最新工作項目。</p>
+        </div>
+        <button id="sync-modal-close" type="button" class="p-1.5 rounded-lg text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--background)] cursor-pointer shrink-0" aria-label="關閉">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="p-5 overflow-y-auto space-y-4 text-xs">
+        <div class="space-y-1.5">
+          <label for="gas-url-input" class="block font-semibold text-[var(--foreground)]">Apps Script 網頁應用程式網址（Web App URL）</label>
+          <input
+            id="gas-url-input"
+            type="url"
+            placeholder="https://script.google.com/macros/s/xxxxxxxxxxxxxxxxxxxx/exec"
+            class="w-full px-3 py-2 rounded-lg bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] placeholder:text-[var(--placeholder)] font-mono text-xs focus:outline-none focus:ring-2 focus:ring-[var(--primary)]"
+          />
+          <p class="text-[var(--muted-foreground)]">設定會儲存在瀏覽器本機（localStorage），或可直接填入程式碼中的 <code class="font-mono">DEFAULT_GAS_WEB_APP_URL</code> 供全團隊共用。</p>
+        </div>
+
+        <div class="space-y-1.5">
+          <label for="auto-sync-select" class="block font-semibold text-[var(--foreground)]">自動同步頻率</label>
+          <select id="auto-sync-select" class="w-full px-3 py-2 rounded-lg bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] text-xs focus:outline-none focus:ring-2 focus:ring-[var(--primary)]">
+            <option value="0">手動同步（進入頁面時同步一次）</option>
+            <option value="60">每 1 分鐘自動同步</option>
+            <option value="300">每 5 分鐘自動同步</option>
+            <option value="900">每 15 分鐘自動同步</option>
+          </select>
+        </div>
+
+        <div id="gas-test-result" class="hidden p-3 rounded-lg border text-xs break-words"></div>
+
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+          <div class="flex items-center gap-2">
+            <button id="btn-test-gas" type="button" class="px-3 py-2 rounded-lg font-medium border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] hover:opacity-85 cursor-pointer">
+              測試連線
+            </button>
+            <button id="btn-clear-gas" type="button" class="px-3 py-2 rounded-lg font-medium text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer">
+              清除改用快照
+            </button>
+          </div>
+          <button id="btn-save-gas" type="button" class="px-4 py-2 rounded-lg font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 cursor-pointer">
+            儲存並立即同步
+          </button>
+        </div>
+
+        <details class="rounded-lg border border-[var(--card-border)] bg-[var(--background)] p-3 space-y-2">
+          <summary class="font-semibold text-[var(--foreground)] cursor-pointer select-none">部署步驟說明（約 2 分鐘完成）</summary>
+          <ol class="list-decimal pl-5 space-y-1.5 text-[var(--muted-foreground)] leading-relaxed pt-2">
+            <li>因原始檔案為 <code class="font-mono">.xlsx</code> 格式，請先於試算表點選「<strong>檔案 → 另存為 Google 試算表</strong>」（或在 Apps Script 啟用 Drive API 服務）。</li>
+            <li>於新試算表點選「<strong>擴充功能 → Apps Script</strong>」，貼上專案內 <code class="font-mono">google-apps-script/worklist-sync.gs</code> 完整程式碼並儲存。</li>
+            <li>點選右上角「<strong>部署 → 新增部署作業</strong>」，類型選「<strong>網頁應用程式</strong>」，執行身分選「<strong>我</strong>」，誰可以存取選「<strong>所有人</strong>」。</li>
+            <li>複製產生的 <code class="font-mono">https://script.google.com/macros/s/.../exec</code> 網址貼入上方欄位即可即時同步！</li>
+          </ol>
+        </details>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /**
+     * 【團隊共用設定】
+     * 部署 google-apps-script/worklist-sync.gs 後，可將 Web App 網址貼於此處，
+     * 讓所有開啟網頁的成員無需手動設定即可自動即時同步。
+     */
+    const DEFAULT_GAS_WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbxkbRuS3iHWlVgxmX5oG8oWBhMKAk1gZH2ktk75_4yjx5l0CCly72T7NZ9auK4dEE5p/exec';
+
+    const STORAGE_KEY_URL = 'SCSE_WORKLIST_GAS_URL';
+    const STORAGE_KEY_INTERVAL = 'SCSE_WORKLIST_AUTO_SYNC_SEC';
+
+    // 離線 / 初始快照資料（確保未設定 GAS 或網路異常時仍可立即瀏覽）
+    const SNAPSHOT_DATA = {"meta":{"title":"2027 智慧城市展暨淨零城市展 — 設計工作項目總表","sourceTitle":"2027設計大表 勿更動***.xlsx 的副本.xlsx","sourceUrl":"https://docs.google.com/spreadsheets/d/1ZU3nSlOgZQ2n1ag3i11lEL4JfKo8PJAm/edit?gid=518441176#gid=518441176","years":[2027,2026,2025,2024,2023,2022],"owners":{"2026":"公設項目及對應負責人 請圖面更新後上傳 以利彙整\n4F 開幕典禮大會主舞台     >總監\n4F 海外貴賓用餐區             >CICI\n4F 展中會議室AB、C(1F)  >Sam Henry\n4F 媒合洽談區                     >蘇菲\n1F 綜合交流區                     >\n1F 得獎展示區                     >恩汝 威博\n1、4F 異業、green power zone >薰範\n1F 買主休息區                     >\n1F 記者室                             >\n1F AI專區                             >Ray \n1F 非凡                                 >","2025":"公設項目及對應負責人 請圖面更新後上傳 以利彙整\n\n4F 開幕典禮大會主舞台    >姿瑩\n4F 展中會議室C                  >Sam\n4F 綜合交流區                     >蘇菲\n4F 得獎展示區                     >姿瑩(威博)\n4F 咖啡區                             >Mandy\n1F 買主休息區                     >Ray\n1F 會議室A                          >Sam\n1F 會議室B                          >Sam               \n1F 記者室                             >Ray\n1F AI專區                             >Ray(歐也)\n1F AI專區aiBar                    >Ray(歐也)\n1F TVBS                               >尼扣\n1F 非凡                                 >Mandy\n超越圈圈體驗區"}},"items":[{"id":1,"sheet":"展前製作物","sheetKey":"pre_expo","code":"PRE-02","zone":"展前宣傳","category":"展前製作物","title":"三傑大樓外牆燈箱廣告","copy":"懸褂\n\n2027/3/16-19\n\n2027智慧城市展暨淨零城市展","size":"144X167 783x167","qty":"","vendor":"","driveName":"三傑大樓外牆燈箱廣告","links":[],"draftDate":"2025/12/10","doneDate":"2025/12/29完稿","status":"已完成","years":[2027,2026,2025,2024],"highlightYears":[2025,2027],"yearNotes":{}},{"id":2,"sheet":"展前製作物","sheetKey":"pre_expo","code":"PRE-04","zone":"展前宣傳","category":"展前製作物","title":"展館網站","copy":"本次展覽主視覺 要放在這裡\nhttps://www.tainex.com.tw/event","size":"寬1920X1080","qty":"","vendor":"","driveName":"展館網站banner","links":[{"label":"雲端 / 參考連結","url":"https://www.tainex.com.tw/event"}],"draftDate":"2025/12/15","doneDate":"2025/12/15完稿","status":"已完成","years":[2027,2026,2025,2024],"highlightYears":[2025],"yearNotes":{}},{"id":3,"sheet":"展前製作物","sheetKey":"pre_expo","code":"PRE-05","zone":"展前宣傳","category":"展前製作物","title":"路掛旗","copy":"2027/3/16-19\n\n2027智慧城市展暨淨零城市展\n\n無贊助","size":"60X150","qty":"","vendor":"","driveName":"2027雙掛旗_台北","links":[],"draftDate":"2025/12/12","doneDate":"2026/1/27完稿","status":"已完成","years":[2027,2026,2025,2024],"highlightYears":[2025,2026,2027],"yearNotes":{}},{"id":4,"sheet":"展前製作物","sheetKey":"pre_expo","code":"PRE-06","zone":"展前宣傳","category":"展前製作物","title":"市府牆面","copy":"","size":"","qty":"","vendor":"","driveName":"","links":[],"draftDate":"","doneDate":"","status":"待確認/規劃中","years":[2027,2026,2025,2024],"highlightYears":[2027,2026],"yearNotes":{}},{"id":5,"sheet":"展前製作物","sheetKey":"pre_expo","code":"PRE-07","zone":"展前宣傳","category":"展前製作物","title":"台北VIP入場證","copy":"2027智慧城市暨淨零城市展\n2027/3/16-19\n今年背面有廣告\n寬10高7\n\n新光版\n中保版","size":"W21cm*H7","qty":"1","vendor":"","driveName":"2027VIP入場證","links":[],"draftDate":"2025/12/04","doneDate":"2026/1/8完稿","status":"已完成","years":[2027,2026,2025,2024],"highlightYears":[2025,2026,2027],"yearNotes":{}},{"id":6,"sheet":"展前製作物","sheetKey":"pre_expo","code":"PRE-09","zone":"展前宣傳","category":"展前製作物","title":"高雄VIP入場證","copy":"高雄","size":"W21cm*H7","qty":"1","vendor":"","driveName":"","links":[],"draftDate":"2024/12/22","doneDate":"2025/12/30完稿","status":"已完成","years":[2027,2026,2025,2024],"highlightYears":[2024,2025],"yearNotes":{}},{"id":7,"sheet":"展前製作物","sheetKey":"pre_expo","code":"PRE-11","zone":"展前宣傳","category":"展前製作物","title":"台北識別證","copy":"開幕證，Exhibitor，Media，Staff，VIP\n主辦單位證\nDelegate證","size":"W9.5cm*H15cm","qty":"9","vendor":"","driveName":"識別證_台北","links":[],"draftDate":"2024/12/31","doneDate":"2026/1/27完稿","status":"已完成","years":[2027,2026,2025,2024],"highlightYears":[2024,2026],"yearNotes":{}},{"id":8,"sheet":"展前製作物","sheetKey":"pre_expo","code":"PRE-12","zone":"展前宣傳","category":"展前製作物","title":"高雄識別證","copy":"開幕證，_Exhibitor，Media，Speake，Staff，VIP","size":"W9.5cm*H15cm","qty":"7","vendor":"","driveName":"","links":[],"draftDate":"2025/01/13","doneDate":"2026/2/5完稿","status":"已完成","years":[2027,2026,2025,2024],"highlightYears":[2025,2026],"yearNotes":{}},{"id":9,"sheet":"展前製作物","sheetKey":"pre_expo","code":"PRE-13","zone":"展前宣傳","category":"展前製作物","title":"記者會","copy":"","size":"","qty":"","vendor":"","driveName":"","links":[],"draftDate":"","doneDate":"","status":"待確認/規劃中","years":[2027,2026,2025,2024],"highlightYears":[2027,2026],"yearNotes":{}},{"id":10,"sheet":"展前製作物","sheetKey":"pre_expo","code":"PRE-14","zone":"展前宣傳","category":"展前製作物","title":"導覽手冊","copy":"封面封底","size":"W15.4cm*H21.6cm","qty":"","vendor":"","driveName":"導覽手冊","links":[],"draftDate":"2026/02/09","doneDate":"","status":"初稿/修改中","years":[2027,2026,2025,2024],"highlightYears":[2026],"yearNotes":{}},{"id":11,"sheet":"展前製作物","sheetKey":"pre_expo","code":"PRE-15","zone":"展前宣傳","category":"展前製作物","title":"平面圖","copy":"1/26初版\n\n摺頁平面圖台北＋高雄\n MAP封面\n MAP封面_台北\n MAP封面_高雄\n MAP封面_online","size":"","qty":"","vendor":"","driveName":"","links":[],"draftDate":"","doneDate":"","status":"待確認/規劃中","years":[2027,2026,2025,2024],"highlightYears":[2027,2026],"yearNotes":{}},{"id":12,"sheet":"展前製作物","sheetKey":"pre_expo","code":"PRE-16","zone":"展前宣傳","category":"展前製作物","title":"市府公益廣告","copy":"台北捷運燈箱  12/4前！\n1. 橫式A版(古亭) 燈片尺寸(單位：高*寬)：含框170公分*320公分，電子檔製作158公分*308公分，可見畫面150公分*300公分。\n*右下角要有\"廣告\"字樣  規定請見chrome-extension://efaidnbmnnnibpcajpcglclefindmkaj/https://drive.usercontent.google.com/download?id=1EAz0uAzbsY1JylGefnwy29fToJbFEyDp&acrobatPromotionSource=gdrive_chrome-list#authuser=0&gdriveEmail=linda.lin.tca%40gmail.com\n*北市府有換新的logo喔 請更新 謝謝https://drive.google.com/drive/folders/1uKuZ6DsfSHwON40CbkKkDEBnvuzQ0ttN","size":"","qty":"","vendor":"","driveName":"台北/桃園捷運燈箱","links":[{"label":"雲端 / 參考連結","url":"https://drive.usercontent.google.com/download?id=1EAz0uAzbsY1JylGefnwy29fToJbFEyDp&acrobatPromotionSource=gdrive_chrome-list#authuser=0&gdriveEmail=linda.lin.tca%40gmail.com"},{"label":"雲端 / 參考連結","url":"https://drive.google.com/drive/folders/1uKuZ6DsfSHwON40CbkKkDEBnvuzQ0ttN"}],"draftDate":"","doneDate":"","status":"待確認/規劃中","years":[2027,2026,2025,2024],"highlightYears":[2027,2026],"yearNotes":{}},{"id":13,"sheet":"展前製作物","sheetKey":"pre_expo","code":"PRE-17","zone":"展前宣傳","category":"市府公益廣告","title":"市府公益廣告 - 2. 橫式B版(南港民權西)  製作尺寸(高*寬/公分，橫式","copy":"2. 橫式B版(南港民權西)  製作尺寸(高*寬/公分，橫式)：158*348、可見尺寸(高*寬/公分)：150*340。","size":"","qty":"","vendor":"","driveName":"台北/桃園捷運燈箱","links":[],"draftDate":"","doneDate":"","status":"待確認/規劃中","years":[2027,2026,2025,2024],"highlightYears":[2027,2026],"yearNotes":{}},{"id":14,"sheet":"展前製作物","sheetKey":"pre_expo","code":"PRE-18","zone":"展前宣傳","category":"市府公益廣告","title":"市府公益廣告 - 3. 直式(忠孝新生) 製作尺寸(高*寬/公分，直式)：16","copy":"3. 直式(忠孝新生) 製作尺寸(高*寬/公分，直式)：161*111、可見尺寸(高*寬/公分)：153*103。","size":"","qty":"","vendor":"","driveName":"台北/桃園捷運燈箱","links":[],"draftDate":"","doneDate":"","status":"待確認/規劃中","years":[2027,2026,2025,2024],"highlightYears":[2027,2026],"yearNotes":{}},{"id":15,"sheet":"展前製作物","sheetKey":"pre_expo","code":"PRE-19","zone":"展前宣傳","category":"市府公益廣告","title":"市府公益廣告 - 臺北公車","copy":"臺北公車\n1.候車亭145cm(W)X70cm(H)","size":"","qty":"","vendor":"","driveName":"公車廣告","links":[],"draftDate":"","doneDate":"","status":"待確認/規劃中","years":[2027,2026,2025,2024],"highlightYears":[2027,2026],"yearNotes":{}},{"id":16,"sheet":"展前製作物","sheetKey":"pre_expo","code":"PRE-20","zone":"展前宣傳","category":"市府公益廣告","title":"市府公益廣告 - 2.車體","copy":"2.車體\n2-1.智慧公車371cm(W)1X05cm(H)","size":"","qty":"","vendor":"","driveName":"公車廣告","links":[],"draftDate":"","doneDate":"","status":"待確認/規劃中","years":[2027,2026,2025,2024],"highlightYears":[2027,2026],"yearNotes":{}},{"id":17,"sheet":"展前製作物","sheetKey":"pre_expo","code":"PRE-21","zone":"展前宣傳","category":"市府公益廣告","title":"市府公益廣告 - 2-2智慧公車1051cm(W)X107cm(H)","copy":"2-2智慧公車1051cm(W)X107cm(H)","size":"","qty":"","vendor":"","driveName":"公車廣告","links":[],"draftDate":"","doneDate":"","status":"待確認/規劃中","years":[2027,2026,2025,2024],"highlightYears":[2027,2026],"yearNotes":{}},{"id":18,"sheet":"展前製作物","sheetKey":"pre_expo","code":"PRE-22","zone":"展前宣傳","category":"市府公益廣告","title":"市府公益廣告 - 3.車體後方 智慧公車後車體70cm(W)X35cm(H)","copy":"3.車體後方 智慧公車後車體70cm(W)X35cm(H)","size":"","qty":"","vendor":"","driveName":"公車廣告","links":[],"draftDate":"","doneDate":"","status":"待確認/規劃中","years":[2027,2026,2025,2024],"highlightYears":[2027,2026],"yearNotes":{}},{"id":19,"sheet":"展前製作物","sheetKey":"pre_expo","code":"PRE-23","zone":"展前宣傳","category":"市府公益廣告","title":"市府公益廣告 - 桃園捷運","copy":"桃園捷運\n1. 月台門 高132.5cm*寬352cm","size":"","qty":"","vendor":"","driveName":"台北/桃園捷運燈箱","links":[],"draftDate":"","doneDate":"","status":"待確認/規劃中","years":[2027,2026,2025,2024],"highlightYears":[2027,2026],"yearNotes":{}},{"id":20,"sheet":"展前製作物","sheetKey":"pre_expo","code":"PRE-24","zone":"展前宣傳","category":"市府公益廣告","title":"市府公益廣告 - 桃園官方line","copy":"桃園官方line\n北市府電子看板","size":"","qty":"","vendor":"","driveName":"","links":[],"draftDate":"","doneDate":"","status":"待確認/規劃中","years":[2027,2026,2025,2024],"highlightYears":[2027,2026],"yearNotes":{}},{"id":21,"sheet":"展前製作物","sheetKey":"pre_expo","code":"PRE-25","zone":"展前宣傳","category":"展前製作物","title":"智慧城市展標攤招牌版","copy":"","size":"w295*h22","qty":"","vendor":"","driveName":"","links":[],"draftDate":"2025/02/06","doneDate":"2025/02/07","status":"已完成","years":[2027,2026,2025,2024],"highlightYears":[2025],"yearNotes":{}},{"id":22,"sheet":"開幕・會議室・媒合・休息","sheetKey":"opening_rooms","code":"1","zone":"開幕典禮／大會主舞台","category":"開幕典禮／大會主舞台","title":"開幕典禮  司儀台","copy":"","size":"","qty":"","vendor":"","driveName":"1.司儀台","links":[],"draftDate":"2026/02/24","doneDate":"2026/03/09完稿","status":"已完成","years":[2027,2026,2025,2024],"highlightYears":[2026],"yearNotes":{}},{"id":23,"sheet":"開幕・會議室・媒合・休息","sheetKey":"opening_rooms","code":"2-1","zone":"開幕典禮／大會主舞台","category":"開幕典禮／大會主舞台","title":"開幕典禮  講台","copy":"","size":"正面W70 x H103","qty":"","vendor":"","driveName":"2.致詞台","links":[],"draftDate":"2026/02/24","doneDate":"2026/03/09完稿","status":"已完成","years":[2027,2026,2025,2024],"highlightYears":[2026],"yearNotes":{}},{"id":24,"sheet":"開幕・會議室・媒合・休息","sheetKey":"opening_rooms","code":"2-2","zone":"開幕典禮／大會主舞台","category":"開幕典禮／大會主舞台","title":"講台兩側","copy":"","size":"W39xH103","qty":"","vendor":"","driveName":"","links":[],"draftDate":"","doneDate":"","status":"待確認/規劃中","years":[2027,2026,2025,2024],"highlightYears":[2027,2026],"yearNotes":{}},{"id":25,"sheet":"開幕・會議室・媒合・休息","sheetKey":"opening_rooms","code":"3","zone":"開幕典禮／大會主舞台","category":"開幕典禮／大會主舞台","title":"開幕典禮 舞台背板","copy":"","size":"Ｗ3505XH410","qty":"","vendor":"","driveName":"3.開幕典禮舞台背板","links":[],"draftDate":"2026/02/24","doneDate":"2026/03/09完稿","status":"已完成","years":[2027,2026,2025,2024],"highlightYears":[2026],"yearNotes":{}},{"id":26,"sheet":"開幕・會議室・媒合・休息","sheetKey":"opening_rooms","code":"4","zone":"開幕典禮／大會主舞台","category":"開幕典禮／大會主舞台","title":"入口牌樓形象 今年有接贊助單位  需放上LOGO (贊助單位觀傳局)","copy":"","size":"Ｗ2700XＨ500","qty":"","vendor":"","driveName":"4.入口牌樓形象","links":[],"draftDate":"2026/02/24","doneDate":"2026/03/09完稿","status":"已完成","years":[2027,2026,2025,2024],"highlightYears":[2026],"yearNotes":{}},{"id":27,"sheet":"開幕・會議室・媒合・休息","sheetKey":"opening_rooms","code":"5-1","zone":"開幕典禮／大會主舞台","category":"開幕典禮／大會主舞台","title":"會場內側Banner","copy":"","size":"W 700cm X H 150\n2026形象See u next year","qty":"","vendor":"","driveName":"5.會場banner","links":[],"draftDate":"2026/03/07","doneDate":"2026/03/09完稿","status":"已完成","years":[2027,2026,2025,2024],"highlightYears":[2026],"yearNotes":{}},{"id":28,"sheet":"開幕・會議室・媒合・休息","sheetKey":"opening_rooms","code":"5-2","zone":"開幕典禮／大會主舞台","category":"開幕典禮／大會主舞台","title":"牌樓內側Banner","copy":"","size":"W700cm X H 150\n2027","qty":"","vendor":"","driveName":"","links":[],"draftDate":"2026/03/07","doneDate":"2026/03/09完稿","status":"已完成","years":[2027,2026,2025,2024],"highlightYears":[2026,2027],"yearNotes":{}},{"id":29,"sheet":"開幕・會議室・媒合・休息","sheetKey":"opening_rooms","code":"6","zone":"開幕典禮／大會主舞台","category":"開幕典禮／大會主舞台","title":"開幕簡報版型","copy":"","size":"1.整版安全畫面：6720*1344\n2. 整版純底圖：6720*1344\n3.左右兩側(840*1344)純底圖+中間(5040*1344)純底圖","qty":"","vendor":"","driveName":"6.開幕簡報底圖","links":[],"draftDate":"2026/03/11","doneDate":"2026/03/12完稿","status":"已完成","years":[2027,2026,2025,2024],"highlightYears":[2026],"yearNotes":{}},{"id":30,"sheet":"開幕・會議室・媒合・休息","sheetKey":"opening_rooms","code":"7","zone":"開幕典禮／大會主舞台","category":"開幕典禮／大會主舞台","title":"開幕道具","copy":"","size":"24.5X17.5","qty":"","vendor":"","driveName":"","links":[],"draftDate":"","doneDate":"","status":"待確認/規劃中","years":[2027,2026,2025,2024],"highlightYears":[2027,2026],"yearNotes":{}},{"id":31,"sheet":"開幕・會議室・媒合・休息","sheetKey":"opening_rooms","code":"31","zone":"4F 展中會議室A","category":"4F","title":"4F 展中會議室A","copy":"","size":"https://drive.google.com/file/d/1tiaqRNYj6pYHFLpXnzGYJPM0nFz7acU6/view?usp=drive_link","qty":"","vendor":"","driveName":"會議室A_4F","links":[{"label":"雲端 / 參考連結","url":"https://drive.google.com/file/d/1tiaqRNYj6pYHFLpXnzGYJPM0nFz7acU6/view?usp=drive_link"}],"draftDate":"2026/02/26","doneDate":"","status":"初稿/修改中","years":[2027,2026,2025,2024],"highlightYears":[2026],"yearNotes":{}},{"id":32,"sheet":"開幕・會議室・媒合・休息","sheetKey":"opening_rooms","code":"OP-17","zone":"4F 展中會議室A","category":"4F","title":"場外形象 (左)","copy":"依淨零城市展的主視覺去設計","size":"W333*H189輸出卡布\n依淨零城市展的主視覺去設計，左右呼應\n*今年展中會議室報到處皆有電視，因此每天議程改為用電視呈現，不需設計了","qty":"","vendor":"","driveName":"會議室A_V2_2.場外形象333X189左.jpg","links":[],"draftDate":"2026/03/01","doneDate":"2026/03/03完稿","status":"已完成","years":[2027,2026,2025,2024],"highlightYears":[2026],"yearNotes":{"2025":"依淨零城市展的主視覺去設計"}},{"id":33,"sheet":"開幕・會議室・媒合・休息","sheetKey":"opening_rooms","code":"OP-18","zone":"4F 展中會議室A","category":"4F","title":"場外形象 (右)","copy":"請參考展中會議室C議程檔案: https://docs.google.com/spreadsheets/d/1WTJwax8LkMt5pRqoI72miI-HkE5XFAcY/edit?usp=drive_link&ouid=108173560631697436050&rtpof=true&sd=true","size":"W333*H189輸出卡布\n依淨零城市展的主視覺去設計，左右呼應\n*今年展中會議室報到處皆有電視，因此每天議程改為用電視呈現，不需設計了","qty":"","vendor":"","driveName":"會議室A_V2_3.場外形象333X189右.jpg","links":[{"label":"雲端 / 參考連結","url":"https://docs.google.com/spreadsheets/d/1WTJwax8LkMt5pRqoI72miI-HkE5XFAcY/edit?usp=drive_link&ouid=108173560631697436050&rtpof=true&sd=true"}],"draftDate":"2026/03/01","doneDate":"2026/03/03完稿","status":"已完成","years":[2027,2026,2025,2024],"highlightYears":[2026],"yearNotes":{"2025":"請參考展中會議室C議程檔案: https://docs.google.com/spreadsheets/d/1WTJwax8LkMt5pRqoI72miI-HkE5XFAcY/edit?usp=drive_link&ouid=108173560631697436050&rtpof=true&sd=true"}},{"id":34,"sheet":"開幕・會議室・媒合・休息","sheetKey":"opening_rooms","code":"OP-19","zone":"4F 展中會議室A","category":"4F","title":"門楣","copy":"依淨零城市展的主視覺去設計","size":"W1673*H50輸出合成板\n依淨零城市展的主視覺去設計","qty":"","vendor":"","driveName":"會議室A_V2_1.招牌ALL.jpg","links":[],"draftDate":"2026/03/01","doneDate":"2026/03/03完稿","status":"已完成","years":[2027,2026,2025,2024],"highlightYears":[2026],"yearNotes":{"2025":"依淨零城市展的主視覺去設計"}},{"id":35,"sheet":"開幕・會議室・媒合・休息","sheetKey":"opening_rooms","code":"OP-20","zone":"4F 展中會議室A","category":"4F","title":"螢幕牆","copy":"","size":"參考上面連結\n依淨零城市展的主視覺去設計","qty":"","vendor":"","driveName":"會議室A_V2_4.舞台背版704X350.jpg","links":[],"draftDate":"2026/03/01","doneDate":"2026/03/03完稿","status":"已完成","years":[2027,2026,2025,2024],"highlightYears":[2026],"yearNotes":{}},{"id":36,"sheet":"開幕・會議室・媒合・休息","sheetKey":"opening_rooms","code":"OP-21","zone":"4F 展中會議室A","category":"4F","title":"面走道形象","copy":"","size":"Ｗ400*H200輸出合成板\n依淨零城市展的主視覺去設計","qty":"","vendor":"","driveName":"會議室A_面走道形象400X200.jpg","links":[],"draftDate":"2026/02/26","doneDate":"2026/03/03完稿","status":"已完成","years":[2027,2026,2025,2024],"highlightYears":[2026],"yearNotes":{}},{"id":37,"sheet":"開幕・會議室・媒合・休息","sheetKey":"opening_rooms","code":"OP-22","zone":"4F 展中會議室A","category":"4F","title":"司儀台","copy":"","size":"w70*H103\n依淨零城市展的主視覺去設計","qty":"","vendor":"","driveName":"會議室A_V2司儀台70X103.jpg","links":[],"draftDate":"2026/03/01","doneDate":"2026/03/03完稿","status":"已完成","years":[2027,2026,2025,2024],"highlightYears":[2026],"yearNotes":{}},{"id":38,"sheet":"開幕・會議室・媒合・休息","sheetKey":"opening_rooms","code":"OP-24","zone":"4F 展中會議室B","category":"4F","title":"4F 展中會議室B","copy":"","size":"https://drive.google.com/file/d/1MpJLNUFSFM_L7xRQKjTr72ZR2KVodnVA/view?usp=drive_link","qty":"","vendor":"","driveName":"會議室B_4F","links":[{"label":"雲端 / 參考連結","url":"https://drive.google.com/file/d/1MpJLNUFSFM_L7xRQKjTr72ZR2KVodnVA/view?usp=drive_link"}],"draftDate":"2026/03/02","doneDate":"","status":"初稿/修改中","years":[2027,2026,2025,2024],"highlightYears":[2026],"yearNotes":{}},{"id":39,"sheet":"開幕・會議室・媒合・休息","sheetKey":"opening_rooms","code":"OP-25","zone":"4F 展中會議室B","category":"4F","title":"場外形象 (左)","copy":"","size":"W333*H189輸出卡布","qty":"","vendor":"","driveName":"會議室B_V2_2.場外形象333X189左.jpg","links":[],"draftDate":"2026/03/02","doneDate":"2026/03/03完稿","status":"已完成","years":[2027,2026,2025,2024],"highlightYears":[2026],"yearNotes":{}},{"id":40,"sheet":"開幕・會議室・媒合・休息","sheetKey":"opening_rooms","code":"OP-26","zone":"4F 展中會議室B","category":"4F","title":"場外形象 (右)","copy":"","size":"W333*H189輸出卡布","qty":"","vendor":"","driveName":"會議室B_V2_3.場外形象333X189右.jpg","links":[],"draftDate":"2026/03/02","doneDate":"2026/03/03完稿","status":"已完成","years":[2027,2026,2025,2024],"highlightYears":[2026],"yearNotes":{}},{"id":41,"sheet":"開幕・會議室・媒合・休息","sheetKey":"opening_rooms","code":"OP-27","zone":"4F 展中會議室B","category":"4F","title":"門楣","copy":"","size":"W1673*H50輸出合成板","qty":"","vendor":"","driveName":"會議室B_V2_1.招牌ALL.jpg","links":[],"draftDate":"2026/03/02","doneDate":"2026/03/03完稿","status":"已完成","years":[2027,2026,2025,2024],"highlightYears":[2026],"yearNotes":{}},{"id":42,"sheet":"開幕・會議室・媒合・休息","sheetKey":"opening_rooms","code":"OP-28","zone":"4F 展中會議室B","category":"4F","title":"螢幕牆","copy":"","size":"參考連結","qty":"","vendor":"","driveName":"會議室B_V2_4.舞台背版796X350.jpg","links":[],"draftDate":"2026/03/02","doneDate":"2026/03/03完稿","status":"已完成","years":[2027,2026,2025,2024],"highlightYears":[2026],"yearNotes":{}},{"id":43,"sheet":"開幕・會議室・媒合・休息","sheetKey":"opening_rooms","code":"OP-29","zone":"4F 展中會議室B","category":"4F","title":"司儀台","copy":"","size":"w70*H103","qty":"","vendor":"","driveName":"會議室B_V2司儀台70X103.jpg","links":[],"draftDate":"2026/03/02","doneDate":"2026/03/03完稿","status":"已完成","years":[2027,2026,2025,2024],"highlightYears":[2026],"yearNotes":{}},{"id":44,"sheet":"開幕・會議室・媒合・休息","sheetKey":"opening_rooms","code":"OP-32","zone":"4F 媒合洽談區","category":"4F","title":"ㄇ形櫃台","copy":"","size":"主視覺\nw807.5*h100(兩邊各凹w203)\n圖面請參考: https://drive.google.com/file/d/1o5UN_DSXgM8ONNcwCjm5k1dhAp6_ebrU/view?usp=sharing","qty":"","vendor":"","driveName":"4F_媒合洽談區_修_2.櫃檯807.5X100.jpg","links":[{"label":"雲端 / 參考連結","url":"https://drive.google.com/file/d/1o5UN_DSXgM8ONNcwCjm5k1dhAp6_ebrU/view?usp=sharing"}],"draftDate":"2026/02/24","doneDate":"2026/03/02完稿","status":"已完成","years":[2027,2026,2025,2024],"highlightYears":[2026],"yearNotes":{}},{"id":45,"sheet":"開幕・會議室・媒合・休息","sheetKey":"opening_rooms","code":"OP-33","zone":"4F 媒合洽談區","category":"4F","title":"櫃台後橫幅","copy":"","size":"w450*h150\n主視覺+媒合區租借規則","qty":"","vendor":"","driveName":"4F_媒合洽談區_修_1.櫃檯後_形象背版+字400X150.jpg","links":[],"draftDate":"2026/02/24","doneDate":"2026/03/02完稿","status":"已完成","years":[2027,2026,2025,2024],"highlightYears":[2026],"yearNotes":{}},{"id":46,"sheet":"開幕・會議室・媒合・休息","sheetKey":"opening_rooms","code":"OP-34","zone":"4F 媒合洽談區","category":"4F","title":"櫃台旁牆面","copy":"","size":"w400*h250\n主視覺","qty":"","vendor":"","driveName":"4F_媒合洽談區_修_3.右側_形象背板400X250.jpg","links":[],"draftDate":"2026/02/24","doneDate":"2026/03/02完稿","status":"已完成","years":[2027,2026,2025,2024],"highlightYears":[2026],"yearNotes":{}},{"id":47,"sheet":"開幕・會議室・媒合・休息","sheetKey":"opening_rooms","code":"OP-35","zone":"4F 媒合洽談區","category":"4F","title":"媒合booth號碼柱*10根*2面","copy":"","size":"Ｗ27*H142","qty":"","vendor":"","driveName":"4F_媒合洽談區燈柱27X142.jpg","links":[],"draftDate":"2026/02/26","doneDate":"2026/03/02完稿","status":"已完成","years":[2027,2026,2025,2024],"highlightYears":[2026],"yearNotes":{}},{"id":48,"sheet":"開幕・會議室・媒合・休息","sheetKey":"opening_rooms","code":"OP-36","zone":"4F 媒合洽談區","category":"4F","title":"貴賓室背板(2間)","copy":"","size":"W200*H100\n主視覺","qty":"","vendor":"","driveName":"4F_媒合洽談區貴賓室背板200X100.jpg","links":[],"draftDate":"2026/02/26","doneDate":"2026/03/02完稿","status":"已完成","years":[2027,2026,2025,2024],"highlightYears":[2026],"yearNotes":{}},{"id":49,"sheet":"開幕・會議室・媒合・休息","sheetKey":"opening_rooms","code":"OP-38","zone":"4F用餐區","category":"4F用餐區","title":"4F用餐區","copy":"","size":"900X120背板_主形象","qty":"","vendor":"","driveName":"","links":[],"draftDate":"","doneDate":"","status":"待確認/規劃中","years":[2027,2026,2025,2024],"highlightYears":[2027,2026],"yearNotes":{}},{"id":50,"sheet":"開幕・會議室・媒合・休息","sheetKey":"opening_rooms","code":"OP-39","zone":"4F用餐區","category":"4F用餐區","title":"202X120背板_2026智慧城市展","copy":"","size":"202X120背板_2026智慧城市展","qty":"","vendor":"","driveName":"","links":[],"draftDate":"","doneDate":"","status":"待確認/規劃中","years":[2027,2026,2025,2024],"highlightYears":[2026],"yearNotes":{}},{"id":51,"sheet":"開幕・會議室・媒合・休息","sheetKey":"opening_rooms","code":"OP-41","zone":"4F 沒有","category":"4F","title":"報到台背板 (入口處)","copy":"","size":"W425 x H400 cm","qty":"","vendor":"","driveName":"","links":[],"draftDate":"","doneDate":"","status":"待確認/規劃中","years":[2027,2026,2025,2024],"highlightYears":[2027,2026],"yearNotes":{}},{"id":52,"sheet":"開幕・會議室・媒合・休息","sheetKey":"opening_rooms","code":"OP-42","zone":"4F 沒有","category":"4F","title":"外牆形象","copy":"","size":"W392 x H150 cm","qty":"","vendor":"","driveName":"","links":[],"draftDate":"","doneDate":"","status":"待確認/規劃中","years":[2027,2026,2025,2024],"highlightYears":[2027,2026],"yearNotes":{}},{"id":53,"sheet":"開幕・會議室・媒合・休息","sheetKey":"opening_rooms","code":"OP-43","zone":"4F 沒有","category":"4F","title":"外牆形象","copy":"","size":"W392 x H150 cm","qty":"","vendor":"","driveName":"","links":[],"draftDate":"","doneDate":"","status":"待確認/規劃中","years":[2027,2026,2025,2024],"highlightYears":[2027,2026],"yearNotes":{}},{"id":54,"sheet":"開幕・會議室・媒合・休息","sheetKey":"opening_rooms","code":"OP-44","zone":"4F 沒有","category":"4F","title":"講台輸出 (新增)","copy":"","size":"W70 x H103 cm","qty":"","vendor":"","driveName":"","links":[],"draftDate":"","doneDate":"","status":"待確認/規劃中","years":[2027,2026,2025,2024],"highlightYears":[2027,2026],"yearNotes":{}},{"id":55,"sheet":"開幕・會議室・媒合・休息","sheetKey":"opening_rooms","code":"OP-47","zone":"4F沒有","category":"4F沒有","title":"報到台背板 (入口處)","copy":"","size":"W500 x H400 cm","qty":"","vendor":"","driveName":"","links":[],"draftDate":"","doneDate":"","status":"待確認/規劃中","years":[2027,2026,2025,2024],"highlightYears":[2027,2026],"yearNotes":{}},{"id":56,"sheet":"開幕・會議室・媒合・休息","sheetKey":"opening_rooms","code":"OP-48","zone":"4F沒有","category":"4F沒有","title":"報到台右邊背板","copy":"","size":"W500 x H400 cm","qty":"","vendor":"","driveName":"","links":[],"draftDate":"","doneDate":"","status":"待確認/規劃中","years":[2027,2026,2025,2024],"highlightYears":[2027,2026],"yearNotes":{}},{"id":57,"sheet":"開幕・會議室・媒合・休息","sheetKey":"opening_rooms","code":"OP-49","zone":"4F沒有","category":"4F沒有","title":"報到台左邊背板","copy":"","size":"W500 x H400 cm","qty":"","vendor":"","driveName":"","links":[],"draftDate":"","doneDate":"","status":"待確認/規劃中","years":[2027,2026,2025,2024],"highlightYears":[2027,2026],"yearNotes":{}},{"id":58,"sheet":"開幕・會議室・媒合・休息","sheetKey":"opening_rooms","code":"OP-50","zone":"4F沒有","category":"4F沒有","title":"外牆形象","copy":"","size":"W392 x H150 cm","qty":"","vendor":"","driveName":"","links":[],"draftDate":"","doneDate":"","status":"待確認/規劃中","years":[2027,2026,2025,2024],"highlightYears":[2027,2026],"yearNotes":{}},{"id":59,"sheet":"開幕・會議室・媒合・休息","sheetKey":"opening_rooms","code":"OP-51","zone":"4F沒有","category":"4F沒有","title":"外牆形象","copy":"","size":"W392 x H150 cm","qty":"","vendor":"","driveName":"","links":[],"draftDate":"","doneDate":"","status":"待確認/規劃中","years":[2027,2026,2025,2024],"highlightYears":[2027,2026],"yearNotes":{}},{"id":60,"sheet":"開幕・會議室・媒合・休息","sheetKey":"opening_rooms","code":"OP-52","zone":"4F沒有","category":"4F沒有","title":"講台輸出 (新增)","copy":"","size":"W70 x H103 cm","qty":"","vendor":"","driveName":"","links":[],"draftDate":"","doneDate":"","status":"待確認/規劃中","years":[2027,2026,2025,2024],"highlightYears":[2027,2026],"yearNotes":{}},{"id":61,"sheet":"開幕・會議室・媒合・休息","sheetKey":"opening_rooms","code":"OP-55","zone":"4F咖啡區","category":"4F咖啡區","title":"報到台背板 (入口處)","copy":"","size":"W401 x H250 cm","qty":"","vendor":"","driveName":"","links":[],"draftDate":"","doneDate":"","status":"待確認/規劃中","years":[2027,2026,2025,2024],"highlightYears":[2027,2026],"yearNotes":{}},{"id":62,"sheet":"開幕・會議室・媒合・休息","sheetKey":"opening_rooms","code":"OP-56","zone":"4F咖啡區","category":"4F咖啡區","title":"報到台右邊背板","copy":"","size":"W401 x H250 cm","qty":"","vendor":"","driveName":"","links":[],"draftDate":"","doneDate":"","status":"待確認/規劃中","years":[2027,2026,2025,2024],"highlightYears":[2027,2026],"yearNotes":{}},{"id":63,"sheet":"開幕・會議室・媒合・休息","sheetKey":"opening_rooms","code":"OP-57","zone":"4F咖啡區","category":"4F咖啡區","title":"報到台左邊背板","copy":"","size":"W400 x H250 cm","qty":"","vendor":"","driveName":"","links":[],"draftDate":"","doneDate":"","status":"待確認/規劃中","years":[2027,2026,2025,2024],"highlightYears":[2027,2026],"yearNotes":{}},{"id":64,"sheet":"開幕・會議室・媒合・休息","sheetKey":"opening_rooms","code":"OP-58","zone":"4F咖啡區","category":"4F咖啡區","title":"MATCHMAKING AREA","copy":"","size":"保麗龍字","qty":"","vendor":"","driveName":"","links":[],"draftDate":"","doneDate":"","status":"待確認/規劃中","years":[2027,2026,2025,2024],"highlightYears":[2027,2026],"yearNotes":{}},{"id":65,"sheet":"開幕・會議室・媒合・休息","sheetKey":"opening_rooms","code":"OP-61","zone":"1F 買主洽談區 Buyers lounge","category":"1F","title":"形象牆_正面","copy":"","size":"W400XH350","qty":"","vendor":"","driveName":"1F_買主休息區_1.形象背版400X350.jpg","links":[],"draftDate":"2026/02/26","doneDate":"2026/03/09完稿","status":"已完成","years":[2027,2026,2025,2024],"highlightYears":[2026],"yearNotes":{}},{"id":66,"sheet":"開幕・會議室・媒合・休息","sheetKey":"opening_rooms","code":"OP-62","zone":"1F 買主洽談區 Buyers lounge","category":"1F","title":"形象牆前 立體加底座","copy":"","size":"W401.5XH200","qty":"","vendor":"","driveName":"1F_買主休息區_2.立體字All312.5X50.jpg","links":[],"draftDate":"2026/02/26","doneDate":"2026/03/09完稿","status":"已完成","years":[2027,2026,2025,2024],"highlightYears":[2026],"yearNotes":{}},{"id":67,"sheet":"開幕・會議室・媒合・休息","sheetKey":"opening_rooms","code":"OP-63","zone":"1F 買主洽談區 Buyers lounge","category":"1F","title":"日日裝茶 異業合作背板","copy":"","size":"Ｗ202XＨ150","qty":"","vendor":"","driveName":"1F_買主休息區_3.日日裝茶背版202X150.jpg","links":[],"draftDate":"2026/03/01","doneDate":"2026/03/09完稿","status":"已完成","years":[2027,2026,2025,2024],"highlightYears":[2026],"yearNotes":{}},{"id":68,"sheet":"開幕・會議室・媒合・休息","sheetKey":"opening_rooms","code":"OP-64","zone":"1F 買主洽談區 Buyers lounge","category":"1F","title":"陶作坊 異業合作背板","copy":"","size":"Ｗ400XＨ150","qty":"","vendor":"","driveName":"1F_買主休息區_4.陶作坊背版400X150.jpg","links":[],"draftDate":"2026/03/02","doneDate":"2026/03/09完稿","status":"已完成","years":[2027,2026,2025,2024],"highlightYears":[2026],"yearNotes":{}},{"id":69,"sheet":"開幕・會議室・媒合・休息","sheetKey":"opening_rooms","code":"OP-66","zone":"1F 展中會議室C","category":"1F","title":"1F 展中會議室C","copy":"","size":"https://drive.google.com/file/d/1WYxY8Lr62_PKgkekZAQppTnWprwdEB0r/view?usp=drive_link","qty":"","vendor":"","driveName":"會議室C_1F","links":[{"label":"雲端 / 參考連結","url":"https://drive.google.com/file/d/1WYxY8Lr62_PKgkekZAQppTnWprwdEB0r/view?usp=drive_link"}],"draftDate":"","doneDate":"","status":"待確認/規劃中","years":[2027,2026,2025,2024],"highlightYears":[2027,2026],"yearNotes":{}},{"id":70,"sheet":"開幕・會議室・媒合・休息","sheetKey":"opening_rooms","code":"OP-67","zone":"1F 展中會議室C","category":"1F","title":"場外形象 (左)","copy":"依智慧城市展主視覺設計，顏色與展中會議室B做區分","size":"W333*H189輸出卡布","qty":"","vendor":"","driveName":"會議室C_V2_2.場外形象333X189左.jpg","links":[],"draftDate":"2026/03/03","doneDate":"2026/03/03完稿","status":"已完成","years":[2027,2026,2025,2024],"highlightYears":[2026],"yearNotes":{"2025":"依智慧城市展主視覺設計，顏色與展中會議室B做區分"}},{"id":71,"sheet":"開幕・會議室・媒合・休息","sheetKey":"opening_rooms","code":"OP-68","zone":"1F 展中會議室C","category":"1F","title":"場外形象 (右)","copy":"請參考展中會議室A議程檔案: https://docs.google.com/spreadsheets/d/1o8d1RS4-QIpsACmdRlGe5MwPkfdY45Ny/edit?usp=sharing&ouid=108173560631697436050&rtpof=true&sd=true","size":"W333*H189輸出卡布","qty":"","vendor":"","driveName":"會議室C_V2_3.場外形象333X189右.jpg","links":[{"label":"雲端 / 參考連結","url":"https://docs.google.com/spreadsheets/d/1o8d1RS4-QIpsACmdRlGe5MwPkfdY45Ny/edit?usp=sharing&ouid=108173560631697436050&rtpof=true&sd=true"}],"draftDate":"2026/03/03","doneDate":"2026/03/03完稿","status":"已完成","years":[2027,2026,2025,2024],"highlightYears":[2026],"yearNotes":{"2025":"請參考展中會議室A議程檔案: https://docs.google.com/spreadsheets/d/1o8d1RS4-QIpsACmdRlGe5MwPkfdY45Ny/edit?usp=sharing&ouid=108173560631697436050&rtpof=true&sd=true"}},{"id":72,"sheet":"開幕・會議室・媒合・休息","sheetKey":"opening_rooms","code":"OP-69","zone":"1F 展中會議室C","category":"1F","title":"門楣","copy":"依智慧城市展主視覺設計，顏色與展中會議室B做區分","size":"W1673*H50輸出合成板","qty":"","vendor":"","driveName":"會議室C_V2_1.招牌ALL.jpg","links":[],"draftDate":"2026/03/03","doneDate":"2026/03/03完稿","status":"已完成","years":[2027,2026,2025,2024],"highlightYears":[2026],"yearNotes":{"2025":"依智慧城市展主視覺設計，顏色與展中會議室B做區分"}},{"id":73,"sheet":"開幕・會議室・媒合・休息","sheetKey":"opening_rooms","code":"OP-70","zone":"1F 展中會議室C","category":"1F","title":"螢幕牆","copy":"","size":"參考連結","qty":"","vendor":"","driveName":"會議室C_V2_4.舞台背版704X350.jpg","links":[],"draftDate":"2026/03/03","doneDate":"2026/03/03完稿","status":"已完成","years":[2027,2026,2025,2024],"highlightYears":[2026],"yearNotes":{}},{"id":74,"sheet":"開幕・會議室・媒合・休息","sheetKey":"opening_rooms","code":"OP-71","zone":"1F 展中會議室C","category":"1F","title":"司儀台","copy":"","size":"w70*H103","qty":"","vendor":"","driveName":"會議室C_V2司儀台70X103.jpg","links":[],"draftDate":"2026/03/03","doneDate":"2026/03/03完稿","status":"已完成","years":[2027,2026,2025,2024],"highlightYears":[2026],"yearNotes":{}},{"id":75,"sheet":"開幕・會議室・媒合・休息","sheetKey":"opening_rooms","code":"38","zone":"1F 記者室","category":"1F","title":"1F 記者室","copy":"","size":"服務台W822XH100","qty":"","vendor":"","driveName":"記者室","links":[],"draftDate":"2026/02/24","doneDate":"2026/03/10完稿","status":"已完成","years":[2027,2026,2025,2024],"highlightYears":[2026],"yearNotes":{}},{"id":76,"sheet":"開幕・會議室・媒合・休息","sheetKey":"opening_rooms","code":"OP-74","zone":"1F 記者室","category":"1F","title":"招牌W1203XH50","copy":"","size":"招牌W1203XH50","qty":"","vendor":"","driveName":"","links":[],"draftDate":"2026/02/24","doneDate":"2026/03/10完稿","status":"已完成","years":[2027,2026,2025,2024],"highlightYears":[2026],"yearNotes":{}},{"id":77,"sheet":"開幕・會議室・媒合・休息","sheetKey":"opening_rooms","code":"39","zone":"1F 綜合交流區","category":"1F","title":"1F 綜合交流區","copy":"","size":"","qty":"","vendor":"","driveName":"綜合交流區","links":[],"draftDate":"","doneDate":"2026/03/09完稿","status":"已完成","years":[2027,2026,2025,2024],"highlightYears":[2026],"yearNotes":{}},{"id":78,"sheet":"開幕・會議室・媒合・休息","sheetKey":"opening_rooms","code":"OP-77","zone":"1F 綜合交流區","category":"1F","title":"1.綜合交流區背版2W84XH150","copy":"","size":"1.綜合交流區背版2W84XH150","qty":"","vendor":"","driveName":"1F_綜合交流區_1.綜合交流區背版284X150.jpg","links":[],"draftDate":"2026/02/27","doneDate":"2026/03/09完稿","status":"已完成","years":[2027,2026,2025,2024],"highlightYears":[2026],"yearNotes":{}},{"id":79,"sheet":"開幕・會議室・媒合・休息","sheetKey":"opening_rooms","code":"OP-78","zone":"1F 綜合交流區","category":"1F","title":"2.形象背版W300XH200","copy":"","size":"2.形象背版W300XH200","qty":"","vendor":"","driveName":"1F_綜合交流區_2.形象背版300X200ALL.jpg","links":[],"draftDate":"2026/02/27","doneDate":"2026/03/09完稿","status":"已完成","years":[2027,2026,2025,2024],"highlightYears":[2026],"yearNotes":{}},{"id":80,"sheet":"開幕・會議室・媒合・休息","sheetKey":"opening_rooms","code":"OP-79","zone":"1F 綜合交流區","category":"1F","title":"3.櫃檯W263XH100","copy":"","size":"3.櫃檯W263XH100\nTCA Member Service\nTCA會員服務站","qty":"","vendor":"","driveName":"1F_綜合交流區_3.櫃檯263X100.jpg","links":[],"draftDate":"2026/02/27","doneDate":"2026/03/09完稿","status":"已完成","years":[2027,2026,2025,2024],"highlightYears":[2026],"yearNotes":{}},{"id":81,"sheet":"開幕・會議室・媒合・休息","sheetKey":"opening_rooms","code":"40","zone":"VIP Room ABCD","category":"VIP","title":"VIP Room ABCD","copy":"","size":"VIP Room門牌W97XH47","qty":"","vendor":"","driveName":"VIP Room ABCD","links":[],"draftDate":"2026/03/09","doneDate":"2026/03/09完稿","status":"已完成","years":[2027,2026,2025,2024],"highlightYears":[2026],"yearNotes":{}},{"id":82,"sheet":"開幕・會議室・媒合・休息","sheetKey":"opening_rooms","code":"41","zone":"1F AI專區","category":"1F","title":"1F AI專區","copy":"","size":"沒有","qty":"","vendor":"","driveName":"","links":[],"draftDate":"","doneDate":"","status":"不需製作","years":[2027,2026,2025,2024],"highlightYears":[2027,2026],"yearNotes":{}},{"id":83,"sheet":"開幕・會議室・媒合・休息","sheetKey":"opening_rooms","code":"42","zone":"1F AI專區 小酒館","category":"1F","title":"1F AI專區 小酒館","copy":"","size":"沒有","qty":"","vendor":"","driveName":"","links":[],"draftDate":"","doneDate":"","status":"不需製作","years":[2027,2026,2025,2024],"highlightYears":[2027,2026],"yearNotes":{}},{"id":84,"sheet":"開幕・會議室・媒合・休息","sheetKey":"opening_rooms","code":"43","zone":"1F綜合交流區 9攤位","category":"1F綜合交流區","title":"1F綜合交流區 9攤位","copy":"","size":"沒有","qty":"","vendor":"","driveName":"","links":[],"draftDate":"","doneDate":"","status":"不需製作","years":[2027,2026,2025,2024],"highlightYears":[2027,2026],"yearNotes":{}},{"id":85,"sheet":"開幕・會議室・媒合・休息","sheetKey":"opening_rooms","code":"44","zone":"1F綜合交流區 4攤位","category":"1F綜合交流區","title":"1F綜合交流區 4攤位","copy":"","size":"沒有","qty":"","vendor":"","driveName":"","links":[],"draftDate":"","doneDate":"","status":"不需製作","years":[2027,2026,2025,2024],"highlightYears":[2027,2026],"yearNotes":{}},{"id":86,"sheet":"4F 展區製作物","sheetKey":"floor_4f","code":"1","zone":"4F","category":"4F","title":"四樓東側大廳 主形象牆","copy":"形象打卡牆+各單位列名","size":"W600XH325","qty":"","vendor":"天力","driveName":"","links":[],"draftDate":"","doneDate":"","status":"待確認/規劃中","years":[2027,2026,2025,2024,2023,2022],"highlightYears":[2027,2026],"yearNotes":{}},{"id":87,"sheet":"4F 展區製作物","sheetKey":"floor_4f","code":"1","zone":"4F","category":"4F","title":"四樓大廳立體保麗龍字","copy":"天力找外部設計","size":"字20-25,台座厚度約30-35","qty":"","vendor":"郭先生","driveName":"","links":[{"label":"雲端 / 參考連結","url":"https://drive.google.com/drive/folders/1z7d7MGTJwxbcpWFlFbgzu-zQoRTkpJB0?usp=drive_link"}],"draftDate":"","doneDate":"","status":"待確認/規劃中","years":[2027,2026,2025,2024,2023,2022],"highlightYears":[2027,2026],"yearNotes":{}},{"id":88,"sheet":"4F 展區製作物","sheetKey":"floor_4f","code":"2","zone":"4F","category":"4F","title":"R區服務台上方看板","copy":"大會服務台+售票+媒體證 \n全票：NT200  一般成人，非其他優待對象\n優待票：NT100 \n1.軍警人員持有證明者\n2.在學學生持有學生證\n3.六十五歲以上老人持有證明者\n改為由左至右  售票處 /大會服務台/媒體換證","size":"W504xH207.5","qty":"","vendor":"天力","driveName":"2.R區服務台上方看板504X207.5","links":[{"label":"雲端 / 參考連結","url":"https://drive.google.com/drive/folders/1uWptXP_g4ltuDDuqJlNUDocM36y7gTH7?usp=drive_link"}],"draftDate":"","doneDate":"2026/03/05完稿","status":"已完成","years":[2027,2026,2025,2024,2023,2022],"highlightYears":[2026],"yearNotes":{}},{"id":89,"sheet":"4F 展區製作物","sheetKey":"floor_4f","code":"3","zone":"4F","category":"4F","title":"S區服務台上方看板","copy":"OK\n\n展覽與論壇登錄報到\n換證+團體導覽報導台","size":"W504xH207.5","qty":"","vendor":"天力","driveName":"3.S區服務台上方看板504X207.5","links":[{"label":"雲端 / 參考連結","url":"https://drive.google.com/drive/folders/115MrA8kJc4OBnntB_6WBezfu-UaAPFm4?usp=drive_link"}],"draftDate":"","doneDate":"2026/03/05完稿","status":"已完成","years":[2027,2026,2025,2024,2023,2022],"highlightYears":[2026],"yearNotes":{}},{"id":90,"sheet":"4F 展區製作物","sheetKey":"floor_4f","code":"4","zone":"4F","category":"4F","title":"R區服務台右側 2台電子看板","copy":"OK\n\n一台：專業論壇查詢+影片輪播\n一台：Online廠商的QR輪播","size":"高1970/1720寬1080\nFullHD MP4格式","qty":"","vendor":"幼獅","driveName":"","links":[{"label":"雲端 / 參考連結","url":"https://drive.google.com/drive/folders/1hz8Vm4y_wig0QqdGjJ5KKdbYugzBO9zP?usp=drive_link"}],"draftDate":"","doneDate":"","status":"待確認/規劃中","years":[2027,2026,2025,2024,2023,2022],"highlightYears":[2027,2026],"yearNotes":{}},{"id":91,"sheet":"4F 展區製作物","sheetKey":"floor_4f","code":"4-2","zone":"4F","category":"4F","title":"S區服務台左側 2台電子看板","copy":"一台：專業論壇查詢+影片輪播\n一台：Online廠商的QR輪播","size":"高1970/1720寬1080\nFullHD MP4格式","qty":"","vendor":"幼獅","driveName":"","links":[{"label":"雲端 / 參考連結","url":"https://drive.google.com/drive/folders/1hz8Vm4y_wig0QqdGjJ5KKdbYugzBO9zP?usp=drive_link"}],"draftDate":"","doneDate":"","status":"待確認/規劃中","years":[2027,2026,2025,2024,2023,2022],"highlightYears":[2027,2026],"yearNotes":{}},{"id":92,"sheet":"4F 展區製作物","sheetKey":"floor_4f","code":"5-1","zone":"4F","category":"4F","title":"R區服務台左側平面圖","copy":"沿用2025\n尺寸大會平面圖\n今年有接贊助單位 \n需放上LOGO (贊助單位觀傳局)","size":"全W351xH250\n攝影機底下開始做","qty":"","vendor":"風巢居","driveName":"5.RS區服務台旁平面圖","links":[{"label":"雲端 / 參考連結","url":"https://drive.google.com/drive/folders/1Ns5BRGvQbzEzOmCX3NqKT6gsMALspMBF?usp=drive_link"}],"draftDate":"2026/03/10修改","doneDate":"2026/03/12完稿","status":"已完成","years":[2027,2026,2025,2024,2023,2022],"highlightYears":[2025,2026],"yearNotes":{}},{"id":93,"sheet":"4F 展區製作物","sheetKey":"floor_4f","code":"5-2","zone":"4F","category":"4F","title":"S區服務台右側平面圖","copy":"大會平面圖\n今年有接贊助單位 \n需放上LOGO (贊助單位觀傳局)","size":"全W351xH250\n攝影機底下開始做","qty":"","vendor":"風巢居","driveName":"5.RS區服務台旁平面圖","links":[{"label":"雲端 / 參考連結","url":"https://drive.google.com/drive/folders/1Ns5BRGvQbzEzOmCX3NqKT6gsMALspMBF?usp=drive_link"}],"draftDate":"2026/03/10修改","doneDate":"2026/03/12完稿","status":"已完成","years":[2027,2026,2025,2024,2023,2022],"highlightYears":[2026],"yearNotes":{}},{"id":94,"sheet":"4F 展區製作物","sheetKey":"floor_4f","code":"6-1","zone":"4F","category":"4F","title":"R區入口左側指示牌","copy":"展+箭頭指示\n加上4F\n台灣淨零願景館\n國際淨零館\n特色主題館","size":"全W307xH250含轉角\n單面Ｗ153.5*H250","qty":"","vendor":"風巢居","driveName":"6.RS區指示牌","links":[{"label":"雲端 / 參考連結","url":"https://drive.google.com/drive/folders/11h64lfnSbJE--WPmsjj4jqZOKBH3duWz?usp=drive_link"}],"draftDate":"2026/03/05修改","doneDate":"2026/03/05完稿","status":"已完成","years":[2027,2026,2025,2024,2023,2022],"highlightYears":[2026],"yearNotes":{}},{"id":95,"sheet":"4F 展區製作物","sheetKey":"floor_4f","code":"6-2","zone":"4F","category":"4F","title":"S區入口右側指示牌","copy":"台灣淨零願景館\n新創主題區\n智慧治理\n國際淨零館","size":"全W307xH250含轉角\n單面Ｗ153.5*H250","qty":"","vendor":"風巢居","driveName":"6.RS區指示牌","links":[{"label":"雲端 / 參考連結","url":"https://drive.google.com/drive/folders/11h64lfnSbJE--WPmsjj4jqZOKBH3duWz?usp=drive_link"}],"draftDate":"2026/03/05修改","doneDate":"2026/03/05完稿","status":"已完成","years":[2027,2026,2025,2024,2023,2022],"highlightYears":[2026],"yearNotes":{}},{"id":96,"sheet":"4F 展區製作物","sheetKey":"floor_4f","code":"7-1","zone":"4F","category":"4F","title":"R區大廳展場入口","copy":"玻璃門口上方指示出入口\n右邊入口ENTER / 左邊出口EXIT(雙面)\n中間用紅龍繩將出入口隔開","size":"W244xH93","qty":"","vendor":"天力","driveName":"7.RS區大廳展場入口244X93","links":[{"label":"雲端 / 參考連結","url":"https://drive.google.com/drive/folders/1uWptXP_g4ltuDDuqJlNUDocM36y7gTH7?usp=drive_link"}],"draftDate":"","doneDate":"2026/03/05完稿","status":"已完成","years":[2027,2026,2025,2024,2023,2022],"highlightYears":[2026],"yearNotes":{}},{"id":97,"sheet":"4F 展區製作物","sheetKey":"floor_4f","code":"7-2","zone":"4F","category":"4F","title":"S區展場入口","copy":"玻璃門口上方指示出入口\n右邊入口ENTER / 左邊出口EXIT(雙面)\n中間用紅龍繩將出入口隔開","size":"W244xH93","qty":"","vendor":"天力","driveName":"同上","links":[{"label":"雲端 / 參考連結","url":"https://drive.google.com/drive/folders/1uWptXP_g4ltuDDuqJlNUDocM36y7gTH7?usp=drive_link"}],"draftDate":"","doneDate":"","status":"待確認/規劃中","years":[2027,2026,2025,2024,2023,2022],"highlightYears":[2027,2026],"yearNotes":{"2024":"同上"}},{"id":98,"sheet":"4F 展區製作物","sheetKey":"floor_4f","code":"8","zone":"4F","category":"4F","title":"S區落地窗前  填寫台","copy":"正反兩面+展覽KV+論壇總表(雙面)\nRegistration Step\n1、登錄說明\nStep 1Please fill out registration form\n2、請填寫登錄表格\nStep 2Please carry your completed registration form to the Registration Counter to obtain a badge.\n3、請至現場登錄櫃檯領取識別證帶及參觀者證On-Site Registration\nPlease Fill out Registration Form and Prepare a Business Card\n現場登錄之參觀者\n請先至填表處填寫登錄表格及持1張名片\n\n今年有接贊助單位 \n需放上LOGO (贊助單位觀傳局)\n家銘給了","size":"W301XH150","qty":"","vendor":"天力","driveName":"8.S區落地窗前填寫台","links":[{"label":"雲端 / 參考連結","url":"https://drive.google.com/drive/folders/1yhJsT2ShHvwl9-yKUqt3L7CG2uB1rQis?usp=drive_link"}],"draftDate":"","doneDate":"2026/03/11完稿","status":"已完成","years":[2027,2026,2025,2024,2023,2022],"highlightYears":[2026],"yearNotes":{}},{"id":99,"sheet":"4F 展區製作物","sheetKey":"floor_4f","code":"9","zone":"4F","category":"4F","title":"4樓展區內掛旗","copy":"今年四樓四掛點\nR區掛點\nR500\n左右 台灣淨零願景館\n右 國際淨零館\n右 特色主題區\n\nR1000\n   展中會議室\n\nS區掛點\nS500\n左右 台灣淨零願景館\n左 國際淨零館\n左 智慧治理\n左右 新創區\nS1000\n左右 新創區","size":"300X450","qty":"","vendor":"光丞","driveName":"9.RS區展區內掛旗300X450","links":[{"label":"雲端 / 參考連結","url":"https://drive.google.com/drive/folders/1ouFZPsK0we0ernTKQ7CNQWRG39o9o2PM?usp=drive_link"}],"draftDate":"2026/03/05修改","doneDate":"2026/03/05完稿","status":"已完成","years":[2027,2026,2025,2024,2023,2022],"highlightYears":[2026],"yearNotes":{}},{"id":100,"sheet":"4F 展區製作物","sheetKey":"floor_4f","code":"10","zone":"4F","category":"4F","title":"ESG X型展架 (S區入口處)","copy":"S區入口處","size":"60X160","qty":"","vendor":"","driveName":"11.ESG_X型展架","links":[],"draftDate":"","doneDate":"","status":"待確認/規劃中","years":[2027,2026,2025,2024,2023,2022],"highlightYears":[2027,2026],"yearNotes":{}},{"id":101,"sheet":"4F 展區製作物","sheetKey":"floor_4f","code":"11","zone":"4F","category":"4F","title":"導引指示X型展架","copy":"R區服務台\n活動式指示牌","size":"1.0","qty":"","vendor":"","driveName":"11.導引指示X型展架60X160_團體導覽-報到處ol.ai","links":[],"draftDate":"","doneDate":"","status":"待確認/規劃中","years":[2027,2026,2025,2024,2023,2022],"highlightYears":[2027,2026],"yearNotes":{"2023":"團體導覽報到處\nExpo Tour Registration"}},{"id":102,"sheet":"1F・館外・B1・7F","sheetKey":"floor_1f","code":"1","zone":"館外","category":"戶外設施","title":"廣告立柱布旗 北側10座 (經貿二路) 南側13座 (南港路)","copy":"給雄爺輸出\n\n左右面：\n2026智慧城市展暨淨零城市展 3/17~20","size":"W100XH283\n旗幟淨高275","qty":"23","vendor":"","driveName":"1.立柱布旗100X283","links":[{"label":"雲端 / 參考連結","url":"https://drive.google.com/drive/u/0/folders/1HyhdMP717ORF4RrtBPwX458mj8fXPDgR"}],"draftDate":"","doneDate":"2026/03/05完稿","status":"已完成","years":[2027,2026,2025,2024,2023,2022],"highlightYears":[2026],"yearNotes":{}},{"id":103,"sheet":"1F・館外・B1・7F","sheetKey":"floor_1f","code":"2","zone":"館外","category":"館外","title":"接駁車站牌","copy":"附件pptx\n形式同去年\n97X117、60X74","size":"","qty":"","vendor":"","driveName":"2.接駁車站牌","links":[],"draftDate":"","doneDate":"2026/03/09完稿","status":"已完成","years":[2027,2026,2025,2024,2023,2022],"highlightYears":[2026],"yearNotes":{}},{"id":104,"sheet":"1F・館外・B1・7F","sheetKey":"floor_1f","code":"3","zone":"1F","category":"一樓展覽文宣","title":"一樓東側大廳 主形象牆","copy":"天力找外部設計  不用出圖\n\n今年有接贊助單位 \n需放上LOGO (贊助單位觀傳局)","size":"W600XH325","qty":"1","vendor":"天力","driveName":"2.大廳主形象","links":[],"draftDate":"","doneDate":"","status":"待確認/規劃中","years":[2027,2026,2025,2024,2023,2022],"highlightYears":[2027,2026],"yearNotes":{}},{"id":105,"sheet":"1F・館外・B1・7F","sheetKey":"floor_1f","code":"4","zone":"1F","category":"一樓展覽文宣","title":"一樓東側大廳 對面出口玻璃門上方","copy":"2027年智慧城市展檔期為\nSee you next year\n展出：2027/3/16(二)-19(五)展出","size":"W300xH67","qty":"3","vendor":"天力","driveName":"4.大廳出口上方300x67","links":[],"draftDate":"","doneDate":"2026/03/05完稿","status":"已完成","years":[2027,2026,2025,2024,2023,2022],"highlightYears":[2026,2027],"yearNotes":{}},{"id":106,"sheet":"1F・館外・B1・7F","sheetKey":"floor_1f","code":"1F-07","zone":"1F","category":"1F","title":"2027智慧城市展主視覺理念.jpg","copy":"","size":"","qty":"","vendor":"","driveName":"2027智慧城市展主視覺理念.jpg","links":[],"draftDate":"","doneDate":"","status":"待確認/規劃中","years":[2027,2026,2025,2024,2023,2022],"highlightYears":[2027],"yearNotes":{}},{"id":107,"sheet":"1F・館外・B1・7F","sheetKey":"floor_1f","code":"5","zone":"1F","category":"一樓展覽文宣","title":"P區服務台上方看板","copy":"大會服務台\nInformation\n媒體換證\nMedia registration","size":"W504xH207.5","qty":"1","vendor":"天力","driveName":"5.P區服務台上方看板504X207.5","links":[],"draftDate":"","doneDate":"2026/03/05完稿","status":"已完成","years":[2027,2026,2025,2024,2023,2022],"highlightYears":[2026],"yearNotes":{}},{"id":108,"sheet":"1F・館外・B1・7F","sheetKey":"floor_1f","code":"6","zone":"1F","category":"一樓展覽文宣","title":"P區服務台右側 2台電子看板","copy":"一台：專業論壇查詢+影片輪播\n一台：Online廠商的QR輪播","size":"高1970/1720寬1080\nFullHD MP4格式","qty":"2","vendor":"幼獅","driveName":"","links":[],"draftDate":"","doneDate":"","status":"待確認/規劃中","years":[2027,2026,2025,2024,2023,2022],"highlightYears":[2027,2026],"yearNotes":{}},{"id":109,"sheet":"1F・館外・B1・7F","sheetKey":"floor_1f","code":"6","zone":"1F","category":"一樓展覽文宣","title":"Q區服務台上方看板","copy":"海外貴賓換證\nOverseas visitors registration\n海外人士論壇報名\nOverseas visitors forum registration","size":"W504xH207.5","qty":"1","vendor":"天力","driveName":"6.Q區服務台上方看板504X207.5","links":[],"draftDate":"","doneDate":"2026/03/05完稿","status":"已完成","years":[2027,2026,2025,2024,2023,2022],"highlightYears":[2026],"yearNotes":{}},{"id":110,"sheet":"1F・館外・B1・7F","sheetKey":"floor_1f","code":"7-1","zone":"1F","category":"一樓展覽文宣","title":"P區大廳展場入口","copy":"玻璃門口上方指示出入口\n右邊入口ENTER / 左邊出口EXIT(雙面)\n中間用紅龍繩將出入口隔開","size":"W244xH93","qty":"1","vendor":"天力","driveName":"7.PQ區大廳展場入口244X93","links":[],"draftDate":"","doneDate":"2026/03/05完稿","status":"已完成","years":[2027,2026,2025,2024,2023,2022],"highlightYears":[2026],"yearNotes":{}},{"id":111,"sheet":"1F・館外・B1・7F","sheetKey":"floor_1f","code":"7-2","zone":"1F","category":"一樓展覽文宣","title":"Q區展場入口","copy":"玻璃門口上方指示出入口\n右邊入口ENTER / 左邊出口EXIT(雙面)\n中間用紅龍繩將出入口隔開","size":"W244xH93","qty":"1","vendor":"天力","driveName":"同上","links":[],"draftDate":"","doneDate":"","status":"待確認/規劃中","years":[2027,2026,2025,2024,2023,2022],"highlightYears":[2027,2026],"yearNotes":{"2024":"同上"}},{"id":112,"sheet":"1F・館外・B1・7F","sheetKey":"floor_1f","code":"11","zone":"1F","category":"一樓展覽文宣","title":"Q區服務台左側 2台電子看板","copy":"一台：專業論壇查詢+影片輪播\n一台：Online廠商的QR輪播","size":"高1970/1720寬1080\nFullHD MP4格式","qty":"2","vendor":"幼獅","driveName":"","links":[],"draftDate":"","doneDate":"","status":"待確認/規劃中","years":[2027,2026,2025,2024,2023,2022],"highlightYears":[2027,2026],"yearNotes":{}},{"id":113,"sheet":"1F・館外・B1・7F","sheetKey":"floor_1f","code":"8","zone":"1F","category":"一樓展覽文宣","title":"一樓展區內掛旗","copy":"雄爺2026OK\n\nP500    \n左右物聯網應用      \n左能源轉型     \n\nP1000 \n左右智慧治理\n\nQ500\n左右 智慧低碳交通\n右 AI專區\n左 能源轉型\n左 物聯網應用\n左 智慧治理\n左 智慧安防\n右 智慧建築 \n\nQ1000\n右AI專區\n左智慧治理\n左能源轉型\n左淨零產業生態","size":"全W300*Ｈ","qty":"4","vendor":"光丞","driveName":"8.PQ區展區內掛旗300X450","links":[],"draftDate":"2026/03/05修改","doneDate":"2026/03/05完稿","status":"已完成","years":[2027,2026,2025,2024,2023,2022],"highlightYears":[2026],"yearNotes":{}},{"id":114,"sheet":"1F・館外・B1・7F","sheetKey":"floor_1f","code":"18","zone":"1F","category":"一樓TAITRA 電子看板","title":"P區入口上方 Q區入口上方","copy":"2023 智慧城市展3/22-3/25(中英文)","size":"不含外框：W4854xH1368.6\na. P/Q/R/S 區入口上方電視牆(各 2X4 面顯示器)，提供之影片或圖檔解析度為 3,840 x 1,080 pixs。\nb. 影音檔可支援格式：MP4(建議)/AVI。(BitRate 總位元速率請設定 6000 kbps 以下)\nc. 圖片檔可支援格式：JPG/JPEG、PNG。","qty":"2","vendor":"TAITRA","driveName":"","links":[],"draftDate":"","doneDate":"","status":"待確認/規劃中","years":[2027,2026,2025,2024,2023,2022],"highlightYears":[2023],"yearNotes":{}},{"id":115,"sheet":"1F・館外・B1・7F","sheetKey":"floor_1f","code":"9-1","zone":"1F","category":"一樓展覽文宣","title":"P區服務台左側平面圖","copy":"等平面圖 跟2025規格一樣\n可以先用暫時平面圖放上去看樣子或留白\n大會1F平面圖+4F淨零的平面圖\n**1F與4F**\n\n今年有接贊助單位 \n需放上LOGO (贊助單位觀傳局)","size":"全W351xH250\n攝影機底下開始做","qty":"1","vendor":"天力","driveName":"9.PQ區服務台旁平面圖","links":[],"draftDate":"2026/03/10修改","doneDate":"2026/03/12完稿","status":"已完成","years":[2027,2026,2025,2024,2023,2022],"highlightYears":[2025,2026],"yearNotes":{}},{"id":116,"sheet":"1F・館外・B1・7F","sheetKey":"floor_1f","code":"9-2","zone":"1F","category":"一樓展覽文宣","title":"Q區服務台左側平面圖","copy":"等平面圖 跟2025規格一樣\n\n大會1F平面圖+4F淨零的平面圖\n**1F與4F**\n今年有接贊助單位 \n需放上LOGO (贊助單位觀傳局)","size":"全W351xH250\n攝影機底下開始做","qty":"1","vendor":"天力","driveName":"9.PQ區服務台旁平面圖","links":[],"draftDate":"2026/03/10修改","doneDate":"2026/03/12完稿","status":"已完成","years":[2027,2026,2025,2024,2023,2022],"highlightYears":[2025,2026],"yearNotes":{}},{"id":117,"sheet":"1F・館外・B1・7F","sheetKey":"floor_1f","code":"10-1","zone":"1F","category":"一樓展覽文宣","title":"Ｐ區入口右側指示牌","copy":"跟2025規格\n\n2026智慧城市展暨淨零城市展\n1F展區\n物聯網應用\n智慧治理\n能源轉型\n\n矮的Ｗ143.5*H189\n高的Ｗ143.5*H239\n矮的w27*H192\n高的w47.5*H242","size":"全W307xH250含轉角\n單面Ｗ153.5*H250","qty":"1","vendor":"天力","driveName":"10.PQ區指示牌","links":[],"draftDate":"2026/03/05修改","doneDate":"2026/03/05完稿","status":"已完成","years":[2027,2026,2025,2024,2023,2022],"highlightYears":[2025,2026],"yearNotes":{}},{"id":118,"sheet":"1F・館外・B1・7F","sheetKey":"floor_1f","code":"10-2","zone":"1F","category":"一樓展覽文宣","title":"Q區入口右側指示牌","copy":"跟2025規格\n\n2026 智慧城市展暨淨零城市展\n1F展區\nAI專區\n物聯網應用\n智慧建築\n能源轉型\n智慧治理\n智慧安防\n淨零產業生態\n\n矮的Ｗ143.5*H189\n高的Ｗ143.5*H239\n矮的w27*H192\n高的w47.5*H242","size":"全W307xH250含轉角\n單面Ｗ153.5*H250","qty":"1","vendor":"天力","driveName":"10.PQ區指示牌","links":[],"draftDate":"2026/03/05修改","doneDate":"2026/03/05完稿","status":"已完成","years":[2027,2026,2025,2024,2023,2022],"highlightYears":[2025,2026],"yearNotes":{}},{"id":119,"sheet":"1F・館外・B1・7F","sheetKey":"floor_1f","code":"11","zone":"1F","category":"開幕典禮一樓","title":"導引指示X型展架","copy":"揚景\nX展架 請放四樓R區櫃台\n\n加英文\n2026智慧城市專業論壇X1\n2026年智慧城市展暨淨零城市展X2\n\n指標採黏貼式 留空間\n\n開幕典禮x2\n開幕典禮 指示牌x2\n開幕典禮後可貼上議程做宣傳\n今年有接贊助單位 \n需放上LOGO (贊助單位觀傳局)\n開幕典禮報到處 X1\n開幕典禮換證處 X1","size":"W60 x H160","qty":"7","vendor":"天力","driveName":"11.導引指示X型展架60X160","links":[],"draftDate":"","doneDate":"2026/03/09完稿(缺論壇)2026/03/11完稿(論壇)","status":"已完成","years":[2027,2026,2025,2024,2023,2022],"highlightYears":[2026],"yearNotes":{}},{"id":120,"sheet":"1F・館外・B1・7F","sheetKey":"floor_1f","code":"33","zone":"1F","category":"七樓","title":"七樓北側服務台 放一台電子看板","copy":"電子看板\n論壇查詢+影片輪播","size":"高1970/1720寬1080\nFullHD MP4格式","qty":"1","vendor":"幼獅","driveName":"","links":[],"draftDate":"","doneDate":"2025/03/07","status":"已完成","years":[2027,2026,2025,2024,2023,2022],"highlightYears":[2025],"yearNotes":{}},{"id":121,"sheet":"1F・館外・B1・7F","sheetKey":"floor_1f","code":"34","zone":"1F","category":"七樓","title":"七樓南側服務台 放一台電子看板","copy":"電子看板\n論壇查詢+影片輪播","size":"高1970/1720寬1080\nFullHD MP4格式","qty":"1","vendor":"幼獅","driveName":"","links":[],"draftDate":"","doneDate":"2025/03/07","status":"已完成","years":[2027,2026,2025,2024,2023,2022],"highlightYears":[2025],"yearNotes":{}},{"id":122,"sheet":"1F・館外・B1・7F","sheetKey":"floor_1f","code":"12","zone":"1F","category":"一樓電扶梯 四樓電扶梯","title":"一樓電扶梯 四樓電扶梯","copy":"沿用去年格式90X200\n人形版 立於一四七樓電梯旁 每層兩個\n第一面\n位置:一樓\n放4F展區 +箭頭\n數量:左側電梯兩個，右側電梯兩個\n\n第二面\n位置:四樓\n放1F展區 +箭頭\n數量:左側電梯兩個，右側電梯兩個","size":"","qty":"","vendor":"","driveName":"12.13.電扶梯指引立牌90X200","links":[],"draftDate":"","doneDate":"2026/03/05完稿","status":"已完成","years":[2027,2026,2025,2024,2023,2022],"highlightYears":[2026],"yearNotes":{"2023":"2面"}},{"id":123,"sheet":"1F・館外・B1・7F","sheetKey":"floor_1f","code":"13","zone":"1F","category":"四樓電扶梯","title":"四樓電扶梯","copy":"第三面\n展覽與論壇報到/換證\n請前往4F S區\n\n團體導覽報到\n售票處\n請前往4F R區\n\n第四面\n海外貴賓換證\n媒體換證\n請前往1F P區","size":"","qty":"","vendor":"","driveName":"同上","links":[],"draftDate":"","doneDate":"","status":"待確認/規劃中","years":[2027,2026,2025,2024,2023,2022],"highlightYears":[2027,2026],"yearNotes":{"2024":"同上"}},{"id":124,"sheet":"1F・館外・B1・7F","sheetKey":"floor_1f","code":"14","zone":"1F","category":"其他道具","title":"其他道具","copy":"手舉牌今年放四樓大會服務台\n\nFollow meX3\n開幕典禮報到處 X1\n開幕典禮換證處 X1\n共5支\n開幕典禮舉牌用完後，可貼式的FOLLOW ME，\n新設計帶領導覽團的手舉牌( SCSE Guided Tour)","size":"手舉牌","qty":"5","vendor":"天力","driveName":"14.手舉牌60X45","links":[],"draftDate":"","doneDate":"2026/03/05完稿","status":"已完成","years":[2027,2026,2025,2024,2023,2022],"highlightYears":[2026],"yearNotes":{}},{"id":125,"sheet":"1F・館外・B1・7F","sheetKey":"floor_1f","code":"15","zone":"1F","category":"一樓TAITRA 電子看板","title":"P區入口上方 Q區入口上方","copy":"2026 智慧城市展3/17-3/20(中英文)","size":"不含外框：W4854xH1368.6\na. P/Q/R/S 區入口上方電視牆(各 2X4 面顯示器)，提供之影片或圖檔解析度為 3,840 x 1,080 pixs。\nb. 影音檔可支援格式：MP4(建議)/AVI。(BitRate 總位元速率請設定 6000 kbps 以下)\nc. 圖片檔可支援格式：JPG/JPEG、PNG。","qty":"2","vendor":"TAITRA","driveName":"15.1F_PQ區電子看板3840X1080","links":[],"draftDate":"","doneDate":"2026/03/05完稿","status":"已完成","years":[2027,2026,2025,2024,2023,2022],"highlightYears":[2026],"yearNotes":{}},{"id":126,"sheet":"1F・館外・B1・7F","sheetKey":"floor_1f","code":"16","zone":"B1","category":"B1地下街","title":"位於B1、7-11旁邊 包柱","copy":"OK\n\n2026智慧城市展暨淨零城市展\n3/17-3/20\n\n2026\nonline","size":"W154*H250共三面","qty":"1","vendor":"天力","driveName":"16.B1_7-11包柱154x250","links":[],"draftDate":"","doneDate":"2026/03/05完稿","status":"已完成","years":[2027,2026,2025,2024,2023,2022],"highlightYears":[2026],"yearNotes":{}},{"id":127,"sheet":"1F・館外・B1・7F","sheetKey":"floor_1f","code":"17","zone":"B1","category":"B1地下街","title":"B1捷運停車場連通道上方  不要遮到箭頭.","copy":"OK\n\n2025智慧城市展暨淨零城市展\n3/18-3/21","size":"W36XH70","qty":"1","vendor":"天力","driveName":"17.B1_停車場通道36X70","links":[],"draftDate":"","doneDate":"2026/03/05完稿","status":"已完成","years":[2027,2026,2025,2024,2023,2022],"highlightYears":[2025,2026],"yearNotes":{}},{"id":128,"sheet":"1F・館外・B1・7F","sheetKey":"floor_1f","code":"21","zone":"B1","category":"原七樓北側  開幕典禮改為一樓","title":"大廳入口左側LED電視牆","copy":"","size":"W300XH290XＬ130","qty":"1","vendor":"天力","driveName":"","links":[],"draftDate":"","doneDate":"","status":"待確認/規劃中","years":[2027,2026,2025,2024,2023,2022],"highlightYears":[2027,2026],"yearNotes":{}},{"id":129,"sheet":"1F・館外・B1・7F","sheetKey":"floor_1f","code":"22","zone":"B1","category":"原七樓北側  開幕典禮改為一樓","title":"大廳入口右側SCSE形象牆 聯訪背板","copy":"2023智慧城市展開幕暨頒獎典禮\n網址: https://smartcityonline.org.tw/ \n指導單位:\n主辦單位:\n合作單位:\n贊助單位:","size":"W310XH290XL130","qty":"1","vendor":"天力","driveName":"","links":[{"label":"雲端 / 參考連結","url":"https://smartcityonline.org.tw/"}],"draftDate":"","doneDate":"","status":"待確認/規劃中","years":[2027,2026,2025,2024,2023,2022],"highlightYears":[2023],"yearNotes":{}},{"id":130,"sheet":"1F・館外・B1・7F","sheetKey":"floor_1f","code":"18","zone":"7F","category":"7F","title":"帆布掛旗","copy":"淨零峰會和淨零論壇不用設計\n\n雄爺輸出 四面 2/6那周拿\n\n2026智慧城市展暨淨零城市展\n3/17-3/20\n\n正面左-  淨零城市國際峰會(中英文)\n正面左內  淨零系列論壇\n\n正面右 智慧城市暨淨零城市展\n正面右內 online","size":"W400H300","qty":"4","vendor":"","driveName":"18.7F_帆布掛旗400X300","links":[],"draftDate":"","doneDate":"2026/03/05完稿","status":"已完成","years":[2027,2026,2025,2024,2023,2022],"highlightYears":[2026],"yearNotes":{}},{"id":131,"sheet":"1F・館外・B1・7F","sheetKey":"floor_1f","code":"19-1","zone":"7F","category":"7F","title":"七樓北側服務台上方","copy":"看板只放左邊\n(之前兩邊都放 用不到)\n右邊不放\n\n2026智慧城市展暨淨零城市展\n3/17-3/20","size":"W700xH65","qty":"1","vendor":"天力","driveName":"19.7F_北側服務台上方700X65","links":[],"draftDate":"","doneDate":"2026/03/05完稿","status":"已完成","years":[2027,2026,2025,2024,2023,2022],"highlightYears":[2026],"yearNotes":{"2023":"七服北上"}},{"id":132,"sheet":"1F・館外・B1・7F","sheetKey":"floor_1f","code":"19-2","zone":"7F","category":"7F","title":"七樓南側服務台上方","copy":"2026智慧城市展(中英文) 3/17-3/20","size":"W700xH65","qty":"1","vendor":"天力","driveName":"同上","links":[],"draftDate":"","doneDate":"","status":"待確認/規劃中","years":[2027,2026,2025,2024,2023,2022],"highlightYears":[2026],"yearNotes":{"2024":"同上","2023":"七服南上"}},{"id":133,"sheet":"1F・館外・B1・7F","sheetKey":"floor_1f","code":"1F-38","zone":"7F","category":"其他道具","title":"ESG X展架","copy":"","size":"","qty":"","vendor":"","driveName":"","links":[],"draftDate":"","doneDate":"","status":"待確認/規劃中","years":[2027,2026,2025,2024,2023,2022],"highlightYears":[2027,2026],"yearNotes":{}},{"id":134,"sheet":"1F・館外・B1・7F","sheetKey":"floor_1f","code":"20","zone":"7F","category":"7F","title":"七樓北側服務台上方背板","copy":"INFORMATION\n專業系列論壇諮詢台/論壇現場報名\n\n牌放左邊\n右邊不放\n更名:論壇現場報名","size":"W350xH100","qty":"1","vendor":"天力","driveName":"20.7F_北側服務台上方背板350X100","links":[],"draftDate":"","doneDate":"2026/03/05完稿","status":"已完成","years":[2027,2026,2025,2024,2023,2022],"highlightYears":[2026],"yearNotes":{}},{"id":135,"sheet":"1F・館外・B1・7F","sheetKey":"floor_1f","code":"21","zone":"7F","category":"其他道具","title":"其他道具","copy":"記者會(恩汝)\n設計用不規則圖形/需放入智慧城市展元素\n1、LOGO:待補\n2、次品牌:SCSE 、SHE、ITS\n3、常用語:5G、AIOT、FB的讚圖示\n\n新增英文\n貼紙拿來作手拿牌\n-手拿牌","size":"不規則形狀","qty":"15","vendor":"天力","driveName":"手拿牌","links":[],"draftDate":"","doneDate":"","status":"待確認/規劃中","years":[2027,2026,2025,2024,2023,2022],"highlightYears":[2027,2026],"yearNotes":{}},{"id":136,"sheet":"1F・館外・B1・7F","sheetKey":"floor_1f","code":"22","zone":"7F","category":"7F","title":"論壇掛旗","copy":"待確認 一組","size":"W120xH500","qty":"","vendor":"","driveName":"","links":[],"draftDate":"","doneDate":"","status":"待確認/規劃中","years":[2027,2026,2025,2024,2023,2022],"highlightYears":[2027,2026],"yearNotes":{}},{"id":137,"sheet":"1F・館外・B1・7F","sheetKey":"floor_1f","code":"23","zone":"7F","category":"7F","title":"PQRS四個服務台","copy":"QR為可貼式  今年留一個即可\n\n新增 有QRCODE的X展架\n掃描後下載MAP\nGuidebook\n網址\nhttps://drive.google.com/drive/folders/1Y4TDx31p07ihXKbbL3okiJL1ZJ4fQDo5?usp=sharing","size":"","qty":"","vendor":"","driveName":"23.PQRS服務台X展架60X160","links":[{"label":"雲端 / 參考連結","url":"https://drive.google.com/drive/folders/1Y4TDx31p07ihXKbbL3okiJL1ZJ4fQDo5?usp=sharing"}],"draftDate":"","doneDate":"2026/03/05完稿","status":"已完成","years":[2027,2026,2025,2024,2023,2022],"highlightYears":[2026],"yearNotes":{}},{"id":138,"sheet":"1F・館外・B1・7F","sheetKey":"floor_1f","code":"24","zone":"7F","category":"1F/4f","title":"入口肖像權公告立牌","copy":"X4P","size":"","qty":"","vendor":"","driveName":"24.入口肖像權公告立牌60X160","links":[],"draftDate":"","doneDate":"2026/03/05完稿","status":"已完成","years":[2027,2026,2025,2024,2023,2022],"highlightYears":[2026],"yearNotes":{}},{"id":139,"sheet":"1F・館外・B1・7F","sheetKey":"floor_1f","code":"1F-50","zone":"7F","category":"7F","title":"0309 交通管制三腳架","copy":"","size":"","qty":"","vendor":"","driveName":"0309\n交通管制三腳架","links":[],"draftDate":"","doneDate":"","status":"待確認/規劃中","years":[2027,2026,2025,2024,2023,2022],"highlightYears":[2027,2026],"yearNotes":{}},{"id":140,"sheet":"淨零城市峰會","sheetKey":"netzero_summit","code":"1","zone":"淨零城市峰會","category":"舞台背板","title":"淨零城市國際峰會-城市能源管理分論壇（舞台背板）","copy":"","size":"732*300","qty":"1","vendor":"","driveName":"","links":[],"draftDate":"","doneDate":"","status":"待確認/規劃中","years":[2027,2026],"highlightYears":[2027,2026],"yearNotes":{}},{"id":141,"sheet":"淨零城市峰會","sheetKey":"netzero_summit","code":"1","zone":"淨零城市峰會","category":"舞台背板","title":"淨零城市國際峰會-AI賦能城市永續分論壇（舞台背板）","copy":"","size":"732*300","qty":"1","vendor":"","driveName":"","links":[],"draftDate":"","doneDate":"","status":"待確認/規劃中","years":[2027,2026],"highlightYears":[2027,2026],"yearNotes":{}},{"id":142,"sheet":"淨零城市峰會","sheetKey":"netzero_summit","code":"1","zone":"淨零城市峰會","category":"舞台背板","title":"淨零城市國際峰會-城市氣候調適分論壇（舞台背板）","copy":"","size":"732*300","qty":"1","vendor":"","driveName":"","links":[],"draftDate":"","doneDate":"","status":"待確認/規劃中","years":[2027,2026],"highlightYears":[2027,2026],"yearNotes":{}},{"id":143,"sheet":"淨零城市峰會","sheetKey":"netzero_summit","code":"2","zone":"淨零城市峰會","category":"舞台背板","title":"淨零轉型論壇（舞台背板）","copy":"","size":"732*300","qty":"1","vendor":"","driveName":"","links":[],"draftDate":"","doneDate":"","status":"待確認/規劃中","years":[2027,2026],"highlightYears":[2027,2026],"yearNotes":{}},{"id":144,"sheet":"淨零城市峰會","sheetKey":"netzero_summit","code":"3","zone":"淨零城市峰會","category":"舞台背板","title":"全球氣候行動論壇（舞台背板）","copy":"","size":"732*300","qty":"1","vendor":"","driveName":"","links":[],"draftDate":"","doneDate":"","status":"待確認/規劃中","years":[2027,2026],"highlightYears":[2027,2026],"yearNotes":{}},{"id":145,"sheet":"淨零城市峰會","sheetKey":"netzero_summit","code":"4","zone":"淨零城市峰會","category":"講桌","title":"淨零城市國際峰會-主論壇（講桌）","copy":"","size":"70*103","qty":"1","vendor":"","driveName":"","links":[],"draftDate":"","doneDate":"","status":"待確認/規劃中","years":[2027,2026],"highlightYears":[2027,2026],"yearNotes":{}},{"id":146,"sheet":"淨零城市峰會","sheetKey":"netzero_summit","code":"5","zone":"淨零城市峰會","category":"司儀台","title":"淨零城市國際峰會-主論壇（司儀台）","copy":"","size":"45*115","qty":"1","vendor":"","driveName":"","links":[],"draftDate":"","doneDate":"","status":"待確認/規劃中","years":[2027,2026],"highlightYears":[2027,2026],"yearNotes":{}},{"id":147,"sheet":"淨零城市峰會","sheetKey":"netzero_summit","code":"6","zone":"淨零城市峰會","category":"講桌","title":"淨零城市國際峰會-城市能源管理分論壇（講桌）","copy":"","size":"120*108","qty":"1","vendor":"","driveName":"","links":[],"draftDate":"","doneDate":"","status":"待確認/規劃中","years":[2027,2026],"highlightYears":[2027,2026],"yearNotes":{}},{"id":148,"sheet":"淨零城市峰會","sheetKey":"netzero_summit","code":"6","zone":"淨零城市峰會","category":"講桌","title":"淨零城市國際峰會-AI賦能城市永續分論壇（講桌）","copy":"","size":"120*108","qty":"1","vendor":"","driveName":"","links":[],"draftDate":"","doneDate":"","status":"待確認/規劃中","years":[2027,2026],"highlightYears":[2027,2026],"yearNotes":{}},{"id":149,"sheet":"淨零城市峰會","sheetKey":"netzero_summit","code":"6","zone":"淨零城市峰會","category":"講桌","title":"淨零城市國際峰會-城市氣候調適分論壇（講桌）","copy":"","size":"120*108","qty":"1","vendor":"","driveName":"","links":[],"draftDate":"","doneDate":"","status":"待確認/規劃中","years":[2027,2026],"highlightYears":[2027,2026],"yearNotes":{}},{"id":150,"sheet":"淨零城市峰會","sheetKey":"netzero_summit","code":"7","zone":"淨零城市峰會","category":"講桌","title":"淨零轉型論壇1:能源轉型(視覺確認中)（講桌）","copy":"視覺確認中","size":"120*108","qty":"1","vendor":"","driveName":"","links":[],"draftDate":"","doneDate":"","status":"初稿/修改中","years":[2027,2026],"highlightYears":[2027,2026],"yearNotes":{}},{"id":151,"sheet":"淨零城市峰會","sheetKey":"netzero_summit","code":"7","zone":"淨零城市峰會","category":"講桌","title":"淨零轉型論壇2:生活轉型(視覺確認中)（講桌）","copy":"視覺確認中","size":"120*108","qty":"1","vendor":"","driveName":"","links":[],"draftDate":"","doneDate":"","status":"初稿/修改中","years":[2027,2026],"highlightYears":[2027,2026],"yearNotes":{}},{"id":152,"sheet":"淨零城市峰會","sheetKey":"netzero_summit","code":"7","zone":"淨零城市峰會","category":"講桌","title":"淨零轉型論壇3:淨零科技(視覺確認中)（講桌）","copy":"視覺確認中","size":"120*108","qty":"1","vendor":"","driveName":"","links":[],"draftDate":"","doneDate":"","status":"初稿/修改中","years":[2027,2026],"highlightYears":[2027,2026],"yearNotes":{}},{"id":153,"sheet":"淨零城市峰會","sheetKey":"netzero_summit","code":"8","zone":"淨零城市峰會","category":"講桌","title":"全球氣候行動論壇（講桌）","copy":"","size":"120*108","qty":"1","vendor":"","driveName":"","links":[],"draftDate":"","doneDate":"","status":"待確認/規劃中","years":[2027,2026],"highlightYears":[2027,2026],"yearNotes":{}},{"id":154,"sheet":"淨零城市峰會","sheetKey":"netzero_summit","code":"9","zone":"淨零城市峰會","category":"橫幅","title":"淨零城市國際峰會-城市能源管理分論壇（橫幅）","copy":"","size":"840*204","qty":"1","vendor":"","driveName":"","links":[],"draftDate":"","doneDate":"","status":"待確認/規劃中","years":[2027,2026],"highlightYears":[2027,2026],"yearNotes":{}},{"id":155,"sheet":"淨零城市峰會","sheetKey":"netzero_summit","code":"9","zone":"淨零城市峰會","category":"橫幅","title":"淨零城市國際峰會-AI賦能城市永續分論壇（橫幅）","copy":"","size":"840*204","qty":"1","vendor":"","driveName":"","links":[],"draftDate":"","doneDate":"","status":"待確認/規劃中","years":[2027,2026],"highlightYears":[2027,2026],"yearNotes":{}},{"id":156,"sheet":"淨零城市峰會","sheetKey":"netzero_summit","code":"9","zone":"淨零城市峰會","category":"橫幅","title":"淨零城市國際峰會-城市氣候調適分論壇（橫幅）","copy":"","size":"840*204","qty":"1","vendor":"","driveName":"","links":[],"draftDate":"","doneDate":"","status":"待確認/規劃中","years":[2027,2026],"highlightYears":[2027,2026],"yearNotes":{}},{"id":157,"sheet":"淨零城市峰會","sheetKey":"netzero_summit","code":"10","zone":"淨零城市峰會","category":"橫幅","title":"淨零轉型論壇（橫幅）","copy":"","size":"840*204","qty":"1","vendor":"","driveName":"","links":[],"draftDate":"","doneDate":"","status":"待確認/規劃中","years":[2027,2026],"highlightYears":[2027,2026],"yearNotes":{}},{"id":158,"sheet":"淨零城市峰會","sheetKey":"netzero_summit","code":"11","zone":"淨零城市峰會","category":"橫幅","title":"全球氣候行動論壇（橫幅）","copy":"","size":"840*204","qty":"1","vendor":"","driveName":"","links":[],"draftDate":"","doneDate":"","status":"待確認/規劃中","years":[2027,2026],"highlightYears":[2027,2026],"yearNotes":{}},{"id":159,"sheet":"展前記者會","sheetKey":"press_conf","code":"PR-01","zone":"展前記者會","category":"記者會設計需求物","title":"1. 司儀台(浩智/天力)","copy":"【設計需求】\n正面：logo+主視覺+聯合記者會\n\n【文字需求】\n正面：聯合記者會\n\n【預計日期】2/13前設計完成","size":"正面 W69*H105cm\n(講台照片詳見參考資料>現場尺寸圖)","qty":"淺色*2\n(司儀台 致詞台各一)","vendor":"浩智 / 天力","driveName":"1.司儀台2.致詞台69X105","links":[{"label":"雲端 / 參考連結","url":"https://drive.google.com/drive/folders/1u4ffMmpYcT19IUipsE-IAvcA3zHee1aw?usp=drive_link"},{"label":"雲端 / 參考連結","url":"https://drive.google.com/drive/u/1/folders/1JsU3SWJOffvYUpUX7rkB2KdafG0JndXY"}],"draftDate":"2026/01/30","doneDate":"2026/3/2上傳完稿","status":"已完成","years":[2026,2025,2024],"highlightYears":[2026],"yearNotes":{}},{"id":160,"sheet":"展前記者會","sheetKey":"press_conf","code":"PR-02","zone":"展前記者會","category":"記者會設計需求物","title":"2. 致詞台(浩智/天力)","copy":"【設計需求】\n正面：logo+主視覺+聯合記者會\n\n【文字需求】\n正面：聯合記者會\n\n【預計日期】2/13前設計完成","size":"正面 W69*H105cm\n(講台照片詳見參考資料>現場尺寸圖)","qty":"0","vendor":"浩智 / 天力","driveName":"同上","links":[{"label":"雲端 / 參考連結","url":"https://drive.google.com/drive/folders/1u4ffMmpYcT19IUipsE-IAvcA3zHee1aw?usp=drive_link"},{"label":"雲端 / 參考連結","url":"https://drive.google.com/drive/u/1/folders/1JsU3SWJOffvYUpUX7rkB2KdafG0JndXY"}],"draftDate":"2026/01/30","doneDate":"2026/3/2上傳完稿","status":"已完成","years":[2026,2025,2024],"highlightYears":[2026],"yearNotes":{"2026":"同上"}},{"id":161,"sheet":"展前記者會","sheetKey":"press_conf","code":"PR-03","zone":"展前記者會","category":"記者會設計需求物","title":"3. 廠商展台(浩智/天力)","copy":"【設計需求】\n側邊：雙展logo+主視覺\n正面門楣：需放廠商名稱，所以設計主視覺延伸設計即可。可設計一版廠商名稱印出的示意~\n\n\n展台部分請設計四款不同顏色\n分別為  AI CITY   AI ROBOT   能源韌性  AI應用   四大區\n\n\n2/23    修改 為AI CITY   AI ROBOT   能源韌性  三領域\n\n【預計日期】2/13前設計完成","size":"廠商展台_右W47.5XH242\n正面門楣 W146.5*H22cm\n\n跟2025展台同款(照片詳見參考資料>現場尺寸圖)","qty":"天力處理\nAI CITY *5  \nAI ROBOT *5  \n能源韌性*5","vendor":"浩智 / 天力","driveName":"3.廠商展台","links":[{"label":"雲端 / 參考連結","url":"https://drive.google.com/drive/folders/1u4ffMmpYcT19IUipsE-IAvcA3zHee1aw?usp=drive_link"},{"label":"雲端 / 參考連結","url":"https://drive.google.com/drive/u/1/folders/1JsU3SWJOffvYUpUX7rkB2KdafG0JndXY"}],"draftDate":"2026/01/30","doneDate":"2026/3/2上傳完稿","status":"已完成","years":[2026,2025,2024],"highlightYears":[2026],"yearNotes":{}},{"id":162,"sheet":"展前記者會","sheetKey":"press_conf","code":"PR-04","zone":"展前記者會","category":"記者會設計需求物","title":"4. 報到台背板(浩智/天力)","copy":"【設計需求】\n正面：logo和主視覺、SCSE Qrcode logo\n側面：主視覺延伸\n\n【文字需求】\n文字：報到處+2026智慧城市展暨淨零城市展 聯合記者會合作單位\n\n【2026智慧城市展暨淨零城市展】\n行政院國家永續發展委員會、內政部、 經濟部、交通部、環境部、數位發展部。 國家發展委員會、國家科學及技術委員會、 金融監督管理委員會、國家通訊傳播委員會、 臺北市政府、高雄市政府,桃園市政府\n\n台北市電腦公會,台灣智慧城市產業聯盟\n\n中華智慧運輸協會、台灣玉山科技協會, 台灣智慧自動化與機器人協會、 台灣智慧建築協會、台灣電信產業發展協會、 全球玉山科技協會、綠色科技新創聯盟、 臺灣防災產業協會、臺灣綠色能源產業聯盟。\nUSTV非凡電視台、TVBS聯利媒體\n\n【預計日期】2/13前設計完成","size":"會包柱呈現L型(如右圖)，\n正面：W302*H250cm\n側面：W153.5*250cm","qty":"1","vendor":"浩智 / 天力","driveName":"4.報到台背板","links":[{"label":"雲端 / 參考連結","url":"https://drive.google.com/drive/folders/1u4ffMmpYcT19IUipsE-IAvcA3zHee1aw?usp=drive_link"},{"label":"雲端 / 參考連結","url":"https://drive.google.com/drive/u/1/folders/1JsU3SWJOffvYUpUX7rkB2KdafG0JndXY"}],"draftDate":"2026/01/30","doneDate":"2026/3/2上傳完稿","status":"已完成","years":[2026,2025,2024],"highlightYears":[2026],"yearNotes":{}},{"id":163,"sheet":"展前記者會","sheetKey":"press_conf","code":"PR-05","zone":"展前記者會","category":"記者會設計需求物","title":"5. 形象背板(浩智/天力)","copy":"【設計需求】\n正面：智慧+淨零logo和主視覺、SCSE Qrcode logo\n側面：主視覺延伸\n\n**一樣請做一張人站立在視覺前面的示意圖**\n\n【文字需求】\n文字：2026智慧城市展暨淨零城市展 聯合記者會合作單位\n\n【2026智慧城市展暨淨零城市展】\n行政院國家永續發展委員會、內政部、 經濟部、交通部、環境部、數位發展部。 國家發展委員會、國家科學及技術委員會、 金融監督管理委員會、國家通訊傳播委員會、 臺北市政府、高雄市政府,桃園市政府\n\n台北市電腦公會,台灣智慧城市產業聯盟\n\n中華智慧運輸協會、台灣玉山科技協會, 台灣智慧自動化與機器人協會、 台灣智慧建築協會、台灣電信產業發展協會、 全球玉山科技協會、綠色科技新創聯盟、 臺灣防災產業協會、臺灣綠色能源產業聯盟。\nUSTV非凡電視台、TVBS聯利媒體\n\n【預計日期】2/13前設計完成","size":"正面：W402*H250cm\n側面(左+右)：W54.5*250cm","qty":"1","vendor":"浩智 / 天力","driveName":"5.形象背板511x250","links":[{"label":"雲端 / 參考連結","url":"https://drive.google.com/drive/folders/1u4ffMmpYcT19IUipsE-IAvcA3zHee1aw?usp=drive_link"},{"label":"雲端 / 參考連結","url":"https://drive.google.com/drive/u/1/folders/1JsU3SWJOffvYUpUX7rkB2KdafG0JndXY"}],"draftDate":"2026/01/30","doneDate":"2026/3/2上傳完稿","status":"已完成","years":[2026,2025,2024],"highlightYears":[2026],"yearNotes":{}},{"id":164,"sheet":"展前記者會","sheetKey":"press_conf","code":"PR-06","zone":"展前記者會","category":"記者會設計需求物","title":"6. 四角麥克風牌(浩智/天力)","copy":"【設計需求】\n不用重新設計 用原圖\n\n【預計日期】2/13前設計完成","size":"每面W10*H6cm，*4面(往橫長，長條狀一個檔案即可)刀模參考附件\n製作數量：28個‘\n改三角形單\n面 12x6cm\n圓孔直徑 4.2cm","qty":"28","vendor":"浩智 / 天力","driveName":"6.三角麥克風牌36X6","links":[{"label":"雲端 / 參考連結","url":"https://drive.google.com/drive/folders/1u4ffMmpYcT19IUipsE-IAvcA3zHee1aw?usp=drive_link"},{"label":"雲端 / 參考連結","url":"https://drive.google.com/drive/u/1/folders/1JsU3SWJOffvYUpUX7rkB2KdafG0JndXY"}],"draftDate":"2026/01/30","doneDate":"2026/3/2上傳完稿","status":"已完成","years":[2026,2025,2024],"highlightYears":[2026],"yearNotes":{}},{"id":165,"sheet":"展前記者會","sheetKey":"press_conf","code":"PR-07","zone":"展前記者會","category":"記者會設計需求物","title":"7. 門口X展架(浩智/天力)","copy":"【設計需求】\nlogo和主視覺、SCSE Qrcode logo\n\n【文字需求】\n文字：2026智慧城市展暨淨零城市展 記者會合作單位\n\n【2026智慧城市展暨淨零城市展】\n行政院國家永續發展委員會、內政部、 經濟部、交通部、環境部、數位發展部。 國家發展委員會、國家科學及技術委員會、 金融監督管理委員會、國家通訊傳播委員會、 臺北市政府、高雄市政府,桃園市政府\n\n台北市電腦公會,台灣智慧城市產業聯盟\n\n中華智慧運輸協會、台灣玉山科技協會, 台灣智慧自動化與機器人協會、 台灣智慧建築協會、台灣電信產業發展協會、 全球玉山科技協會、綠色科技新創聯盟、 臺灣防災產業協會、臺灣綠色能源產業聯盟。\nUSTV非凡電視台、TVBS聯利媒體\n\n【預計日期】2/13前設計完成","size":"W60*H180cm\n製作數量：2個","qty":"2","vendor":"浩智 / 天力","driveName":"7.門口X展架","links":[{"label":"雲端 / 參考連結","url":"https://drive.google.com/drive/folders/1u4ffMmpYcT19IUipsE-IAvcA3zHee1aw?usp=drive_link"},{"label":"雲端 / 參考連結","url":"https://drive.google.com/drive/u/1/folders/1JsU3SWJOffvYUpUX7rkB2KdafG0JndXY"}],"draftDate":"2026/01/30","doneDate":"2026/3/2上傳完稿","status":"已完成","years":[2026,2025,2024],"highlightYears":[2026],"yearNotes":{}},{"id":166,"sheet":"展前記者會","sheetKey":"press_conf","code":"PR-08","zone":"展前記者會","category":"記者會設計需求物","title":"8. 手拿牌(浩智/天力)","copy":"【設計需求】\n風巢紙板\n1.  手拿牌AI CITY (要設計) 共做3個\n2.  手拿牌AI ROBOT (要設計) 共做3個\n3.  手拿牌ROBOT SIG(已有logo)AI之後提供 共要做3個\n\n【預計日期】2/13前設計完成","size":"手拿牌常規大小","qty":"各3","vendor":"浩智 / 天力","driveName":"8.手拿牌","links":[{"label":"雲端 / 參考連結","url":"https://drive.google.com/drive/folders/1u4ffMmpYcT19IUipsE-IAvcA3zHee1aw?usp=drive_link"},{"label":"雲端 / 參考連結","url":"https://drive.google.com/drive/u/1/folders/1JsU3SWJOffvYUpUX7rkB2KdafG0JndXY"}],"draftDate":"2026/02/02","doneDate":"2026/3/2上傳完稿","status":"已完成","years":[2026,2025,2024],"highlightYears":[2026],"yearNotes":{}},{"id":167,"sheet":"展前記者會","sheetKey":"press_conf","code":"PR-10","zone":"展前記者會","category":"記者會設計需求物","title":"9. 典華側面LED(浩智)","copy":"【設計需求】\n2026+logo+主視覺\n\n【預計日期】2/13前設計完成","size":"左右副螢幕\n高441.6cm*153.6cm/解析度:高1472*寬512","qty":"螢幕顯示","vendor":"浩智","driveName":"9-10.記者會舞台LED","links":[{"label":"雲端 / 參考連結","url":"https://drive.google.com/drive/folders/1u4ffMmpYcT19IUipsE-IAvcA3zHee1aw?usp=drive_link"},{"label":"雲端 / 參考連結","url":"https://drive.google.com/drive/u/1/folders/1JsU3SWJOffvYUpUX7rkB2KdafG0JndXY"}],"draftDate":"2026/01/30","doneDate":"2026/3/2上傳完稿","status":"已完成","years":[2026,2025,2024],"highlightYears":[2026],"yearNotes":{}},{"id":168,"sheet":"展前記者會","sheetKey":"press_conf","code":"PR-11","zone":"展前記者會","category":"記者會設計需求物","title":"10. 典華側面正面LED(浩智)","copy":"【設計需求】\n2026+logo+主視覺\n\n【文字需求】\n聯合記者會 PRESS CONFERENCE\n\n【預計日期】2/13前設計完成","size":"主螢幕 350吋 16:9\n高441.6cm*寬729cm /解析度1920*1080","qty":"螢幕顯示","vendor":"浩智","driveName":"9-10.記者會舞台LED","links":[{"label":"雲端 / 參考連結","url":"https://drive.google.com/drive/folders/1u4ffMmpYcT19IUipsE-IAvcA3zHee1aw?usp=drive_link"},{"label":"雲端 / 參考連結","url":"https://drive.google.com/drive/u/1/folders/1JsU3SWJOffvYUpUX7rkB2KdafG0JndXY"}],"draftDate":"2026/01/30","doneDate":"2026/3/2上傳完稿","status":"已完成","years":[2026,2025,2024],"highlightYears":[2026],"yearNotes":{}},{"id":169,"sheet":"展前記者會","sheetKey":"press_conf","code":"PR-12","zone":"展前記者會","category":"記者會設計需求物","title":"11. 簡報封面+底圖 LED使用(浩智)","copy":"【設計需求】\n2026+雙展logo+主視覺\n\n\n*希望每頁上方要留標題空間\n\n【預計日期】2/13前設計完成","size":"尺寸16:9","qty":"0","vendor":"浩智","driveName":"11.簡報封面+底圖","links":[{"label":"雲端 / 參考連結","url":"https://drive.google.com/drive/folders/1u4ffMmpYcT19IUipsE-IAvcA3zHee1aw?usp=drive_link"},{"label":"雲端 / 參考連結","url":"https://drive.google.com/drive/u/1/folders/1JsU3SWJOffvYUpUX7rkB2KdafG0JndXY"}],"draftDate":"2026/01/30","doneDate":"2026/3/2上傳完稿","status":"已完成","years":[2026,2025,2024],"highlightYears":[2026],"yearNotes":{}},{"id":170,"sheet":"展前記者會","sheetKey":"press_conf","code":"PR-13","zone":"展前記者會","category":"記者會設計需求物","title":"12.現場顯示螢幕","copy":"【設計需求】\n2026+logo+主視覺\n\n【預計日期】2/13前設計完成","size":"尺寸2160x3840像素\n(16:9直式)","qty":"螢幕顯示","vendor":"","driveName":"12.現場顯示螢幕","links":[{"label":"雲端 / 參考連結","url":"https://drive.google.com/drive/folders/1u4ffMmpYcT19IUipsE-IAvcA3zHee1aw?usp=drive_link"},{"label":"雲端 / 參考連結","url":"https://drive.google.com/drive/u/1/folders/1JsU3SWJOffvYUpUX7rkB2KdafG0JndXY"}],"draftDate":"2026/02/03","doneDate":"2026/3/2上傳完稿","status":"已完成","years":[2026,2025,2024],"highlightYears":[2026],"yearNotes":{}},{"id":171,"sheet":"展前記者會","sheetKey":"press_conf","code":"PR-14","zone":"展前記者會","category":"記者會設計需求物","title":"13.媒體採訪室-前後兩面腰封 今年應該不用採訪室","copy":"【預計日期】2/13前設計完成","size":"97x45","qty":"X","vendor":"","driveName":"","links":[{"label":"雲端 / 參考連結","url":"https://drive.google.com/drive/folders/1u4ffMmpYcT19IUipsE-IAvcA3zHee1aw?usp=drive_link"},{"label":"雲端 / 參考連結","url":"https://drive.google.com/drive/u/1/folders/1JsU3SWJOffvYUpUX7rkB2KdafG0JndXY"}],"draftDate":"","doneDate":"","status":"不需製作","years":[2026,2025,2024],"highlightYears":[2026],"yearNotes":{}},{"id":172,"sheet":"展前記者會","sheetKey":"press_conf","code":"PR-15","zone":"展前記者會","category":"記者會設計需求物","title":"14.媒體採訪室-內側橫幅 今年應該不用採訪室","copy":"【預計日期】2/13前設計完成","size":"392x100","qty":"X","vendor":"","driveName":"","links":[{"label":"雲端 / 參考連結","url":"https://drive.google.com/drive/folders/1u4ffMmpYcT19IUipsE-IAvcA3zHee1aw?usp=drive_link"},{"label":"雲端 / 參考連結","url":"https://drive.google.com/drive/u/1/folders/1JsU3SWJOffvYUpUX7rkB2KdafG0JndXY"}],"draftDate":"","doneDate":"","status":"不需製作","years":[2026,2025,2024],"highlightYears":[2026],"yearNotes":{}},{"id":173,"sheet":"展前記者會","sheetKey":"press_conf","code":"PR-16","zone":"展前記者會","category":"記者會設計需求物","title":"15.機器人展示區","copy":"【預計日期】2/13前設計完成","size":"402x250","qty":"X","vendor":"","driveName":"","links":[{"label":"雲端 / 參考連結","url":"https://drive.google.com/drive/folders/1u4ffMmpYcT19IUipsE-IAvcA3zHee1aw?usp=drive_link"},{"label":"雲端 / 參考連結","url":"https://drive.google.com/drive/u/1/folders/1JsU3SWJOffvYUpUX7rkB2KdafG0JndXY"}],"draftDate":"","doneDate":"","status":"不需製作","years":[2026,2025,2024],"highlightYears":[2026],"yearNotes":{}},{"id":174,"sheet":"展前記者會","sheetKey":"press_conf","code":"PR-17","zone":"展前記者會","category":"記者會設計需求物","title":"16.牆面腰帶(備用)","copy":"【設計需求】\n2026+logo+主視覺\n\n【預計日期】2/13前設計完成","size":"w97xh35","qty":"10","vendor":"","driveName":"16.牆面腰帶97x35","links":[{"label":"雲端 / 參考連結","url":"https://drive.google.com/drive/folders/1u4ffMmpYcT19IUipsE-IAvcA3zHee1aw?usp=drive_link"},{"label":"雲端 / 參考連結","url":"https://drive.google.com/drive/u/1/folders/1JsU3SWJOffvYUpUX7rkB2KdafG0JndXY"}],"draftDate":"2026/01/30","doneDate":"2026/3/2上傳完稿","status":"已完成","years":[2026,2025,2024],"highlightYears":[2026],"yearNotes":{}}]};
+
+    let WORKLIST_DATA = SNAPSHOT_DATA;
+    let autoSyncTimer = null;
+    let isSyncing = false;
+
+    const STATUS_META = {
+      '已完成': { color: 'var(--success)' },
+      '初稿/修改中': { color: 'var(--warning)' },
+      '待確認/規劃中': { color: 'var(--chart-1)' },
+      '不需製作': { color: 'var(--muted-foreground)' }
+    };
+
+    const SHEET_ORDER = [
+      { key: 'ALL', label: '全部類別' },
+      { key: 'pre_expo', label: '展前製作物' },
+      { key: 'opening_rooms', label: '開幕・會議室・媒合・休息' },
+      { key: 'floor_4f', label: '4F 展區製作物' },
+      { key: 'floor_1f', label: '1F・館外・B1・7F' },
+      { key: 'netzero_summit', label: '淨零城市峰會' },
+      { key: 'press_conf', label: '展前記者會' }
+    ];
+
+    const state = {
+      year: 2027,
+      yearMode: 'all',
+      sheetKey: 'ALL',
+      status: 'ALL',
+      vendor: 'ALL',
+      query: '',
+      view: 'cards',
+      ownersExpanded: false
+    };
+
+    function getGasUrl() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY_URL);
+        if (saved && saved.trim()) return saved.trim();
+      } catch (e) {}
+      return (DEFAULT_GAS_WEB_APP_URL || '').trim();
+    }
+
+    function getAutoSyncSec() {
+      try {
+        const v = Number(localStorage.getItem(STORAGE_KEY_INTERVAL) || 0);
+        return isNaN(v) ? 0 : v;
+      } catch (e) {
+        return 0;
+      }
+    }
+
+    function setSyncStatus(mode, text) {
+      const dot = document.getElementById('sync-dot');
+      const label = document.getElementById('sync-status-text');
+      const icon = document.getElementById('sync-icon');
+      label.textContent = text;
+
+      if (mode === 'syncing') {
+        dot.style.background = 'var(--primary)';
+        icon.classList.add('spin');
+      } else if (mode === 'live') {
+        dot.style.background = 'var(--success)';
+        icon.classList.remove('spin');
+      } else if (mode === 'error') {
+        dot.style.background = 'var(--error)';
+        icon.classList.remove('spin');
+      } else {
+        dot.style.background = 'var(--warning)';
+        icon.classList.remove('spin');
+      }
+    }
+
+    function showSyncError(msg) {
+      const banner = document.getElementById('sync-error-banner');
+      document.getElementById('sync-error-msg').textContent = msg;
+      banner.classList.remove('hidden');
+    }
+
+    function hideSyncError() {
+      document.getElementById('sync-error-banner').classList.add('hidden');
+    }
+
+    /**
+     * 透過 fetch（失敗時自動降級 JSONP）呼叫 Google Apps Script Web App
+     */
+    async function requestGas(baseUrl, params) {
+      const url = new URL(baseUrl);
+      Object.entries(params || {}).forEach(([k, v]) => url.searchParams.set(k, v));
+
+      // 優先使用標準 fetch
+      try {
+        const res = await fetch(url.toString(), {
+          method: 'GET',
+          cache: 'no-store',
+          redirect: 'follow'
+        });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        return await res.json();
+      } catch (fetchErr) {
+        // 本機 file:// 或跨域受限時改用 JSONP
+        return await requestGasJsonp(url.toString());
+      }
+    }
+
+    function requestGasJsonp(rawUrl) {
+      return new Promise((resolve, reject) => {
+        const cbName = '__gasCb_' + Date.now() + '_' + Math.floor(Math.random() * 10000);
+        const url = new URL(rawUrl);
+        url.searchParams.set('callback', cbName);
+
+        const script = document.createElement('script');
+        let settled = false;
+        const timer = setTimeout(() => {
+          if (settled) return;
+          settled = true;
+          cleanup();
+          reject(new Error('連線逾時（請確認 GAS 網址是否正確，且部署權限已設為「所有人」）'));
+        }, 18000);
+
+        function cleanup() {
+          clearTimeout(timer);
+          delete window[cbName];
+          if (script.parentNode) script.parentNode.removeChild(script);
+        }
+
+        window[cbName] = data => {
+          if (settled) return;
+          settled = true;
+          cleanup();
+          resolve(data);
+        };
+
+        script.onerror = () => {
+          if (settled) return;
+          settled = true;
+          cleanup();
+          reject(new Error('無法連線至 Google Apps Script（可能受瀏覽器網路/CSP 限制或網址有誤）'));
+        };
+
+        script.src = url.toString();
+        document.head.appendChild(script);
+      });
+    }
+
+    async function syncFromGas(forceRefresh = true) {
+      const url = getGasUrl();
+      if (!url) {
+        openSyncModal();
+        return;
+      }
+      if (isSyncing) return;
+
+      isSyncing = true;
+      hideSyncError();
+      setSyncStatus('syncing', '正在從試算表同步...');
+
+      try {
+        const data = await requestGas(url, {
+          action: 'data',
+          refresh: forceRefresh ? '1' : '0'
+        });
+        if (!data || data.ok === false || !Array.isArray(data.items)) {
+          throw new Error((data && data.error) || '回傳資料格式不正確');
+        }
+
+        WORKLIST_DATA = data;
+        // 若目前選的年份不在最新資料中，自動切換至最新年度
+        const years = (WORKLIST_DATA.meta && WORKLIST_DATA.meta.years) || [];
+        if (state.year !== 'ALL' && years.length && !years.includes(state.year)) {
+          state.year = years[0];
+        }
+
+        const timeStr = new Date().toLocaleTimeString('zh-TW', { hour12: false });
+        setSyncStatus('live', `已即時同步 ${timeStr}`);
+        document.getElementById('footer-summary').textContent =
+          `資料來源：Google 試算表即時同步（共 ${WORKLIST_DATA.items.length} 項工作項目，最後更新 ${timeStr}）`;
+        if (WORKLIST_DATA.meta && WORKLIST_DATA.meta.sourceUrl) {
+          document.getElementById('source-sheet-link').href = WORKLIST_DATA.meta.sourceUrl;
+        }
+        if (WORKLIST_DATA.meta && WORKLIST_DATA.meta.sourceTitle) {
+          document.getElementById('source-title-label').textContent = WORKLIST_DATA.meta.sourceTitle;
+        }
+        render();
+      } catch (err) {
+        const msg = err && err.message ? err.message : String(err);
+        setSyncStatus('error', '同步失敗（維持快照）');
+        showSyncError(msg);
+      } finally {
+        isSyncing = false;
+      }
+    }
+
+    function scheduleAutoSync() {
+      if (autoSyncTimer) {
+        clearInterval(autoSyncTimer);
+        autoSyncTimer = null;
+      }
+      const sec = getAutoSyncSec();
+      if (sec > 0 && getGasUrl()) {
+        autoSyncTimer = setInterval(() => syncFromGas(false), sec * 1000);
+      }
+    }
+
+    function openSyncModal() {
+      document.getElementById('gas-url-input').value = getGasUrl();
+      document.getElementById('auto-sync-select').value = String(getAutoSyncSec());
+      const resBox = document.getElementById('gas-test-result');
+      resBox.classList.add('hidden');
+      document.getElementById('sync-modal').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeSyncModal() {
+      document.getElementById('sync-modal').classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function matchesYear(item, year, mode) {
+      if (year === 'ALL') return true;
+      if (mode === 'explicit') {
+        return (item.highlightYears || []).includes(year) || Boolean(item.yearNotes && item.yearNotes[String(year)]);
+      }
+      return (item.years || []).includes(year);
+    }
+
+    function getYearScopedItems() {
+      return (WORKLIST_DATA.items || []).filter(item => matchesYear(item, state.year, state.yearMode));
+    }
+
+    function getFilteredItems() {
+      const q = state.query.trim().toLowerCase();
+      return getYearScopedItems().filter(item => {
+        if (state.sheetKey !== 'ALL' && item.sheetKey !== state.sheetKey) return false;
+        if (state.status !== 'ALL' && item.status !== state.status) return false;
+        if (state.vendor !== 'ALL' && (item.vendor || '未指定') !== state.vendor) return false;
+        if (q) {
+          const hay = [
+            item.code, item.title, item.zone, item.category, item.sheet,
+            item.copy, item.size, item.vendor, item.driveName, item.draftDate, item.doneDate
+          ].join(' ').toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+    }
+
+    function statusBadgeHtml(status) {
+      const meta = STATUS_META[status] || STATUS_META['待確認/規劃中'];
+      return `<span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-xs font-medium border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] shrink-0">
+        <span class="w-1.5 h-1.5 rounded-full" style="background:${meta.color}"></span>
+        ${escapeHtml(status)}
+      </span>`;
+    }
+
+    function renderYearButtons() {
+      const container = document.getElementById('year-buttons');
+      const years = [...((WORKLIST_DATA.meta && WORKLIST_DATA.meta.years) || [2027, 2026, 2025, 2024, 2023, 2022]), 'ALL'];
+      container.innerHTML = years.map(y => {
+        const count = (WORKLIST_DATA.items || []).filter(it => matchesYear(it, y, state.yearMode)).length;
+        const active = state.year === y;
+        const label = y === 'ALL' ? '全部年份' : `${y}`;
+        return `<button
+          type="button"
+          data-year="${y}"
+          class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors whitespace-nowrap cursor-pointer border ${
+            active
+              ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]'
+              : 'bg-[var(--background)] text-[var(--foreground)] border-[var(--border)] hover:opacity-80'
+          }"
+        >
+          <span>${label}</span>
+          <span class="font-mono tabular-nums text-xs ${active ? 'opacity-90' : 'text-[var(--muted-foreground)]'}">${count}</span>
+        </button>`;
+      }).join('');
+
+      container.querySelectorAll('button').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const val = btn.dataset.year;
+          state.year = val === 'ALL' ? 'ALL' : Number(val);
+          if (state.sheetKey !== 'ALL') {
+            const scoped = getYearScopedItems();
+            if (!scoped.some(i => i.sheetKey === state.sheetKey)) {
+              state.sheetKey = 'ALL';
+            }
+          }
+          render();
+        });
+      });
+
+      const modeAll = document.getElementById('mode-all');
+      const modeExp = document.getElementById('mode-explicit');
+      const activeCls = 'bg-[var(--primary)] text-[var(--primary-foreground)]';
+      const idleCls = 'text-[var(--muted-foreground)] hover:text-[var(--foreground)]';
+      modeAll.className = `px-2.5 py-1 rounded-md font-medium transition-colors cursor-pointer ${state.yearMode === 'all' ? activeCls : idleCls}`;
+      modeExp.className = `px-2.5 py-1 rounded-md font-medium transition-colors cursor-pointer ${state.yearMode === 'explicit' ? activeCls : idleCls}`;
+      document.getElementById('header-year-label').textContent =
+        state.year === 'ALL'
+          ? '目前檢視：全部年份'
+          : `目前檢視：${state.year} 年${state.yearMode === 'explicit' ? '（僅含該年紀錄）' : ''}`;
+    }
+
+    function renderKPIs(scopedItems) {
+      const total = scopedItems.length;
+      const counts = { '已完成': 0, '初稿/修改中': 0, '待確認/規劃中': 0, '不需製作': 0 };
+      scopedItems.forEach(it => {
+        if (counts[it.status] !== undefined) counts[it.status]++;
+        else counts['待確認/規劃中']++;
+      });
+
+      const kpis = [
+        { key: 'ALL', label: '總工作項目', value: total, color: 'var(--foreground)' },
+        { key: '已完成', label: '已完成 / 完稿', value: counts['已完成'], color: 'var(--success)' },
+        { key: '初稿/修改中', label: '初稿 / 修改中', value: counts['初稿/修改中'], color: 'var(--warning)' },
+        { key: '待確認/規劃中', label: '待確認 / 規劃中', value: counts['待確認/規劃中'], color: 'var(--chart-1)' },
+        { key: '不需製作', label: '不需製作 / 停用', value: counts['不需製作'], color: 'var(--muted-foreground)' }
+      ];
+
+      const grid = document.getElementById('kpi-grid');
+      grid.innerHTML = kpis.map(k => {
+        const selected = state.status === k.key && k.key !== 'ALL';
+        return `<button
+          type="button"
+          data-status="${k.key}"
+          class="text-left p-3 rounded-lg border transition-colors cursor-pointer ${
+            selected
+              ? 'border-[var(--primary)] bg-[var(--background)] ring-1 ring-[var(--primary)]'
+              : 'border-[var(--card-border)] bg-[var(--background)] hover:border-[var(--border)]'
+          }"
+        >
+          <div class="text-xs text-[var(--muted-foreground)] truncate">${k.label}</div>
+          <div class="mt-1 text-lg sm:text-xl font-bold font-mono tabular-nums" style="color:${k.color}">${k.value}</div>
+        </button>`;
+      }).join('');
+
+      grid.querySelectorAll('button').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const st = btn.dataset.status;
+          state.status = (state.status === st) ? 'ALL' : st;
+          document.getElementById('filter-status').value = state.status;
+          render();
+        });
+      });
+
+      const activeTotal = total - counts['不需製作'];
+      const pct = activeTotal > 0 ? Math.round((counts['已完成'] / activeTotal) * 100) : 0;
+      document.getElementById('progress-pct').textContent = `已完稿 ${pct}% (${counts['已完成']}/${activeTotal || 0} 有效項目)`;
+
+      const bar = document.getElementById('progress-bar');
+      if (total === 0) {
+        bar.innerHTML = '';
+      } else {
+        const segs = [
+          { val: counts['已完成'], color: 'var(--success)' },
+          { val: counts['初稿/修改中'], color: 'var(--warning)' },
+          { val: counts['待確認/規劃中'], color: 'var(--chart-1)' },
+          { val: counts['不需製作'], color: 'var(--muted-foreground)' }
+        ];
+        bar.innerHTML = segs
+          .filter(s => s.val > 0)
+          .map(s => `<div style="width:${(s.val / total) * 100}%; background:${s.color}" class="h-full"></div>`)
+          .join('');
+      }
+    }
+
+    function renderOwnersPanel() {
+      const panel = document.getElementById('owners-panel');
+      const yearKey = String(state.year);
+      const raw = WORKLIST_DATA.meta && WORKLIST_DATA.meta.owners && WORKLIST_DATA.meta.owners[yearKey];
+      if (!raw) {
+        panel.classList.add('hidden');
+        return;
+      }
+      panel.classList.remove('hidden');
+      document.getElementById('owners-title').textContent = `${yearKey} 年公設項目及對應負責人名單`;
+      const lines = raw.split('\n').map(l => l.trim()).filter(l => l && !l.startsWith('公設項目'));
+      const grid = document.getElementById('owners-grid');
+      grid.innerHTML = lines.map(line => {
+        const parts = line.split('>');
+        const area = (parts[0] || '').trim();
+        const owner = (parts[1] || '待指派').trim() || '待指派';
+        return `<div class="flex items-center justify-between gap-2 px-3 py-2 rounded-lg bg-[var(--background)] border border-[var(--card-border)]">
+          <span class="text-[var(--foreground)] font-medium truncate">${escapeHtml(area)}</span>
+          <span class="text-[var(--muted-foreground)] shrink-0">${escapeHtml(owner)}</span>
+        </div>`;
+      }).join('');
+    }
+
+    function renderSheetTabs(scopedItems) {
+      const container = document.getElementById('sheet-tabs');
+      container.innerHTML = SHEET_ORDER.map(tab => {
+        const count = tab.key === 'ALL'
+          ? scopedItems.length
+          : scopedItems.filter(i => i.sheetKey === tab.key).length;
+        const active = state.sheetKey === tab.key;
+        const disabled = tab.key !== 'ALL' && count === 0;
+        return `<button
+          type="button"
+          data-sheet="${tab.key}"
+          ${disabled ? 'disabled' : ''}
+          class="inline-flex items-center gap-1.5 px-3 py-2 rounded-t-lg text-xs font-medium whitespace-nowrap transition-colors border-b-2 ${
+            active
+              ? 'border-[var(--primary)] text-[var(--foreground)] font-semibold'
+              : disabled
+                ? 'border-transparent text-[var(--muted-foreground)] opacity-40 cursor-not-allowed'
+                : 'border-transparent text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer'
+          }"
+        >
+          <span>${tab.label}</span>
+          <span class="font-mono tabular-nums px-1.5 py-0.5 rounded-full text-xs bg-[var(--card)] border border-[var(--card-border)]">${count}</span>
+        </button>`;
+      }).join('');
+
+      container.querySelectorAll('button:not([disabled])').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.sheetKey = btn.dataset.sheet;
+          render();
+        });
+      });
+    }
+
+    function populateVendors(scopedItems) {
+      const sel = document.getElementById('filter-vendor');
+      const vendors = Array.from(new Set(scopedItems.map(i => i.vendor || '未指定'))).sort((a, b) => {
+        if (a === '未指定') return 1;
+        if (b === '未指定') return -1;
+        return a.localeCompare(b, 'zh-Hant');
+      });
+      const current = state.vendor;
+      sel.innerHTML = `<option value="ALL">所有廠商</option>` + vendors.map(v =>
+        `<option value="${escapeHtml(v)}">${escapeHtml(v)}</option>`
+      ).join('');
+      if (current !== 'ALL' && !vendors.includes(current)) state.vendor = 'ALL';
+      sel.value = state.vendor;
+    }
+
+    function renderCards(items) {
+      if (!items.length) {
+        return `<div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-10 text-center space-y-2">
+          <p class="text-sm font-medium text-[var(--foreground)]">查無符合條件的工作項目</p>
+          <p class="text-xs text-[var(--muted-foreground)]">請嘗試切換年份、調整篩選模式，或清除搜尋關鍵字。</p>
+        </div>`;
+      }
+
+      const groupByKey = state.sheetKey === 'ALL' ? 'sheet' : 'zone';
+      const groups = new Map();
+      items.forEach(item => {
+        const g = item[groupByKey] || item.sheet;
+        if (!groups.has(g)) groups.set(g, []);
+        groups.get(g).push(item);
+      });
+
+      let html = '<div class="space-y-6">';
+      for (const [groupName, groupItems] of groups.entries()) {
+        html += `<section class="space-y-2.5">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-bold text-[var(--foreground)] flex items-center gap-2">
+              <span>${escapeHtml(groupName)}</span>
+              <span class="text-xs font-mono font-normal text-[var(--muted-foreground)]">(${groupItems.length})</span>
+            </h3>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
+            ${groupItems.map(item => {
+              const yearPills = (item.years || []).slice(0, 6).map(y => {
+                const isSelected = state.year === y;
+                const isMentioned = (item.highlightYears || []).includes(y);
+                return `<span class="px-1.5 py-0.5 rounded text-xs font-mono tabular-nums ${
+                  isSelected
+                    ? 'bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold'
+                    : isMentioned
+                      ? 'bg-[var(--background)] text-[var(--foreground)] border border-[var(--border)]'
+                      : 'text-[var(--muted-foreground)]'
+                }">${y}</span>`;
+              }).join('');
+
+              const metaParts = [];
+              if (item.size) metaParts.push(`尺寸：${item.size.split('\n')[0]}`);
+              if (item.qty) metaParts.push(`數量：${item.qty}`);
+              if (item.vendor) metaParts.push(`廠商：${item.vendor}`);
+
+              return `<article
+                data-item-id="${item.id}"
+                class="group bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 flex flex-col justify-between gap-3 hover:border-[var(--primary)] transition-colors cursor-pointer min-w-0"
+              >
+                <div class="space-y-2 min-w-0">
+                  <div class="flex items-start justify-between gap-2">
+                    <div class="flex items-center gap-1.5 min-w-0 flex-wrap">
+                      <span class="font-mono text-xs px-1.5 py-0.5 rounded bg-[var(--background)] border border-[var(--card-border)] text-[var(--muted-foreground)]">${escapeHtml(item.code)}</span>
+                      ${item.zone && item.zone !== groupName ? `<span class="text-xs text-[var(--muted-foreground)] truncate max-w-[140px]">${escapeHtml(item.zone)}</span>` : ''}
+                    </div>
+                    ${statusBadgeHtml(item.status)}
+                  </div>
+                  <h4 class="text-sm font-semibold text-[var(--foreground)] group-hover:text-[var(--primary)] transition-colors line-clamp-2 break-words">
+                    ${escapeHtml(item.title)}
+                  </h4>
+                  ${item.copy ? `<p class="text-xs text-[var(--muted-foreground)] line-clamp-2 whitespace-pre-line break-words">${escapeHtml(item.copy)}</p>` : ''}
+                </div>
+
+                <div class="space-y-2 pt-2.5 border-t border-[var(--card-border)]">
+                  ${metaParts.length ? `<div class="text-xs text-[var(--muted-foreground)] truncate">${escapeHtml(metaParts.join(' · '))}</div>` : ''}
+                  <div class="flex items-center justify-between gap-2">
+                    <div class="flex items-center gap-1 flex-wrap">${yearPills}</div>
+                    ${item.doneDate ? `<span class="text-xs font-mono tabular-nums text-[var(--success)] shrink-0 truncate max-w-[120px]">${escapeHtml(item.doneDate)}</span>` : (item.draftDate ? `<span class="text-xs font-mono tabular-nums text-[var(--warning)] shrink-0">初稿 ${escapeHtml(item.draftDate)}</span>` : '')}
+                  </div>
+                </div>
+              </article>`;
+            }).join('')}
+          </div>
+        </section>`;
+      }
+      html += '</div>';
+      return html;
+    }
+
+    function renderTable(items) {
+      if (!items.length) {
+        return `<div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-10 text-center space-y-2">
+          <p class="text-sm font-medium text-[var(--foreground)]">查無符合條件的工作項目</p>
+          <p class="text-xs text-[var(--muted-foreground)]">請嘗試切換年份、調整篩選模式，或清除搜尋關鍵字。</p>
+        </div>`;
+      }
+
+      return `<div class="bg-[var(--card)] border border-[var(--border)] rounded-xl overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs">
+            <thead>
+              <tr class="border-b border-[var(--border)] bg-[var(--background)] text-[var(--muted-foreground)]">
+                <th class="py-2.5 px-3 font-semibold whitespace-nowrap">編號</th>
+                <th class="py-2.5 px-3 font-semibold whitespace-nowrap">類別 / 區域</th>
+                <th class="py-2.5 px-3 font-semibold min-w-[200px]">工作項目</th>
+                <th class="py-2.5 px-3 font-semibold min-w-[140px]">尺寸 / 數量</th>
+                <th class="py-2.5 px-3 font-semibold whitespace-nowrap">廠商</th>
+                <th class="py-2.5 px-3 font-semibold whitespace-nowrap">狀態</th>
+                <th class="py-2.5 px-3 font-semibold whitespace-nowrap">初稿 / 完稿</th>
+                <th class="py-2.5 px-3 font-semibold whitespace-nowrap">涵蓋年份</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-[var(--card-border)]">
+              ${items.map(item => `
+                <tr data-item-id="${item.id}" class="hover:bg-[var(--background)] transition-colors cursor-pointer">
+                  <td class="py-2.5 px-3 font-mono text-[var(--muted-foreground)] whitespace-nowrap">${escapeHtml(item.code)}</td>
+                  <td class="py-2.5 px-3 whitespace-nowrap">
+                    <div class="font-medium text-[var(--foreground)]">${escapeHtml(item.sheet)}</div>
+                    <div class="text-[var(--muted-foreground)]">${escapeHtml(item.zone)}</div>
+                  </td>
+                  <td class="py-2.5 px-3">
+                    <div class="font-semibold text-[var(--foreground)]">${escapeHtml(item.title)}</div>
+                    ${item.copy ? `<div class="text-[var(--muted-foreground)] line-clamp-2 mt-0.5">${escapeHtml(item.copy.split('\n')[0])}</div>` : ''}
+                  </td>
+                  <td class="py-2.5 px-3 text-[var(--muted-foreground)]">
+                    <div>${escapeHtml((item.size || '—').split('\n')[0])}</div>
+                    ${item.qty ? `<div class="font-mono">數量：${escapeHtml(item.qty)}</div>` : ''}
+                  </td>
+                  <td class="py-2.5 px-3 whitespace-nowrap text-[var(--foreground)]">${escapeHtml(item.vendor || '—')}</td>
+                  <td class="py-2.5 px-3 whitespace-nowrap">${statusBadgeHtml(item.status)}</td>
+                  <td class="py-2.5 px-3 whitespace-nowrap font-mono tabular-nums">
+                    ${item.doneDate ? `<div class="text-[var(--success)]">${escapeHtml(item.doneDate)}</div>` : ''}
+                    ${item.draftDate ? `<div class="text-[var(--muted-foreground)]">初稿 ${escapeHtml(item.draftDate)}</div>` : (!item.doneDate ? '<span class="text-[var(--muted-foreground)]">—</span>' : '')}
+                  </td>
+                  <td class="py-2.5 px-3 whitespace-nowrap font-mono text-[var(--muted-foreground)]">
+                    ${(item.years || []).join(', ')}
+                  </td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        </div>
+      </div>`;
+    }
+
+    function openModal(itemId) {
+      const item = (WORKLIST_DATA.items || []).find(i => i.id === Number(itemId));
+      if (!item) return;
+
+      document.getElementById('modal-badges').innerHTML = `
+        <span class="font-mono px-2 py-0.5 rounded bg-[var(--background)] border border-[var(--border)] text-[var(--muted-foreground)]">${escapeHtml(item.code)}</span>
+        <span class="px-2 py-0.5 rounded bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)]">${escapeHtml(item.sheet)}</span>
+        ${item.zone ? `<span class="px-2 py-0.5 rounded bg-[var(--background)] border border-[var(--border)] text-[var(--muted-foreground)]">${escapeHtml(item.zone)}</span>` : ''}
+        ${statusBadgeHtml(item.status)}
+      `;
+      document.getElementById('modal-title').textContent = item.title;
+
+      const yearNotesEntries = Object.entries(item.yearNotes || {});
+      const linksHtml = (item.links || []).map(l => `
+        <a href="${escapeHtml(l.url)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium border border-[var(--border)] bg-[var(--background)] text-[var(--link)] hover:underline break-all">
+          <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/>
+          </svg>
+          <span>${escapeHtml(l.label || l.url)}</span>
+        </a>
+      `).join('');
+
+      document.getElementById('modal-body').innerHTML = `
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+          <div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--card-border)]">
+            <div class="text-xs text-[var(--muted-foreground)]">施工 / 配合廠商</div>
+            <div class="mt-1 font-semibold text-[var(--foreground)]">${escapeHtml(item.vendor || '未指定')}</div>
+          </div>
+          <div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--card-border)]">
+            <div class="text-xs text-[var(--muted-foreground)]">數量</div>
+            <div class="mt-1 font-semibold font-mono text-[var(--foreground)]">${escapeHtml(item.qty || '—')}</div>
+          </div>
+          <div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--card-border)]">
+            <div class="text-xs text-[var(--muted-foreground)]">初稿 / 提案日</div>
+            <div class="mt-1 font-semibold font-mono text-[var(--foreground)]">${escapeHtml(item.draftDate || '—')}</div>
+          </div>
+          <div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--card-border)]">
+            <div class="text-xs text-[var(--muted-foreground)]">完稿 / 完成紀錄</div>
+            <div class="mt-1 font-semibold font-mono text-[var(--success)]">${escapeHtml(item.doneDate || '—')}</div>
+          </div>
+        </div>
+
+        ${item.size ? `
+          <div class="space-y-1">
+            <div class="text-xs font-semibold text-[var(--muted-foreground)]">尺寸與規格</div>
+            <div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--card-border)] whitespace-pre-line text-xs text-[var(--foreground)] break-words">${escapeHtml(item.size)}</div>
+          </div>
+        ` : ''}
+
+        ${item.copy ? `
+          <div class="space-y-1">
+            <div class="text-xs font-semibold text-[var(--muted-foreground)]">文案內容 / 設計需求</div>
+            <div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--card-border)] whitespace-pre-line text-xs leading-relaxed text-[var(--foreground)] break-words">${escapeHtml(item.copy)}</div>
+          </div>
+        ` : ''}
+
+        ${item.driveName ? `
+          <div class="space-y-1">
+            <div class="text-xs font-semibold text-[var(--muted-foreground)]">Google 雲端檔案名稱</div>
+            <div class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--card-border)] font-mono text-xs text-[var(--foreground)] break-all">${escapeHtml(item.driveName)}</div>
+          </div>
+        ` : ''}
+
+        ${linksHtml ? `
+          <div class="space-y-1.5">
+            <div class="text-xs font-semibold text-[var(--muted-foreground)]">相關雲端 / 參考連結</div>
+            <div class="flex flex-wrap gap-2">${linksHtml}</div>
+          </div>
+        ` : ''}
+
+        ${yearNotesEntries.length ? `
+          <div class="space-y-1.5">
+            <div class="text-xs font-semibold text-[var(--muted-foreground)]">各年度設計備註</div>
+            <div class="space-y-1.5">
+              ${yearNotesEntries.map(([yr, note]) => `
+                <div class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--card-border)] text-xs">
+                  <span class="font-mono font-semibold text-[var(--primary)] mr-2">${escapeHtml(yr)}</span>
+                  <span class="text-[var(--foreground)] whitespace-pre-line break-words">${escapeHtml(note)}</span>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        ` : ''}
+
+        <div class="space-y-1.5">
+          <div class="text-xs font-semibold text-[var(--muted-foreground)]">試算表追蹤年份</div>
+          <div class="flex flex-wrap gap-1.5">
+            ${(item.years || []).map(y => `
+              <span class="px-2 py-0.5 rounded-md text-xs font-mono border ${
+                (item.highlightYears || []).includes(y)
+                  ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)] font-semibold'
+                  : 'bg-[var(--background)] text-[var(--muted-foreground)] border-[var(--border)]'
+              }">${y}${(item.highlightYears || []).includes(y) ? ' ★' : ''}</span>
+            `).join('')}
+          </div>
+        </div>
+      `;
+
+      document.getElementById('detail-modal').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal() {
+      document.getElementById('detail-modal').classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    function exportCSV() {
+      const items = getFilteredItems();
+      const headers = ['編號', '工作表類別', '區域', '工作項目', '狀態', '施工廠商', '數量', '尺寸規格', '初稿/提案日', '完稿/備註', '雲端檔案名稱', '涵蓋年份', '文案/需求'];
+      const esc = v => `"${String(v || '').replace(/"/g, '""')}"`;
+      const rows = [
+        headers.map(esc).join(','),
+        ...items.map(i => [
+          i.code, i.sheet, i.zone, i.title, i.status, i.vendor, i.qty,
+          i.size, i.draftDate, i.doneDate, i.driveName, (i.years || []).join('/'), i.copy
+        ].map(esc).join(','))
+      ];
+      const blob = new Blob(['\uFEFF' + rows.join('\n')], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `智慧城市展設計工作項目_${state.year === 'ALL' ? '全部年份' : state.year}.csv`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    function render() {
+      renderYearButtons();
+      const scoped = getYearScopedItems();
+      renderKPIs(scoped);
+      renderOwnersPanel();
+      renderSheetTabs(scoped);
+      populateVendors(scoped);
+
+      const filtered = getFilteredItems();
+      document.getElementById('result-count').textContent = `顯示 ${filtered.length} 筆工作項目（該年份共 ${scoped.length} 筆）`;
+
+      const hasActiveFilters = state.sheetKey !== 'ALL' || state.status !== 'ALL' || state.vendor !== 'ALL' || state.query.trim() !== '';
+      document.getElementById('btn-reset-filters').classList.toggle('hidden', !hasActiveFilters);
+      document.getElementById('search-clear').classList.toggle('hidden', !state.query);
+
+      const filterCount = (state.status !== 'ALL' ? 1 : 0) + (state.vendor !== 'ALL' ? 1 : 0);
+      const badge = document.getElementById('mobile-filter-badge');
+      badge.textContent = filterCount;
+      badge.classList.toggle('hidden', filterCount === 0);
+
+      const vc = document.getElementById('view-cards');
+      const vt = document.getElementById('view-table');
+      const activeCls = 'bg-[var(--primary)] text-[var(--primary-foreground)]';
+      const idleCls = 'text-[var(--muted-foreground)] hover:text-[var(--foreground)]';
+      vc.className = `px-2.5 py-1.5 rounded-md font-medium transition-colors cursor-pointer ${state.view === 'cards' ? activeCls : idleCls}`;
+      vt.className = `px-2.5 py-1.5 rounded-md font-medium transition-colors cursor-pointer ${state.view === 'table' ? activeCls : idleCls}`;
+
+      const area = document.getElementById('content-area');
+      area.innerHTML = state.view === 'cards' ? renderCards(filtered) : renderTable(filtered);
+
+      area.querySelectorAll('[data-item-id]').forEach(el => {
+        el.addEventListener('click', () => openModal(el.dataset.itemId));
+      });
+    }
+
+    // Event bindings
+    document.getElementById('mode-all').addEventListener('click', () => { state.yearMode = 'all'; render(); });
+    document.getElementById('mode-explicit').addEventListener('click', () => { state.yearMode = 'explicit'; render(); });
+    document.getElementById('search-input').addEventListener('input', e => { state.query = e.target.value; render(); });
+    document.getElementById('search-clear').addEventListener('click', () => {
+      state.query = '';
+      document.getElementById('search-input').value = '';
+      render();
+    });
+    document.getElementById('filter-status').addEventListener('change', e => { state.status = e.target.value; render(); });
+    document.getElementById('filter-vendor').addEventListener('change', e => { state.vendor = e.target.value; render(); });
+    document.getElementById('view-cards').addEventListener('click', () => { state.view = 'cards'; render(); });
+    document.getElementById('view-table').addEventListener('click', () => { state.view = 'table'; render(); });
+    document.getElementById('btn-export-csv').addEventListener('click', exportCSV);
+    document.getElementById('btn-reset-filters').addEventListener('click', () => {
+      state.sheetKey = 'ALL';
+      state.status = 'ALL';
+      state.vendor = 'ALL';
+      state.query = '';
+      document.getElementById('search-input').value = '';
+      document.getElementById('filter-status').value = 'ALL';
+      document.getElementById('filter-vendor').value = 'ALL';
+      render();
+    });
+    document.getElementById('mobile-filter-toggle').addEventListener('click', () => {
+      document.getElementById('secondary-filters').classList.toggle('hidden');
+      document.getElementById('secondary-filters').classList.toggle('flex');
+    });
+    document.getElementById('owners-toggle').addEventListener('click', () => {
+      state.ownersExpanded = !state.ownersExpanded;
+      document.getElementById('owners-body').classList.toggle('hidden', !state.ownersExpanded);
+      document.getElementById('owners-chevron').textContent = state.ownersExpanded ? '收合 ▴' : '展開 ▾';
+    });
+    document.getElementById('modal-close').addEventListener('click', closeModal);
+    document.getElementById('detail-modal').addEventListener('click', e => {
+      if (e.target.id === 'detail-modal') closeModal();
+    });
+
+    // Sync controls bindings
+    document.getElementById('btn-sync-now').addEventListener('click', () => syncFromGas(true));
+    document.getElementById('btn-open-sync-modal').addEventListener('click', openSyncModal);
+    document.getElementById('sync-modal-close').addEventListener('click', closeSyncModal);
+    document.getElementById('sync-modal').addEventListener('click', e => {
+      if (e.target.id === 'sync-modal') closeSyncModal();
+    });
+    document.getElementById('sync-error-close').addEventListener('click', hideSyncError);
+
+    document.getElementById('btn-test-gas').addEventListener('click', async () => {
+      const url = document.getElementById('gas-url-input').value.trim();
+      const box = document.getElementById('gas-test-result');
+      box.classList.remove('hidden');
+      if (!url) {
+        box.className = 'p-3 rounded-lg border border-[var(--warning)] bg-[var(--background)] text-[var(--warning)] text-xs';
+        box.textContent = '請先輸入 Google Apps Script 網頁應用程式網址。';
+        return;
+      }
+      box.className = 'p-3 rounded-lg border border-[var(--border)] bg-[var(--background)] text-[var(--muted-foreground)] text-xs';
+      box.textContent = '正在測試連線...';
+      try {
+        const res = await requestGas(url, { action: 'ping' });
+        if (!res || res.ok === false) throw new Error((res && res.error) || '回傳異常');
+        box.className = 'p-3 rounded-lg border border-[var(--success)] bg-[var(--background)] text-[var(--foreground)] text-xs space-y-1';
+        box.innerHTML = `<div class="font-semibold text-[var(--success)]">連線成功！</div>
+          <div>試算表：${escapeHtml(res.spreadsheetTitle || '')}</div>
+          <div class="text-[var(--muted-foreground)]">工作表：${escapeHtml((res.sheetNames || []).join('、'))}</div>`;
+      } catch (err) {
+        box.className = 'p-3 rounded-lg border border-[var(--error)] bg-[var(--background)] text-[var(--error)] text-xs';
+        box.textContent = '測試失敗：' + (err && err.message ? err.message : String(err));
+      }
+    });
+
+    document.getElementById('btn-save-gas').addEventListener('click', () => {
+      const url = document.getElementById('gas-url-input').value.trim();
+      const sec = document.getElementById('auto-sync-select').value;
+      try {
+        if (url) localStorage.setItem(STORAGE_KEY_URL, url);
+        else localStorage.removeItem(STORAGE_KEY_URL);
+        localStorage.setItem(STORAGE_KEY_INTERVAL, sec);
+      } catch (e) {}
+      closeSyncModal();
+      scheduleAutoSync();
+      if (url) {
+        syncFromGas(true);
+      } else {
+        WORKLIST_DATA = SNAPSHOT_DATA;
+        setSyncStatus('snapshot', '快照模式（可設定 GAS 即時同步）');
+        render();
+      }
+    });
+
+    document.getElementById('btn-clear-gas').addEventListener('click', () => {
+      try {
+        localStorage.removeItem(STORAGE_KEY_URL);
+        localStorage.removeItem(STORAGE_KEY_INTERVAL);
+      } catch (e) {}
+      document.getElementById('gas-url-input').value = '';
+      document.getElementById('auto-sync-select').value = '0';
+      WORKLIST_DATA = SNAPSHOT_DATA;
+      scheduleAutoSync();
+      hideSyncError();
+      setSyncStatus('snapshot', '快照模式（可設定 GAS 即時同步）');
+      closeSyncModal();
+      render();
+    });
+
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') {
+        closeModal();
+        closeSyncModal();
+      }
+    });
+
+    // Initial render + auto sync if GAS URL is already configured
+    render();
+    if (getGasUrl()) {
+      scheduleAutoSync();
+      syncFromGas(false);
+    }
+  </script>
+</body>
+</html>
