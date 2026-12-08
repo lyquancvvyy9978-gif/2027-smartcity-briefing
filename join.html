@@ -2664,29 +2664,24 @@
         };
 
         const gasUrl = getGasUrl();
-        let gasResult = null;
+        let submittedToGas = false;
 
         if (gasUrl) {
           submitBtn.disabled = true;
           submitBtn.textContent = '資料傳送中…';
-          draftStatus.textContent = '正在寫入 Google 試算表並寄出通知信…';
+          draftStatus.textContent = '正在送出資料至 Google 試算表…';
           try {
-            const res = await fetch(gasUrl, {
+            await fetch(gasUrl, {
               method: 'POST',
+              mode: 'no-cors',
               headers: { 'Content-Type': 'text/plain;charset=utf-8' },
               body: JSON.stringify(payload)
             });
-            const data = await res.json();
-            if (!data || !data.ok) {
-              throw new Error((data && data.error) || '伺服器回傳錯誤，請稍後再試');
-            }
-            gasResult = data;
-            if (data.regId) lastRegId = data.regId;
-            if (data.timestamp) timestamp = data.timestamp;
+            submittedToGas = true;
           } catch (err) {
             submitBtn.disabled = false;
             submitBtn.textContent = '送出參與登記';
-            draftStatus.textContent = `傳送失敗：${err.message || '請檢查網路或 GAS 部署設定'}`;
+            draftStatus.textContent = `傳送失敗：${err.message || '請檢查網路連線後重試'}`;
             draftStatus.style.color = 'var(--danger)';
             return;
           } finally {
@@ -2717,14 +2712,12 @@
 
         const receiptPill = document.getElementById('receipt-pill');
         const receiptDesc = document.getElementById('receipt-desc');
-        if (gasResult) {
-          receiptPill.textContent = '✓ 已送出並寫入 Google 試算表';
-          receiptDesc.textContent = gasResult.applicantNotified
-            ? `已同步記錄至報名總表，並寄出確認回執信至 ${payload.email}（同時已通知承辦窗口）。`
-            : '已同步記錄至報名總表並通知承辦窗口，您可以複製或下載以下回執存檔。';
+        if (submittedToGas) {
+          receiptPill.textContent = '✓ 已送出參與意向登記';
+          receiptDesc.textContent = `系統已將您的登記資料送至主辦單位（並將寄送確認回執信至 ${payload.email}）。您也可以複製或下載以下回執存檔。`;
         } else {
           receiptPill.textContent = '✓ 本機預覽測試回執（尚未綁定試算表）';
-          receiptDesc.textContent = '目前尚未設定 Google Apps Script 收件網址，此為本機測試回執。部署 join-register.gs 並填入網址後即可正式寫入 Google 試算表與寄信。';
+          receiptDesc.textContent = '目前尚未設定 Google Apps Script 收件網址，此為本機測試回執。';
         }
 
         const receiptGrid = document.getElementById('receipt-details');
