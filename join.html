@@ -3,27 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>【內部預覽】2027 智慧城市展｜數位健康韌性醫療館 參與及報名頁面</title>
-  <meta name="robots" content="noindex, nofollow" />
-  <meta name="description" content="2027 智慧城市展「數位健康韌性醫療館」合作夥伴招募與活動報名頁面（內部預覽版）。" />
+  <title>2027 智慧城市展｜數位健康韌性醫療館 參與及報名頁面</title>
+  <meta name="description" content="2027 智慧城市展「數位健康韌性醫療館」合作夥伴招募與活動報名頁面：主題館聯合展出、3/17 韌性醫療高峰論壇、3/18 國際貴賓場域參訪完整資訊與線上登記。" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
   <style>
-    .preview-banner {
-      background: #fffbeb;
-      border-bottom: 1px solid #f5d08a;
-      color: #7c4a03;
-      font-size: 13px;
-      font-weight: 600;
-      text-align: center;
-      padding: 8px 16px;
-      line-height: 1.5;
-    }
-    .preview-banner strong {
-      color: #5c3400;
-      margin-right: 6px;
-    }
     :root {
       --bg-page: #f4f7f9;
       --bg-surface: #ffffff;
@@ -1536,14 +1521,6 @@
 </head>
 <body>
 
-  <div class="preview-banner" role="note">
-    <strong>內部預覽版</strong>
-    <span id="gas-banner-status">尚未綁定 Google Apps Script（目前僅產生本機測試回執）</span>
-    <button type="button" id="open-gas-modal-btn" style="margin-left:10px;padding:3px 10px;border-radius:6px;border:1px solid #d4a359;background:#ffffff;color:#7c4a03;font-size:12px;font-weight:700;cursor:pointer;">
-      設定收件網址
-    </button>
-  </div>
-
   <!-- ================= HEADER ================= -->
   <header class="site-header">
     <div class="container header-inner">
@@ -2362,35 +2339,9 @@
     </div>
   </div>
 
-  <!-- ================= GAS CONFIG MODAL ================= -->
-  <div id="gas-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="gas-modal-title">
-    <div class="modal-box">
-      <div class="modal-head">
-        <div>
-          <h3 id="gas-modal-title">Google Apps Script 收件設定</h3>
-        </div>
-        <button type="button" id="gas-modal-close-btn" class="modal-close" aria-label="關閉視窗">×</button>
-      </div>
-      <p style="margin:0 0 14px;font-size:13.5px;color:var(--ink-secondary);line-height:1.6;">
-        部署專案中的 <code>google-apps-script/join-register.gs</code> 為「網頁應用程式（所有人可存取）」後，將網址貼於下方即可即時測試寫入 Google 試算表與寄信功能。正式上線時也可直接寫入 <code>join.html</code> 的 <code>GAS_WEB_APP_URL</code>。
-      </p>
-      <div class="field" style="margin-bottom:14px;">
-        <label for="gas-url-input">Google Apps Script 網頁應用程式網址</label>
-        <input type="text" id="gas-url-input" placeholder="https://script.google.com/macros/s/.../exec" />
-        <span id="gas-test-result" class="field-hint" style="margin-top:4px;"></span>
-      </div>
-      <div class="modal-actions">
-        <button type="button" id="gas-clear-btn" class="btn-ghost">清除（回到本機測試）</button>
-        <button type="button" id="gas-test-btn" class="btn-ghost">測試連線</button>
-        <button type="button" id="gas-save-btn" class="header-cta">儲存網址</button>
-      </div>
-    </div>
-  </div>
-
   <script>
     (function () {
-      // 【正式上線設定】部署 google-apps-script/join-register.gs 後，將「網頁應用程式網址」貼於下方引號內
-      const GAS_WEB_APP_URL = '';
+      const GAS_WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbz3ciHK_DiWKiIdW8TyTgtIKnb8lmpmfbrR30sBPEZ5vS4qjKeVR_opkrzzPUo9cs1x/exec';
       const GAS_STORAGE_KEY = 'smartcity2027_resilient_health_gas_url_v1';
       const STORAGE_KEY = 'smartcity2027_resilient_health_join_draft_v1';
 
@@ -2812,64 +2763,6 @@
       document.getElementById('done-receipt-btn').addEventListener('click', closeModal);
       modal.addEventListener('click', (e) => {
         if (e.target === modal) closeModal();
-      });
-
-      // GAS Config Modal Controls
-      const gasModal = document.getElementById('gas-modal');
-      const gasUrlInput = document.getElementById('gas-url-input');
-      const gasTestResult = document.getElementById('gas-test-result');
-      function closeGasModal() {
-        gasModal.classList.remove('open');
-      }
-      document.getElementById('open-gas-modal-btn')?.addEventListener('click', () => {
-        gasUrlInput.value = getGasUrl();
-        gasTestResult.textContent = '';
-        gasModal.classList.add('open');
-      });
-      document.getElementById('gas-modal-close-btn').addEventListener('click', closeGasModal);
-      gasModal.addEventListener('click', (e) => {
-        if (e.target === gasModal) closeGasModal();
-      });
-      document.getElementById('gas-clear-btn').addEventListener('click', () => {
-        try { localStorage.removeItem(GAS_STORAGE_KEY); } catch (_) {}
-        gasUrlInput.value = '';
-        gasTestResult.textContent = '已清除本機設定，回到本機測試模式。';
-        gasTestResult.style.color = 'var(--ink-muted)';
-        updateGasBanner();
-      });
-      document.getElementById('gas-save-btn').addEventListener('click', () => {
-        const val = gasUrlInput.value.trim();
-        if (val && !val.startsWith('https://script.google.com/')) {
-          gasTestResult.textContent = '請輸入有效的 https://script.google.com/macros/s/.../exec 網址';
-          gasTestResult.style.color = 'var(--danger)';
-          return;
-        }
-        try { localStorage.setItem(GAS_STORAGE_KEY, val); } catch (_) {}
-        updateGasBanner();
-        closeGasModal();
-      });
-      document.getElementById('gas-test-btn').addEventListener('click', async () => {
-        const val = gasUrlInput.value.trim();
-        if (!val) {
-          gasTestResult.textContent = '請先貼上 Google Apps Script 網頁應用程式網址';
-          gasTestResult.style.color = 'var(--danger)';
-          return;
-        }
-        gasTestResult.textContent = '連線測試中…';
-        gasTestResult.style.color = 'var(--ink-muted)';
-        try {
-          const res = await fetch(val);
-          const data = await res.json();
-          if (data && data.ok) {
-            gasTestResult.textContent = `連線成功 ✓（${data.service || 'GAS 服務正常'}）`;
-            gasTestResult.style.color = 'var(--success)';
-          } else {
-            throw new Error('回傳格式不符');
-          }
-        } catch (err) {
-          gasTestResult.textContent = `連線失敗：${err.message || '請確認部署權限已設為「所有人」'}`;
-          gasTestResult.style.color = 'var(--danger)';
-        }
       });
 
       document.getElementById('copy-receipt-btn').addEventListener('click', async (e) => {
