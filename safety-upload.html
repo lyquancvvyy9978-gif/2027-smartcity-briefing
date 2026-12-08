@@ -1172,10 +1172,6 @@
         <div id="top-progress-pill" class="progress-pill" aria-live="polite">
           必繳文件 <strong id="req-count">0/3</strong> · 已選 <strong id="total-file-count">0</strong> 份
         </div>
-        <button type="button" id="open-setup-btn" class="btn-ghost" title="設定 Google 雲端硬碟連線">
-          <span id="drive-status-dot" class="status-dot"></span>
-          <span>雲端硬碟設定</span>
-        </button>
       </div>
     </div>
   </header>
@@ -1198,9 +1194,8 @@
         </div>
         <div class="title-card-footer">
           <span class="required-legend">* 表示必填問題</span>
-          <div id="drive-inline-status" class="drive-banner-inline">
-            <span id="drive-inline-text">目前為預覽測試模式（尚未綁定雲端硬碟）</span>
-            <button type="button" id="inline-setup-trigger">前往設定</button>
+          <div id="drive-inline-status" class="drive-banner-inline connected">
+            <span id="drive-inline-text">已連線至大會 Google 雲端硬碟收件服務</span>
           </div>
         </div>
       </section>
@@ -1411,55 +1406,6 @@
     </div>
   </div>
 
-  <!-- ==================== GOOGLE DRIVE SETUP MODAL ==================== -->
-  <div id="setup-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="setup-modal-title">
-    <div class="modal-box">
-      <div class="modal-header">
-        <h3 id="setup-modal-title" class="modal-title">Google 雲端硬碟連線設定（主辦單位用）</h3>
-        <button type="button" id="close-setup-btn" class="modal-close" aria-label="關閉">&times;</button>
-      </div>
-
-      <p style="margin:0; font-size:13px; color:var(--text-secondary);">
-        本網頁透過 <strong>Google Apps Script 網頁應用程式</strong> 將廠商檔案直接寫入您的 Google 雲端硬碟資料夾，並自動於 Google 試算表建立繳交紀錄。
-      </p>
-
-      <ol class="setup-steps">
-        <li>在 Google 雲端硬碟建立收件資料夾，複製網址列 <code>/folders/</code> 後方的<strong>資料夾 ID</strong>。</li>
-        <li>開啟 <a href="https://script.google.com/" target="_blank" rel="noopener noreferrer" style="color:var(--primary);">Google Apps Script</a> 建立新專案，貼上下方 <code>Code.gs</code> 並填入您的資料夾 ID。</li>
-        <li>點選右上角「<strong>部署 → 新增部署作業 → 網頁應用程式</strong>」，執行身分選「我」，誰可以存取選「<strong>所有人</strong>」。</li>
-        <li>將產生的 <code>https://script.google.com/macros/s/.../exec</code> 網址貼入下方欄位並儲存（公開部署時也可直接寫入本檔 <code>DEFAULT_GAS_WEB_APP_URL</code>）。</li>
-      </ol>
-
-      <label for="gas-url-input" style="font-size:13px; font-weight:600; display:block;">Google Apps Script 網頁應用程式網址</label>
-      <div class="setup-input-row">
-        <input
-          type="url"
-          id="gas-url-input"
-          class="setup-url-input"
-          placeholder="https://script.google.com/macros/s/AKfycb.../exec"
-        />
-        <button type="button" id="test-gas-btn" class="btn-ghost">測試連線</button>
-      </div>
-      <div id="test-gas-result" class="test-result"></div>
-
-      <details class="code-details">
-        <summary>
-          <span>檢視 / 複製 Google Apps Script 後端程式碼（Code.gs）</span>
-        </summary>
-        <div style="padding:10px 14px; background:var(--surface); border-top:1px solid var(--border); display:flex; justify-content:space-between; align-items:center; gap:8px;">
-          <span style="font-size:12px; color:var(--text-secondary);">完整程式碼亦保存於專案 <code>google-apps-script/Code.gs</code></span>
-          <button type="button" id="copy-gas-code-btn" class="btn-ghost" style="padding:4px 10px; font-size:12px;">複製程式碼</button>
-        </div>
-        <div id="gas-code-preview" class="code-block-wrap"></div>
-      </details>
-
-      <div class="modal-footer">
-        <button type="button" id="clear-gas-btn" class="btn-clear">切換為預覽測試模式</button>
-        <button type="button" id="save-gas-btn" class="btn-submit">儲存設定</button>
-      </div>
-    </div>
-  </div>
-
   <!-- Toast -->
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
@@ -1538,100 +1484,6 @@
       },
     ];
 
-    // Embedded Apps Script snippet for one-click copy inside setup modal
-    const GAS_CODE_TEMPLATE = `const CONFIG = {
-  ROOT_FOLDER_ID: '請填入您的_GOOGLE_DRIVE_資料夾_ID',
-  SPREADSHEET_ID: '',
-  SEND_CONFIRMATION_EMAIL: true,
-  EVENT_NAME: '2027 智慧城市展',
-};
-
-const DOC_ITEMS = ${JSON.stringify(
-      DOC_ITEMS.map(({ code, title, required }) => ({ code, title, required })),
-      null,
-      2
-    )};
-
-function doGet() {
-  const configured = CONFIG.ROOT_FOLDER_ID && CONFIG.ROOT_FOLDER_ID !== '請填入您的_GOOGLE_DRIVE_資料夾_ID';
-  return jsonResponse({ ok: true, configured, service: CONFIG.EVENT_NAME + ' 參展廠商安全承諾書上傳服務' });
-}
-
-function doPost(e) {
-  try {
-    const payload = JSON.parse(e.postData.contents);
-    if (payload.action === 'init') return handleInit(payload);
-    if (payload.action === 'upload') return handleUpload(payload);
-    if (payload.action === 'complete') return handleComplete(payload);
-    return jsonResponse({ ok: false, error: '不支援的操作類型：' + payload.action });
-  } catch (err) {
-    return jsonResponse({ ok: false, error: err.message || String(err) });
-  }
-}
-
-function handleInit(payload) {
-  const root = DriveApp.getFolderById(CONFIG.ROOT_FOLDER_ID);
-  const tz = Session.getScriptTimeZone() || 'Asia/Taipei';
-  const now = new Date();
-  const stamp = Utilities.formatDate(now, tz, 'yyyyMMdd_HHmmss');
-  const receiptId = 'SCSE2027-' + Utilities.formatDate(now, tz, 'yyyyMMdd') + '-' + Math.random().toString(36).substring(2, 6).toUpperCase();
-  const folderName = sanitizeName(payload.booth || '未填攤位') + '_' + sanitizeName(payload.company || '未填廠商') + '_' + stamp;
-  const subFolder = root.createFolder(folderName);
-  return jsonResponse({ ok: true, receiptId, folderId: subFolder.getId(), folderName, folderUrl: subFolder.getUrl() });
-}
-
-function handleUpload(payload) {
-  const folder = DriveApp.getFolderById(payload.folderId);
-  const bytes = Utilities.base64Decode(payload.base64Data);
-  const savedName = sanitizeName(payload.itemCode) + '_' + sanitizeName(payload.itemTitle) + '_' + sanitizeName(payload.fileName);
-  const blob = Utilities.newBlob(bytes, payload.mimeType || 'application/octet-stream', savedName);
-  const file = folder.createFile(blob);
-  return jsonResponse({ ok: true, fileId: file.getId(), fileName: file.getName(), fileUrl: file.getUrl() });
-}
-
-function handleComplete(payload) {
-  const sheet = getOrCreateLogSheet();
-  const tz = Session.getScriptTimeZone() || 'Asia/Taipei';
-  const timestamp = Utilities.formatDate(new Date(), tz, 'yyyy-MM-dd HH:mm:ss');
-  const uploadedMap = payload.uploadedByItem || {};
-  const docCells = DOC_ITEMS.map(item => (uploadedMap[item.code] || []).map(f => f.fileName + (f.fileUrl ? ' (' + f.fileUrl + ')' : '')).join('\\n'));
-  sheet.appendRow([timestamp, payload.receiptId, payload.company, payload.booth, payload.contact, payload.phone, payload.email, payload.notes || '', payload.totalFiles || 0, payload.folderUrl || ''].concat(docCells));
-  return jsonResponse({ ok: true, spreadsheetUrl: sheet.getParent().getUrl() });
-}
-
-function getOrCreateLogSheet() {
-  const root = DriveApp.getFolderById(CONFIG.ROOT_FOLDER_ID);
-  let ss;
-  if (CONFIG.SPREADSHEET_ID) {
-    ss = SpreadsheetApp.openById(CONFIG.SPREADSHEET_ID);
-  } else {
-    const title = CONFIG.EVENT_NAME + '_安全承諾書繳交紀錄';
-    const files = root.getFilesByName(title);
-    if (files.hasNext()) {
-      ss = SpreadsheetApp.openById(files.next().getId());
-    } else {
-      ss = SpreadsheetApp.create(title);
-      const f = DriveApp.getFileById(ss.getId());
-      root.addFile(f);
-      DriveApp.getRootFolder().removeFile(f);
-    }
-  }
-  const sheet = ss.getSheets()[0];
-  if (sheet.getLastRow() === 0) {
-    sheet.appendRow(['提交時間', '收執編號', '參展廠商名稱', '攤位編號', '聯絡人', '聯絡電話', '電子郵件', '備註說明', '檔案總數', '雲端資料夾連結'].concat(DOC_ITEMS.map(i => i.code + '_' + i.title + (i.required ? ' (*)' : ''))));
-    sheet.setFrozenRows(1);
-  }
-  return sheet;
-}
-
-function sanitizeName(str) {
-  return String(str || '').replace(/[\\\\/:*?"<>|#%]/g, '_').trim().slice(0, 80);
-}
-
-function jsonResponse(obj) {
-  return ContentService.createTextOutput(JSON.stringify(obj)).setMimeType(ContentService.MimeType.JSON);
-}`;
-
     // App State: filesByItem[code] = [{ id, file, previewUrl }]
     const filesByItem = {};
     DOC_ITEMS.forEach((item) => {
@@ -1639,42 +1491,18 @@ function jsonResponse(obj) {
     });
 
     function getGasUrl() {
-      try {
-        const saved = localStorage.getItem(STORAGE_KEY_GAS_URL);
-        if (saved && saved.trim()) return saved.trim();
-      } catch (e) {}
       return DEFAULT_GAS_WEB_APP_URL.trim();
     }
 
-    function setGasUrl(url) {
-      try {
-        if (url && url.trim()) {
-          localStorage.setItem(STORAGE_KEY_GAS_URL, url.trim());
-        } else {
-          localStorage.removeItem(STORAGE_KEY_GAS_URL);
-        }
-      } catch (e) {}
-      updateDriveStatusUI();
-    }
-
     function updateDriveStatusUI() {
-      const url = getGasUrl();
-      const connected = Boolean(url);
-      const dot = document.getElementById('drive-status-dot');
+      const connected = Boolean(getGasUrl());
       const inlineBox = document.getElementById('drive-inline-status');
       const inlineText = document.getElementById('drive-inline-text');
-      const inlineBtn = document.getElementById('inline-setup-trigger');
-
-      dot.classList.toggle('connected', connected);
+      if (!inlineBox || !inlineText) return;
       inlineBox.classList.toggle('connected', connected);
-
-      if (connected) {
-        inlineText.textContent = '已連線至 Google 雲端硬碟收件服務';
-        inlineBtn.textContent = '變更設定';
-      } else {
-        inlineText.textContent = '目前為預覽測試模式（尚未綁定雲端硬碟）';
-        inlineBtn.textContent = '前往設定';
-      }
+      inlineText.textContent = connected
+        ? '已連線至大會 Google 雲端硬碟收件服務'
+        : '目前為預覽測試模式';
     }
 
     function showToast(msg) {
@@ -2275,59 +2103,11 @@ function jsonResponse(obj) {
       return new Promise((resolve) => setTimeout(resolve, ms));
     }
 
-    // Setup Modal Controls
-    function openSetupModal() {
-      document.getElementById('gas-url-input').value = getGasUrl();
-      const resultEl = document.getElementById('test-gas-result');
-      resultEl.className = 'test-result';
-      resultEl.textContent = '';
-      document.getElementById('setup-modal').classList.add('is-open');
-    }
-
-    function closeSetupModal() {
-      document.getElementById('setup-modal').classList.remove('is-open');
-    }
-
-    async function testGasConnection() {
-      const url = document.getElementById('gas-url-input').value.trim();
-      const resultEl = document.getElementById('test-gas-result');
-      if (!url) {
-        resultEl.className = 'test-result err';
-        resultEl.textContent = '請先貼上 Google Apps Script 網頁應用程式網址。';
-        return;
-      }
-
-      resultEl.className = 'test-result ok';
-      resultEl.textContent = '正在連線測試...';
-
-      try {
-        const res = await fetch(url, { method: 'GET', redirect: 'follow' });
-        const data = await res.json();
-        if (data && data.ok) {
-          if (data.configured === false) {
-            resultEl.className = 'test-result err';
-            resultEl.textContent = '已連線至 Apps Script，但尚未於 Code.gs 填入 ROOT_FOLDER_ID（Google 雲端硬碟資料夾 ID）。';
-          } else {
-            resultEl.className = 'test-result ok';
-            resultEl.textContent = `連線成功！服務名稱：${data.service || 'Google 雲端硬碟上傳服務'}`;
-          }
-        } else {
-          resultEl.className = 'test-result err';
-          resultEl.textContent = '伺服器回應格式異常，請確認部署權限已設為「所有人」。';
-        }
-      } catch (err) {
-        resultEl.className = 'test-result err';
-        resultEl.textContent = '無法連線，請確認網址正確且部署權限已設為「所有人」（錯誤：' + (err.message || err) + '）。';
-      }
-    }
-
     // Initialize
     document.addEventListener('DOMContentLoaded', () => {
       renderDocCards();
       updateDriveStatusUI();
       updateProgress();
-
-      document.getElementById('gas-code-preview').textContent = GAS_CODE_TEMPLATE;
 
       // Active card highlight on basic info inputs
       const basicCard = document.querySelector('[data-card="basic-info"]');
@@ -2351,39 +2131,6 @@ function jsonResponse(obj) {
 
       document.getElementById('print-receipt-btn').addEventListener('click', () => window.print());
       document.getElementById('submit-another-btn').addEventListener('click', resetAllForm);
-
-      // Setup modal events
-      document.getElementById('open-setup-btn').addEventListener('click', openSetupModal);
-      document.getElementById('inline-setup-trigger').addEventListener('click', openSetupModal);
-      document.getElementById('close-setup-btn').addEventListener('click', closeSetupModal);
-      document.getElementById('setup-modal').addEventListener('click', (e) => {
-        if (e.target.id === 'setup-modal') closeSetupModal();
-      });
-
-      document.getElementById('test-gas-btn').addEventListener('click', testGasConnection);
-
-      document.getElementById('save-gas-btn').addEventListener('click', () => {
-        const url = document.getElementById('gas-url-input').value.trim();
-        setGasUrl(url);
-        closeSetupModal();
-        showToast(url ? '已儲存 Google 雲端硬碟連線設定' : '已切換為預覽測試模式');
-      });
-
-      document.getElementById('clear-gas-btn').addEventListener('click', () => {
-        document.getElementById('gas-url-input').value = '';
-        setGasUrl('');
-        closeSetupModal();
-        showToast('已切換為預覽測試模式');
-      });
-
-      document.getElementById('copy-gas-code-btn').addEventListener('click', async () => {
-        try {
-          await navigator.clipboard.writeText(GAS_CODE_TEMPLATE);
-          showToast('已複製 Google Apps Script 程式碼');
-        } catch (e) {
-          showToast('複製失敗，請手動選取程式碼');
-        }
-      });
     });
   </script>
 </body>
