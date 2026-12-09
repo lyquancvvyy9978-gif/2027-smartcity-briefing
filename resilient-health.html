@@ -493,6 +493,55 @@
       font-weight: 700;
     }
 
+    .chairman-profile-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--line-subtle);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-md);
+    }
+
+    .chairman-photo-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 4.4;
+      background: #ece8df;
+      overflow: hidden;
+    }
+
+    .chairman-photo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 12%;
+      display: block;
+    }
+
+    .chairman-profile-caption {
+      padding: 16px 20px;
+      background: var(--bg-deep);
+      color: var(--ink-on-deep);
+      border-top: 3px solid #d99b43;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .chairman-profile-org {
+      font-size: 12px;
+      font-weight: 600;
+      color: #88cfc5;
+      letter-spacing: 0.04em;
+    }
+
+    .chairman-profile-name {
+      font-family: var(--font-serif);
+      font-size: 20px;
+      font-weight: 700;
+      color: #ffffff;
+      letter-spacing: 0.04em;
+    }
+
     .chairman-quote {
       background: var(--bg-deep);
       color: var(--ink-on-deep);
@@ -2205,12 +2254,22 @@
             <span class="chairman-org-tag">台灣數位健康產業發展協會 (TAIDHA)</span>
           </div>
 
+          <figure class="chairman-profile-card" style="margin:0;">
+            <div class="chairman-photo-wrap">
+              <img src="assets/chairman-chen.jpg" alt="台灣數位健康產業發展協會 陳瑞杰 理事長" loading="lazy" />
+            </div>
+            <figcaption class="chairman-profile-caption">
+              <span class="chairman-profile-org">台灣數位健康產業發展協會（TAIDHA）</span>
+              <span class="chairman-profile-name">陳瑞杰 理事長</span>
+            </figcaption>
+          </figure>
+
           <div class="chairman-quote">
             <span class="chairman-quote-mark" aria-hidden="true">“</span>
             <blockquote>
               讓創新真正落地，讓科技真正回應需求，讓數位健康成為守護全民健康、連結全世界的重要力量。
             </blockquote>
-            <div class="chairman-quote-cite">台灣數位健康產業發展協會 · 理事長</div>
+            <div class="chairman-quote-cite">台灣數位健康產業發展協會 · 陳瑞杰 理事長</div>
           </div>
 
           <div class="chairman-invite-box">
@@ -2254,7 +2313,7 @@
 
           <div class="chairman-letter-closing">
             <span class="chairman-sign-org">台灣數位健康產業發展協會（TAIDHA）誠摯邀請</span>
-            <span class="chairman-sign-title">理事長 敬邀</span>
+            <span class="chairman-sign-title">陳瑞杰 理事長 敬邀</span>
           </div>
         </article>
       </div>
