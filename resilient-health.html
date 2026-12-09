@@ -1352,6 +1352,155 @@
       margin-bottom: 4px;
     }
 
+    .summary-contact-box {
+      margin-top: 20px;
+      padding: 16px 18px;
+      border-radius: var(--radius-md);
+      background: var(--brand-soft);
+      border: 1px solid var(--brand-border);
+    }
+
+    .summary-contact-kicker {
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--brand);
+      margin-bottom: 4px;
+    }
+
+    .summary-contact-name {
+      font-family: var(--font-serif);
+      font-size: 16.5px;
+      font-weight: 700;
+      color: var(--ink-primary);
+      margin-bottom: 8px;
+    }
+
+    .summary-contact-links {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--brand);
+    }
+
+    .summary-contact-links a {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      word-break: break-all;
+    }
+
+    .summary-contact-links a:hover {
+      text-decoration: underline;
+    }
+
+    /* ================= CONTACT BANNER ================= */
+    .contact-section {
+      padding: 56px 0;
+      background: var(--bg-warm);
+      border-top: 1px solid var(--line-subtle);
+    }
+
+    .contact-banner {
+      background: var(--bg-surface);
+      border: 1px solid var(--brand-border);
+      border-left: 5px solid var(--brand);
+      border-radius: var(--radius-lg);
+      padding: 32px 36px;
+      box-shadow: var(--shadow-md);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 28px;
+    }
+
+    .contact-banner-intro {
+      max-width: 460px;
+    }
+
+    .contact-banner-kicker {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--brand);
+      margin-bottom: 6px;
+    }
+
+    .contact-banner h2 {
+      margin: 0 0 8px;
+      font-family: var(--font-serif);
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--ink-primary);
+    }
+
+    .contact-banner p {
+      margin: 0;
+      font-size: 14.5px;
+      color: var(--ink-secondary);
+    }
+
+    .contact-person-card {
+      background: var(--bg-deep);
+      color: var(--ink-on-deep);
+      border-radius: var(--radius-md);
+      padding: 22px 26px;
+      min-width: 320px;
+      flex: 1 1 340px;
+      max-width: 480px;
+    }
+
+    .contact-person-org {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #88cfc5;
+      letter-spacing: 0.04em;
+      margin-bottom: 2px;
+    }
+
+    .contact-person-name {
+      font-family: var(--font-serif);
+      font-size: 22px;
+      font-weight: 700;
+      color: #ffffff;
+      margin: 0 0 14px;
+    }
+
+    .contact-action-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .contact-action-link {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      font-size: 15px;
+      font-weight: 600;
+      transition: background-color 0.16s ease, border-color 0.16s ease;
+      word-break: break-all;
+    }
+
+    .contact-action-link:hover {
+      background: rgba(136, 207, 197, 0.18);
+      border-color: rgba(136, 207, 197, 0.45);
+    }
+
+    .contact-action-link svg {
+      color: #88cfc5;
+      flex-shrink: 0;
+    }
+
     /* ================= FOOTER ================= */
     .site-footer {
       background: var(--bg-deep);
@@ -1590,6 +1739,7 @@
         <a href="#programs" class="nav-link">論壇與參訪</a>
         <a href="#schedule" class="nav-link">重要時程</a>
         <a href="#register" class="nav-link">線上登記</a>
+        <a href="#contact" class="nav-link">聯絡窗口</a>
       </nav>
 
       <a href="#register" id="header-cta-btn" class="btn-primary">立即參加登記</a>
@@ -2345,7 +2495,50 @@
             2. 主辦窗口將於 2 個工作天內聯繫，確認展位配置、合約或論壇席次。<br />
             3. 領航／共創夥伴將同步提供 1/20 海外貴賓名單填報表。
           </div>
+
+          <div class="summary-contact-box">
+            <div class="summary-contact-kicker">專案聯絡窗口</div>
+            <div class="summary-contact-name">台北市電腦公會 謝秉睿</div>
+            <div class="summary-contact-links tabular">
+              <a href="tel:0225774249,249">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+                <span>02-25774249#249</span>
+              </a>
+              <a href="mailto:ray_hsieh@mail.tca.org.tw">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                <span>ray_hsieh@mail.tca.org.tw</span>
+              </a>
+            </div>
+          </div>
         </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CONTACT WINDOW ================= -->
+  <section id="contact" class="contact-section" aria-label="專案聯絡窗口">
+    <div class="container">
+      <div class="contact-banner">
+        <div class="contact-banner-intro">
+          <div class="contact-banner-kicker">Contact Window</div>
+          <h2>專案聯絡窗口</h2>
+          <p>若您對合作參與方案、主題館攤位規劃、3/17 高峰論壇發表或 3/18 國際貴賓場域參訪有任何疑問，歡迎直接與專案窗口聯繫洽詢。</p>
+        </div>
+
+        <div class="contact-person-card">
+          <div class="contact-person-org">台北市電腦公會</div>
+          <div class="contact-person-name">謝秉睿</div>
+          <div class="contact-action-list tabular">
+            <a class="contact-action-link" href="tel:0225774249,249">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+              <span>02-25774249#249</span>
+            </a>
+            <a class="contact-action-link" href="mailto:ray_hsieh@mail.tca.org.tw">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+              <span>ray_hsieh@mail.tca.org.tw</span>
+            </a>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -2355,7 +2548,7 @@
     <div class="container footer-inner">
       <div>
         <div class="footer-title">2027 智慧城市展｜數位健康韌性醫療館</div>
-        <div>2027/3/16 – 3/19 · 台北南港展覽館 2 館</div>
+        <div>2027/3/16 – 3/19 · 台北南港展覽館 2 館｜聯絡窗口：台北市電腦公會 謝秉睿 02-25774249#249</div>
       </div>
       <div class="footer-nav">
         <a href="#overview">三大主軸</a>
@@ -2363,6 +2556,7 @@
         <a href="#programs">論壇與參訪</a>
         <a href="#schedule">重要時程</a>
         <a href="#register">線上登記</a>
+        <a href="#contact">聯絡窗口</a>
       </div>
     </div>
   </footer>
@@ -2738,7 +2932,8 @@
           '--------------------------------------------------',
           ...rows.map(([k, v]) => `${k}：${v}`),
           '--------------------------------------------------',
-          '主辦窗口將於 2 個工作天內聯繫確認後續展務與席次安排。'
+          '主辦窗口將於 2 個工作天內聯繫確認後續展務與席次安排。',
+          '專案聯絡窗口：台北市電腦公會 謝秉睿 02-25774249#249 ｜ ray_hsieh@mail.tca.org.tw'
         ].join('\n');
 
         document.getElementById('receipt-modal').classList.add('open');
