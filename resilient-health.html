@@ -457,6 +457,176 @@
       line-height: 1.75;
     }
 
+    /* ================= CHAIRMAN MESSAGE ================= */
+    .chairman-section {
+      padding: 68px 0;
+      background: linear-gradient(180deg, #f3f1eb 0%, var(--bg-paper) 100%);
+      border-bottom: 1px solid var(--line-subtle);
+    }
+
+    .chairman-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.35fr);
+      gap: 36px;
+      align-items: start;
+    }
+
+    .chairman-aside {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      position: sticky;
+      top: 90px;
+    }
+
+    .chairman-org-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      align-self: flex-start;
+      padding: 5px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--brand-soft);
+      border: 1px solid var(--brand-border);
+      color: var(--brand);
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+
+    .chairman-quote {
+      background: var(--bg-deep);
+      color: var(--ink-on-deep);
+      border-radius: var(--radius-lg);
+      padding: 26px 26px 24px;
+      border-left: 4px solid #d99b43;
+      box-shadow: var(--shadow-md);
+    }
+
+    .chairman-quote-mark {
+      font-family: var(--font-serif);
+      font-size: 36px;
+      line-height: 1;
+      color: #88cfc5;
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .chairman-quote blockquote {
+      margin: 0 0 14px;
+      font-family: var(--font-serif);
+      font-size: 17.5px;
+      font-weight: 700;
+      line-height: 1.65;
+      color: #ffffff;
+    }
+
+    .chairman-quote-cite {
+      font-size: 12.5px;
+      color: var(--ink-on-deep-muted);
+      font-weight: 600;
+    }
+
+    .chairman-invite-box {
+      background: var(--bg-surface);
+      border: 1px solid var(--brand-border);
+      border-radius: var(--radius-lg);
+      padding: 22px 24px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .chairman-invite-box h3 {
+      margin: 0 0 8px;
+      font-family: var(--font-serif);
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--brand);
+    }
+
+    .chairman-invite-box p {
+      margin: 0 0 16px;
+      font-size: 14px;
+      color: var(--ink-secondary);
+      line-height: 1.7;
+    }
+
+    .chairman-invite-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .chairman-invite-actions .btn-ghost-brand {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 16px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--brand-border);
+      background: var(--brand-soft);
+      color: var(--brand);
+      font-size: 14px;
+      font-weight: 600;
+      transition: background-color 0.16s ease, color 0.16s ease;
+    }
+
+    .chairman-invite-actions .btn-ghost-brand:hover {
+      background: var(--brand);
+      color: #ffffff;
+    }
+
+    .chairman-letter {
+      background: var(--bg-surface);
+      border: 1px solid var(--line-subtle);
+      border-top: 4px solid var(--brand);
+      border-radius: var(--radius-lg);
+      padding: 36px 40px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .chairman-salutation {
+      margin: 0 0 18px;
+      font-family: var(--font-serif);
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--ink-primary);
+    }
+
+    .chairman-letter p {
+      margin: 0 0 16px;
+      font-size: 15px;
+      line-height: 1.88;
+      color: var(--ink-secondary);
+      text-align: justify;
+    }
+
+    .chairman-letter p:last-of-type {
+      margin-bottom: 24px;
+    }
+
+    .chairman-letter-closing {
+      padding-top: 18px;
+      border-top: 1px solid var(--line-subtle);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .chairman-sign-org {
+      font-size: 13.5px;
+      color: var(--ink-muted);
+      font-weight: 600;
+    }
+
+    .chairman-sign-title {
+      font-family: var(--font-serif);
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--ink-primary);
+      letter-spacing: 0.06em;
+    }
+
     /* ================= THREE PILLARS ================= */
     .pillars-grid {
       display: grid;
@@ -549,35 +719,146 @@
     }
 
     /* ================= TIERS ================= */
+    #packages {
+      position: relative;
+      background:
+        radial-gradient(ellipse 75% 45% at 50% 0%, rgba(13, 92, 85, 0.08), transparent 70%),
+        var(--bg-warm);
+    }
+
     .tiers-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 24px;
       align-items: stretch;
-      margin-bottom: 40px;
+      margin-bottom: 44px;
     }
 
     .tier-card {
+      position: relative;
       background: var(--bg-surface);
       border: 1px solid var(--line-subtle);
       border-radius: var(--radius-lg);
-      padding: 30px 26px 26px;
+      padding: 32px 26px 26px;
       display: flex;
       flex-direction: column;
+      overflow: hidden;
       box-shadow: var(--shadow-sm);
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .tier-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 5px;
     }
 
     .tier-card:hover {
-      transform: translateY(-2px);
+      transform: translateY(-4px);
       box-shadow: var(--shadow-md);
     }
 
-    .tier-card.flagship {
-      background: var(--bg-deep);
+    /* Platinum Flagship */
+    .tier-card.platinum {
+      background: linear-gradient(160deg, #0d2120 0%, #122c2a 58%, #163633 100%);
       color: var(--ink-on-deep);
-      border-color: var(--bg-deep);
-      box-shadow: var(--shadow-md);
+      border: 1px solid rgba(226, 232, 240, 0.28);
+      box-shadow: 0 22px 46px rgba(13, 33, 32, 0.24);
+      transform: translateY(-6px);
+    }
+
+    .tier-card.platinum::before {
+      height: 6px;
+      background: linear-gradient(90deg, #94a3b8 0%, #f8fafc 32%, #cbd5e1 55%, #ffffff 78%, #94a3b8 100%);
+    }
+
+    .tier-card.platinum:hover {
+      transform: translateY(-9px);
+      box-shadow: 0 28px 56px rgba(13, 33, 32, 0.3);
+    }
+
+    /* Gold */
+    .tier-card.gold {
+      background: linear-gradient(180deg, #fffdf7 0%, #ffffff 34%);
+      border-color: #e9d29d;
+      box-shadow: 0 10px 28px rgba(180, 114, 18, 0.08);
+    }
+
+    .tier-card.gold::before {
+      background: linear-gradient(90deg, #b45309 0%, #f59e0b 38%, #fde68a 65%, #d97706 100%);
+    }
+
+    /* Silver */
+    .tier-card.silver {
+      background: linear-gradient(180deg, #f8fafc 0%, #ffffff 34%);
+      border-color: #cfd8e3;
+      box-shadow: 0 8px 24px rgba(71, 85, 105, 0.07);
+    }
+
+    .tier-card.silver::before {
+      background: linear-gradient(90deg, #64748b 0%, #cbd5e1 40%, #f1f5f9 68%, #94a3b8 100%);
+    }
+
+    .tier-emblem-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    .tier-emblem {
+      width: 58px;
+      height: 58px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .tier-card.platinum .tier-emblem {
+      background: linear-gradient(145deg, rgba(248, 250, 252, 0.16), rgba(148, 163, 184, 0.08));
+      border: 1px solid rgba(226, 232, 240, 0.28);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.24);
+    }
+
+    .tier-card.gold .tier-emblem {
+      background: linear-gradient(145deg, #fef3c7, #fde68a);
+      border: 1px solid #f2c96b;
+      box-shadow: 0 6px 16px rgba(217, 119, 6, 0.16);
+    }
+
+    .tier-card.silver .tier-emblem {
+      background: linear-gradient(145deg, #f1f5f9, #e2e8f0);
+      border: 1px solid #cbd5e1;
+      box-shadow: 0 6px 16px rgba(100, 116, 139, 0.14);
+    }
+
+    .tier-head-meta {
+      min-width: 0;
+    }
+
+    .tier-rank {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    .tier-card.platinum .tier-rank {
+      color: #e2e8f0;
+    }
+
+    .tier-card.gold .tier-rank {
+      color: #b45309;
+    }
+
+    .tier-card.silver .tier-rank {
+      color: #475569;
     }
 
     .tier-tag {
@@ -587,39 +868,43 @@
       font-weight: 600;
       padding: 4px 10px;
       border-radius: var(--radius-sm);
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
-    .tier-card.flagship .tier-tag {
-      background: rgba(136, 207, 197, 0.16);
-      color: #9be0d6;
+    .tier-card.platinum .tier-tag {
+      background: rgba(226, 232, 240, 0.14);
+      color: #f1f5f9;
+      border: 1px solid rgba(226, 232, 240, 0.22);
     }
 
-    .tier-tag.cocreate {
-      background: var(--brand-soft);
-      color: var(--brand);
+    .tier-card.gold .tier-tag {
+      background: #fef3c7;
+      color: #92400e;
+      border: 1px solid #f5d07a;
     }
 
-    .tier-tag.support {
-      background: var(--bronze-soft);
-      color: var(--bronze);
+    .tier-card.silver .tier-tag {
+      background: #f1f5f9;
+      color: #334155;
+      border: 1px solid #cbd5e1;
     }
 
     .tier-name {
-      margin: 0 0 6px;
+      margin: 0;
       font-family: var(--font-serif);
-      font-size: 24px;
+      font-size: 22px;
       font-weight: 700;
+      line-height: 1.25;
     }
 
     .tier-sub {
       font-size: 13.5px;
       color: var(--ink-muted);
-      margin-bottom: 20px;
+      margin-bottom: 18px;
       min-height: 44px;
     }
 
-    .tier-card.flagship .tier-sub {
+    .tier-card.platinum .tier-sub {
       color: var(--ink-on-deep-muted);
     }
 
@@ -630,8 +915,8 @@
       border-bottom: 1px solid var(--line-subtle);
     }
 
-    .tier-card.flagship .tier-price-block {
-      border-color: rgba(255, 255, 255, 0.12);
+    .tier-card.platinum .tier-price-block {
+      border-color: rgba(255, 255, 255, 0.14);
     }
 
     .tier-price {
@@ -646,15 +931,23 @@
       color: var(--ink-muted);
     }
 
-    .tier-card.flagship .tier-currency {
-      color: #88cfc5;
+    .tier-card.platinum .tier-currency {
+      color: #cbd5e1;
+    }
+
+    .tier-card.gold .tier-currency {
+      color: #b45309;
     }
 
     .tier-amount {
       font-family: var(--font-serif);
-      font-size: 32px;
+      font-size: 34px;
       font-weight: 700;
       line-height: 1.1;
+    }
+
+    .tier-card.platinum .tier-amount {
+      color: #ffffff;
     }
 
     .tier-breakdown {
@@ -663,7 +956,7 @@
       color: var(--ink-muted);
     }
 
-    .tier-card.flagship .tier-breakdown {
+    .tier-card.platinum .tier-breakdown {
       color: var(--ink-on-deep-muted);
     }
 
@@ -691,8 +984,16 @@
       color: var(--brand);
     }
 
-    .tier-card.flagship .tier-features svg {
-      color: #88cfc5;
+    .tier-card.platinum .tier-features svg {
+      color: #e2e8f0;
+    }
+
+    .tier-card.gold .tier-features svg {
+      color: #b45309;
+    }
+
+    .tier-card.silver .tier-features svg {
+      color: #475569;
     }
 
     .tier-features small {
@@ -702,7 +1003,7 @@
       color: var(--ink-muted);
     }
 
-    .tier-card.flagship .tier-features small {
+    .tier-card.platinum .tier-features small {
       color: var(--ink-on-deep-muted);
     }
 
@@ -713,59 +1014,76 @@
       margin-bottom: 12px;
     }
 
-    .tier-card.flagship .tier-quota {
-      color: #9be0d6;
+    .tier-card.platinum .tier-quota {
+      color: #cbd5e1;
+    }
+
+    .tier-card.gold .tier-quota {
+      color: #92400e;
     }
 
     .tier-btn {
       width: 100%;
-      padding: 12px 16px;
+      padding: 13px 16px;
       border-radius: var(--radius-sm);
       font-size: 14.5px;
-      font-weight: 600;
+      font-weight: 700;
       cursor: pointer;
-      transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+      transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease, transform 0.14s ease;
     }
 
-    .tier-card.flagship .tier-btn {
-      background: #178277;
+    .tier-card.platinum .tier-btn {
+      background: linear-gradient(135deg, #f8fafc 0%, #dbe4ee 100%);
+      color: #0f2422;
+      border: 1px solid #ffffff;
+    }
+
+    .tier-card.platinum .tier-btn:hover {
+      background: #ffffff;
+      transform: translateY(-1px);
+    }
+
+    .tier-card.gold .tier-btn {
+      background: #b45309;
       color: #ffffff;
       border: 1px solid transparent;
     }
 
-    .tier-card.flagship .tier-btn:hover {
-      background: #126b62;
+    .tier-card.gold .tier-btn:hover {
+      background: #92400e;
+      transform: translateY(-1px);
     }
 
-    .tier-btn.outline {
+    .tier-card.silver .tier-btn {
       background: var(--bg-surface);
-      color: var(--brand);
-      border: 1px solid var(--brand-border);
+      color: #334155;
+      border: 1.5px solid #94a3b8;
     }
 
-    .tier-btn.outline:hover {
-      background: var(--brand);
+    .tier-card.silver .tier-btn:hover {
+      background: #334155;
       color: #ffffff;
-      border-color: var(--brand);
+      border-color: #334155;
     }
 
     /* Comparison Table */
     .matrix-card {
       background: var(--bg-surface);
-      border: 1px solid var(--line-subtle);
+      border: 1px solid var(--line-strong);
       border-radius: var(--radius-lg);
       overflow: hidden;
-      box-shadow: var(--shadow-sm);
+      box-shadow: var(--shadow-md);
     }
 
     .matrix-head {
       padding: 20px 26px;
+      background: var(--bg-deep);
+      color: #ffffff;
       display: flex;
       align-items: center;
       justify-content: space-between;
       flex-wrap: wrap;
       gap: 10px;
-      border-bottom: 1px solid var(--line-subtle);
     }
 
     .matrix-head h3 {
@@ -773,11 +1091,43 @@
       font-family: var(--font-serif);
       font-size: 18px;
       font-weight: 700;
+      color: #ffffff;
     }
 
     .matrix-note {
       font-size: 12.5px;
-      color: var(--ink-muted);
+      color: #a6bcb8;
+    }
+
+    .matrix-tier-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .matrix-tier-pill.platinum {
+      background: #102422;
+      color: #f8fafc;
+    }
+
+    .matrix-tier-pill.gold {
+      background: #fef3c7;
+      color: #92400e;
+    }
+
+    .matrix-tier-pill.silver {
+      background: #e2e8f0;
+      color: #334155;
+    }
+
+    table.matrix td.col-platinum {
+      background: rgba(16, 36, 34, 0.035);
+      font-weight: 600;
     }
 
     .table-wrap {
@@ -1352,6 +1702,155 @@
       margin-bottom: 4px;
     }
 
+    .summary-contact-box {
+      margin-top: 20px;
+      padding: 16px 18px;
+      border-radius: var(--radius-md);
+      background: var(--brand-soft);
+      border: 1px solid var(--brand-border);
+    }
+
+    .summary-contact-kicker {
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--brand);
+      margin-bottom: 4px;
+    }
+
+    .summary-contact-name {
+      font-family: var(--font-serif);
+      font-size: 16.5px;
+      font-weight: 700;
+      color: var(--ink-primary);
+      margin-bottom: 8px;
+    }
+
+    .summary-contact-links {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--brand);
+    }
+
+    .summary-contact-links a {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      word-break: break-all;
+    }
+
+    .summary-contact-links a:hover {
+      text-decoration: underline;
+    }
+
+    /* ================= CONTACT BANNER ================= */
+    .contact-section {
+      padding: 56px 0;
+      background: var(--bg-warm);
+      border-top: 1px solid var(--line-subtle);
+    }
+
+    .contact-banner {
+      background: var(--bg-surface);
+      border: 1px solid var(--brand-border);
+      border-left: 5px solid var(--brand);
+      border-radius: var(--radius-lg);
+      padding: 32px 36px;
+      box-shadow: var(--shadow-md);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 28px;
+    }
+
+    .contact-banner-intro {
+      max-width: 460px;
+    }
+
+    .contact-banner-kicker {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--brand);
+      margin-bottom: 6px;
+    }
+
+    .contact-banner h2 {
+      margin: 0 0 8px;
+      font-family: var(--font-serif);
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--ink-primary);
+    }
+
+    .contact-banner p {
+      margin: 0;
+      font-size: 14.5px;
+      color: var(--ink-secondary);
+    }
+
+    .contact-person-card {
+      background: var(--bg-deep);
+      color: var(--ink-on-deep);
+      border-radius: var(--radius-md);
+      padding: 22px 26px;
+      min-width: 320px;
+      flex: 1 1 340px;
+      max-width: 480px;
+    }
+
+    .contact-person-org {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #88cfc5;
+      letter-spacing: 0.04em;
+      margin-bottom: 2px;
+    }
+
+    .contact-person-name {
+      font-family: var(--font-serif);
+      font-size: 22px;
+      font-weight: 700;
+      color: #ffffff;
+      margin: 0 0 14px;
+    }
+
+    .contact-action-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .contact-action-link {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      font-size: 15px;
+      font-weight: 600;
+      transition: background-color 0.16s ease, border-color 0.16s ease;
+      word-break: break-all;
+    }
+
+    .contact-action-link:hover {
+      background: rgba(136, 207, 197, 0.18);
+      border-color: rgba(136, 207, 197, 0.45);
+    }
+
+    .contact-action-link svg {
+      color: #88cfc5;
+      flex-shrink: 0;
+    }
+
     /* ================= FOOTER ================= */
     .site-footer {
       background: var(--bg-deep);
@@ -1499,10 +1998,24 @@
     /* ================= RESPONSIVE ================= */
     @media (max-width: 980px) {
       .hero-grid,
+      .chairman-grid,
       .pillars-grid,
       .tiers-grid,
       .register-grid {
         grid-template-columns: 1fr;
+      }
+
+      .chairman-aside {
+        position: static;
+      }
+
+      .chairman-letter {
+        padding: 26px 22px;
+      }
+
+      .tier-card.platinum,
+      .tier-card.platinum:hover {
+        transform: none;
       }
 
       .timeline-grid {
@@ -1585,11 +2098,13 @@
       </a>
 
       <nav id="main-nav" class="nav-links" aria-label="主要導覽">
+        <a href="#chairman" class="nav-link">理事長的話</a>
         <a href="#overview" class="nav-link">三大主軸</a>
         <a href="#packages" class="nav-link">合作方案</a>
         <a href="#programs" class="nav-link">論壇與參訪</a>
         <a href="#schedule" class="nav-link">重要時程</a>
         <a href="#register" class="nav-link">線上登記</a>
+        <a href="#contact" class="nav-link">聯絡窗口</a>
       </nav>
 
       <a href="#register" id="header-cta-btn" class="btn-primary">立即參加登記</a>
@@ -1647,7 +2162,7 @@
 
         <div class="fact-grid tabular">
           <div class="fact-cell">
-            <div class="fact-num">9–12 攤</div>
+            <div class="fact-num">12 攤起</div>
             <div class="fact-label">主題館聯合展示空間</div>
           </div>
           <div class="fact-cell">
@@ -1672,10 +2187,77 @@
           </svg>
           <div>
             <strong>海外貴賓住宿名單截止：2027/1/20 前</strong><br />
-            領航夥伴（6 名）與共創夥伴（3 名）享 3/15–3/17 大會配合飯店免費住宿 3 晚，請及早確認參與席次。
+            白金級領航夥伴（6 名）與金級共創夥伴（3 名）享 3/15–3/17 大會配合飯店免費住宿 3 晚，請及早確認參與席次。
           </div>
         </div>
       </aside>
+    </div>
+  </section>
+
+  <!-- ================= CHAIRMAN MESSAGE & INVITATION ================= -->
+  <section id="chairman" class="chairman-section" aria-label="理事長的話與誠摯邀請">
+    <div class="container">
+      <div class="chairman-grid">
+        <div class="chairman-aside">
+          <div>
+            <div class="section-eyebrow">Message from the Chairman</div>
+            <h2 class="section-title" style="margin-bottom:12px;">理事長的話與誠摯邀請</h2>
+            <span class="chairman-org-tag">台灣數位健康產業發展協會 (TAIDHA)</span>
+          </div>
+
+          <div class="chairman-quote">
+            <span class="chairman-quote-mark" aria-hidden="true">“</span>
+            <blockquote>
+              讓創新真正落地，讓科技真正回應需求，讓數位健康成為守護全民健康、連結全世界的重要力量。
+            </blockquote>
+            <div class="chairman-quote-cite">台灣數位健康產業發展協會 · 理事長</div>
+          </div>
+
+          <div class="chairman-invite-box">
+            <h3>誠摯邀請共襄盛舉</h3>
+            <p>
+              敬邀各位會員與產、官、學、研、醫先進攜手加入 2027 智慧城市展「數位健康韌性醫療館」，透過主題聯展、3/17 高峰論壇與 3/18 國際首長場域參訪，共同將台灣數位健康實力推向國際。
+            </p>
+            <div class="chairman-invite-actions">
+              <a href="#packages" class="btn-primary">瀏覽白金／金／銀級方案</a>
+              <a href="#register" class="btn-ghost-brand">立即填寫參加登記</a>
+            </div>
+          </div>
+        </div>
+
+        <article class="chairman-letter">
+          <div class="chairman-salutation">各位會員、產業先進，以及關心數位健康發展的朋友，大家好：</div>
+
+          <p>
+            隨著人工智慧、資通訊科技與醫療創新的快速發展，全球健康照護正迎來新一波轉型。數位健康已不再只是科技導入醫療，而是從醫院延伸至社區、居家與日常生活，串聯預防、診斷、治療、照護與健康管理，逐步形塑以「人」為核心、更具韌性、可近性與永續性的健康照護新模式。
+          </p>
+
+          <p>
+            台灣擁有優質的醫療體系、完整的資通訊產業供應鏈，以及蓬勃發展的創新科技能量，具備發展數位健康產業的良好基礎。面對高齡化、醫療人力短缺，以及健康照護需求日益多元等挑戰，如何進一步整合醫療、科技、長照、保險及產業資源，讓創新技術真正進入應用場域、回應實際需求，並將台灣的優勢推向國際，將是下一階段共同努力的重要方向。
+          </p>
+
+          <p>
+            台灣數位健康產業發展協會（TAIDHA）自成立以來，即以促進跨域整合、鏈結產業資源與推動數位健康發展為核心任務。未來，協會將持續扮演「跨域鏈結與產業共創平台」的角色，聚焦智慧醫療、在宅醫療、智慧長照、韌性醫療及健康科技等重要議題，透過產業交流、場域參訪、政策對話、展會鏈結與國際合作，協助會員掌握趨勢、拓展資源與合作機會，讓更多優質的數位健康解決方案，能夠從技術走向場域、從驗證走向應用，更從台灣走向國際。
+          </p>
+
+          <p>
+            我們也期待，數位健康不只是產業與科技的發展，更能真正貼近民眾的生活與需求。科技的價值，不僅在於技術本身有多先進，更在於能否實質改善醫療照護品質、提升健康生活，並讓民眾更容易獲得適切、持續且值得信賴的健康服務。為此，協會將持續促進產業與醫療場域的交流與合作，也透過更多元的方式，增進社會大眾對數位健康、遠距醫療、在宅照護及新型態健康服務的理解與認識。
+          </p>
+
+          <p>
+            數位健康是一個需要跨界共創的產業，沒有任何單一領域能夠獨自完成。未來，我們期待與所有會員，以及產、官、學、研、醫各界夥伴攜手合作，匯聚台灣醫療與科技的優勢，打造更完整、更具韌性與國際競爭力的數位健康產業生態系。
+          </p>
+
+          <p>
+            <strong>讓創新真正落地，讓科技真正回應需求，讓數位健康成為守護全民健康、連結全世界的重要力量。</strong>
+          </p>
+
+          <div class="chairman-letter-closing">
+            <span class="chairman-sign-org">台灣數位健康產業發展協會（TAIDHA）誠摯邀請</span>
+            <span class="chairman-sign-title">理事長 敬邀</span>
+          </div>
+        </article>
+      </div>
     </div>
   </section>
 
@@ -1697,7 +2279,7 @@
             <span class="pillar-date tabular">3/16 – 3/19</span>
           </div>
           <h3>數位健康韌性醫療館</h3>
-          <p>規劃 9–12 攤整體聯展專區，依四大應用情境整合各家軟硬體方案，大幅節省個別廠商設計與裝潢成本。</p>
+          <p>規劃 12 攤起整體聯展專區，依四大應用情境整合各家軟硬體方案，大幅節省個別廠商設計與裝潢成本。</p>
           <ul class="pillar-list">
             <li>協會統籌木作主牆、服務台與系統結構混搭裝潢</li>
             <li>統一主視覺識別、展區導引與專屬文宣品露出</li>
@@ -1743,15 +2325,42 @@
         <div class="section-eyebrow">Partnership Packages</div>
         <h2 class="section-title">合作參與方案與權益對照</h2>
         <p class="section-desc">
-          提供領航夥伴、共創夥伴與支持夥伴三種層級，依企業國際拓展、實機展示與品牌曝光目標彈性選擇。點選方案即可自動帶入下方報名表單。
+          提供<strong>白金級領航夥伴</strong>、<strong>金級共創夥伴</strong>與<strong>銀級支持夥伴</strong>三種尊榮層級，依企業國際拓展、實機展示與品牌曝光目標彈性選擇。點選方案即可自動帶入下方報名表單。
         </p>
       </div>
 
       <div class="tiers-grid">
-        <!-- Pilot -->
-        <article class="tier-card flagship">
-          <span class="tier-tag">旗艦首選 · 國際拓展 × 產業領航</span>
-          <h3 class="tier-name">領航夥伴</h3>
+        <!-- Platinum: 白金級領航夥伴 -->
+        <article class="tier-card platinum">
+          <div class="tier-emblem-row">
+            <div class="tier-emblem" aria-hidden="true">
+              <svg width="36" height="36" viewBox="0 0 48 48" fill="none">
+                <defs>
+                  <linearGradient id="platGrad" x1="6" y1="4" x2="42" y2="44" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#ffffff"/>
+                    <stop offset="45%" stop-color="#cbd5e1"/>
+                    <stop offset="100%" stop-color="#94a3b8"/>
+                  </linearGradient>
+                  <linearGradient id="platFacet" x1="24" y1="6" x2="24" y2="42" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#f8fafc" stop-opacity="0.95"/>
+                    <stop offset="100%" stop-color="#64748b" stop-opacity="0.45"/>
+                  </linearGradient>
+                </defs>
+                <polygon points="14,8 34,8 44,20 24,42 4,20" fill="url(#platGrad)" stroke="#f8fafc" stroke-width="1.6" stroke-linejoin="round"/>
+                <polygon points="14,8 34,8 29,20 19,20" fill="#ffffff" fill-opacity="0.72"/>
+                <polygon points="19,20 29,20 24,42" fill="url(#platFacet)"/>
+                <line x1="4" y1="20" x2="44" y2="20" stroke="#ffffff" stroke-opacity="0.7" stroke-width="1.2"/>
+                <line x1="14" y1="8" x2="19" y2="20" stroke="#ffffff" stroke-opacity="0.7" stroke-width="1.2"/>
+                <line x1="34" y1="8" x2="29" y2="20" stroke="#ffffff" stroke-opacity="0.7" stroke-width="1.2"/>
+              </svg>
+            </div>
+            <div class="tier-head-meta">
+              <div class="tier-rank">PLATINUM · 旗艦首選</div>
+              <h3 class="tier-name">白金級領航夥伴</h3>
+            </div>
+          </div>
+
+          <span class="tier-tag">國際拓展 × 產業領航</span>
           <div class="tier-sub">完整主題館展位、論壇專題演講與國際首長實地參訪最高禮遇</div>
 
           <div class="tier-price-block tabular">
@@ -1790,13 +2399,34 @@
           </ul>
 
           <div class="tier-quota">目標募集：2 家以上</div>
-          <button type="button" class="tier-btn" data-select-plan="pilot">選擇領航夥伴並登記</button>
+          <button type="button" class="tier-btn" data-select-plan="pilot">選擇白金級領航夥伴</button>
         </article>
 
-        <!-- Co-create -->
-        <article class="tier-card">
-          <span class="tier-tag cocreate">產品整合 × 商機共創</span>
-          <h3 class="tier-name">共創夥伴</h3>
+        <!-- Gold: 金級共創夥伴 -->
+        <article class="tier-card gold">
+          <div class="tier-emblem-row">
+            <div class="tier-emblem" aria-hidden="true">
+              <svg width="36" height="36" viewBox="0 0 48 48" fill="none">
+                <defs>
+                  <linearGradient id="goldGrad" x1="8" y1="6" x2="40" y2="42" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#fef08a"/>
+                    <stop offset="48%" stop-color="#f59e0b"/>
+                    <stop offset="100%" stop-color="#b45309"/>
+                  </linearGradient>
+                </defs>
+                <circle cx="24" cy="24" r="19" fill="url(#goldGrad)" stroke="#92400e" stroke-width="1.5"/>
+                <circle cx="24" cy="24" r="14.5" fill="none" stroke="#fffbeb" stroke-opacity="0.7" stroke-width="1.2" stroke-dasharray="3 2"/>
+                <path d="M15 29L13 18L19.5 22L24 14L28.5 22L35 18L33 29H15Z" fill="#fffbeb" stroke="#92400e" stroke-width="1.2" stroke-linejoin="round"/>
+                <rect x="15" y="31" width="18" height="3" rx="1.5" fill="#fffbeb"/>
+              </svg>
+            </div>
+            <div class="tier-head-meta">
+              <div class="tier-rank">GOLD · 商機共創</div>
+              <h3 class="tier-name">金級共創夥伴</h3>
+            </div>
+          </div>
+
+          <span class="tier-tag">產品整合 × 商機共創</span>
           <div class="tier-sub">主題館實機情境展示、高峰對談與談席次與海外貴賓接待</div>
 
           <div class="tier-price-block tabular">
@@ -1829,13 +2459,33 @@
           </ul>
 
           <div class="tier-quota">目標募集：3 家以上</div>
-          <button type="button" class="tier-btn outline" data-select-plan="cocreate">選擇共創夥伴並登記</button>
+          <button type="button" class="tier-btn" data-select-plan="cocreate">選擇金級共創夥伴</button>
         </article>
 
-        <!-- Support -->
-        <article class="tier-card">
-          <span class="tier-tag support">品牌曝光 × 產業支持</span>
-          <h3 class="tier-name">支持夥伴</h3>
+        <!-- Silver: 銀級支持夥伴 -->
+        <article class="tier-card silver">
+          <div class="tier-emblem-row">
+            <div class="tier-emblem" aria-hidden="true">
+              <svg width="36" height="36" viewBox="0 0 48 48" fill="none">
+                <defs>
+                  <linearGradient id="silverGrad" x1="8" y1="6" x2="40" y2="42" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#f8fafc"/>
+                    <stop offset="50%" stop-color="#cbd5e1"/>
+                    <stop offset="100%" stop-color="#64748b"/>
+                  </linearGradient>
+                </defs>
+                <polygon points="24,5 40,14 40,34 24,43 8,34 8,14" fill="url(#silverGrad)" stroke="#475569" stroke-width="1.5" stroke-linejoin="round"/>
+                <polygon points="24,10 35.5,16.5 35.5,31.5 24,38 12.5,31.5 12.5,16.5" fill="none" stroke="#ffffff" stroke-opacity="0.75" stroke-width="1.2"/>
+                <polygon points="24,15 26.7,20.8 33,21.5 28.3,25.8 29.6,32 24,28.8 18.4,32 19.7,25.8 15,21.5 21.3,20.8" fill="#ffffff" stroke="#475569" stroke-width="1.1" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="tier-head-meta">
+              <div class="tier-rank">SILVER · 品牌支持</div>
+              <h3 class="tier-name">銀級支持夥伴</h3>
+            </div>
+          </div>
+
+          <span class="tier-tag">品牌曝光 × 產業支持</span>
           <div class="tier-sub">輕量門檻加入數位健康韌性醫療生態圈，提升品牌聯名能見度</div>
 
           <div class="tier-price-block tabular">
@@ -1862,7 +2512,7 @@
           </ul>
 
           <div class="tier-quota">目標募集：5 家</div>
-          <button type="button" class="tier-btn outline" data-select-plan="support">選擇支持夥伴並登記</button>
+          <button type="button" class="tier-btn" data-select-plan="support">選擇銀級支持夥伴</button>
         </article>
       </div>
 
@@ -1877,57 +2527,57 @@
             <thead>
               <tr>
                 <th>贊助回饋項目</th>
-                <th>領航夥伴</th>
-                <th>共創夥伴</th>
-                <th>支持夥伴</th>
+                <th><span class="matrix-tier-pill platinum">◆ 白金級領航夥伴</span></th>
+                <th><span class="matrix-tier-pill gold">★ 金級共創夥伴</span></th>
+                <th><span class="matrix-tier-pill silver">● 銀級支持夥伴</span></th>
               </tr>
             </thead>
             <tbody>
               <tr>
                 <td><strong>贊助金額</strong></td>
-                <td><strong>250,000 元</strong></td>
+                <td class="col-platinum"><strong>250,000 元</strong></td>
                 <td><strong>150,000 元</strong></td>
                 <td><strong>30,000 元</strong></td>
               </tr>
               <tr>
                 <td>大會展示攤位費</td>
-                <td>58,800 元</td>
+                <td class="col-platinum">58,800 元</td>
                 <td>58,800 元</td>
                 <td><span class="check-no">—</span></td>
               </tr>
               <tr>
                 <td>實質活動贊助費</td>
-                <td>191,200 元</td>
+                <td class="col-platinum">191,200 元</td>
                 <td>91,200 元</td>
                 <td>30,000 元</td>
               </tr>
               <tr>
                 <td>主題館展示空間</td>
-                <td>1 席</td>
+                <td class="col-platinum">1 席</td>
                 <td>1 席</td>
                 <td><span class="check-no">—</span></td>
               </tr>
               <tr>
                 <td>論壇活動發表</td>
-                <td>1 場（專題）</td>
+                <td class="col-platinum">1 場（專題）</td>
                 <td>1 場（與談）</td>
                 <td><span class="check-no">—</span></td>
               </tr>
               <tr>
                 <td>海外貴賓展期免費住宿（3 晚）</td>
-                <td>6 名</td>
+                <td class="col-platinum">6 名</td>
                 <td>3 名</td>
                 <td><span class="check-no">—</span></td>
               </tr>
               <tr>
                 <td>場域參訪、國際首長交流</td>
-                <td>2 名（含發表 1 場）</td>
+                <td class="col-platinum">2 名（含發表 1 場）</td>
                 <td><span class="check-no">—</span></td>
                 <td><span class="check-no">—</span></td>
               </tr>
               <tr>
                 <td>展示專區相關文宣品 LOGO 露出</td>
-                <td><span class="check-yes" aria-label="包含">✓</span></td>
+                <td class="col-platinum"><span class="check-yes" aria-label="包含">✓</span></td>
                 <td><span class="check-yes" aria-label="包含">✓</span></td>
                 <td><span class="check-yes" aria-label="包含">✓</span></td>
               </tr>
@@ -2162,7 +2812,7 @@
               <label class="plan-choice selected" data-plan="pilot">
                 <input type="radio" name="plan" value="pilot" checked />
                 <div class="plan-choice-top">
-                  <span class="plan-choice-name">領航夥伴</span>
+                  <span class="plan-choice-name">◆ 白金級領航夥伴</span>
                   <span class="plan-choice-price tabular">NT$ 250,000</span>
                 </div>
                 <span class="plan-choice-desc">展位 1 席＋專題演講＋6 名海外住宿＋首長參訪</span>
@@ -2171,7 +2821,7 @@
               <label class="plan-choice" data-plan="cocreate">
                 <input type="radio" name="plan" value="cocreate" />
                 <div class="plan-choice-top">
-                  <span class="plan-choice-name">共創夥伴</span>
+                  <span class="plan-choice-name">★ 金級共創夥伴</span>
                   <span class="plan-choice-price tabular">NT$ 150,000</span>
                 </div>
                 <span class="plan-choice-desc">展位 1 席＋高峰與談＋3 名海外住宿＋LOGO 露出</span>
@@ -2180,7 +2830,7 @@
               <label class="plan-choice" data-plan="support">
                 <input type="radio" name="plan" value="support" />
                 <div class="plan-choice-top">
-                  <span class="plan-choice-name">支持夥伴</span>
+                  <span class="plan-choice-name">● 銀級支持夥伴</span>
                   <span class="plan-choice-price tabular">NT$ 30,000</span>
                 </div>
                 <span class="plan-choice-desc">展示專區相關文宣品 LOGO 露出與產業支持</span>
@@ -2345,7 +2995,50 @@
             2. 主辦窗口將於 2 個工作天內聯繫，確認展位配置、合約或論壇席次。<br />
             3. 領航／共創夥伴將同步提供 1/20 海外貴賓名單填報表。
           </div>
+
+          <div class="summary-contact-box">
+            <div class="summary-contact-kicker">專案聯絡窗口</div>
+            <div class="summary-contact-name">台北市電腦公會 謝秉睿</div>
+            <div class="summary-contact-links tabular">
+              <a href="tel:0225774249,249">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+                <span>02-25774249#249</span>
+              </a>
+              <a href="mailto:ray_hsieh@mail.tca.org.tw">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                <span>ray_hsieh@mail.tca.org.tw</span>
+              </a>
+            </div>
+          </div>
         </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CONTACT WINDOW ================= -->
+  <section id="contact" class="contact-section" aria-label="專案聯絡窗口">
+    <div class="container">
+      <div class="contact-banner">
+        <div class="contact-banner-intro">
+          <div class="contact-banner-kicker">Contact Window</div>
+          <h2>專案聯絡窗口</h2>
+          <p>若您對合作參與方案、主題館攤位規劃、3/17 高峰論壇發表或 3/18 國際貴賓場域參訪有任何疑問，歡迎直接與專案窗口聯繫洽詢。</p>
+        </div>
+
+        <div class="contact-person-card">
+          <div class="contact-person-org">台北市電腦公會</div>
+          <div class="contact-person-name">謝秉睿</div>
+          <div class="contact-action-list tabular">
+            <a class="contact-action-link" href="tel:0225774249,249">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+              <span>02-25774249#249</span>
+            </a>
+            <a class="contact-action-link" href="mailto:ray_hsieh@mail.tca.org.tw">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+              <span>ray_hsieh@mail.tca.org.tw</span>
+            </a>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -2355,7 +3048,7 @@
     <div class="container footer-inner">
       <div>
         <div class="footer-title">2027 智慧城市展｜數位健康韌性醫療館</div>
-        <div>2027/3/16 – 3/19 · 台北南港展覽館 2 館</div>
+        <div>2027/3/16 – 3/19 · 台北南港展覽館 2 館｜聯絡窗口：台北市電腦公會 謝秉睿 02-25774249#249</div>
       </div>
       <div class="footer-nav">
         <a href="#overview">三大主軸</a>
@@ -2363,6 +3056,7 @@
         <a href="#programs">論壇與參訪</a>
         <a href="#schedule">重要時程</a>
         <a href="#register">線上登記</a>
+        <a href="#contact">聯絡窗口</a>
       </div>
     </div>
   </footer>
@@ -2396,9 +3090,9 @@
 
       const PLANS = {
         pilot: {
-          name: '領航夥伴',
+          name: '白金級領航夥伴',
           price: 'NT$ 250,000',
-          condTitle: '3. 領航夥伴專屬配置意向',
+          condTitle: '3. 白金級領航夥伴專屬配置意向',
           vipMax: 6,
           showShowcase: true,
           showVip: true,
@@ -2414,9 +3108,9 @@
           ]
         },
         cocreate: {
-          name: '共創夥伴',
+          name: '金級共創夥伴',
           price: 'NT$ 150,000',
-          condTitle: '3. 共創夥伴專屬配置意向',
+          condTitle: '3. 金級共創夥伴專屬配置意向',
           vipMax: 3,
           showShowcase: true,
           showVip: true,
@@ -2431,9 +3125,9 @@
           ]
         },
         support: {
-          name: '支持夥伴',
+          name: '銀級支持夥伴',
           price: 'NT$ 30,000',
-          condTitle: '3. 支持夥伴參與資訊',
+          condTitle: '3. 銀級支持夥伴參與資訊',
           vipMax: 0,
           showShowcase: false,
           showVip: false,
@@ -2738,7 +3432,8 @@
           '--------------------------------------------------',
           ...rows.map(([k, v]) => `${k}：${v}`),
           '--------------------------------------------------',
-          '主辦窗口將於 2 個工作天內聯繫確認後續展務與席次安排。'
+          '主辦窗口將於 2 個工作天內聯繫確認後續展務與席次安排。',
+          '專案聯絡窗口：台北市電腦公會 謝秉睿 02-25774249#249 ｜ ray_hsieh@mail.tca.org.tw'
         ].join('\n');
 
         document.getElementById('receipt-modal').classList.add('open');
