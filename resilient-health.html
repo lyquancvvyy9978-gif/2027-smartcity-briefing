@@ -457,6 +457,176 @@
       line-height: 1.75;
     }
 
+    /* ================= CHAIRMAN MESSAGE ================= */
+    .chairman-section {
+      padding: 68px 0;
+      background: linear-gradient(180deg, #f3f1eb 0%, var(--bg-paper) 100%);
+      border-bottom: 1px solid var(--line-subtle);
+    }
+
+    .chairman-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.35fr);
+      gap: 36px;
+      align-items: start;
+    }
+
+    .chairman-aside {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      position: sticky;
+      top: 90px;
+    }
+
+    .chairman-org-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      align-self: flex-start;
+      padding: 5px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--brand-soft);
+      border: 1px solid var(--brand-border);
+      color: var(--brand);
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+
+    .chairman-quote {
+      background: var(--bg-deep);
+      color: var(--ink-on-deep);
+      border-radius: var(--radius-lg);
+      padding: 26px 26px 24px;
+      border-left: 4px solid #d99b43;
+      box-shadow: var(--shadow-md);
+    }
+
+    .chairman-quote-mark {
+      font-family: var(--font-serif);
+      font-size: 36px;
+      line-height: 1;
+      color: #88cfc5;
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .chairman-quote blockquote {
+      margin: 0 0 14px;
+      font-family: var(--font-serif);
+      font-size: 17.5px;
+      font-weight: 700;
+      line-height: 1.65;
+      color: #ffffff;
+    }
+
+    .chairman-quote-cite {
+      font-size: 12.5px;
+      color: var(--ink-on-deep-muted);
+      font-weight: 600;
+    }
+
+    .chairman-invite-box {
+      background: var(--bg-surface);
+      border: 1px solid var(--brand-border);
+      border-radius: var(--radius-lg);
+      padding: 22px 24px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .chairman-invite-box h3 {
+      margin: 0 0 8px;
+      font-family: var(--font-serif);
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--brand);
+    }
+
+    .chairman-invite-box p {
+      margin: 0 0 16px;
+      font-size: 14px;
+      color: var(--ink-secondary);
+      line-height: 1.7;
+    }
+
+    .chairman-invite-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .chairman-invite-actions .btn-ghost-brand {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 16px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--brand-border);
+      background: var(--brand-soft);
+      color: var(--brand);
+      font-size: 14px;
+      font-weight: 600;
+      transition: background-color 0.16s ease, color 0.16s ease;
+    }
+
+    .chairman-invite-actions .btn-ghost-brand:hover {
+      background: var(--brand);
+      color: #ffffff;
+    }
+
+    .chairman-letter {
+      background: var(--bg-surface);
+      border: 1px solid var(--line-subtle);
+      border-top: 4px solid var(--brand);
+      border-radius: var(--radius-lg);
+      padding: 36px 40px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .chairman-salutation {
+      margin: 0 0 18px;
+      font-family: var(--font-serif);
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--ink-primary);
+    }
+
+    .chairman-letter p {
+      margin: 0 0 16px;
+      font-size: 15px;
+      line-height: 1.88;
+      color: var(--ink-secondary);
+      text-align: justify;
+    }
+
+    .chairman-letter p:last-of-type {
+      margin-bottom: 24px;
+    }
+
+    .chairman-letter-closing {
+      padding-top: 18px;
+      border-top: 1px solid var(--line-subtle);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .chairman-sign-org {
+      font-size: 13.5px;
+      color: var(--ink-muted);
+      font-weight: 600;
+    }
+
+    .chairman-sign-title {
+      font-family: var(--font-serif);
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--ink-primary);
+      letter-spacing: 0.06em;
+    }
+
     /* ================= THREE PILLARS ================= */
     .pillars-grid {
       display: grid;
@@ -1828,10 +1998,19 @@
     /* ================= RESPONSIVE ================= */
     @media (max-width: 980px) {
       .hero-grid,
+      .chairman-grid,
       .pillars-grid,
       .tiers-grid,
       .register-grid {
         grid-template-columns: 1fr;
+      }
+
+      .chairman-aside {
+        position: static;
+      }
+
+      .chairman-letter {
+        padding: 26px 22px;
       }
 
       .tier-card.platinum,
@@ -1919,6 +2098,7 @@
       </a>
 
       <nav id="main-nav" class="nav-links" aria-label="主要導覽">
+        <a href="#chairman" class="nav-link">理事長的話</a>
         <a href="#overview" class="nav-link">三大主軸</a>
         <a href="#packages" class="nav-link">合作方案</a>
         <a href="#programs" class="nav-link">論壇與參訪</a>
@@ -2007,10 +2187,77 @@
           </svg>
           <div>
             <strong>海外貴賓住宿名單截止：2027/1/20 前</strong><br />
-            領航夥伴（6 名）與共創夥伴（3 名）享 3/15–3/17 大會配合飯店免費住宿 3 晚，請及早確認參與席次。
+            白金級領航夥伴（6 名）與金級共創夥伴（3 名）享 3/15–3/17 大會配合飯店免費住宿 3 晚，請及早確認參與席次。
           </div>
         </div>
       </aside>
+    </div>
+  </section>
+
+  <!-- ================= CHAIRMAN MESSAGE & INVITATION ================= -->
+  <section id="chairman" class="chairman-section" aria-label="理事長的話與誠摯邀請">
+    <div class="container">
+      <div class="chairman-grid">
+        <div class="chairman-aside">
+          <div>
+            <div class="section-eyebrow">Message from the Chairman</div>
+            <h2 class="section-title" style="margin-bottom:12px;">理事長的話與誠摯邀請</h2>
+            <span class="chairman-org-tag">台灣數位健康產業發展協會 (TAIDHA)</span>
+          </div>
+
+          <div class="chairman-quote">
+            <span class="chairman-quote-mark" aria-hidden="true">“</span>
+            <blockquote>
+              讓創新真正落地，讓科技真正回應需求，讓數位健康成為守護全民健康、連結全世界的重要力量。
+            </blockquote>
+            <div class="chairman-quote-cite">台灣數位健康產業發展協會 · 理事長</div>
+          </div>
+
+          <div class="chairman-invite-box">
+            <h3>誠摯邀請共襄盛舉</h3>
+            <p>
+              敬邀各位會員與產、官、學、研、醫先進攜手加入 2027 智慧城市展「數位健康韌性醫療館」，透過主題聯展、3/17 高峰論壇與 3/18 國際首長場域參訪，共同將台灣數位健康實力推向國際。
+            </p>
+            <div class="chairman-invite-actions">
+              <a href="#packages" class="btn-primary">瀏覽白金／金／銀級方案</a>
+              <a href="#register" class="btn-ghost-brand">立即填寫參加登記</a>
+            </div>
+          </div>
+        </div>
+
+        <article class="chairman-letter">
+          <div class="chairman-salutation">各位會員、產業先進，以及關心數位健康發展的朋友，大家好：</div>
+
+          <p>
+            隨著人工智慧、資通訊科技與醫療創新的快速發展，全球健康照護正迎來新一波轉型。數位健康已不再只是科技導入醫療，而是從醫院延伸至社區、居家與日常生活，串聯預防、診斷、治療、照護與健康管理，逐步形塑以「人」為核心、更具韌性、可近性與永續性的健康照護新模式。
+          </p>
+
+          <p>
+            台灣擁有優質的醫療體系、完整的資通訊產業供應鏈，以及蓬勃發展的創新科技能量，具備發展數位健康產業的良好基礎。面對高齡化、醫療人力短缺，以及健康照護需求日益多元等挑戰，如何進一步整合醫療、科技、長照、保險及產業資源，讓創新技術真正進入應用場域、回應實際需求，並將台灣的優勢推向國際，將是下一階段共同努力的重要方向。
+          </p>
+
+          <p>
+            台灣數位健康產業發展協會（TAIDHA）自成立以來，即以促進跨域整合、鏈結產業資源與推動數位健康發展為核心任務。未來，協會將持續扮演「跨域鏈結與產業共創平台」的角色，聚焦智慧醫療、在宅醫療、智慧長照、韌性醫療及健康科技等重要議題，透過產業交流、場域參訪、政策對話、展會鏈結與國際合作，協助會員掌握趨勢、拓展資源與合作機會，讓更多優質的數位健康解決方案，能夠從技術走向場域、從驗證走向應用，更從台灣走向國際。
+          </p>
+
+          <p>
+            我們也期待，數位健康不只是產業與科技的發展，更能真正貼近民眾的生活與需求。科技的價值，不僅在於技術本身有多先進，更在於能否實質改善醫療照護品質、提升健康生活，並讓民眾更容易獲得適切、持續且值得信賴的健康服務。為此，協會將持續促進產業與醫療場域的交流與合作，也透過更多元的方式，增進社會大眾對數位健康、遠距醫療、在宅照護及新型態健康服務的理解與認識。
+          </p>
+
+          <p>
+            數位健康是一個需要跨界共創的產業，沒有任何單一領域能夠獨自完成。未來，我們期待與所有會員，以及產、官、學、研、醫各界夥伴攜手合作，匯聚台灣醫療與科技的優勢，打造更完整、更具韌性與國際競爭力的數位健康產業生態系。
+          </p>
+
+          <p>
+            <strong>讓創新真正落地，讓科技真正回應需求，讓數位健康成為守護全民健康、連結全世界的重要力量。</strong>
+          </p>
+
+          <div class="chairman-letter-closing">
+            <span class="chairman-sign-org">台灣數位健康產業發展協會（TAIDHA）誠摯邀請</span>
+            <span class="chairman-sign-title">理事長 敬邀</span>
+          </div>
+        </article>
+      </div>
     </div>
   </section>
 
