@@ -372,6 +372,18 @@
       border-color: var(--brand-indigo);
       color: #fff;
     }
+    .filter-tab-ext {
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      border-color: var(--brand-teal);
+      color: var(--brand-teal);
+    }
+    .filter-tab-ext:hover {
+      background: var(--brand-teal);
+      border-color: var(--brand-teal);
+      color: #fff;
+    }
 
     /* Section Cards */
     .manual-section {
@@ -1438,6 +1450,7 @@
         <button type="button" class="filter-tab" data-filter="rules">參展規定事項 (1–21)</button>
         <button type="button" class="filter-tab" data-filter="forms">申請表單與附件 (FORM-01～18)</button>
         <button type="button" class="filter-tab" data-filter="maps">交通與場館附圖 (附圖 1–8)</button>
+        <a class="filter-tab filter-tab-ext" href="https://lyquancvvyy9978-gif.github.io/2027-smartcity-briefing/nangang-drinks.html" target="_blank" rel="noopener noreferrer">智慧城市茶咖誌 ↗</a>
       </nav>
 
       
@@ -2248,7 +2261,7 @@
       backdrop.addEventListener('click', closeDrawer);
 
       // Category Filter Tabs (4 tabs, default to overview)
-      const filterTabs = document.querySelectorAll('.filter-tab');
+      const filterTabs = document.querySelectorAll('button.filter-tab[data-filter]');
       const visibleSections = document.querySelectorAll('#manualContent > .manual-section');
       function applyFilter(group) {
         filterTabs.forEach(t => t.classList.toggle('active', t.dataset.filter === group));
