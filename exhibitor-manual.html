@@ -1192,67 +1192,90 @@
     }
     .sky-lantern-easter {
       display: none;
+      flex-direction: column;
+      align-items: center;
       background: transparent;
       border: none;
       padding: 0;
-      margin: -8px 4px -10px auto;
+      margin: -6px 4px -6px auto;
       cursor: pointer;
       flex-shrink: 0;
-      opacity: 0;
-      transition: transform 0.25s ease, opacity 0.45s ease;
+      overflow: visible;
+      position: relative;
+      z-index: 5;
     }
-    .sky-lantern-easter:hover {
-      transform: translateY(-3px) scale(1.05);
+    .sky-lantern-easter svg {
+      overflow: visible;
     }
-    @keyframes lanternFloat {
-      0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-4px); }
+    .lantern-hint {
+      font-size: 11px;
+      font-weight: 600;
+      color: #fcd34d;
+      opacity: 0.82;
+      margin-top: -2px;
+      letter-spacing: 0.06em;
+      transition: opacity 0.25s ease;
     }
-    @keyframes lanternDriftMini {
-      0%, 100% { transform: translate(20px, 34px); }
-      50% { transform: translate(20px, 29px); }
-    }
-    @keyframes lanternDriftMini2 {
-      0%, 100% { transform: translate(114px, 18px); }
-      50% { transform: translate(114px, 14px); }
+    .sky-lantern-easter:hover .lantern-hint {
+      opacity: 1;
     }
     @keyframes flameFlicker {
-      0%, 100% { opacity: 0.88; }
+      0%, 100% { opacity: 0.86; }
       50% { opacity: 1; }
     }
     @keyframes lanternFadeIn {
-      from { opacity: 0; transform: translateY(10px); }
+      from { opacity: 0; transform: translateY(6px); }
       to { opacity: 1; transform: translateY(0); }
     }
-    @keyframes lanternRiseWish {
-      0% { transform: translateY(0) scale(1); opacity: 1; }
-      45% { transform: translateY(-16px) scale(1.06); opacity: 1; }
-      100% { transform: translateY(0) scale(1); opacity: 1; }
+    @keyframes lanternLaunchMain {
+      0% { transform: translate(0, 0) scale(1); opacity: 1; }
+      15% { transform: translate(-2px, -12px) scale(1.03); opacity: 1; }
+      45% { transform: translate(6px, -68px) scale(0.92); opacity: 1; }
+      78% { transform: translate(-5px, -142px) scale(0.68); opacity: 0.85; }
+      100% { transform: translate(4px, -205px) scale(0.45); opacity: 0; }
+    }
+    @keyframes lanternLaunchMini1 {
+      0% { transform: translate(22px, 62px) scale(1); opacity: 0.9; }
+      100% { transform: translate(12px, -135px) scale(0.5); opacity: 0; }
+    }
+    @keyframes lanternLaunchMini2 {
+      0% { transform: translate(118px, 66px) scale(1); opacity: 0.9; }
+      100% { transform: translate(132px, -125px) scale(0.48); opacity: 0; }
+    }
+    @keyframes groundGlowFade {
+      0% { opacity: 1; }
+      35% { opacity: 0.2; }
+      100% { opacity: 0; }
+    }
+    [data-theme="dark"] .hero-card {
+      overflow: visible;
+    }
+    [data-theme="dark"] .hero-banner-img {
+      border-radius: var(--radius) var(--radius) 0 0;
     }
     [data-theme="dark"] .sky-lantern-easter {
       display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      opacity: 1;
-      animation: lanternFadeIn 0.55s ease-out forwards;
+      animation: lanternFadeIn 0.45s ease-out forwards;
     }
-    [data-theme="dark"] .sky-lantern-easter .lantern-main {
-      animation: lanternFloat 3.6s ease-in-out infinite;
-    }
-    [data-theme="dark"] .sky-lantern-easter .lantern-mini-1 {
-      animation: lanternDriftMini 4.4s ease-in-out infinite;
-    }
-    [data-theme="dark"] .sky-lantern-easter .lantern-mini-2 {
-      animation: lanternDriftMini2 5.1s ease-in-out infinite;
-    }
+    /* Grounded resting state: calm warm flame, no floating yet */
     [data-theme="dark"] .sky-lantern-easter .lantern-flame {
-      animation: flameFlicker 1.6s ease-in-out infinite;
+      animation: flameFlicker 1.5s ease-in-out infinite;
     }
-    [data-theme="dark"] .sky-lantern-easter.wishing svg {
-      animation: lanternRiseWish 1.1s ease-in-out;
+    /* Launched state: rises smoothly into the night sky */
+    [data-theme="dark"] .sky-lantern-easter.launching .lantern-main {
+      animation: lanternLaunchMain 3.4s cubic-bezier(0.22, 0.61, 0.36, 1) forwards;
+    }
+    [data-theme="dark"] .sky-lantern-easter.launching .lantern-mini-1 {
+      animation: lanternLaunchMini1 3.2s cubic-bezier(0.22, 0.61, 0.36, 1) 0.15s forwards;
+    }
+    [data-theme="dark"] .sky-lantern-easter.launching .lantern-mini-2 {
+      animation: lanternLaunchMini2 3.3s cubic-bezier(0.22, 0.61, 0.36, 1) 0.28s forwards;
+    }
+    [data-theme="dark"] .sky-lantern-easter.launching .lantern-ground-glow {
+      animation: groundGlowFade 1.4s ease-out forwards;
     }
     @media (max-width: 600px) {
-      .sky-lantern-easter svg { width: 96px; height: 62px; }
+      .sky-lantern-easter svg { width: 104px; height: 68px; }
     }
 
     /* Print Styles */
@@ -1511,13 +1534,17 @@
               <h1>2027 智慧城市展暨淨零城市展 參展手冊</h1>
               <p>AI 驅動韌性永續城市（AI-Driven Resilient and Sustainable Cities）｜台北市電腦商業同業公會</p>
             </div>
-            <button type="button" class="sky-lantern-easter" id="skyLanternBtn" aria-label="台灣農曆春節羊年大運天燈彩蛋" title="彩蛋：2027 羊年大運祈福天燈（點擊放天燈祈福）">
-              <svg viewBox="0 0 148 94" width="132" height="84" aria-hidden="true">
+            <button type="button" class="sky-lantern-easter" id="skyLanternBtn" aria-label="台灣農曆春節羊年行大運天燈彩蛋，點擊施放升空" title="點擊施放天燈祈福：羊年行大運 ✨">
+              <svg viewBox="0 0 156 102" width="140" height="92" aria-hidden="true">
                 <defs>
                   <radialGradient id="lanternGlow" cx="50%" cy="62%" r="58%">
                     <stop offset="0%" stop-color="#fef08a" stop-opacity="0.92" />
-                    <stop offset="45%" stop-color="#f97316" stop-opacity="0.42" />
+                    <stop offset="45%" stop-color="#f97316" stop-opacity="0.4" />
                     <stop offset="100%" stop-color="#dc2626" stop-opacity="0" />
+                  </radialGradient>
+                  <radialGradient id="groundGlow" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" stop-color="#fde68a" stop-opacity="0.55" />
+                    <stop offset="100%" stop-color="#f59e0b" stop-opacity="0" />
                   </radialGradient>
                   <linearGradient id="lanternBody" x1="50%" y1="0%" x2="50%" y2="100%">
                     <stop offset="0%" stop-color="#b91c1c" />
@@ -1533,46 +1560,49 @@
                 </defs>
                 <!-- Subtle night stars -->
                 <g class="lantern-stars" fill="#fde68a">
-                  <circle cx="14" cy="18" r="1.1" opacity="0.7" />
-                  <circle cx="134" cy="14" r="1.2" opacity="0.65" />
-                  <circle cx="52" cy="10" r="0.9" opacity="0.55" />
-                  <circle cx="122" cy="64" r="1" opacity="0.5" />
+                  <circle cx="16" cy="18" r="1.1" opacity="0.7" />
+                  <circle cx="140" cy="14" r="1.2" opacity="0.65" />
+                  <circle cx="48" cy="10" r="0.9" opacity="0.55" />
+                  <circle cx="128" cy="48" r="1" opacity="0.5" />
                 </g>
-                <!-- Distant small sky lantern (left) -->
-                <g class="lantern-mini-1" transform="translate(20, 34)">
-                  <circle cx="9" cy="14" r="13" fill="url(#lanternGlow)" opacity="0.55" />
-                  <path d="M 3 5 Q 9 1 15 5 L 18 14 Q 14 21 12 22 L 6 22 Q 4 21 0 14 Z" fill="url(#lanternMini)" stroke="#fbbf24" stroke-width="0.6" />
-                  <ellipse cx="9" cy="21.5" rx="3" ry="1.2" fill="#fef08a" />
+                <!-- Ground surface & warm ground reflection -->
+                <line x1="16" y1="88" x2="140" y2="88" stroke="#475569" stroke-width="1.6" stroke-linecap="round" />
+                <ellipse class="lantern-ground-glow" cx="78" cy="88" rx="34" ry="4.5" fill="url(#groundGlow)" />
+                <!-- Companion mini lanterns (appear and float up when launched) -->
+                <g class="lantern-mini-1" transform="translate(22, 62)">
+                  <circle cx="8" cy="12" r="12" fill="url(#lanternGlow)" opacity="0.5" />
+                  <path d="M 3 4 Q 8 1 13 4 L 16 12 Q 12 18 10.5 19 L 5.5 19 Q 4 18 0 12 Z" fill="url(#lanternMini)" stroke="#fbbf24" stroke-width="0.6" />
+                  <ellipse cx="8" cy="18.5" rx="2.6" ry="1.1" fill="#fef08a" />
                 </g>
-                <!-- Distant tiny sky lantern (top right) -->
-                <g class="lantern-mini-2" transform="translate(114, 18)">
-                  <circle cx="7" cy="11" r="10" fill="url(#lanternGlow)" opacity="0.5" />
-                  <path d="M 2 4 Q 7 1 12 4 L 14 11 Q 11 16 9.5 17 L 4.5 17 Q 3 16 0 11 Z" fill="url(#lanternMini)" stroke="#fbbf24" stroke-width="0.5" />
-                  <ellipse cx="7" cy="16.5" rx="2.2" ry="1" fill="#fef08a" />
+                <g class="lantern-mini-2" transform="translate(118, 66)">
+                  <circle cx="7" cy="10" r="10" fill="url(#lanternGlow)" opacity="0.45" />
+                  <path d="M 2 3 Q 7 0.5 12 3 L 14 10 Q 11 15 9.5 16 L 4.5 16 Q 3 15 0 10 Z" fill="url(#lanternMini)" stroke="#fbbf24" stroke-width="0.5" />
+                  <ellipse cx="7" cy="15.5" rx="2.2" ry="1" fill="#fef08a" />
                 </g>
-                <!-- Main Pingxi Sky Lantern: 羊年大運 -->
+                <!-- Main Pingxi Sky Lantern resting on ground (y=86) with vertical 羊年行大運 -->
                 <g class="lantern-main">
-                  <circle cx="78" cy="48" r="40" fill="url(#lanternGlow)" />
-                  <!-- Outer lantern body -->
-                  <path d="M 59 17 Q 78 9 97 17 L 106 44 Q 98 66 90 72 L 66 72 Q 58 66 50 44 Z" fill="url(#lanternBody)" stroke="#f59e0b" stroke-width="1.2" />
-                  <!-- Traditional vertical panel ribs -->
-                  <path d="M 68 13 Q 63 42 69 72" fill="none" stroke="#991b1b" stroke-width="0.9" opacity="0.55" />
-                  <path d="M 88 13 Q 93 42 87 72" fill="none" stroke="#991b1b" stroke-width="0.9" opacity="0.55" />
-                  <!-- Gold festive top trim -->
-                  <path d="M 60 17 Q 78 12 96 17" fill="none" stroke="#fde68a" stroke-width="1" opacity="0.85" />
-                  <!-- Calligraphy blessing: 羊年大運 (2x2 traditional stamp layout) -->
-                  <g fill="#fef08a" font-family="'Noto Serif TC','PMingLiU','Noto Sans TC',serif" font-weight="700" text-anchor="middle">
-                    <text x="72" y="37" font-size="11.5">羊</text>
-                    <text x="84" y="37" font-size="11.5">年</text>
-                    <text x="72" y="51" font-size="11.5">大</text>
-                    <text x="84" y="51" font-size="11.5">運</text>
+                  <circle cx="78" cy="56" r="40" fill="url(#lanternGlow)" />
+                  <path d="M 56 20 Q 78 12 100 20 L 109 52 Q 100 78 91 85 L 65 85 Q 56 78 47 52 Z" fill="url(#lanternBody)" stroke="#f59e0b" stroke-width="1.2" />
+                  <!-- Traditional panel ribs -->
+                  <path d="M 67 16 Q 61 48 68 85" fill="none" stroke="#991b1b" stroke-width="0.9" opacity="0.55" />
+                  <path d="M 89 16 Q 95 48 88 85" fill="none" stroke="#991b1b" stroke-width="0.9" opacity="0.55" />
+                  <!-- Gold top rim -->
+                  <path d="M 57 20 Q 78 15 99 20" fill="none" stroke="#fde68a" stroke-width="1" opacity="0.85" />
+                  <!-- Vertical calligraphy: 羊年行大運 -->
+                  <g fill="#fef08a" font-family="'Noto Serif TC','PMingLiU','Noto Sans TC',serif" font-weight="700" text-anchor="middle" font-size="10.2">
+                    <text x="78" y="30.5">羊</text>
+                    <text x="78" y="41.5">年</text>
+                    <text x="78" y="52.5">行</text>
+                    <text x="78" y="63.5">大</text>
+                    <text x="78" y="74.5">運</text>
                   </g>
-                  <!-- Bottom bamboo rim & glowing fuel flame -->
-                  <ellipse cx="78" cy="72.5" rx="12" ry="3.2" fill="#7c2d12" stroke="#f59e0b" stroke-width="1" />
-                  <ellipse class="lantern-flame" cx="78" cy="71" rx="5.5" ry="4.5" fill="#fef08a" />
-                  <ellipse class="lantern-flame" cx="78" cy="70" rx="2.6" ry="2.8" fill="#ffffff" />
+                  <!-- Bottom bamboo rim & glowing flame resting on ground -->
+                  <ellipse cx="78" cy="85.5" rx="13" ry="3.2" fill="#7c2d12" stroke="#f59e0b" stroke-width="1" />
+                  <ellipse class="lantern-flame" cx="78" cy="84" rx="5.5" ry="4.2" fill="#fef08a" />
+                  <ellipse class="lantern-flame" cx="78" cy="83.2" rx="2.5" ry="2.5" fill="#ffffff" />
                 </g>
               </svg>
+              <span class="lantern-hint" id="lanternHint">點擊施放天燈</span>
             </button>
           </div>
           <div class="hero-facts">
@@ -2371,11 +2401,19 @@
       // Light / Dark Theme Toggle
       const themeToggle = document.getElementById('themeToggle');
       const skyLanternBtn = document.getElementById('skyLanternBtn');
+      const lanternHint = document.getElementById('lanternHint');
       if (skyLanternBtn) {
+        let launchTimer = null;
         skyLanternBtn.addEventListener('click', () => {
-          skyLanternBtn.classList.remove('wishing');
+          if (launchTimer) clearTimeout(launchTimer);
+          skyLanternBtn.classList.remove('launching');
           void skyLanternBtn.offsetWidth;
-          skyLanternBtn.classList.add('wishing');
+          skyLanternBtn.classList.add('launching');
+          if (lanternHint) lanternHint.textContent = '羊年行大運・祈福升空 ✨';
+          launchTimer = setTimeout(() => {
+            skyLanternBtn.classList.remove('launching');
+            if (lanternHint) lanternHint.textContent = '點擊施放天燈';
+          }, 3800);
         });
       }
       function syncThemeBtn() {
