@@ -503,11 +503,12 @@
       display: inline-block;
       color: var(--brand-indigo);
       background: #eef2ff;
-      padding: 1px 8px;
+      padding: 2px 8px;
       border-radius: 6px;
       font-weight: 600;
       text-decoration: none;
       font-size: 13.5px;
+      white-space: nowrap;
       transition: background 0.12s;
     }
     .att-jump:hover {
@@ -761,30 +762,196 @@
     }
     .drawer-backdrop.open { display: block; }
 
-    /* Responsive */
+    /* Mobile Bottom Quick Navigation Bar (hidden on desktop) */
+    .mobile-bottom-nav {
+      display: none;
+    }
+    .tbl-scroll-hint {
+      display: none;
+    }
+
+    /* Responsive: Tablet & Mobile */
     @media (max-width: 980px) {
-      .menu-toggle { display: inline-flex; align-items: center; }
+      .menu-toggle { display: inline-flex; align-items: center; gap: 4px; }
       .brand-sub { display: none; }
       .sidebar {
         position: fixed;
         top: 0;
         left: 0;
         bottom: 0;
-        height: 100vh;
+        height: 100dvh;
+        width: min(84vw, 310px);
         z-index: 70;
         transform: translateX(-100%);
         transition: transform 0.22s ease;
         box-shadow: var(--shadow-md);
       }
       .sidebar.open { transform: translateX(0); }
-      .main { padding: 16px 14px 56px; }
-      .sec-header, .sec-body { padding-left: 16px; padding-right: 16px; }
+      .main { padding: 14px 12px 92px; max-width: 100%; }
+      .sec-header, .sec-body { padding-left: 14px; padding-right: 14px; }
       .maps-grid { grid-template-columns: 1fr; }
     }
-    @media (max-width: 600px) {
-      .topbar { padding: 0 12px; gap: 8px; }
+    @media (max-width: 680px) {
+      :root { --topbar-h: 56px; }
+      body { font-size: 15px; line-height: 1.72; }
+      .topbar {
+        padding: 0 10px;
+        gap: 6px;
+      }
       .brand-title { display: none; }
-      .topbar-search { max-width: none; }
+      .menu-toggle {
+        padding: 7px 10px;
+        font-size: 13px;
+        flex-shrink: 0;
+      }
+      .topbar-search {
+        max-width: none;
+        padding: 5px 10px;
+        min-width: 0;
+      }
+      .topbar-search input {
+        font-size: 16px; /* Prevents iOS Safari zoom-on-focus */
+      }
+      .theme-toggle {
+        padding: 7px 9px;
+        font-size: 13px;
+      }
+      .theme-toggle .theme-label { display: none; }
+      .btn-primary {
+        padding: 7px 10px;
+        font-size: 12.5px;
+      }
+      .btn-primary .print-full-label { display: none; }
+
+      /* Hero card balanced for phone screens */
+      .hero-meta-bar { padding: 14px 14px 16px; gap: 12px; }
+      .hero-title-block h1 { font-size: 18.5px; line-height: 1.35; }
+      .hero-title-block p { font-size: 12.5px; line-height: 1.5; }
+      .hero-facts {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+        width: 100%;
+      }
+      .hero-facts .fact-chip:first-child { grid-column: 1 / -1; }
+      .fact-chip { padding: 7px 10px; font-size: 12.5px; }
+
+      /* Single-row swipeable filter pill bar */
+      .filter-bar {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        padding-bottom: 4px;
+        margin-bottom: 14px;
+        gap: 7px;
+      }
+      .filter-bar::-webkit-scrollbar { display: none; }
+      .filter-tab {
+        flex-shrink: 0;
+        padding: 7px 13px;
+        font-size: 13px;
+      }
+
+      /* Tables: keep readable columns with smooth horizontal swipe */
+      .tbl-wrap {
+        -webkit-overflow-scrolling: touch;
+        position: relative;
+      }
+      .tbl-wrap::before {
+        content: "← 左右滑動檢視完整表格 →";
+        display: block;
+        font-size: 11.5px;
+        font-weight: 600;
+        color: var(--ink-muted);
+        background: var(--bg-subtle);
+        text-align: center;
+        padding: 4px 8px;
+        border-bottom: 1px solid var(--border);
+      }
+      .tbl-deadlines,
+      .tbl-contacts {
+        min-width: 620px;
+      }
+      .tbl-sym-form {
+        min-width: 520px;
+      }
+      .doc-table { font-size: 13.5px; }
+      .doc-table th, .doc-table td { padding: 8px 10px; }
+
+      /* Form Viewer Modal & Lightbox: never clip Close button on mobile */
+      .fm-bar, .lb-bar {
+        padding: 10px 12px;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 8px;
+      }
+      .fm-controls, .lb-controls {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        width: 100%;
+        justify-content: space-between;
+      }
+      .fm-controls .lb-btn,
+      .lb-controls .lb-btn {
+        flex: 1 1 auto;
+        text-align: center;
+        padding: 6px 8px;
+        font-size: 12.5px;
+      }
+      .fm-stage { padding: 12px 8px 32px; }
+      .fm-sheet { padding: 14px 12px 22px; border-radius: 10px; }
+
+      /* Back-to-top sits cleanly above mobile bottom bar */
+      .back-top {
+        right: 14px;
+        bottom: 72px;
+        padding: 8px 13px;
+        font-size: 12.5px;
+      }
+
+      /* Mobile Bottom Quick Navigation Bar */
+      .mobile-bottom-nav {
+        display: flex;
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 55;
+        background: var(--bg-card);
+        border-top: 1px solid var(--border);
+        box-shadow: 0 -2px 12px rgba(15, 23, 42, 0.08);
+        padding: 6px 6px calc(6px + env(safe-area-inset-bottom, 0px));
+        justify-content: space-around;
+        gap: 4px;
+      }
+      .mbn-btn {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 2px;
+        background: transparent;
+        border: none;
+        border-radius: 8px;
+        padding: 5px 4px;
+        font-family: inherit;
+        font-size: 11px;
+        font-weight: 600;
+        color: var(--ink-muted);
+        cursor: pointer;
+        text-decoration: none;
+      }
+      .mbn-btn .mbn-ico { font-size: 16px; line-height: 1.1; }
+      .mbn-btn.active {
+        color: var(--brand-indigo);
+        background: var(--brand-sky);
+      }
+      [data-theme="dark"] .mobile-bottom-nav {
+        box-shadow: 0 -2px 16px rgba(0, 0, 0, 0.45);
+      }
     }
 
     /* 2-Column Forms Gallery (mirrors Maps Gallery) */
@@ -1306,9 +1473,10 @@
       [data-theme="dark"] .doc-table tr.tbl-head-row th,
       [data-theme="dark"] .tbl-sym-form tr.form-sec-row th { background: #2c2e83 !important; color: #fff !important; }
       [data-theme="dark"] .doc-callout { background: #fffbeb !important; color: #1e293b !important; }
-      .topbar, .sidebar, .filter-bar, .print-one-btn, .copy-bar, .fig-zoom-badge, .back-top, .lightbox, .form-modal, .drawer-backdrop, #sec-forms-hub {
+      .topbar, .sidebar, .filter-bar, .print-one-btn, .copy-bar, .fig-zoom-badge, .back-top, .lightbox, .form-modal, .drawer-backdrop, #sec-forms-hub, .mobile-bottom-nav, .sky-lantern-easter {
         display: none !important;
       }
+      .tbl-wrap::before { display: none !important; }
       .forms-print-source { display: block !important; }
       .shell { display: block; min-height: 0; }
       .main { max-width: none; padding: 0; margin: 0; }
@@ -1506,8 +1674,8 @@
       <button type="button" class="search-nav-btn" id="searchNext" title="下一個結果">▼</button>
     </div>
     <div class="topbar-actions">
-      <button type="button" class="theme-toggle" id="themeToggle" aria-pressed="false" title="切換淺色／深色模式">🌙 深色</button>
-      <button type="button" class="btn-primary" id="printAllBtn">列印 / 另存 PDF</button>
+      <button type="button" class="theme-toggle" id="themeToggle" aria-pressed="false" title="切換淺色／深色模式"><span class="theme-ico">🌙</span><span class="theme-label"> 深色</span></button>
+      <button type="button" class="btn-primary" id="printAllBtn">列印<span class="print-full-label"> / 另存 PDF</span></button>
     </div>
   </header>
 
@@ -2362,6 +2530,14 @@
 
   <button type="button" class="back-top" id="backTopBtn">↑ 回到頂端</button>
 
+  <nav class="mobile-bottom-nav" aria-label="手機快速導覽">
+    <button type="button" class="mbn-btn active" data-mbn-filter="overview"><span class="mbn-ico">📋</span><span>總覽</span></button>
+    <button type="button" class="mbn-btn" data-mbn-filter="rules"><span class="mbn-ico">📘</span><span>規定</span></button>
+    <button type="button" class="mbn-btn" data-mbn-filter="forms"><span class="mbn-ico">📝</span><span>表單</span></button>
+    <button type="button" class="mbn-btn" data-mbn-filter="maps"><span class="mbn-ico">🗺️</span><span>附圖</span></button>
+    <a class="mbn-btn" href="https://lyquancvvyy9978-gif.github.io/2027-smartcity-briefing/nangang-drinks.html" target="_blank" rel="noopener noreferrer"><span class="mbn-ico">☕</span><span>茶咖誌</span></a>
+  </nav>
+
   <div class="form-modal" id="formModal" role="dialog" aria-modal="true" aria-label="表單內容檢視視窗">
     <div class="fm-bar">
       <div class="fm-title-wrap">
@@ -2418,7 +2594,9 @@
       }
       function syncThemeBtn() {
         const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
-        themeToggle.textContent = isDark ? '☀️ 淺色' : '🌙 深色';
+        themeToggle.innerHTML = isDark
+          ? '<span class="theme-ico">☀️</span><span class="theme-label"> 淺色</span>'
+          : '<span class="theme-ico">🌙</span><span class="theme-label"> 深色</span>';
         themeToggle.setAttribute('aria-pressed', isDark ? 'true' : 'false');
         themeToggle.title = isDark ? '切換為淺色系' : '切換為深色系';
       }
@@ -2444,11 +2622,13 @@
       });
       backdrop.addEventListener('click', closeDrawer);
 
-      // Category Filter Tabs (4 tabs, default to overview)
+      // Category Filter Tabs (4 tabs, default to overview; synced with mobile bottom nav)
       const filterTabs = document.querySelectorAll('button.filter-tab[data-filter]');
+      const mobileNavBtns = document.querySelectorAll('button.mbn-btn[data-mbn-filter]');
       const visibleSections = document.querySelectorAll('#manualContent > .manual-section');
       function applyFilter(group) {
         filterTabs.forEach(t => t.classList.toggle('active', t.dataset.filter === group));
+        mobileNavBtns.forEach(b => b.classList.toggle('active', b.dataset.mbnFilter === group));
         visibleSections.forEach(sec => {
           const match = sec.dataset.group === group;
           sec.classList.toggle('hidden-by-filter', !match);
@@ -2456,6 +2636,12 @@
       }
       filterTabs.forEach(tab => {
         tab.addEventListener('click', () => applyFilter(tab.dataset.filter));
+      });
+      mobileNavBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          applyFilter(btn.dataset.mbnFilter);
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
       });
       applyFilter('overview');
 
