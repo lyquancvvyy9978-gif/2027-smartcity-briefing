@@ -1182,6 +1182,61 @@
       background: #f8fafc;
     }
 
+    /* Smart Street Lamp Dark-Mode Easter Egg */
+    .hero-head-row {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .smart-lamp-easter {
+      display: none;
+      background: transparent;
+      border: none;
+      padding: 0;
+      margin: -6px 6px -10px auto;
+      cursor: pointer;
+      flex-shrink: 0;
+      opacity: 0;
+      transition: transform 0.2s ease, opacity 0.45s ease;
+    }
+    .smart-lamp-easter:hover {
+      transform: translateY(-1px) scale(1.04);
+    }
+    @keyframes lampBreathe {
+      0%, 100% { opacity: 0.92; }
+      50% { opacity: 1; }
+    }
+    @keyframes lampFadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    [data-theme="dark"] .smart-lamp-easter {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 1;
+      animation: lampFadeIn 0.45s ease-out forwards;
+    }
+    [data-theme="dark"] .smart-lamp-easter .lamp-light-layer {
+      animation: lampBreathe 3.2s ease-in-out infinite;
+    }
+    [data-theme="dark"] .smart-lamp-easter.lamp-off .lamp-light-layer {
+      opacity: 0 !important;
+      animation: none;
+      transition: opacity 0.25s ease;
+    }
+    [data-theme="dark"] .smart-lamp-easter.lamp-off .lamp-bulb {
+      fill: #475569;
+    }
+    [data-theme="dark"] .smart-lamp-easter.lamp-off .lamp-iot-dot {
+      fill: #64748b;
+    }
+    @media (max-width: 600px) {
+      .smart-lamp-easter svg { width: 72px; height: 60px; }
+    }
+
     /* Print Styles */
     @page {
       size: A4 portrait;
@@ -1433,9 +1488,49 @@
       <section class="hero-card">
         <img class="hero-banner-img" src="assets/manual/image4.webp" alt="2027 智慧城市展暨淨零城市展 主視覺" />
         <div class="hero-meta-bar">
-          <div class="hero-title-block">
-            <h1>2027 智慧城市展暨淨零城市展 參展手冊</h1>
-            <p>AI 驅動韌性永續城市（AI-Driven Resilient and Sustainable Cities）｜台北市電腦商業同業公會</p>
+          <div class="hero-head-row">
+            <div class="hero-title-block">
+              <h1>2027 智慧城市展暨淨零城市展 參展手冊</h1>
+              <p>AI 驅動韌性永續城市（AI-Driven Resilient and Sustainable Cities）｜台北市電腦商業同業公會</p>
+            </div>
+            <button type="button" class="smart-lamp-easter" id="smartLampBtn" aria-label="智慧城市夜光路燈彩蛋" title="彩蛋：智慧路燈（點擊可開關燈光）">
+              <svg viewBox="0 0 110 92" width="96" height="80" aria-hidden="true">
+                <defs>
+                  <radialGradient id="lampHalo" cx="50%" cy="30%" r="65%">
+                    <stop offset="0%" stop-color="#fef08a" stop-opacity="0.95" />
+                    <stop offset="40%" stop-color="#fbbf24" stop-opacity="0.38" />
+                    <stop offset="100%" stop-color="#fbbf24" stop-opacity="0" />
+                  </radialGradient>
+                  <linearGradient id="lampCone" x1="50%" y1="0%" x2="50%" y2="100%">
+                    <stop offset="0%" stop-color="#fef08a" stop-opacity="0.48" />
+                    <stop offset="65%" stop-color="#f59e0b" stop-opacity="0.14" />
+                    <stop offset="100%" stop-color="#f59e0b" stop-opacity="0" />
+                  </linearGradient>
+                  <radialGradient id="groundPool" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" stop-color="#fde68a" stop-opacity="0.45" />
+                    <stop offset="100%" stop-color="#fbbf24" stop-opacity="0" />
+                  </radialGradient>
+                </defs>
+                <!-- Soft light cone & ground pool -->
+                <g class="lamp-light-layer">
+                  <polygon points="33,24 55,24 76,86 12,86" fill="url(#lampCone)" />
+                  <ellipse cx="44" cy="86" rx="30" ry="4.5" fill="url(#groundPool)" />
+                  <circle cx="44" cy="24" r="24" fill="url(#lampHalo)" />
+                </g>
+                <!-- Smart lamp pole & curved arm -->
+                <path d="M 74 86 L 74 22 Q 74 12 62 12 L 42 12 Q 36 12 36 17 L 36 19" fill="none" stroke="#94a3b8" stroke-width="3.2" stroke-linecap="round" />
+                <!-- Base pedestal -->
+                <rect x="68" y="81" width="12" height="5" rx="1.5" fill="#64748b" />
+                <line x1="62" y1="86" x2="86" y2="86" stroke="#475569" stroke-width="1.5" stroke-linecap="round" />
+                <!-- Tiny IoT smart sensor module on pole -->
+                <rect x="70.5" y="42" width="7" height="11" rx="2" fill="#334155" stroke="#64748b" stroke-width="1" />
+                <circle class="lamp-iot-dot" cx="74" cy="47.5" r="1.7" fill="#38bdf8" />
+                <!-- Lamp head housing -->
+                <path d="M 31 19 L 57 19 L 53 24 L 35 24 Z" fill="#cbd5e1" stroke="#64748b" stroke-width="1" />
+                <!-- Glowing LED bulb -->
+                <ellipse class="lamp-bulb" cx="44" cy="23.5" rx="8" ry="2.6" fill="#fef08a" />
+              </svg>
+            </button>
           </div>
           <div class="hero-facts">
             <div class="fact-chip"><strong>展出日期</strong><span>2027/3/16 (二) – 3/19 (五)</span></div>
@@ -2232,6 +2327,12 @@
     (function () {
       // Light / Dark Theme Toggle
       const themeToggle = document.getElementById('themeToggle');
+      const smartLampBtn = document.getElementById('smartLampBtn');
+      if (smartLampBtn) {
+        smartLampBtn.addEventListener('click', () => {
+          smartLampBtn.classList.toggle('lamp-off');
+        });
+      }
       function syncThemeBtn() {
         const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
         themeToggle.textContent = isDark ? '☀️ 淺色' : '🌙 深色';
