@@ -727,6 +727,209 @@
       .topbar-search { max-width: none; }
     }
 
+    /* 2-Column Forms Gallery (mirrors Maps Gallery) */
+    .forms-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 12px;
+    }
+    .form-card {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      background: #fff;
+      display: flex;
+      flex-direction: column;
+      cursor: pointer;
+      transition: border-color 0.16s ease, box-shadow 0.16s ease, transform 0.16s ease;
+    }
+    .form-card:hover,
+    .form-card:focus-visible {
+      border-color: var(--brand-indigo);
+      box-shadow: var(--shadow-md);
+      transform: translateY(-1px);
+      outline: none;
+    }
+    .fc-thumb-frame {
+      position: relative;
+      background: #fff;
+      height: 176px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px;
+      overflow: hidden;
+    }
+    .fc-thumb-frame img {
+      max-width: 100%;
+      max-height: 156px;
+      object-fit: contain;
+      border-radius: 4px;
+      border: 1px solid var(--border);
+    }
+    .fc-doc-preview {
+      position: relative;
+      background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+      min-height: 176px;
+      padding: 16px 18px 42px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .fc-doc-top {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .fc-code-pill {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--brand-indigo);
+      background: #eef2ff;
+      padding: 2px 9px;
+      border-radius: 999px;
+      letter-spacing: 0.02em;
+    }
+    .fc-badge-a4 {
+      font-size: 11px;
+      font-weight: 700;
+      color: #006b54;
+      background: var(--brand-teal-soft);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+    .fc-doc-title {
+      font-size: 15.5px;
+      font-weight: 700;
+      color: var(--ink-primary);
+      line-height: 1.4;
+      margin-top: 2px;
+    }
+    .fc-doc-desc {
+      margin: 0;
+      font-size: 13px;
+      line-height: 1.55;
+      color: var(--ink-secondary);
+    }
+    .fc-footer {
+      margin-top: auto;
+      padding: 10px 14px;
+      background: var(--bg-subtle);
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .fc-caption {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink-primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .fc-cap-code {
+      color: var(--brand-indigo);
+      font-weight: 700;
+    }
+    .fc-print-btn {
+      flex-shrink: 0;
+      background: #fff;
+      border: 1px solid var(--border-strong);
+      border-radius: 6px;
+      padding: 4px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      font-family: inherit;
+      color: var(--ink-secondary);
+      cursor: pointer;
+      transition: all 0.14s;
+    }
+    .fc-print-btn:hover {
+      border-color: var(--brand-indigo);
+      color: #fff;
+      background: var(--brand-indigo);
+    }
+
+    /* Form Viewer Modal (mirrors Lightbox UX) */
+    .form-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 160;
+      background: rgba(15, 23, 42, 0.82);
+      display: none;
+      flex-direction: column;
+    }
+    .form-modal.open { display: flex; }
+    .fm-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 20px;
+      background: var(--brand-indigo-dark);
+      color: #fff;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+    .fm-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+    .fm-counter {
+      font-size: 12px;
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.16);
+      padding: 2px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .fm-title {
+      font-size: 15px;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .fm-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .fm-btn-print {
+      background: var(--brand-teal);
+      border-color: var(--brand-teal);
+      font-weight: 700;
+    }
+    .fm-btn-print:hover { background: #006f56; }
+    .fm-stage {
+      flex: 1;
+      overflow-y: auto;
+      padding: 24px 16px 40px;
+    }
+    .fm-sheet {
+      max-width: 920px;
+      margin: 0 auto;
+      background: #fff;
+      border-radius: 12px;
+      padding: 24px 28px 28px;
+      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.35);
+    }
+
+    /* Raw form sections stay hidden on screen (shown in modal) and visible on print */
+    .forms-print-source { display: none; }
+
+    @media (max-width: 980px) {
+      .forms-grid { grid-template-columns: 1fr; }
+      .fm-bar { padding: 10px 12px; flex-wrap: wrap; }
+      .fm-sheet { padding: 16px 14px 24px; }
+    }
+
     /* Symmetric 4-column Form Table (20% / 30% / 20% / 30%) */
     .tbl-sym-form {
       table-layout: fixed;
@@ -790,9 +993,10 @@
     }
     @media print {
       body { background: #fff; font-size: 10.5pt; line-height: 1.5; }
-      .topbar, .sidebar, .filter-bar, .print-one-btn, .copy-bar, .fig-zoom-badge, .back-top, .lightbox, .drawer-backdrop {
+      .topbar, .sidebar, .filter-bar, .print-one-btn, .copy-bar, .fig-zoom-badge, .back-top, .lightbox, .form-modal, .drawer-backdrop, #sec-forms-hub {
         display: none !important;
       }
+      .forms-print-source { display: block !important; }
       .shell { display: block; min-height: 0; }
       .main { max-width: none; padding: 0; margin: 0; }
       .manual-section {
@@ -998,10 +1202,10 @@
         <span>手冊目錄 TOC</span>
         <span style="font-weight:500;">共 51 節</span>
       </div>
-      <details class="toc-group" open><summary>一、手冊總覽與聯絡 <span class="toc-count">3</span></summary><ul><li><a class="toc-link" href="#sec-deadlines" data-target="sec-deadlines">各項資料繳交日期</a></li><li><a class="toc-link" href="#sec-contacts" data-target="sec-contacts">業務承辦人聯絡表</a></li><li><a class="toc-link" href="#sec-bank" data-target="sec-bank">匯款資訊</a></li></ul></details>
-<details class="toc-group" open><summary>二、參展規定事項（1–21） <span class="toc-count">21</span></summary><ul><li><a class="toc-link" href="#sec-rule-01" data-target="sec-rule-01">1. 展出日期及時間</a></li><li><a class="toc-link" href="#sec-rule-02" data-target="sec-rule-02">2. 參展廠商進場時間</a></li><li><a class="toc-link" href="#sec-rule-03" data-target="sec-rule-03">3. 展出地點</a></li><li><a class="toc-link" href="#sec-rule-04" data-target="sec-rule-04">4. 參觀辦法</a></li><li><a class="toc-link" href="#sec-rule-05" data-target="sec-rule-05">5. 展覽參展證</a></li><li><a class="toc-link" href="#sec-rule-06" data-target="sec-rule-06">6. 攤位佈置及進場時間</a></li><li><a class="toc-link" href="#sec-rule-07" data-target="sec-rule-07">7. 展品及攤位撤除時間</a></li><li><a class="toc-link" href="#sec-rule-08" data-target="sec-rule-08">8. 退展說明</a></li><li><a class="toc-link" href="#sec-rule-09" data-target="sec-rule-09">9. 水電設施</a></li><li><a class="toc-link" href="#sec-rule-10" data-target="sec-rule-10">10. 展品進出場注意事項</a></li><li><a class="toc-link" href="#sec-rule-11" data-target="sec-rule-11">11. 展出期間注意事項</a></li><li><a class="toc-link" href="#sec-rule-12" data-target="sec-rule-12">12. 攤位設備與裝潢注意事項</a></li><li><a class="toc-link" href="#sec-rule-13" data-target="sec-rule-13">13. 申請寬頻網路及電視播放</a></li><li><a class="toc-link" href="#sec-rule-14" data-target="sec-rule-14">14. 新聞稿發佈</a></li><li><a class="toc-link" href="#sec-rule-15" data-target="sec-rule-15">15. 宣傳活動暨音響、氣球</a></li><li><a class="toc-link" href="#sec-rule-16" data-target="sec-rule-16">16. 外貿協會參展一般規範</a></li><li><a class="toc-link" href="#sec-rule-17" data-target="sec-rule-17">17. 搭建二（多）層樓攤位須知</a></li><li><a class="toc-link" href="#sec-rule-18" data-target="sec-rule-18">18. 防焰材料裝修規定</a></li><li><a class="toc-link" href="#sec-rule-19" data-target="sec-rule-19">19. 展館作業技術規範</a></li><li><a class="toc-link" href="#sec-rule-20" data-target="sec-rule-20">20. 其他規定</a></li><li><a class="toc-link" href="#sec-rule-21" data-target="sec-rule-21">21. 展館公告</a></li></ul></details>
-<details class="toc-group" open><summary>三、申請表單與附件（FORM-01～FORM-18） <span class="toc-count">26</span></summary><ul><li><a class="toc-link" href="#sec-form-01" data-target="sec-form-01">FORM-01 安全衛生承諾書</a></li><li><a class="toc-link" href="#sec-form-02" data-target="sec-form-02">FORM-02 裝潢切結書</a></li><li><a class="toc-link" href="#sec-form-03-1" data-target="sec-form-03-1">FORM-03-Ⅰ 二層樓攤位須知</a></li><li><a class="toc-link" href="#sec-form-03-2" data-target="sec-form-03-2">FORM-03-Ⅱ 二層樓申請表</a></li><li><a class="toc-link" href="#sec-form-03-3" data-target="sec-form-03-3">FORM-03-Ⅲ 技師切結書</a></li><li><a class="toc-link" href="#sec-form-03-4" data-target="sec-form-03-4">FORM-03-IV 參展公司切結書</a></li><li><a class="toc-link" href="#sec-form-04-1" data-target="sec-form-04-1">FORM-04-Ⅰ 超高建築須知</a></li><li><a class="toc-link" href="#sec-form-04-2" data-target="sec-form-04-2">FORM-04-Ⅱ 超高建築申請表</a></li><li><a class="toc-link" href="#sec-form-04-3" data-target="sec-form-04-3">FORM-04-Ⅲ 技師切結書</a></li><li><a class="toc-link" href="#sec-form-04-4" data-target="sec-form-04-4">FORM-04-IV 廠商切結書</a></li><li><a class="toc-link" href="#sec-form-05" data-target="sec-form-05">FORM-05 懸升氣球申請書</a></li><li><a class="toc-link" href="#sec-form-06" data-target="sec-form-06">FORM-06 電視牆申請表</a></li><li><a class="toc-link" href="#sec-form-07" data-target="sec-form-07">FORM-07 舞台及音響申請書</a></li><li><a class="toc-link" href="#sec-form-08" data-target="sec-form-08">FORM-08 重型車輛入場表</a></li><li><a class="toc-link" href="#sec-form-09" data-target="sec-form-09">FORM-09 車輛及摩托車入場表</a></li><li><a class="toc-link" href="#sec-form-10" data-target="sec-form-10">FORM-10 包柱美化裝潢表</a></li><li><a class="toc-link" href="#sec-att-10-2" data-target="sec-att-10-2">FORM-10-Ⅱ 攤位臨柱示意圖</a></li><li><a class="toc-link" href="#sec-att-11" data-target="sec-att-11">FORM-11 水電申請與收費標準</a></li><li><a class="toc-link" href="#sec-att-12" data-target="sec-att-12">FORM-12 攤位基本設備申請表</a></li><li><a class="toc-link" href="#sec-att-13" data-target="sec-att-13">FORM-13 臨時電話租用申請書</a></li><li><a class="toc-link" href="#sec-att-14" data-target="sec-att-14">FORM-14 臨時光纖租用申請書</a></li><li><a class="toc-link" href="#sec-att-15" data-target="sec-att-15">FORM-15 放行條</a></li><li><a class="toc-link" href="#sec-att-16" data-target="sec-att-16">FORM-16 進撤場加班申請表</a></li><li><a class="toc-link" href="#sec-att-17" data-target="sec-att-17">FORM-17 進撤場檢查單</a></li><li><a class="toc-link" href="#sec-att-18-1" data-target="sec-att-18-1">FORM-18-Ⅰ 廠商新聞稿</a></li><li><a class="toc-link" href="#sec-att-18-2" data-target="sec-att-18-2">FORM-18-Ⅱ 攤位活動調查表</a></li></ul></details>
-<details class="toc-group" open><summary>四、交通與場館附圖（附圖 1–8） <span class="toc-count">1</span></summary><ul><li><a class="toc-link" href="#sec-maps" data-target="sec-maps">交通與場館附圖（附圖 1–8）</a></li></ul></details>
+      <details class="toc-group" open><summary>一、手冊總覽與聯絡 <span class="toc-count">3</span></summary><ul><li><a class="toc-link" href="#sec-deadlines" data-target="sec-deadlines" data-is-form="0">各項資料繳交日期</a></li><li><a class="toc-link" href="#sec-contacts" data-target="sec-contacts" data-is-form="0">業務承辦人聯絡表</a></li><li><a class="toc-link" href="#sec-bank" data-target="sec-bank" data-is-form="0">匯款資訊</a></li></ul></details>
+<details class="toc-group" open><summary>二、參展規定事項（1–21） <span class="toc-count">21</span></summary><ul><li><a class="toc-link" href="#sec-rule-01" data-target="sec-rule-01" data-is-form="0">1. 展出日期及時間</a></li><li><a class="toc-link" href="#sec-rule-02" data-target="sec-rule-02" data-is-form="0">2. 參展廠商進場時間</a></li><li><a class="toc-link" href="#sec-rule-03" data-target="sec-rule-03" data-is-form="0">3. 展出地點</a></li><li><a class="toc-link" href="#sec-rule-04" data-target="sec-rule-04" data-is-form="0">4. 參觀辦法</a></li><li><a class="toc-link" href="#sec-rule-05" data-target="sec-rule-05" data-is-form="0">5. 展覽參展證</a></li><li><a class="toc-link" href="#sec-rule-06" data-target="sec-rule-06" data-is-form="0">6. 攤位佈置及進場時間</a></li><li><a class="toc-link" href="#sec-rule-07" data-target="sec-rule-07" data-is-form="0">7. 展品及攤位撤除時間</a></li><li><a class="toc-link" href="#sec-rule-08" data-target="sec-rule-08" data-is-form="0">8. 退展說明</a></li><li><a class="toc-link" href="#sec-rule-09" data-target="sec-rule-09" data-is-form="0">9. 水電設施</a></li><li><a class="toc-link" href="#sec-rule-10" data-target="sec-rule-10" data-is-form="0">10. 展品進出場注意事項</a></li><li><a class="toc-link" href="#sec-rule-11" data-target="sec-rule-11" data-is-form="0">11. 展出期間注意事項</a></li><li><a class="toc-link" href="#sec-rule-12" data-target="sec-rule-12" data-is-form="0">12. 攤位設備與裝潢注意事項</a></li><li><a class="toc-link" href="#sec-rule-13" data-target="sec-rule-13" data-is-form="0">13. 申請寬頻網路及電視播放</a></li><li><a class="toc-link" href="#sec-rule-14" data-target="sec-rule-14" data-is-form="0">14. 新聞稿發佈</a></li><li><a class="toc-link" href="#sec-rule-15" data-target="sec-rule-15" data-is-form="0">15. 宣傳活動暨音響、氣球</a></li><li><a class="toc-link" href="#sec-rule-16" data-target="sec-rule-16" data-is-form="0">16. 外貿協會參展一般規範</a></li><li><a class="toc-link" href="#sec-rule-17" data-target="sec-rule-17" data-is-form="0">17. 搭建二（多）層樓攤位須知</a></li><li><a class="toc-link" href="#sec-rule-18" data-target="sec-rule-18" data-is-form="0">18. 防焰材料裝修規定</a></li><li><a class="toc-link" href="#sec-rule-19" data-target="sec-rule-19" data-is-form="0">19. 展館作業技術規範</a></li><li><a class="toc-link" href="#sec-rule-20" data-target="sec-rule-20" data-is-form="0">20. 其他規定</a></li><li><a class="toc-link" href="#sec-rule-21" data-target="sec-rule-21" data-is-form="0">21. 展館公告</a></li></ul></details>
+<details class="toc-group" open><summary>三、申請表單與附件（FORM-01～FORM-18） <span class="toc-count">26</span></summary><ul><li><a class="toc-link" href="#sec-form-01" data-target="sec-form-01" data-is-form="1">FORM-01 安全衛生承諾書</a></li><li><a class="toc-link" href="#sec-form-02" data-target="sec-form-02" data-is-form="1">FORM-02 裝潢切結書</a></li><li><a class="toc-link" href="#sec-form-03-1" data-target="sec-form-03-1" data-is-form="1">FORM-03-Ⅰ 二層樓攤位須知</a></li><li><a class="toc-link" href="#sec-form-03-2" data-target="sec-form-03-2" data-is-form="1">FORM-03-Ⅱ 二層樓申請表</a></li><li><a class="toc-link" href="#sec-form-03-3" data-target="sec-form-03-3" data-is-form="1">FORM-03-Ⅲ 技師切結書</a></li><li><a class="toc-link" href="#sec-form-03-4" data-target="sec-form-03-4" data-is-form="1">FORM-03-IV 參展公司切結書</a></li><li><a class="toc-link" href="#sec-form-04-1" data-target="sec-form-04-1" data-is-form="1">FORM-04-Ⅰ 超高建築須知</a></li><li><a class="toc-link" href="#sec-form-04-2" data-target="sec-form-04-2" data-is-form="1">FORM-04-Ⅱ 超高建築申請表</a></li><li><a class="toc-link" href="#sec-form-04-3" data-target="sec-form-04-3" data-is-form="1">FORM-04-Ⅲ 技師切結書</a></li><li><a class="toc-link" href="#sec-form-04-4" data-target="sec-form-04-4" data-is-form="1">FORM-04-IV 廠商切結書</a></li><li><a class="toc-link" href="#sec-form-05" data-target="sec-form-05" data-is-form="1">FORM-05 懸升氣球申請書</a></li><li><a class="toc-link" href="#sec-form-06" data-target="sec-form-06" data-is-form="1">FORM-06 電視牆申請表</a></li><li><a class="toc-link" href="#sec-form-07" data-target="sec-form-07" data-is-form="1">FORM-07 舞台及音響申請書</a></li><li><a class="toc-link" href="#sec-form-08" data-target="sec-form-08" data-is-form="1">FORM-08 重型車輛入場表</a></li><li><a class="toc-link" href="#sec-form-09" data-target="sec-form-09" data-is-form="1">FORM-09 車輛及摩托車入場表</a></li><li><a class="toc-link" href="#sec-form-10" data-target="sec-form-10" data-is-form="1">FORM-10 包柱美化裝潢表</a></li><li><a class="toc-link" href="#sec-att-10-2" data-target="sec-att-10-2" data-is-form="1">FORM-10-Ⅱ 攤位臨柱示意圖</a></li><li><a class="toc-link" href="#sec-att-11" data-target="sec-att-11" data-is-form="1">FORM-11 水電申請與收費標準</a></li><li><a class="toc-link" href="#sec-att-12" data-target="sec-att-12" data-is-form="1">FORM-12 攤位基本設備申請表</a></li><li><a class="toc-link" href="#sec-att-13" data-target="sec-att-13" data-is-form="1">FORM-13 臨時電話租用申請書</a></li><li><a class="toc-link" href="#sec-att-14" data-target="sec-att-14" data-is-form="1">FORM-14 臨時光纖租用申請書</a></li><li><a class="toc-link" href="#sec-att-15" data-target="sec-att-15" data-is-form="1">FORM-15 放行條</a></li><li><a class="toc-link" href="#sec-att-16" data-target="sec-att-16" data-is-form="1">FORM-16 進撤場加班申請表</a></li><li><a class="toc-link" href="#sec-att-17" data-target="sec-att-17" data-is-form="1">FORM-17 進撤場檢查單</a></li><li><a class="toc-link" href="#sec-att-18-1" data-target="sec-att-18-1" data-is-form="1">FORM-18-Ⅰ 廠商新聞稿</a></li><li><a class="toc-link" href="#sec-att-18-2" data-target="sec-att-18-2" data-is-form="1">FORM-18-Ⅱ 攤位活動調查表</a></li></ul></details>
+<details class="toc-group" open><summary>四、交通與場館附圖（附圖 1–8） <span class="toc-count">1</span></summary><ul><li><a class="toc-link" href="#sec-maps" data-target="sec-maps" data-is-form="0">交通與場館附圖（附圖 1–8）</a></li></ul></details>
     </aside>
 
     <main class="main" id="manualContent">
@@ -1364,6 +1568,23 @@
       </div>
     </section>
     
+
+    <section id="sec-forms-hub" class="manual-section group-forms" data-group="forms">
+      <div class="sec-header">
+        <div class="sec-title-wrap">
+          <span class="sec-tag tag-forms">申請表單／附件</span>
+          <h2>申請表單與附件（FORM-01～FORM-18）</h2>
+        </div>
+      </div>
+      <div class="sec-body">
+        <p class="doc-p doc-callout">點擊任一表單卡片即可開啟完整檢視視窗（支援上／下一份切換與圖片放大），或直接點選卡片右下角按鈕一鍵列印；標示「單頁 A4」之表單已最佳化為單張滿版左右對稱列印。</p>
+        <div class="forms-grid">
+          <article class="form-card" id="card-sec-form-01" data-open-form="sec-form-01" tabindex="0" role="button" aria-label="檢視 【FORM-01】施工前安全衛生承諾書"><div class="fc-doc-preview"><div class="fc-doc-top"><span class="fc-code-pill">FORM-01</span><span class="fc-badge fc-badge-a4">單頁 A4</span></div><div class="fc-doc-title">安全衛生承諾書</div><p class="fc-doc-desc">進場施工前必繳｜職業安全衛生承諾與廠商印鑑用印（2/12 前）</p><span class="fig-zoom-badge">點擊檢視完整表單</span></div><div class="fc-footer"><div class="fc-caption"><span class="fc-cap-code">FORM-01</span> 安全衛生承諾書</div><button type="button" class="fc-print-btn" data-print-sec="sec-form-01" title="列印單頁 A4">列印單頁 A4</button></div></article><article class="form-card" id="card-sec-form-02" data-open-form="sec-form-02" tabindex="0" role="button" aria-label="檢視 【FORM-02】裝潢切結書"><div class="fc-doc-preview"><div class="fc-doc-top"><span class="fc-code-pill">FORM-02</span><span class="fc-badge fc-badge-a4">單頁 A4</span></div><div class="fc-doc-title">裝潢切結書</div><p class="fc-doc-desc">進場施工前必繳｜裝潢商與水電／地毯分包資訊及用印（2/12 前）</p><span class="fig-zoom-badge">點擊檢視完整表單</span></div><div class="fc-footer"><div class="fc-caption"><span class="fc-cap-code">FORM-02</span> 裝潢切結書</div><button type="button" class="fc-print-btn" data-print-sec="sec-form-02" title="列印單頁 A4">列印單頁 A4</button></div></article><article class="form-card" id="card-sec-form-03-1" data-open-form="sec-form-03-1" tabindex="0" role="button" aria-label="檢視 【FORM-03】－Ⅰ 搭建二（多）層樓攤位須知"><div class="fc-doc-preview"><div class="fc-doc-top"><span class="fc-code-pill">FORM-03-Ⅰ</span></div><div class="fc-doc-title">二層樓攤位須知</div><p class="fc-doc-desc">4 個以上攤位成田字型排列適用｜申請要件、保險與安全規範</p><span class="fig-zoom-badge">點擊檢視完整表單</span></div><div class="fc-footer"><div class="fc-caption"><span class="fc-cap-code">FORM-03-Ⅰ</span> 二層樓攤位須知</div><button type="button" class="fc-print-btn" data-print-sec="sec-form-03-1" title="列印此表">列印此表</button></div></article><article class="form-card" id="card-sec-form-03-2" data-open-form="sec-form-03-2" tabindex="0" role="button" aria-label="檢視 【FORM-03】－Ⅱ 搭建二（多）層樓攤位申請表"><div class="fc-doc-preview"><div class="fc-doc-top"><span class="fc-code-pill">FORM-03-Ⅱ</span></div><div class="fc-doc-title">二層樓申請表</div><p class="fc-doc-desc">二（多）層樓攤位正式申請表格與面積、裝潢商資料填報</p><span class="fig-zoom-badge">點擊檢視完整表單</span></div><div class="fc-footer"><div class="fc-caption"><span class="fc-cap-code">FORM-03-Ⅱ</span> 二層樓申請表</div><button type="button" class="fc-print-btn" data-print-sec="sec-form-03-2" title="列印此表">列印此表</button></div></article><article class="form-card" id="card-sec-form-03-3" data-open-form="sec-form-03-3" tabindex="0" role="button" aria-label="檢視 【FORM-03】－Ⅲ 搭建二（多）層樓攤位建築師（土木、結構技師）切結書"><div class="fc-doc-preview"><div class="fc-doc-top"><span class="fc-code-pill">FORM-03-Ⅲ</span></div><div class="fc-doc-title">技師切結書</div><p class="fc-doc-desc">建築師、土木或結構技師簽證切結書格式</p><span class="fig-zoom-badge">點擊檢視完整表單</span></div><div class="fc-footer"><div class="fc-caption"><span class="fc-cap-code">FORM-03-Ⅲ</span> 技師切結書</div><button type="button" class="fc-print-btn" data-print-sec="sec-form-03-3" title="列印此表">列印此表</button></div></article><article class="form-card" id="card-sec-form-03-4" data-open-form="sec-form-03-4" tabindex="0" role="button" aria-label="檢視 【FORM-03】－IV 搭建二（多）層樓攤位參展公司切結書"><div class="fc-doc-preview"><div class="fc-doc-top"><span class="fc-code-pill">FORM-03-IV</span></div><div class="fc-doc-title">參展公司切結書</div><p class="fc-doc-desc">參展公司搭建二（多）層樓攤位安全與拆除責任切結書</p><span class="fig-zoom-badge">點擊檢視完整表單</span></div><div class="fc-footer"><div class="fc-caption"><span class="fc-cap-code">FORM-03-IV</span> 參展公司切結書</div><button type="button" class="fc-print-btn" data-print-sec="sec-form-03-4" title="列印此表">列印此表</button></div></article><article class="form-card" id="card-sec-form-04-1" data-open-form="sec-form-04-1" tabindex="0" role="button" aria-label="檢視 【FORM-04】－Ⅰ 搭建超高建築須知"><div class="fc-doc-preview"><div class="fc-doc-top"><span class="fc-code-pill">FORM-04-Ⅰ</span></div><div class="fc-doc-title">超高建築須知</div><p class="fc-doc-desc">搭建超過 4 公尺、低於 6 公尺超高建築申請要件與收費說明</p><span class="fig-zoom-badge">點擊檢視完整表單</span></div><div class="fc-footer"><div class="fc-caption"><span class="fc-cap-code">FORM-04-Ⅰ</span> 超高建築須知</div><button type="button" class="fc-print-btn" data-print-sec="sec-form-04-1" title="列印此表">列印此表</button></div></article><article class="form-card" id="card-sec-form-04-2" data-open-form="sec-form-04-2" tabindex="0" role="button" aria-label="檢視 【FORM-04】－Ⅱ 搭建超高建築申請表"><div class="fc-doc-preview"><div class="fc-doc-top"><span class="fc-code-pill">FORM-04-Ⅱ</span><span class="fc-badge fc-badge-a4">單頁 A4</span></div><div class="fc-doc-title">超高建築申請表</div><p class="fc-doc-desc">超高建築正式申請表格｜攤位面積、分包資訊與用印（2/12 前）</p><span class="fig-zoom-badge">點擊檢視完整表單</span></div><div class="fc-footer"><div class="fc-caption"><span class="fc-cap-code">FORM-04-Ⅱ</span> 超高建築申請表</div><button type="button" class="fc-print-btn" data-print-sec="sec-form-04-2" title="列印單頁 A4">列印單頁 A4</button></div></article><article class="form-card" id="card-sec-form-04-3" data-open-form="sec-form-04-3" tabindex="0" role="button" aria-label="檢視 【FORM-04】－Ⅲ 搭建超高建築結構（土木、建築技師）切結書"><div class="fc-doc-preview"><div class="fc-doc-top"><span class="fc-code-pill">FORM-04-Ⅲ</span></div><div class="fc-doc-title">技師切結書</div><p class="fc-doc-desc">結構、土木或建築技師簽證切結書格式</p><span class="fig-zoom-badge">點擊檢視完整表單</span></div><div class="fc-footer"><div class="fc-caption"><span class="fc-cap-code">FORM-04-Ⅲ</span> 技師切結書</div><button type="button" class="fc-print-btn" data-print-sec="sec-form-04-3" title="列印此表">列印此表</button></div></article><article class="form-card" id="card-sec-form-04-4" data-open-form="sec-form-04-4" tabindex="0" role="button" aria-label="檢視 【FORM-04】－IV 搭建超高建築參展廠商切結書"><div class="fc-doc-preview"><div class="fc-doc-top"><span class="fc-code-pill">FORM-04-IV</span></div><div class="fc-doc-title">廠商切結書</div><p class="fc-doc-desc">參展廠商搭建超高建築安全與拆除責任切結書</p><span class="fig-zoom-badge">點擊檢視完整表單</span></div><div class="fc-footer"><div class="fc-caption"><span class="fc-cap-code">FORM-04-IV</span> 廠商切結書</div><button type="button" class="fc-print-btn" data-print-sec="sec-form-04-4" title="列印此表">列印此表</button></div></article><article class="form-card" id="card-sec-form-05" data-open-form="sec-form-05" tabindex="0" role="button" aria-label="檢視 【FORM-05】攤位內懸升氣球申請／切結書"><div class="fc-doc-preview"><div class="fc-doc-top"><span class="fc-code-pill">FORM-05</span><span class="fc-badge fc-badge-a4">單頁 A4</span></div><div class="fc-doc-title">懸升氣球申請書</div><p class="fc-doc-desc">大型廣告氣球（4–7m）與小型氣球（4m 以下）申請及保證金切結</p><span class="fig-zoom-badge">點擊檢視完整表單</span></div><div class="fc-footer"><div class="fc-caption"><span class="fc-cap-code">FORM-05</span> 懸升氣球申請書</div><button type="button" class="fc-print-btn" data-print-sec="sec-form-05" title="列印單頁 A4">列印單頁 A4</button></div></article><article class="form-card" id="card-sec-form-06" data-open-form="sec-form-06" tabindex="0" role="button" aria-label="檢視 【FORM-06】設立電視牆申請表"><div class="fc-doc-preview"><div class="fc-doc-top"><span class="fc-code-pill">FORM-06</span></div><div class="fc-doc-title">電視牆申請表</div><p class="fc-doc-desc">攤位內設置電視牆安全防護與反傾倒設施申請表</p><span class="fig-zoom-badge">點擊檢視完整表單</span></div><div class="fc-footer"><div class="fc-caption"><span class="fc-cap-code">FORM-06</span> 電視牆申請表</div><button type="button" class="fc-print-btn" data-print-sec="sec-form-06" title="列印此表">列印此表</button></div></article><article class="form-card" id="card-sec-form-07" data-open-form="sec-form-07" tabindex="0" role="button" aria-label="檢視 【FORM-07】攤位內設置舞台及音響設備申請書／切結書"><div class="fc-doc-preview"><div class="fc-doc-top"><span class="fc-code-pill">FORM-07</span></div><div class="fc-doc-title">舞台及音響申請書</div><p class="fc-doc-desc">攤位內設置舞台與音響設備（85 分貝上限）申請及保證金切結</p><span class="fig-zoom-badge">點擊檢視完整表單</span></div><div class="fc-footer"><div class="fc-caption"><span class="fc-cap-code">FORM-07</span> 舞台及音響申請書</div><button type="button" class="fc-print-btn" data-print-sec="sec-form-07" title="列印此表">列印此表</button></div></article><article class="form-card" id="card-sec-form-08" data-open-form="sec-form-08" tabindex="0" role="button" aria-label="檢視 【FORM-08】重型車輛入場申請表"><div class="fc-doc-preview"><div class="fc-doc-top"><span class="fc-code-pill">FORM-08</span></div><div class="fc-doc-title">重型車輛入場表</div><p class="fc-doc-desc">15 公噸以上貨車、吊車及超過 4 公尺車輛入場申請（進場前 20 日）</p><span class="fig-zoom-badge">點擊檢視完整表單</span></div><div class="fc-footer"><div class="fc-caption"><span class="fc-cap-code">FORM-08</span> 重型車輛入場表</div><button type="button" class="fc-print-btn" data-print-sec="sec-form-08" title="列印此表">列印此表</button></div></article><article class="form-card" id="card-sec-form-09" data-open-form="sec-form-09" tabindex="0" role="button" aria-label="檢視 【FORM-09】展覽／活動期間車輛及摩托車入場申請表"><div class="fc-doc-preview"><div class="fc-doc-top"><span class="fc-code-pill">FORM-09</span></div><div class="fc-doc-title">車輛及摩托車入場表</div><p class="fc-doc-desc">展期展示用車輛及摩托車入場申請與離場管制切結（2/12 前）</p><span class="fig-zoom-badge">點擊檢視完整表單</span></div><div class="fc-footer"><div class="fc-caption"><span class="fc-cap-code">FORM-09</span> 車輛及摩托車入場表</div><button type="button" class="fc-print-btn" data-print-sec="sec-form-09" title="列印此表">列印此表</button></div></article><article class="form-card" id="card-sec-form-10" data-open-form="sec-form-10" tabindex="0" role="button" aria-label="檢視 【FORM-10】包柱美化裝潢申請表"><div class="fc-doc-preview"><div class="fc-doc-top"><span class="fc-code-pill">FORM-10</span><span class="fc-badge fc-badge-a4">單頁 A4</span></div><div class="fc-doc-title">包柱美化裝潢表</div><p class="fc-doc-desc">攤位遇柱必繳｜包柱美化裝潢申請、高度限制與用印（2/12 前）</p><span class="fig-zoom-badge">點擊檢視完整表單</span></div><div class="fc-footer"><div class="fc-caption"><span class="fc-cap-code">FORM-10</span> 包柱美化裝潢表</div><button type="button" class="fc-print-btn" data-print-sec="sec-form-10" title="列印單頁 A4">列印單頁 A4</button></div></article><article class="form-card" id="card-sec-att-10-2" data-open-form="sec-att-10-2" tabindex="0" role="button" aria-label="檢視 【FORM-10－Ⅱ】台北南港展覽館 2 館 攤位臨柱示意圖"><div class="fc-thumb-frame"><img src="assets/manual/image6.webp" alt="【FORM-10－Ⅱ】台北南港展覽館 2 館 攤位臨柱示意圖" loading="lazy" /><span class="fig-zoom-badge">1 張示意圖・點擊檢視</span></div><div class="fc-footer"><div class="fc-caption"><span class="fc-cap-code">FORM-10-Ⅱ</span> 攤位臨柱示意圖</div><button type="button" class="fc-print-btn" data-print-sec="sec-att-10-2" title="列印此表">列印此表</button></div></article><article class="form-card" id="card-sec-att-11" data-open-form="sec-att-11" tabindex="0" role="button" aria-label="檢視 【FORM-11】水電申請表、水電配置圖及收費標準"><div class="fc-thumb-frame"><img src="assets/manual/image8.webp" alt="【FORM-11】水電申請表、水電配置圖及收費標準" loading="lazy" /><span class="fig-zoom-badge">3 頁表單／收費標準・點擊檢視</span></div><div class="fc-footer"><div class="fc-caption"><span class="fc-cap-code">FORM-11</span> 水電申請與收費標準</div><button type="button" class="fc-print-btn" data-print-sec="sec-att-11" title="列印此表">列印此表</button></div></article><article class="form-card" id="card-sec-att-12" data-open-form="sec-att-12" tabindex="0" role="button" aria-label="檢視 【FORM-12】租用攤位基本設備申請表"><div class="fc-thumb-frame"><img src="assets/manual/image11.webp" alt="【FORM-12】租用攤位基本設備申請表" loading="lazy" /><span class="fig-zoom-badge">1 頁設備申請表・點擊檢視</span></div><div class="fc-footer"><div class="fc-caption"><span class="fc-cap-code">FORM-12</span> 攤位基本設備申請表</div><button type="button" class="fc-print-btn" data-print-sec="sec-att-12" title="列印此表">列印此表</button></div></article><article class="form-card" id="card-sec-att-13" data-open-form="sec-att-13" tabindex="0" role="button" aria-label="檢視 【FORM-13】中華電信南港展覽二館臨時電話租用申請書"><div class="fc-doc-preview"><div class="fc-doc-top"><span class="fc-code-pill">FORM-13</span></div><div class="fc-doc-title">臨時電話租用申請書</div><p class="fc-doc-desc">中華電信南港展覽二館臨時市話租用申請書與繳費歸還流程（2/26 前）</p><span class="fig-zoom-badge">點擊檢視完整表單</span></div><div class="fc-footer"><div class="fc-caption"><span class="fc-cap-code">FORM-13</span> 臨時電話租用申請書</div><button type="button" class="fc-print-btn" data-print-sec="sec-att-13" title="列印此表">列印此表</button></div></article><article class="form-card" id="card-sec-att-14" data-open-form="sec-att-14" tabindex="0" role="button" aria-label="檢視 【FORM-14】中華電信 台北南港展覽館 2 館臨時光纖業務租用申請書"><div class="fc-thumb-frame"><img src="assets/manual/image12.webp" alt="【FORM-14】中華電信 台北南港展覽館 2 館臨時光纖業務租用申請書" loading="lazy" /><span class="fig-zoom-badge">含 3 頁 114.10.20 切結書・點擊檢視</span></div><div class="fc-footer"><div class="fc-caption"><span class="fc-cap-code">FORM-14</span> 臨時光纖租用申請書</div><button type="button" class="fc-print-btn" data-print-sec="sec-att-14" title="列印此表">列印此表</button></div></article><article class="form-card" id="card-sec-att-15" data-open-form="sec-att-15" tabindex="0" role="button" aria-label="檢視 【FORM-15】2027 智慧城市展暨淨零城市展 放行條"><div class="fc-doc-preview"><div class="fc-doc-top"><span class="fc-code-pill">FORM-15</span></div><div class="fc-doc-title">放行條</div><p class="fc-doc-desc">展期輕便展品攜出／入展場查驗放行單</p><span class="fig-zoom-badge">點擊檢視完整表單</span></div><div class="fc-footer"><div class="fc-caption"><span class="fc-cap-code">FORM-15</span> 放行條</div><button type="button" class="fc-print-btn" data-print-sec="sec-att-15" title="列印此表">列印此表</button></div></article><article class="form-card" id="card-sec-att-16" data-open-form="sec-att-16" tabindex="0" role="button" aria-label="檢視 【FORM-16】2027 智慧城市展暨淨零城市展 進（撤）場加班申請表"><div class="fc-doc-preview"><div class="fc-doc-top"><span class="fc-code-pill">FORM-16</span></div><div class="fc-doc-title">進撤場加班申請表</div><p class="fc-doc-desc">進場（3/15 15:00 前）及撤場（3/20 10:00 前）加班費申請表</p><span class="fig-zoom-badge">點擊檢視完整表單</span></div><div class="fc-footer"><div class="fc-caption"><span class="fc-cap-code">FORM-16</span> 進撤場加班申請表</div><button type="button" class="fc-print-btn" data-print-sec="sec-att-16" title="列印此表">列印此表</button></div></article><article class="form-card" id="card-sec-att-17" data-open-form="sec-att-17" tabindex="0" role="button" aria-label="檢視 【FORM-17】2027 智慧城市展暨淨零城市展 進撤場檢查單"><div class="fc-doc-preview"><div class="fc-doc-top"><span class="fc-code-pill">FORM-17</span></div><div class="fc-doc-title">進撤場檢查單</div><p class="fc-doc-desc">3/15 進場與 3/20 撤場清點簽核單（未簽核各罰 3 萬元）</p><span class="fig-zoom-badge">點擊檢視完整表單</span></div><div class="fc-footer"><div class="fc-caption"><span class="fc-cap-code">FORM-17</span> 進撤場檢查單</div><button type="button" class="fc-print-btn" data-print-sec="sec-att-17" title="列印此表">列印此表</button></div></article><article class="form-card" id="card-sec-att-18-1" data-open-form="sec-att-18-1" tabindex="0" role="button" aria-label="檢視 【FORM-18－Ⅰ】2027 智慧城市展暨淨零城市展【廠商新聞稿】"><div class="fc-doc-preview"><div class="fc-doc-top"><span class="fc-code-pill">FORM-18-Ⅰ</span></div><div class="fc-doc-title">廠商新聞稿</div><p class="fc-doc-desc">展前媒體宣傳與新產品發表新聞稿投稿格式（2/12 前）</p><span class="fig-zoom-badge">點擊檢視完整表單</span></div><div class="fc-footer"><div class="fc-caption"><span class="fc-cap-code">FORM-18-Ⅰ</span> 廠商新聞稿</div><button type="button" class="fc-print-btn" data-print-sec="sec-att-18-1" title="列印此表">列印此表</button></div></article><article class="form-card" id="card-sec-att-18-2" data-open-form="sec-att-18-2" tabindex="0" role="button" aria-label="檢視 【FORM-18－Ⅱ】2027 智慧城市展暨淨零城市展【攤位活動調查表】"><div class="fc-doc-preview"><div class="fc-doc-top"><span class="fc-code-pill">FORM-18-Ⅱ</span></div><div class="fc-doc-title">攤位活動調查表</div><p class="fc-doc-desc">展期（2027/3/16–3/19）攤位開幕式／記者會／論壇活動調查表（2/26 前）</p><span class="fig-zoom-badge">點擊檢視完整表單</span></div><div class="fc-footer"><div class="fc-caption"><span class="fc-cap-code">FORM-18-Ⅱ</span> 攤位活動調查表</div><button type="button" class="fc-print-btn" data-print-sec="sec-att-18-2" title="列印此表">列印此表</button></div></article>
+        </div>
+      </div>
+    </section>
+    
+<div id="formsPrintSource" class="forms-print-source">
 
     <section id="sec-form-01" class="manual-section group-forms print-one-page" data-group="forms">
       <div class="sec-header">
@@ -1730,6 +1951,7 @@
       </div>
     </section>
     
+</div>
 
         <section id="sec-maps" class="manual-section group-maps" data-group="maps">
           <div class="sec-header">
@@ -1750,6 +1972,24 @@
   </div>
 
   <button type="button" class="back-top" id="backTopBtn">↑ 回到頂端</button>
+
+  <div class="form-modal" id="formModal" role="dialog" aria-modal="true" aria-label="表單內容檢視視窗">
+    <div class="fm-bar">
+      <div class="fm-title-wrap">
+        <span class="fm-counter" id="fmCounter">1 / 26</span>
+        <div class="fm-title" id="fmTitle"></div>
+      </div>
+      <div class="fm-controls">
+        <button type="button" class="lb-btn" id="fmPrev">← 上一份</button>
+        <button type="button" class="lb-btn" id="fmNext">下一份 →</button>
+        <button type="button" class="lb-btn fm-btn-print" id="fmPrint">列印此表</button>
+        <button type="button" class="lb-btn" id="fmClose">關閉 ✕</button>
+      </div>
+    </div>
+    <div class="fm-stage" id="fmStage">
+      <div class="fm-sheet" id="fmSheet"></div>
+    </div>
+  </div>
 
   <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="圖片檢視器">
     <div class="lb-bar">
@@ -1782,24 +2022,13 @@
         backdrop.classList.toggle('open');
       });
       backdrop.addEventListener('click', closeDrawer);
-      sidebar.querySelectorAll('.toc-link').forEach(a => {
-        a.addEventListener('click', () => {
-          // Ensure target section is visible even if filtered
-          const targetId = a.dataset.target;
-          const sec = document.getElementById(targetId);
-          if (sec && sec.classList.contains('hidden-by-filter')) {
-            applyFilter('all');
-          }
-          closeDrawer();
-        });
-      });
 
       // Category Filter Tabs
       const filterTabs = document.querySelectorAll('.filter-tab');
-      const allSections = document.querySelectorAll('.manual-section');
+      const visibleSections = document.querySelectorAll('#manualContent > .manual-section');
       function applyFilter(group) {
         filterTabs.forEach(t => t.classList.toggle('active', t.dataset.filter === group));
-        allSections.forEach(sec => {
+        visibleSections.forEach(sec => {
           const match = group === 'all' || sec.dataset.group === group;
           sec.classList.toggle('hidden-by-filter', !match);
         });
@@ -1808,10 +2037,106 @@
         tab.addEventListener('click', () => applyFilter(tab.dataset.filter));
       });
 
+      // Form Viewer Modal (mirrors Lightbox UX)
+      const formModal = document.getElementById('formModal');
+      const fmTitle = document.getElementById('fmTitle');
+      const fmCounter = document.getElementById('fmCounter');
+      const fmSheet = document.getElementById('fmSheet');
+      const fmStage = document.getElementById('fmStage');
+      const fmPrintBtn = document.getElementById('fmPrint');
+      const formSourceSections = Array.from(document.querySelectorAll('#formsPrintSource > .manual-section'));
+      const formIdOrder = formSourceSections.map(s => s.id);
+      let currentFormIdx = -1;
+
+      function bindLightboxFigures(root) {
+        root.querySelectorAll('.doc-figure').forEach(fig => {
+          fig.addEventListener('click', () => {
+            const imgEl = fig.querySelector('img');
+            if (imgEl) openLightbox(imgEl.src, fig.dataset.lightboxCap);
+          });
+        });
+      }
+
+      function openFormModal(secId) {
+        const idx = formIdOrder.indexOf(secId);
+        if (idx === -1) return;
+        currentFormIdx = idx;
+        const srcSec = formSourceSections[idx];
+        const titleEl = srcSec.querySelector('.sec-header h2');
+        const bodyEl = srcSec.querySelector('.sec-body');
+        fmTitle.textContent = titleEl ? titleEl.textContent : secId;
+        fmCounter.textContent = `${idx + 1} / ${formIdOrder.length}`;
+        fmPrintBtn.textContent = srcSec.classList.contains('print-one-page') ? '列印此表（單頁 A4）' : '列印此表';
+        fmSheet.innerHTML = bodyEl ? bodyEl.innerHTML : '';
+        bindLightboxFigures(fmSheet);
+        fmStage.scrollTop = 0;
+        formModal.classList.add('open');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeFormModal() {
+        formModal.classList.remove('open');
+        if (!lb.classList.contains('open')) document.body.style.overflow = '';
+      }
+
+      document.querySelectorAll('.form-card').forEach(card => {
+        const open = () => openFormModal(card.dataset.openForm);
+        card.addEventListener('click', (e) => {
+          if (e.target.closest('.fc-print-btn')) return;
+          open();
+        });
+        card.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            if (e.target.closest('.fc-print-btn')) return;
+            e.preventDefault();
+            open();
+          }
+        });
+      });
+      document.getElementById('fmPrev').addEventListener('click', () => {
+        if (currentFormIdx < 0) return;
+        openFormModal(formIdOrder[(currentFormIdx - 1 + formIdOrder.length) % formIdOrder.length]);
+      });
+      document.getElementById('fmNext').addEventListener('click', () => {
+        if (currentFormIdx < 0) return;
+        openFormModal(formIdOrder[(currentFormIdx + 1) % formIdOrder.length]);
+      });
+      document.getElementById('fmClose').addEventListener('click', closeFormModal);
+      formModal.addEventListener('click', (e) => {
+        if (e.target === formModal || e.target === fmStage) closeFormModal();
+      });
+
+      // TOC links (scroll to section, or open modal for forms)
+      sidebar.querySelectorAll('.toc-link').forEach(a => {
+        a.addEventListener('click', (e) => {
+          const targetId = a.dataset.target;
+          if (a.dataset.isForm === '1') {
+            e.preventDefault();
+            const hub = document.getElementById('sec-forms-hub');
+            if (hub && hub.classList.contains('hidden-by-filter')) applyFilter('all');
+            const card = document.getElementById('card-' + targetId);
+            if (card) card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            openFormModal(targetId);
+            closeDrawer();
+            return;
+          }
+          const sec = document.getElementById(targetId);
+          if (sec && sec.classList.contains('hidden-by-filter')) applyFilter('all');
+          closeDrawer();
+        });
+      });
+
       // Attachment jump links inside deadlines table
       document.querySelectorAll('.att-jump').forEach(link => {
-        link.addEventListener('click', () => {
+        link.addEventListener('click', (e) => {
           const id = link.getAttribute('href').slice(1);
+          if (formIdOrder.includes(id)) {
+            e.preventDefault();
+            const hub = document.getElementById('sec-forms-hub');
+            if (hub && hub.classList.contains('hidden-by-filter')) applyFilter('all');
+            openFormModal(id);
+            return;
+          }
           const sec = document.getElementById(id);
           if (sec && sec.classList.contains('hidden-by-filter')) applyFilter('all');
         });
@@ -1829,7 +2154,7 @@
           }
         });
       }, { rootMargin: '-80px 0px -75% 0px', threshold: 0 });
-      allSections.forEach(sec => observer.observe(sec));
+      visibleSections.forEach(sec => observer.observe(sec));
 
       // Copy bank account prefix
       document.querySelectorAll('.copy-btn').forEach(btn => {
@@ -1851,23 +2176,30 @@
         document.body.classList.remove('printing-single');
         document.querySelectorAll('.print-target').forEach(el => el.classList.remove('print-target'));
       }
+      function printSingleSection(secId) {
+        const sec = document.getElementById(secId);
+        if (!sec) return;
+        cleanupSinglePrint();
+        sec.classList.add('print-target');
+        document.body.classList.add('printing-single');
+        window.print();
+      }
       window.addEventListener('afterprint', cleanupSinglePrint);
       document.getElementById('printAllBtn').addEventListener('click', () => {
         cleanupSinglePrint();
         window.print();
       });
-      document.querySelectorAll('.print-one-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-          const sec = document.getElementById(btn.dataset.printSec);
-          if (!sec) return;
-          cleanupSinglePrint();
-          sec.classList.add('print-target');
-          document.body.classList.add('printing-single');
-          window.print();
+      document.querySelectorAll('.print-one-btn, .fc-print-btn').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          printSingleSection(btn.dataset.printSec);
         });
       });
+      fmPrintBtn.addEventListener('click', () => {
+        if (currentFormIdx >= 0) printSingleSection(formIdOrder[currentFormIdx]);
+      });
 
-      // Full-text live search with highlight & next/prev navigation
+      // Full-text live search with highlight & next/prev navigation (including inside forms)
       const searchInput = document.getElementById('searchInput');
       const searchStatus = document.getElementById('searchStatus');
       const searchPrev = document.getElementById('searchPrev');
@@ -1892,7 +2224,15 @@
         hitIdx = (idx + hits.length) % hits.length;
         const cur = hits[hitIdx];
         cur.classList.add('current-hit');
-        cur.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        const hiddenFormSec = cur.closest('#formsPrintSource > .manual-section');
+        if (hiddenFormSec) {
+          openFormModal(hiddenFormSec.id);
+          const modalHit = fmSheet.querySelector('mark.search-hit.current-hit') || fmSheet.querySelector('mark.search-hit');
+          if (modalHit) modalHit.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        } else {
+          if (formModal.classList.contains('open')) closeFormModal();
+          cur.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
         searchStatus.textContent = `${hitIdx + 1} / ${hits.length}`;
       }
 
@@ -1912,6 +2252,8 @@
             if (!node.nodeValue || !node.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
             const p = node.parentNode;
             if (!p || p.tagName === 'SCRIPT' || p.tagName === 'STYLE' || p.tagName === 'BUTTON') return NodeFilter.FILTER_REJECT;
+            // Skip duplicate card text inside #sec-forms-hub so hits jump straight to exact form content
+            if (p.closest && p.closest('#sec-forms-hub')) return NodeFilter.FILTER_REJECT;
             return node.nodeValue.toLowerCase().includes(lowerQ) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_SKIP;
           }
         });
@@ -1983,21 +2325,24 @@
       }
       function closeLightbox() {
         lb.classList.remove('open');
-        document.body.style.overflow = '';
+        if (!formModal.classList.contains('open')) document.body.style.overflow = '';
       }
-      document.querySelectorAll('.doc-figure').forEach(fig => {
-        fig.addEventListener('click', () => {
-          const imgEl = fig.querySelector('img');
-          if (imgEl) openLightbox(imgEl.src, fig.dataset.lightboxCap);
-        });
-      });
+      bindLightboxFigures(document);
       document.getElementById('lbZoomIn').addEventListener('click', () => { lbScale = Math.min(3, +(lbScale + 0.35).toFixed(2)); updateLbTransform(); });
       document.getElementById('lbZoomOut').addEventListener('click', () => { lbScale = Math.max(0.5, +(lbScale - 0.35).toFixed(2)); updateLbTransform(); });
       document.getElementById('lbRotate').addEventListener('click', () => { lbDeg = (lbDeg + 90) % 360; updateLbTransform(); });
       document.getElementById('lbReset').addEventListener('click', () => { lbScale = 1; lbDeg = 0; updateLbTransform(); });
       document.getElementById('lbClose').addEventListener('click', closeLightbox);
       lb.addEventListener('click', (e) => { if (e.target === lb || e.target.id === 'lbStage') closeLightbox(); });
-      document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && lb.classList.contains('open')) closeLightbox(); });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          if (lb.classList.contains('open')) closeLightbox();
+          else if (formModal.classList.contains('open')) closeFormModal();
+        } else if (formModal.classList.contains('open') && !lb.classList.contains('open')) {
+          if (e.key === 'ArrowLeft') document.getElementById('fmPrev').click();
+          else if (e.key === 'ArrowRight') document.getElementById('fmNext').click();
+        }
+      });
 
       // Back to top button
       const backTopBtn = document.getElementById('backTopBtn');
