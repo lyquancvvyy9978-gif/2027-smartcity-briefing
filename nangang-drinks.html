@@ -1,0 +1,1631 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>南港展覽館 2 館周邊・手搖飲＆咖啡瀑布流地圖</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body {
+      background-color: #F7F2EA;
+      background-image:
+        radial-gradient(rgba(122, 102, 82, 0.055) 1px, transparent 0),
+        radial-gradient(rgba(79, 109, 90, 0.04) 1px, transparent 0);
+      background-size: 28px 28px;
+      background-position: 0 0, 14px 14px;
+      color: #2E2620;
+    }
+    .font-editorial {
+      font-family: "Noto Serif TC", "Songti TC", "PingFang TC", Georgia, serif;
+    }
+    .paper-card {
+      background-color: #FFFDF9;
+      border: 1px solid #E6DCCE;
+      box-shadow: 0 2px 10px rgba(74, 56, 38, 0.04);
+    }
+    .paper-card-hover:hover {
+      border-color: #4F6D5A;
+      box-shadow: 0 8px 24px rgba(74, 56, 38, 0.09);
+      transform: translateY(-2px);
+    }
+    .masonry-grid {
+      column-count: 1;
+      column-gap: 1.15rem;
+    }
+    @media (min-width: 640px) {
+      .masonry-grid { column-count: 2; }
+    }
+    @media (min-width: 1024px) {
+      .masonry-grid { column-count: 3; }
+    }
+    .masonry-item {
+      break-inside: avoid;
+      margin-bottom: 1.15rem;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+    .pin-group {
+      cursor: pointer;
+      transition: filter 0.18s ease;
+    }
+    .pin-group:hover {
+      filter: brightness(1.08);
+    }
+    .card-highlight {
+      border-color: #4F6D5A !important;
+      box-shadow: 0 0 0 2px rgba(79, 109, 90, 0.32), 0 10px 24px rgba(74, 56, 38, 0.1) !important;
+    }
+    .tea-stamp {
+      border: 1.5px solid #B56247;
+      color: #B56247;
+      background: rgba(181, 98, 71, 0.06);
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="antialiased m-0 p-0">
+  <div class="max-w-6xl mx-auto px-3 sm:px-6 py-6 space-y-5 min-w-0">
+
+    <!-- Header -->
+    <header class="paper-card rounded-3xl p-5 sm:p-7 relative overflow-hidden">
+      <div class="pointer-events-none absolute -right-12 -top-12 w-44 h-44 rounded-full border-[14px] border-[#E8DEC8]/45"></div>
+      <div class="pointer-events-none absolute right-8 -bottom-16 w-32 h-32 rounded-full border-[10px] border-[#DCE5DC]/45"></div>
+
+      <div class="relative flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div class="space-y-2 min-w-0">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="tea-stamp inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md text-xs font-semibold tracking-wider">
+              茶咖誌・南港 2 館
+            </span>
+            <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-medium bg-[#EEF3EE] text-[#3F5B49] border border-[#D4E0D6]">
+              Google 地圖真實方位・星級排序
+            </span>
+          </div>
+          <h1 class="font-editorial text-2xl sm:text-3xl font-bold tracking-wide text-[#2A211B]">
+            南港展覽館 2 館周邊・手搖飲＆咖啡瀑布流地圖
+          </h1>
+          <p class="text-xs sm:text-sm text-[#6E6054] max-w-2xl leading-relaxed">
+            以「台北南港展覽館 2 館（經貿二路 2 號）」為步行起點基準，收錄周邊人氣手搖飲與精品／連鎖咖啡店，依 Google 地圖真實經緯度繪製並按 Google 星級由高至低排序。
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2 shrink-0">
+          <a href="https://www.google.com/maps/search/%E6%89%8B%E6%90%96%E9%A3%B2+%E5%92%96%E5%95%A1/@25.0564,121.6161,16z" target="_blank" rel="noopener noreferrer"
+            class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-semibold bg-[#4F6D5A] text-white hover:bg-[#3F5B49] transition">
+            <span>📍</span>
+            <span>開啟 Google 地圖 ↗</span>
+          </a>
+          <button id="toggleMapBtn" type="button"
+            class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-medium border border-[#D8CBB8] bg-[#FAF6F0] hover:bg-[#EFE7DA] text-[#3F342B] transition cursor-pointer">
+            <span>🗺️</span>
+            <span id="toggleMapText">收合地圖</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- KPI Row -->
+      <div class="relative grid grid-cols-2 sm:grid-cols-4 gap-3 pt-4 mt-4 border-t border-dashed border-[#DFD4C3]">
+        <div class="rounded-2xl bg-[#FAF6F0] border border-[#EAE0D2] px-3.5 py-2.5">
+          <div class="text-xs text-[#7D6E60] tracking-wide">收錄門市總數</div>
+          <div class="font-editorial text-xl font-bold tabular-nums text-[#2E2620] mt-0.5" id="statTotal">--</div>
+        </div>
+        <div class="rounded-2xl bg-[#FAF6F0] border border-[#EAE0D2] px-3.5 py-2.5">
+          <div class="text-xs text-[#7D6E60] tracking-wide">平均 Google 星級</div>
+          <div class="font-editorial text-xl font-bold tabular-nums text-[#B87A28] mt-0.5" id="statAvg">--</div>
+        </div>
+        <div class="rounded-2xl bg-[#FAF6F0] border border-[#EAE0D2] px-3.5 py-2.5">
+          <div class="text-xs text-[#7D6E60] tracking-wide">4.0★ 以上推薦</div>
+          <div class="font-editorial text-xl font-bold tabular-nums text-[#456652] mt-0.5" id="statHigh">--</div>
+        </div>
+        <div class="rounded-2xl bg-[#FAF6F0] border border-[#EAE0D2] px-3.5 py-2.5">
+          <div class="text-xs text-[#7D6E60] tracking-wide">2 館步行 8 分內</div>
+          <div class="font-editorial text-xl font-bold tabular-nums text-[#A65840] mt-0.5" id="statNear">--</div>
+        </div>
+      </div>
+    </header>
+
+    <!-- GPS-Accurate Google Maps Style Interactive Map -->
+    <section id="mapSection" class="paper-card rounded-3xl p-4 sm:p-5 space-y-3">
+      <div class="flex flex-wrap items-center justify-between gap-2.5">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="font-editorial text-sm sm:text-base font-bold text-[#2E2620]">Google 地圖真實方位・飲品分布</span>
+          <div class="inline-flex rounded-full p-0.5 bg-[#EFE7DA] border border-[#DFD4C3] text-xs">
+            <button id="viewZoomBtn" type="button" class="px-3 py-1 rounded-full font-semibold transition cursor-pointer bg-[#4F6D5A] text-white">
+              2 館步行圈（放大）
+            </button>
+            <button id="viewAllBtn" type="button" class="px-3 py-1 rounded-full font-medium transition cursor-pointer text-[#5C4E41] hover:text-[#2E2620]">
+              全區總覽（含南港站・昆陽）
+            </button>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-[#6E6054]">
+          <span class="inline-flex items-center gap-1.5 font-semibold text-[#2A3F32]"><span class="w-3 h-3 rounded-sm inline-block bg-[#2F523D] border border-[#1E3828]"></span>2 館（起點）</span>
+          <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full inline-block bg-[#6E6054]"></span>手搖飲</span>
+          <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-[3px] inline-block bg-[#6E6054]"></span>咖啡店</span>
+          <span class="text-[#CBBCA5]">|</span>
+          <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full inline-block bg-[#456A54]"></span>4.2★+</span>
+          <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full inline-block bg-[#C08334]"></span>3.8–4.1★</span>
+          <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full inline-block bg-[#B86852]"></span>3.7★-</span>
+        </div>
+      </div>
+
+      <div class="w-full overflow-x-auto rounded-2xl border border-[#E5DAC8] bg-[#F4EFE6] relative">
+        <svg id="areaMap" viewBox="0 0 960 440" class="w-full min-w-[680px] h-auto block select-none" role="img" aria-label="依據 Google 地圖經緯度繪製之南港展覽館2館周邊手搖飲與咖啡店地圖"></svg>
+      </div>
+
+      <!-- Active Pin Banner -->
+      <div id="mapHint" class="hidden flex-wrap items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl bg-[#EEF3EE] border border-[#CFE0D2] text-xs">
+        <span id="mapHintText" class="text-[#2A3F32] font-medium"></span>
+        <div class="flex items-center gap-3">
+          <a id="mapHintNav" href="#" target="_blank" rel="noopener noreferrer" class="text-[#2F523D] font-semibold underline">從 2 館步行導航 ↗</a>
+          <button id="clearSelectionBtn" type="button" class="text-[#6E6054] hover:underline cursor-pointer">清除標記</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Controls & Filter Bar -->
+    <section class="paper-card rounded-2xl p-3.5 sm:p-4 space-y-3 sticky top-2 z-20">
+      <div class="flex flex-wrap items-center gap-2.5">
+        <!-- Main Category Tabs: 全部 / 手搖飲 / 咖啡店 -->
+        <div id="typeTabs" class="inline-flex rounded-full p-0.5 bg-[#EFE7DA] border border-[#DFD4C3] text-xs shrink-0"></div>
+
+        <!-- Search -->
+        <div class="relative flex-1 min-w-[160px]">
+          <input id="searchInput" type="search" placeholder="搜尋品牌、必喝飲品或路名（如：手沖、約翰、冉冉、913）"
+            class="w-full px-4 py-2 rounded-full text-xs sm:text-sm bg-[#FAF6F0] border border-[#DFD4C3] text-[#2E2620] placeholder:text-[#9A8B7C] focus:outline-none focus:border-[#4F6D5A] focus:bg-[#FFFDF9] transition" />
+        </div>
+
+        <!-- Sort Select -->
+        <select id="sortSelect" aria-label="排序方式"
+          class="px-3.5 py-2 rounded-full text-xs sm:text-sm bg-[#FAF6F0] border border-[#DFD4C3] text-[#3B2F26] focus:outline-none focus:border-[#4F6D5A] cursor-pointer">
+          <option value="rating_desc">★ Google 星級：高 → 低</option>
+          <option value="reviews_desc">💬 評論數：多 → 少</option>
+          <option value="walk_asc">🚶 距 2 館步行：近 → 遠</option>
+        </select>
+
+        <!-- Mobile Filter Toggle -->
+        <button id="mobileFilterToggle" type="button"
+          class="sm:hidden px-3.5 py-2 rounded-full text-xs font-medium bg-[#EFE7DA] text-[#3B2F26] border border-[#DFD4C3] cursor-pointer">
+          進階篩選 ▾
+        </button>
+      </div>
+
+      <div id="filterPanel" class="hidden sm:flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 pt-2.5 border-t border-dashed border-[#E6DCCE]">
+        <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5" id="zoneFilters"></div>
+        <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5" id="styleFilters"></div>
+      </div>
+    </section>
+
+    <!-- Results Count -->
+    <div class="flex items-center justify-between px-1.5 text-xs text-[#7D6E60]">
+      <span id="resultCount" class="font-medium">顯示中...</span>
+      <span>評分依據：Google 地圖公開星級與評論數</span>
+    </div>
+
+    <!-- Waterfall Masonry Grid -->
+    <main id="waterfallGrid" class="masonry-grid" aria-live="polite"></main>
+
+    <!-- Empty State -->
+    <div id="emptyState" class="hidden paper-card rounded-3xl p-10 text-center space-y-2.5">
+      <div class="text-3xl">☕</div>
+      <div class="font-editorial text-base font-bold text-[#2E2620]">找不到符合條件的飲品或咖啡門市</div>
+      <p class="text-xs text-[#7D6E60]">換個分類或商圈條件，重新找一杯今日好茶或好咖啡吧</p>
+      <button id="resetFiltersBtn" type="button"
+        class="mt-2 px-4 py-2 rounded-full text-xs font-medium bg-[#4F6D5A] text-white hover:bg-[#3F5B49] transition cursor-pointer">
+        重設所有篩選
+      </button>
+    </div>
+
+    <!-- Footer Note -->
+    <footer class="text-center text-xs text-[#8C7B6A] pt-3 pb-8 space-y-1">
+      <p>地圖方位與路網依 Google 地圖真實經緯度（WGS84）投影繪製，步行時間以「南港展覽館 2 館（經貿二路 2 號）」為基準估算。</p>
+      <p>地圖圖釘形狀：圓形為手搖飲、圓角方形為咖啡店；點擊任一卡片或圖釘即可查看詳細介紹與 2 館出發步行導航。</p>
+    </footer>
+  </div>
+
+  <!-- Detail Modal -->
+  <div id="detailModal" class="hidden fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4" style="background: rgba(46, 38, 32, 0.42); backdrop-filter: blur(2px);">
+    <div class="bg-[#FFFDF9] border border-[#E5DAC8] w-full sm:max-w-lg rounded-t-3xl sm:rounded-3xl p-5 sm:p-6 space-y-4 max-h-[88vh] overflow-y-auto shadow-2xl">
+      <div class="flex items-start justify-between gap-3">
+        <div class="space-y-1.5">
+          <div class="flex items-center gap-2 flex-wrap">
+            <span id="modalRank" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-[#4F6D5A] text-white"></span>
+            <span id="modalType" class="px-2.5 py-0.5 rounded-full text-xs font-semibold"></span>
+            <span id="modalZone" class="px-2.5 py-0.5 rounded-full text-xs bg-[#F3ECE0] text-[#5C4E41] border border-[#E6DCCE]"></span>
+          </div>
+          <h2 id="modalTitle" class="font-editorial text-xl font-bold text-[#2A211B]"></h2>
+          <p id="modalBranch" class="text-xs text-[#7D6E60]"></p>
+        </div>
+        <button id="closeModalBtn" type="button" aria-label="關閉視窗"
+          class="w-8 h-8 rounded-full flex items-center justify-center bg-[#F3ECE0] text-[#5C4E41] hover:bg-[#E7DCCB] cursor-pointer shrink-0">
+          ✕
+        </button>
+      </div>
+
+      <div class="flex items-center gap-4 p-3.5 rounded-2xl bg-[#FAF6F0] border border-[#EAE0D2]">
+        <div>
+          <div class="text-xs text-[#7D6E60]">Google 星級</div>
+          <div id="modalRating" class="font-editorial text-xl font-bold text-[#B87A28] tabular-nums"></div>
+        </div>
+        <div class="h-8 w-px bg-[#DFD4C3]"></div>
+        <div>
+          <div class="text-xs text-[#7D6E60]">距 2 館步行</div>
+          <div id="modalWalk" class="text-xs sm:text-sm font-semibold text-[#2E2620]"></div>
+        </div>
+        <div class="h-8 w-px bg-[#DFD4C3]"></div>
+        <div>
+          <div class="text-xs text-[#7D6E60]">價位區間</div>
+          <div id="modalPrice" class="text-xs sm:text-sm font-semibold text-[#2E2620]"></div>
+        </div>
+      </div>
+
+      <div class="space-y-2">
+        <div class="text-xs font-semibold text-[#4F6D5A] tracking-wide">✦ 招牌必點推薦</div>
+        <div id="modalDrinks" class="flex flex-wrap gap-1.5"></div>
+      </div>
+
+      <div class="space-y-1.5">
+        <div class="text-xs font-semibold text-[#4F6D5A] tracking-wide">✦ 品飲筆記與點法建議</div>
+        <p id="modalNote" class="text-xs sm:text-sm leading-relaxed text-[#5C4E41]"></p>
+      </div>
+
+      <div class="space-y-1.5 pt-3 border-t border-dashed border-[#DFD4C3] text-xs text-[#6E6054]">
+        <div class="flex items-start gap-2"><span>📍</span><span id="modalAddress"></span></div>
+        <div class="flex items-start gap-2"><span>🕒</span><span id="modalHours"></span></div>
+        <div class="flex items-start gap-2"><span>📞</span><span id="modalPhone"></span></div>
+      </div>
+
+      <div class="flex gap-2.5 pt-1">
+        <a id="modalMapLink" href="#" target="_blank" rel="noopener noreferrer"
+          class="flex-1 text-center py-2.5 px-4 rounded-full text-xs sm:text-sm font-semibold bg-[#4F6D5A] text-white hover:bg-[#3F5B49] transition">
+          從 2 館 Google 步行導航 ↗
+        </a>
+        <button id="modalFocusPinBtn" type="button"
+          class="py-2.5 px-4 rounded-full text-xs sm:text-sm font-medium bg-[#FAF6F0] text-[#3B2F26] border border-[#D8CBB8] hover:bg-[#EFE7DA] transition cursor-pointer">
+          在地圖顯示
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Origin: 台北南港展覽館 2 館 (經貿二路2號)
+    const HALL2 = { lat: 25.0564, lng: 121.6161 };
+
+    const SHOPS = [
+      // === 手搖飲 (19 家) ===
+      {
+        id: "chaffee-citylink",
+        category: "tea",
+        brand: "天仁茗茶 CHAFFEE",
+        branch: "南港車站 CITYLINK 店",
+        rating: 4.7,
+        reviews: 2912,
+        zone: "南港車站・昆陽",
+        style: "青茶・烏龍",
+        walkMin: 14,
+        walkLabel: "捷運 1 站 / 步行約 14 分",
+        price: "$55–$95",
+        address: "臺北市南港區忠孝東路七段369號 B棟2F",
+        hours: "週日–週四 11:00–21:30｜週五–週六 11:00–22:00",
+        phone: "02-2652-9036",
+        signatures: ["913茶王拿鐵", "御選綠茶拿鐵", "珍珠鮮奶茶", "帕尼尼輕食"],
+        note: "南港區評分最高、評論數近三千則的口碑霸主。現沖茶香濃郁、品質穩定，結合輕食與舒適座位，展後轉乘高鐵或台鐵前順路外帶一杯 913 茶王拿鐵最對味。",
+        tip: "推薦點法：913茶王拿鐵・微糖少冰",
+        lat: 25.0528, lng: 121.6072, dx: 10, dy: -8
+      },
+      {
+        id: "comebuy-kunyang",
+        category: "tea",
+        brand: "COMEBUY",
+        branch: "南港昆陽店",
+        rating: 4.4,
+        reviews: 503,
+        zone: "南港車站・昆陽",
+        style: "果茶・配料",
+        walkMin: 20,
+        walkLabel: "捷運 2 站（昆陽站旁）",
+        price: "$40–$75",
+        address: "臺北市南港區昆陽街140巷1號",
+        hours: "週一–週五 10:30–22:00｜週六–週日 10:30–21:00",
+        phone: "02-2788-2050",
+        signatures: ["海神奶茶", "玩火", "百香搖果樂", "雙Q奶茶"],
+        note: "主打單杯現萃茶技術，茶香清亮不澀口。南港昆陽店出杯俐落、Google 評分高達 4.4 顆星，是許多南港上班族下午茶團購外送的常勝軍。",
+        tip: "推薦點法：海神・微糖微冰＋粉條／晶球",
+        lat: 25.0507, lng: 121.5944, dx: 12, dy: -8
+      },
+      {
+        id: "john-tea-nangang",
+        category: "tea",
+        brand: "約翰紅茶公司",
+        branch: "南港門市",
+        rating: 4.2,
+        reviews: 1039,
+        zone: "展館步行圈",
+        style: "紅茶・鮮奶茶",
+        walkMin: 4,
+        walkLabel: "步行約 4 分鐘",
+        price: "$50–$85",
+        address: "臺北市南港區興東街7號",
+        hours: "週一–週五 10:00–21:00｜週六–週日 11:00–21:00",
+        phone: "02-2785-6777",
+        signatures: ["煮濃那堤", "雨果那堤", "生乳紅茶", "茶中香檳"],
+        note: "台北紅茶控心中的殿堂級名店，全台分店極少，從 2 館往西走過經貿二路只要 4 分鐘！英倫藍白質感店面，「煮濃那堤」濃郁厚實、「雨果那堤」帶煙燻果香，展期必朝聖。",
+        tip: "推薦點法：煮濃那堤（中杯）三分糖固定少冰；喜歡茶感選雨果那堤",
+        lat: 25.0554, lng: 121.6143, dx: 0, dy: -12
+      },
+      {
+        id: "kebuke-kunyang",
+        category: "tea",
+        brand: "可不可熟成茶行",
+        branch: "台北昆陽店",
+        rating: 4.2,
+        reviews: 189,
+        zone: "南港車站・昆陽",
+        style: "紅茶・鮮奶茶",
+        walkMin: 20,
+        walkLabel: "捷運 2 站（忠孝東路六段）",
+        price: "$35–$75",
+        address: "臺北市南港區忠孝東路六段426號",
+        hours: "每日 10:00–21:30",
+        phone: "02-2785-6655",
+        signatures: ["熟成紅茶", "熟成歐蕾", "胭脂紅茶", "白玉歐蕾"],
+        note: "原南港路一段門市已歇業，目前鄰近首選為評價穩定的昆陽店。經典斯里蘭卡熟成紅茶果香圓潤，搭配白玉珍珠與鮮奶依然是不敗經典。",
+        tip: "推薦點法：白玉歐蕾・微糖少冰",
+        lat: 25.0504, lng: 121.5928, dx: -10, dy: 8
+      },
+      {
+        id: "peak-tea-nangang",
+        category: "tea",
+        brand: "青山－青茶專業製作",
+        branch: "台北南港店",
+        rating: 4.1,
+        reviews: 73,
+        zone: "南港路一段",
+        style: "青茶・烏龍",
+        walkMin: 5,
+        walkLabel: "步行約 5 分鐘",
+        price: "$35–$80",
+        address: "臺北市南港區南港路一段153號",
+        hours: "每日 10:30–20:30",
+        phone: "02-2651-1562",
+        signatures: ["冬青", "春青", "香鳶尾青茶那堤", "菜燕青茶"],
+        note: "近年話題度爆棚的高山青茶專門店進駐南港路一段！以春、夏、秋、冬四款海拔青茶為核心，清香回甘不苦澀，逛完 2 館來一杯無糖青茶超解渴。",
+        tip: "推薦點法：冬青無糖微冰，或點期間限定花香青茶那堤",
+        lat: 25.0548, lng: 121.6129, dx: 0, dy: 12
+      },
+      {
+        id: "50lan-nangang",
+        category: "tea",
+        brand: "50嵐",
+        branch: "南港園區店",
+        rating: 4.0,
+        reviews: 630,
+        zone: "南港路一段",
+        style: "紅茶・鮮奶茶",
+        walkMin: 4,
+        walkLabel: "步行約 4 分鐘",
+        price: "$35–$70",
+        address: "臺北市南港區南港路一段116號1樓",
+        hours: "週一–週五 10:00–22:00｜週六–週日 11:00–22:00",
+        phone: "02-2782-2018",
+        signatures: ["四季春珍波椰（1號）", "波霸紅茶拿鐵", "冰淇淋紅茶", "燕麥紅茶拿鐵"],
+        note: "台灣手搖飲永遠的定海神針！從 2 館沿南港路一段往西步行 4 分鐘就到，評論數破 600 則、外帶出餐速度飛快，買一杯 1 號或波霸紅茶拿鐵零失誤。",
+        tip: "推薦點法：波霸紅茶拿鐵・三分糖溫飲或少冰（自取買 5 送 1）",
+        lat: 25.0551, lng: 121.6140, dx: 12, dy: 10
+      },
+      {
+        id: "guiji-kunyang",
+        category: "tea",
+        brand: "龜記茗品",
+        branch: "南港昆陽店",
+        rating: 4.0,
+        reviews: 374,
+        zone: "南港車站・昆陽",
+        style: "果茶・配料",
+        walkMin: 18,
+        walkLabel: "捷運 2 站（南港路三段）",
+        price: "$40–$75",
+        address: "臺北市南港區南港路三段5號",
+        hours: "週一–週五 10:00–21:00｜週六–週日 11:00–20:00",
+        phone: "02-2653-7779",
+        signatures: ["紅柚翡翠", "蘋果紅萱", "三十三茶王", "紫葡蘆薈春"],
+        note: "南港地區老字號高人氣龜記分店，外送涵蓋南軟與展覽館周邊，主打古早味與新鮮果茶，「紅柚翡翠」滿滿手工挖取葡萄柚果粒，酸甜清爽。",
+        tip: "推薦點法：紅柚翡翠・微糖少冰",
+        lat: 25.0539, lng: 121.5948, dx: 0, dy: 0
+      },
+      {
+        id: "guiji-ctbc",
+        category: "tea",
+        brand: "龜記茗品",
+        branch: "南港中信店",
+        rating: 4.0,
+        reviews: 327,
+        zone: "LaLaport・中信",
+        style: "果茶・配料",
+        walkMin: 6,
+        walkLabel: "步行約 6 分鐘（中信 C棟3F）",
+        price: "$45–$80",
+        address: "臺北市南港區經貿二路186號 C棟3樓（206櫃）",
+        hours: "週日–週三 11:30–21:00｜週四–週五 11:30–21:30",
+        phone: "02-2653-3331",
+        signatures: ["紅柚翡翠", "三十三茶王", "茶王奶茶", "冬瓜鮮乳"],
+        note: "就在 2 館正北方的中國信託金融園區美食街內！下雨天或大太陽看展時，走過來吹冷氣吃飯順便買杯龜記最方便。",
+        tip: "推薦點法：三十三茶王無糖去冰，茶韻厚實回甘",
+        lat: 25.0595, lng: 121.6152, dx: 14, dy: -10
+      },
+      {
+        id: "macu-nangang",
+        category: "tea",
+        brand: "麻古茶坊 MACU",
+        branch: "南港軟體園區店",
+        rating: 4.0,
+        reviews: 322,
+        zone: "展館步行圈",
+        style: "果茶・配料",
+        walkMin: 4,
+        walkLabel: "步行約 4 分鐘",
+        price: "$40–$95",
+        address: "臺北市南港區興東街7-2號",
+        hours: "週一–週五 08:30–21:30｜週六–週日 09:00–21:00",
+        phone: "02-2788-8190",
+        signatures: ["芝芝葡萄果粒", "楊枝甘露2.0", "翡翠柳橙", "高山金萱茶"],
+        note: "就在約翰紅茶公司隔壁！早上 8:30 就營業，是 2 館佈展廠商與早鳥觀展人的救星。果粒茶新鮮實在，芝芝奶蓋系列與翡翠柳橙長年熱賣。",
+        tip: "推薦點法：翡翠柳橙微糖少冰，或季節限定芝芝果粒系列",
+        lat: 25.0554, lng: 121.6143, dx: -16, dy: -2
+      },
+      {
+        id: "coco-xinghua",
+        category: "tea",
+        brand: "CoCo 都可",
+        branch: "南港興華店",
+        rating: 4.0,
+        reviews: 241,
+        zone: "南港車站・昆陽",
+        style: "果茶・配料",
+        walkMin: 12,
+        walkLabel: "步行約 12 分鐘",
+        price: "$35–$75",
+        address: "臺北市南港區興華路105號",
+        hours: "週一–週四 10:00–21:30｜週五–週六 10:00–22:00",
+        phone: "02-2651-3688",
+        signatures: ["百香雙響炮", "奶茶三兄弟", "葡萄柚果粒茶", "輕檸烏龍"],
+        note: "CP 值高且常有線上點餐與週三好友日優惠，位於南港車站與展館之間的興華路商圈，配料控首選百香雙響炮與奶茶三兄弟。",
+        tip: "推薦點法：百香雙響炮・微糖少冰",
+        lat: 25.0545, lng: 121.6085, dx: 0, dy: 0
+      },
+      {
+        id: "chaffee-lalaport",
+        category: "tea",
+        brand: "天仁茗茶 CHAFFEE",
+        branch: "LaLaport 南港店",
+        rating: 4.0,
+        reviews: 153,
+        zone: "LaLaport・中信",
+        style: "青茶・烏龍",
+        walkMin: 6,
+        walkLabel: "步行約 6 分鐘（LaLaport 1F外側）",
+        price: "$55–$95",
+        address: "臺北市南港區經貿二路131號 1樓（外圍區）",
+        hours: "週日–週四 11:00–21:30｜週五–週六 11:00–22:00",
+        phone: "02-2785-2988",
+        signatures: ["913茶王", "東方美人茶拿鐵", "香芋鮮奶綠", "茶香霜淇淋"],
+        note: "進駐台北新地標 LaLaport 南港一樓外側，從 2 館過經貿二路走過去約 6 分鐘，外帶動線流暢，不用擠進商場內部就能喝到現萃好茶。",
+        tip: "推薦點法：913茶王無糖或微糖，茶香甘醇",
+        lat: 25.0586, lng: 121.6177, dx: -16, dy: 12
+      },
+      {
+        id: "chatrade-lalaport",
+        category: "tea",
+        brand: "茶萃 Cha Trade",
+        branch: "南港 LaLaport 店",
+        rating: 3.9,
+        reviews: 372,
+        zone: "LaLaport・中信",
+        style: "奶蓋・特色",
+        walkMin: 6,
+        walkLabel: "步行約 6 分鐘（LaLaport 5F）",
+        price: "$45–$85",
+        address: "臺北市南港區經貿二路131號 5樓",
+        hours: "週日–週四 11:00–21:00｜週五–週六 11:00–21:30",
+        phone: "02-2783-3312",
+        signatures: ["鹽芝烏萃", "鹽檸微浪", "焦糖伯爵拿鐵", "獨家麻Q配料"],
+        note: "LaLaport 5 樓人氣茶飲品牌，嚴選 iTQi 國際風味認證茶葉，獨家「麻Q」配料彈嫩有嚼勁，鹹甜芝士奶蓋搭配焙香烏龍層次感十足。",
+        tip: "推薦點法：鹽芝烏萃微糖去冰＋獨家麻Q",
+        lat: 25.0588, lng: 121.6179, dx: 0, dy: -12
+      },
+      {
+        id: "guiji-citylink",
+        category: "tea",
+        brand: "龜記茗品",
+        branch: "南港車站 CITYLINK 店",
+        rating: 3.9,
+        reviews: 229,
+        zone: "南港車站・昆陽",
+        style: "果茶・配料",
+        walkMin: 14,
+        walkLabel: "捷運 1 站（CITYLINK C棟2F）",
+        price: "$45–$80",
+        address: "臺北市南港區忠孝東路七段369號 C棟2樓",
+        hours: "週日–週四 11:00–21:30｜週五–週六 11:00–22:00",
+        phone: "02-2783-2228",
+        signatures: ["紅柚翡翠", "蘋果紅萱", "阿源楊桃紅茶", "紅烏鮮乳"],
+        note: "位於南港車站三鐵共構商場內，適合搭高鐵、台鐵前隨手帶一杯上車，熱門時段建議先用線上點餐減少排隊時間。",
+        tip: "推薦點法：蘋果紅萱・微糖微冰",
+        lat: 25.0528, lng: 121.6072, dx: -12, dy: 8
+      },
+      {
+        id: "itso-nangang",
+        category: "tea",
+        brand: "一手私藏世界紅茶",
+        branch: "台北南港店",
+        rating: 3.7,
+        reviews: 151,
+        zone: "南港路一段",
+        style: "紅茶・鮮奶茶",
+        walkMin: 6,
+        walkLabel: "步行約 6 分鐘",
+        price: "$35–$70",
+        address: "臺北市南港區南港路一段162號1樓",
+        hours: "週一–週五 10:00–20:00｜週六 12:00–20:00（週日公休）",
+        phone: "02-2788-5882",
+        signatures: ["魚池18號紅玉", "仲夏夜紅茶", "錫蘭太妃糖紅茶", "私藏鮮奶茶"],
+        note: "主打世界各國單品產區紅茶，從日月潭紅玉到印度阿薩姆一應俱全，茶單分類清晰。週日公休，平日看展路過南港路一段很適合來一杯純紅茶。",
+        tip: "推薦點法：台灣魚池18號紅玉無糖，或仲夏夜紅茶微糖",
+        lat: 25.0549, lng: 121.6122, dx: -12, dy: -10
+      },
+      {
+        id: "linson-lalaport",
+        category: "tea",
+        brand: "林三茶研所",
+        branch: "南港 LaLaport 門市",
+        rating: 3.6,
+        reviews: 262,
+        zone: "LaLaport・中信",
+        style: "奶蓋・特色",
+        walkMin: 6,
+        walkLabel: "步行約 6 分鐘（LaLaport B1）",
+        price: "$45–$85",
+        address: "臺北市南港區經貿二路131號 B1（07000櫃）",
+        hours: "週日–週四 11:00–21:00｜週五–週六 11:00–21:30",
+        phone: "02-2653-9729",
+        signatures: ["岩鹽芝士奶蓋", "烈日火山黑糖奶", "黃金烏龍拿鐵", "橙香四季春"],
+        note: "來自桃園的人氣手搖品牌台北首店！落腳南港 LaLaport B1，主打綿密厚實的芝士奶蓋與風味果茶，逛美食街時順路嚐鮮的好選擇。",
+        tip: "推薦點法：岩鹽芝士四季春・微糖少冰",
+        lat: 25.0586, lng: 121.6181, dx: 18, dy: 8
+      },
+      {
+        id: "yunzhi-nangang",
+        category: "tea",
+        brand: "允治茶研所",
+        branch: "南港園區店",
+        rating: 3.5,
+        reviews: 48,
+        zone: "展館步行圈",
+        style: "青茶・烏龍",
+        walkMin: 6,
+        walkLabel: "步行約 6 分鐘（南軟園區內）",
+        price: "$35–$70",
+        address: "臺北市南港區三重路19-7號1樓",
+        hours: "週一–週五 08:00–16:00（週六日公休）",
+        phone: "02-2893-5353",
+        signatures: ["招牌純茶", "鮮奶茶系列", "特色果茶"],
+        note: "位於南港軟體園區三重路商辦區內，平日早上 8 點就開門營業，專攻園區商辦與平日商展客群（週末休館不營業）。",
+        tip: "注意：僅平日白天營業至 16:00，適合商展午間外帶",
+        lat: 25.0574, lng: 121.6134, dx: -10, dy: 0
+      },
+      {
+        id: "dejeng-nangang",
+        category: "tea",
+        brand: "得正 OOLONG TEA PROJECT",
+        branch: "台北南港計劃",
+        rating: 3.2,
+        reviews: 166,
+        zone: "南港路一段",
+        style: "青茶・烏龍",
+        walkMin: 4,
+        walkLabel: "步行約 4 分鐘",
+        price: "$35–$75",
+        address: "臺北市南港區南港路一段118號",
+        hours: "每日 10:00–20:30",
+        phone: "02-2651-3860",
+        signatures: ["檸檬春烏龍", "芝士奶蓋焙烏龍", "焙烏龍鮮奶＋茶凍", "輕烏龍"],
+        note: "就在 50 嵐隔壁、距 2 館僅 4 分鐘！主打三種烘焙度烏龍茶，雖然尖峰時段候餐較久影響 Google 評分，但招牌「檸檬春烏龍」與「芝士奶蓋焙烏龍」依舊人氣極高。",
+        tip: "推薦點法：檸檬春烏龍微糖微冰，或先用線上點餐避開排隊",
+        lat: 25.0551, lng: 121.6138, dx: -12, dy: 14
+      },
+      {
+        id: "chingshin-nangang",
+        category: "tea",
+        brand: "清心福全",
+        branch: "南港經貿店（中南站）",
+        rating: 3.1,
+        reviews: 119,
+        zone: "南港路一段",
+        style: "果茶・配料",
+        walkMin: 5,
+        walkLabel: "步行約 5 分鐘",
+        price: "$30–$85",
+        address: "臺北市南港區南港路一段154號1樓",
+        hours: "週一–週五 11:20–21:30｜週六 11:30–21:00（週日公休）",
+        phone: "02-2653-2371",
+        signatures: ["優多綠茶", "烏龍綠茶", "珍珠蜜香鮮奶普洱", "冰淇淋紅茶"],
+        note: "老字號經典手搖飲，品項選擇超級齊全，從經典烏龍綠、優多綠茶到話題「綠＋紅」與蜂蜜普洱鮮奶茶通通都有，大杯解渴又平價。",
+        tip: "推薦點法：隱藏版珍珠蜜香鮮奶普洱，或優多綠茶微糖微冰",
+        lat: 25.0549, lng: 121.6126, dx: 6, dy: -12
+      },
+      {
+        id: "wootea-nangang",
+        category: "tea",
+        brand: "五桐號 WooTEA",
+        branch: "台北南港店",
+        rating: 3.0,
+        reviews: 116,
+        zone: "南港路一段",
+        style: "奶蓋・特色",
+        walkMin: 5,
+        walkLabel: "步行約 5 分鐘",
+        price: "$35–$80",
+        address: "臺北市南港區南港路一段147號",
+        hours: "每日 11:00–20:30",
+        phone: "02-2653-4088",
+        signatures: ["杏仁凍五桐茶", "綠茶凍五桐奶茶", "最完美手沖泰奶", "荔枝冰茶凍飲"],
+        note: "咀嚼控最愛的凍飲系手搖品牌，位在南港路一段手搖飲一級戰區。手工杏仁凍、綠茶凍滑嫩有特色，建議避開午餐尖峰或提前線上預訂。",
+        tip: "推薦點法：杏仁凍五桐茶・微糖微冰",
+        lat: 25.0548, lng: 121.6132, dx: 16, dy: 12
+      },
+
+      // === 咖啡店 (10 家・真實 Google 地圖評分) ===
+      {
+        id: "ranran-cafe",
+        category: "coffee",
+        brand: "Ran Ran Café",
+        branch: "興中路老宅咖啡館",
+        rating: 4.6,
+        reviews: 581,
+        zone: "南港車站・昆陽",
+        style: "精品手沖・自烘",
+        walkMin: 13,
+        walkLabel: "步行約 13 分鐘（近南港車站）",
+        price: "$110–$200",
+        address: "臺北市南港區興中路28巷5號",
+        hours: "週一–週五 11:00–19:00｜週六–週日 10:00–18:00",
+        phone: "02-2788-9639",
+        signatures: ["手工肉桂捲", "單品手沖咖啡", "配方拿鐵", "巴斯克乳酪"],
+        note: "隱身南港車站旁靜謐巷弄的人氣咖啡甜點店，以香氣迷人的手工肉桂捲與細緻手沖聞名，空間溫暖舒服，適合展後放慢步調喝杯咖啡。",
+        tip: "必點組合：肉桂捲＋淺中焙單品手沖",
+        lat: 25.0548, lng: 121.6095, dx: 0, dy: -8
+      },
+      {
+        id: "logos-coffee",
+        category: "coffee",
+        brand: "Lógos Coffee 邏各斯咖啡",
+        branch: "研究院路手沖專門店",
+        rating: 4.6,
+        reviews: 513,
+        zone: "展館步行圈",
+        style: "精品手沖・自烘",
+        walkMin: 3,
+        walkLabel: "步行約 3 分鐘（5號出口旁）",
+        price: "$110–$220",
+        address: "臺北市南港區研究院路一段2號1F",
+        hours: "週一–週五 07:30–19:00｜週六–週日 09:00–18:00",
+        phone: "02-2786-5095",
+        signatures: ["巴拿馬山脈莊園手沖", "自家烘焙藝伎", "精品美式", "風味拿鐵"],
+        note: "南港展覽館旁評價最高的精品手沖專門店！從 2 館過南港路一段只需 3 分鐘，平日早上 7:30 就開門，吧台師專業親切、能依喜好推薦豆單，是佈展與商務客早晨充電首選。",
+        tip: "推薦點法：請咖啡師推薦當季淺焙手沖，外帶品質同樣出色",
+        lat: 25.0548, lng: 121.6176, dx: 6, dy: 10
+      },
+      {
+        id: "insinger-kaffee",
+        category: "coffee",
+        brand: "硬性格外帶咖啡 INSINGER",
+        branch: "南港昆陽自家烘焙",
+        rating: 4.6,
+        reviews: 472,
+        zone: "南港車站・昆陽",
+        style: "精品手沖・自烘",
+        walkMin: 19,
+        walkLabel: "捷運 2 站（昆陽街）",
+        price: "$65–$140",
+        address: "臺北市南港區昆陽街82號1樓",
+        hours: "週一–週五 08:00–17:00｜週六–週日 08:30–16:30",
+        phone: "02-2785-3887",
+        signatures: ["自烘單品手沖", "燕麥奶拿鐵", "冰磚咖啡", "西西里檸檬咖啡"],
+        note: "昆陽商圈超高口碑的自家烘焙外帶咖啡吧，價格親民卻有精品館等級的穩定萃取，早上 8 點開門，深受南港上班族與咖啡老饕喜愛。",
+        tip: "推薦點法：外帶單品手沖或西西里咖啡，CP 值極高",
+        lat: 25.0518, lng: 121.5940, dx: -10, dy: -8
+      },
+      {
+        id: "pause-coffee",
+        category: "coffee",
+        brand: "PAUSE Coffee Roaster",
+        branch: "南港玻璃屋自家烘焙",
+        rating: 4.5,
+        reviews: 171,
+        zone: "南港路一段",
+        style: "精品手沖・自烘",
+        walkMin: 3,
+        walkLabel: "步行約 3 分鐘（2 館斜對面）",
+        price: "$130–$220",
+        address: "臺北市南港區南港路一段73號1樓",
+        hours: "週一、週三–週日 10:30–19:00（週二公休）",
+        phone: "02-2655-9038",
+        signatures: ["紅心芭樂咖啡", "自烘配方手沖", "可朗芙冰淇淋", "手工布丁"],
+        note: "就在南港展覽館 2 館斜對面！由 50 年老屋改建的質感綠意玻璃屋天井咖啡館，結合設計工作室與自家烘焙豆，陽光灑落時超好拍，看展空檔來場城市暫停最療癒。",
+        tip: "推薦點法：招牌芭樂咖啡或自烘單品，假日建議提前線上預約",
+        lat: 25.0549, lng: 121.6156, dx: 0, dy: 12
+      },
+      {
+        id: "coppii-lumii",
+        category: "coffee",
+        brand: "Coppii Lumii 冉冉生活",
+        branch: "南港經貿門市（老爺行旅1F）",
+        rating: 4.3,
+        reviews: 3288,
+        zone: "LaLaport・中信",
+        style: "連鎖・早午餐咖啡",
+        walkMin: 7,
+        walkLabel: "步行約 7 分鐘（經貿二路）",
+        price: "$110–$320",
+        address: "臺北市南港區經貿二路196-1號",
+        hours: "每日 09:00–19:00",
+        phone: "02-2789-1816",
+        signatures: ["淺焙手沖咖啡", "冉冉大早餐", "肉桂糖蝸牛捲", "焦糖布丁"],
+        note: "南港經貿園區最具代表性的不限時木質文青咖啡早午餐！評論數突破 3,200 則，挑高落地窗空間寬敞且附插座與 Wi-Fi，展期開會、筆電辦公或聚餐都超合適。",
+        tip: "推薦點法：不限時附插座，早午餐搭配單品美式或拿鐵",
+        lat: 25.0604, lng: 121.6151, dx: 0, dy: -6
+      },
+      {
+        id: "starbucks-ctbc",
+        category: "coffee",
+        brand: "星巴克典藏 STARBUCKS RESERVE",
+        branch: "南港中信門市",
+        rating: 4.2,
+        reviews: 1026,
+        zone: "LaLaport・中信",
+        style: "連鎖・早午餐咖啡",
+        walkMin: 6,
+        walkLabel: "步行約 6 分鐘（中信 1F）",
+        price: "$110–$210",
+        address: "臺北市南港區經貿二路186號",
+        hours: "週一–週五 07:30–21:30｜週六–週日 08:30–21:30",
+        phone: "02-2785-2946",
+        signatures: ["典藏手沖咖啡", "氮氣冷萃咖啡", "燕麥奶那堤", "可頌輕食"],
+        note: "挑高落地窗搭配典藏吧台的高質感星巴克門市，評論破千則且評分達 4.2★。平日 7:30 就營業，距離 2 館走直線過去 6 分鐘，商務洽談或外帶典藏咖啡都方便。",
+        tip: "推薦點法：典藏冷萃或氮氣冷萃，提神順口不苦澀",
+        lat: 25.0593, lng: 121.6152, dx: -16, dy: 10
+      },
+      {
+        id: "peter-better-kunyang",
+        category: "coffee",
+        brand: "彼得好咖啡 Peter Better",
+        branch: "南港昆陽店",
+        rating: 4.2,
+        reviews: 54,
+        zone: "南港車站・昆陽",
+        style: "連鎖・早午餐咖啡",
+        walkMin: 19,
+        walkLabel: "捷運 2 站（昆陽街）",
+        price: "$55–$130",
+        address: "臺北市南港區昆陽街92號",
+        hours: "週一–週五 07:30–17:30｜週六–週日 08:00–17:30",
+        phone: "02-2651-1213",
+        signatures: ["招牌拿鐵", "莊園美式", "貝果早午餐", "黑糖拿鐵"],
+        note: "平價高 CP 值的連鎖質感咖啡店，早上 7:30 就開門，義式咖啡與輕食吐司選擇多，昆陽站出站步行即達。",
+        tip: "推薦點法：莊園拿鐵搭配現烤貝果",
+        lat: 25.0515, lng: 121.5941, dx: 12, dy: 10
+      },
+      {
+        id: "greenriver-nangang",
+        category: "coffee",
+        brand: "Greenriver Roastery．Archive",
+        branch: "綠河咖啡二店（南港中南街）",
+        rating: 4.1,
+        reviews: 346,
+        zone: "展館步行圈",
+        style: "精品手沖・自烘",
+        walkMin: 6,
+        walkLabel: "步行約 6 分鐘（中南街）",
+        price: "$130–$220",
+        address: "臺北市南港區中南街121號",
+        hours: "週一–週五 10:00–18:00｜週六–週日 10:00–19:00",
+        phone: "無提供電話（現場候位）",
+        signatures: ["小山園抹茶拿鐵", "手沖單品", "生乳酪蛋糕", "焦糖布丁"],
+        note: "有「台北小京都」美譽的綠河咖啡二店！藏身在 2 館南方的中南街靜巷老宅，全木質極簡建築搭配大面開窗，咖啡與甜點皆具水準，是南港最熱門的文青打卡名店。",
+        tip: "注意：店內無插座、採現場候位，建議平日上午離峰前往",
+        lat: 25.0531, lng: 121.6152, dx: 0, dy: 0
+      },
+      {
+        id: "starbucks-nksp",
+        category: "coffee",
+        brand: "星巴克 STARBUCKS",
+        branch: "南港園區門市",
+        rating: 3.4,
+        reviews: 133,
+        zone: "展館步行圈",
+        style: "連鎖・早午餐咖啡",
+        walkMin: 5,
+        walkLabel: "步行約 5 分鐘（園區街3號）",
+        price: "$95–$180",
+        address: "臺北市南港區園區街3號",
+        hours: "週一–週五 07:30–17:30（週六日公休）",
+        phone: "02-2785-0096",
+        signatures: ["美式咖啡", "那堤", "冷萃咖啡", "星冰樂"],
+        note: "位在南港軟體園區一期商辦內，距離 2 館步行 5 分鐘，平日早上 7:30 即營業，適合平日商展期間快速外帶咖啡（週末不營業）。",
+        tip: "注意：僅平日營業至 17:30，建議使用行動預點省去排隊",
+        lat: 25.0577, lng: 121.6147, dx: 0, dy: 0
+      },
+      {
+        id: "louisa-tainex1",
+        category: "coffee",
+        brand: "路易莎咖啡 LOUISA",
+        branch: "南港展覽館直營店（1館1F）",
+        rating: 2.5,
+        reviews: 250,
+        zone: "展館步行圈",
+        style: "連鎖・早午餐咖啡",
+        walkMin: 2,
+        walkLabel: "步行約 2 分鐘（對面 1 館 1F）",
+        price: "$55–$120",
+        address: "臺北市南港區經貿二路1號1樓商店街106-2",
+        hours: "週一–週五 07:30–16:00｜週六–週日 10:00–16:00",
+        phone: "02-2786-2613",
+        signatures: ["莊園老饕深焙", "小農雪點鮮奶茶", "莊園拿鐵", "瑪芬堡"],
+        note: "距離 2 館最近的平價連鎖咖啡（就在正對面 1 館一樓商店街），雖然大型展期排隊人潮多導致 Google 評分偏低，但勝在地點超近、平日 7:30 開門與黑卡優惠。",
+        tip: "建議：展期尖峰時段提前線上點餐，或過馬路步行 3 分鐘至 Lógos／PAUSE",
+        lat: 25.0562, lng: 121.6179, dx: 0, dy: 14
+      }
+    ];
+
+    const ZONES = ["全部區域", "展館步行圈", "LaLaport・中信", "南港路一段", "南港車站・昆陽"];
+    const STYLES = ["全部風味", "精品手沖・自烘", "連鎖・早午餐咖啡", "紅茶・鮮奶茶", "青茶・烏龍", "果茶・配料", "奶蓋・特色"];
+
+    let state = {
+      type: "all", // "all" | "tea" | "coffee"
+      search: "",
+      sort: "rating_desc",
+      zone: "全部區域",
+      style: "全部風味",
+      selectedId: null,
+      mapMode: "zoom" // "zoom" | "all"
+    };
+
+    const gridEl = document.getElementById("waterfallGrid");
+    const emptyEl = document.getElementById("emptyState");
+    const mapSvg = document.getElementById("areaMap");
+    const resultCountEl = document.getElementById("resultCount");
+    const mapHintEl = document.getElementById("mapHint");
+    const mapHintTextEl = document.getElementById("mapHintText");
+    const mapHintNavEl = document.getElementById("mapHintNav");
+
+    function ratingPalette(r) {
+      if (r >= 4.2) return { bg: "#456A54", soft: "#EEF4F0", border: "#CFE0D3", text: "#345441" };
+      if (r >= 3.8) return { bg: "#C08334", soft: "#FBF3E6", border: "#EBD6B3", text: "#96611E" };
+      return { bg: "#B86852", soft: "#F9EFEA", border: "#E8CEC4", text: "#964E3A" };
+    }
+
+    function stylePillColors(style) {
+      switch (style) {
+        case "精品手沖・自烘": return "bg-[#F3ECE6] text-[#6B4226] border-[#DFCFC0]";
+        case "連鎖・早午餐咖啡": return "bg-[#F5EFEA] text-[#7A5438] border-[#E4D5C7]";
+        case "紅茶・鮮奶茶": return "bg-[#F8EEE8] text-[#8E4C36] border-[#EAD6C8]";
+        case "青茶・烏龍": return "bg-[#EDF4EE] text-[#3B5E48] border-[#D2E2D5]";
+        case "果茶・配料": return "bg-[#FBF4E4] text-[#946421] border-[#ECE0C0]";
+        default: return "bg-[#F3EEF6] text-[#694E78] border-[#E2D6E8]";
+      }
+    }
+
+    function walkingDirUrl(shop) {
+      return `https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent("台北南港展覽館2館")}&destination=${encodeURIComponent(shop.brand + " " + shop.branch + " " + shop.address)}&travelmode=walking`;
+    }
+
+    function getFilteredAndSorted() {
+      const q = state.search.trim().toLowerCase();
+      let list = SHOPS.filter(s => {
+        if (state.type !== "all" && s.category !== state.type) return false;
+        if (state.zone !== "全部區域") {
+          if (state.zone === "展館步行圈") {
+            if (s.walkMin > 8) return false;
+          } else if (s.zone !== state.zone) {
+            return false;
+          }
+        }
+        if (state.style !== "全部風味" && s.style !== state.style) return false;
+        if (q) {
+          const catLabel = s.category === "coffee" ? "咖啡 coffee cafe" : "手搖飲 飲料 tea";
+          const hay = [s.brand, s.branch, s.address, s.zone, s.style, s.note, catLabel, ...s.signatures].join(" ").toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      list.sort((a, b) => {
+        if (state.sort === "rating_desc") return b.rating - a.rating || b.reviews - a.reviews;
+        if (state.sort === "reviews_desc") return b.reviews - a.reviews || b.rating - a.rating;
+        if (state.sort === "walk_asc") return a.walkMin - b.walkMin || b.rating - a.rating;
+        return 0;
+      });
+      return list;
+    }
+
+    function updateKPIs() {
+      const total = SHOPS.length;
+      const teaCount = SHOPS.filter(s => s.category === "tea").length;
+      const coffeeCount = SHOPS.filter(s => s.category === "coffee").length;
+      const avg = (SHOPS.reduce((acc, s) => acc + s.rating, 0) / total).toFixed(2);
+      const high = SHOPS.filter(s => s.rating >= 4.0).length;
+      const near = SHOPS.filter(s => s.walkMin <= 8).length;
+      document.getElementById("statTotal").innerHTML = `${total} 家 <span class="text-xs font-normal text-[#7D6E60]">(${teaCount}茶・${coffeeCount}咖)</span>`;
+      document.getElementById("statAvg").textContent = `${avg} ★`;
+      document.getElementById("statHigh").textContent = `${high} 家`;
+      document.getElementById("statNear").textContent = `${near} 家`;
+    }
+
+    function renderTypeTabs() {
+      const teaCount = SHOPS.filter(s => s.category === "tea").length;
+      const coffeeCount = SHOPS.filter(s => s.category === "coffee").length;
+      const tabs = [
+        { key: "all", label: `全部 ${SHOPS.length}` },
+        { key: "tea", label: `🧋 手搖飲 ${teaCount}` },
+        { key: "coffee", label: `☕ 咖啡店 ${coffeeCount}` }
+      ];
+      const el = document.getElementById("typeTabs");
+      el.innerHTML = tabs.map(t => {
+        const active = state.type === t.key;
+        return `<button type="button" data-type="${t.key}" class="px-3 py-1.5 rounded-full font-semibold transition cursor-pointer whitespace-nowrap ${
+          active ? "bg-[#2F523D] text-white" : "text-[#5C4E41] hover:text-[#2E2620]"
+        }">${t.label}</button>`;
+      }).join("");
+
+      el.querySelectorAll("button").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.type = btn.dataset.type;
+          state.style = "全部風味";
+          state.selectedId = null;
+          render();
+        });
+      });
+    }
+
+    function renderFilterChips() {
+      const zoneContainer = document.getElementById("zoneFilters");
+      zoneContainer.innerHTML = ZONES.map(z => {
+        const active = state.zone === z;
+        return `<button type="button" data-zone="${z}" class="px-3 py-1.5 rounded-full text-xs font-medium whitespace-nowrap transition cursor-pointer border ${
+          active
+            ? "bg-[#4F6D5A] text-white border-[#4F6D5A]"
+            : "bg-[#FAF6F0] text-[#6E6054] border-[#E3D8C8] hover:border-[#4F6D5A] hover:text-[#2E2620]"
+        }">${z}</button>`;
+      }).join("");
+
+      const visibleStyles = state.type === "tea"
+        ? ["全部風味", "紅茶・鮮奶茶", "青茶・烏龍", "果茶・配料", "奶蓋・特色"]
+        : state.type === "coffee"
+        ? ["全部風味", "精品手沖・自烘", "連鎖・早午餐咖啡"]
+        : STYLES;
+
+      const styleContainer = document.getElementById("styleFilters");
+      styleContainer.innerHTML = visibleStyles.map(st => {
+        const active = state.style === st;
+        return `<button type="button" data-style="${st}" class="px-3 py-1.5 rounded-full text-xs font-medium whitespace-nowrap transition cursor-pointer border ${
+          active
+            ? "bg-[#EFE5D5] text-[#2E2620] border-[#B87A28] font-semibold"
+            : "bg-[#FAF6F0] text-[#6E6054] border-[#E3D8C8] hover:border-[#B87A28] hover:text-[#2E2620]"
+        }">${st}</button>`;
+      }).join("");
+
+      zoneContainer.querySelectorAll("button").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.zone = btn.dataset.zone;
+          if (state.zone === "南港車站・昆陽") state.mapMode = "all";
+          else if (state.zone !== "全部區域") state.mapMode = "zoom";
+          state.selectedId = null;
+          render();
+        });
+      });
+
+      styleContainer.querySelectorAll("button").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.style = btn.dataset.style;
+          state.selectedId = null;
+          render();
+        });
+      });
+    }
+
+    // GPS Equirectangular Projection (exact Google Maps aspect ratio at 25.055°N)
+    const MAP_W = 960;
+    const MAP_H = 440;
+    const COS_LAT = Math.cos(25.055 * Math.PI / 180);
+
+    function getMapProjection(mode) {
+      const center = mode === "zoom"
+        ? { lat: 25.0566, lng: 121.6156 }
+        : { lat: 25.0554, lng: 121.6062 };
+      const metersPerPx = mode === "zoom" ? 1.32 : 3.65;
+      const mPerDegLat = 111320;
+      const mPerDegLng = 111320 * COS_LAT;
+
+      return {
+        metersPerPx,
+        toXY(lat, lng) {
+          const x = MAP_W / 2 + ((lng - center.lng) * mPerDegLng) / metersPerPx;
+          const y = MAP_H / 2 - ((lat - center.lat) * mPerDegLat) / metersPerPx;
+          return [Math.round(x * 10) / 10, Math.round(y * 10) / 10];
+        },
+        metersToPx(m) {
+          return m / metersPerPx;
+        }
+      };
+    }
+
+    function polyPath(proj, coords) {
+      return coords.map((c, i) => {
+        const [x, y] = proj.toXY(c[0], c[1]);
+        return `${i === 0 ? "M" : "L"} ${x} ${y}`;
+      }).join(" ");
+    }
+
+    function updateMapModeButtons() {
+      const zBtn = document.getElementById("viewZoomBtn");
+      const aBtn = document.getElementById("viewAllBtn");
+      if (state.mapMode === "zoom") {
+        zBtn.className = "px-3 py-1 rounded-full font-semibold transition cursor-pointer bg-[#4F6D5A] text-white";
+        aBtn.className = "px-3 py-1 rounded-full font-medium transition cursor-pointer text-[#5C4E41] hover:text-[#2E2620]";
+      } else {
+        aBtn.className = "px-3 py-1 rounded-full font-semibold transition cursor-pointer bg-[#4F6D5A] text-white";
+        zBtn.className = "px-3 py-1 rounded-full font-medium transition cursor-pointer text-[#5C4E41] hover:text-[#2E2620]";
+      }
+    }
+
+    function renderMap(list) {
+      updateMapModeButtons();
+      const proj = getMapProjection(state.mapMode);
+      const isZoom = state.mapMode === "zoom";
+
+      // Real Google Maps Road Network
+      const keelungRiver = [
+        [25.0616, 121.5880], [25.0619, 121.5960], [25.0612, 121.6050],
+        [25.0618, 121.6130], [25.0626, 121.6185], [25.0630, 121.6240]
+      ];
+      const nangangRd = [
+        [25.0540, 121.5880], [25.0541, 121.5950], [25.0547, 121.6065],
+        [25.0550, 121.6135], [25.0553, 121.6173], [25.0556, 121.6230]
+      ];
+      const jingmao2Rd = [
+        [25.0553, 121.6171], [25.0570, 121.6170], [25.0592, 121.6165], [25.0615, 121.6156]
+      ];
+      const sanchongRd = [
+        [25.0549, 121.6135], [25.0575, 121.6135], [25.0604, 121.6137], [25.0615, 121.6139]
+      ];
+      const xingdongSt = [
+        [25.0550, 121.6143], [25.0568, 121.6143]
+      ];
+      const yuanquSt = [
+        [25.0576, 121.6135], [25.0577, 121.6170]
+      ];
+      const jingmao2Ln157 = [
+        [25.0593, 121.6137], [25.0595, 121.6185]
+      ];
+      const zhongnanSt = [
+        [25.0551, 121.6151], [25.0522, 121.6153]
+      ];
+      const yanjiuyuanRd = [
+        [25.0553, 121.6174], [25.0522, 121.6177], [25.0490, 121.6179]
+      ];
+      const civicBlvd = [
+        [25.0525, 121.5880], [25.0536, 121.6072], [25.0540, 121.6174], [25.0543, 121.6230]
+      ];
+      const zhongxiaoRd = [
+        [25.0504, 121.5880], [25.0508, 121.5940], [25.0522, 121.6072],
+        [25.0528, 121.6145], [25.0532, 121.6176]
+      ];
+      const xinghuaRd = [
+        [25.0522, 121.6085], [25.0555, 121.6085]
+      ];
+      const mrtBlue = [
+        [25.0505, 121.5933], [25.0522, 121.6070], [25.0553, 121.6173]
+      ];
+      const mrtBrown = [
+        [25.0616, 121.6156], [25.0598, 121.6159], [25.0553, 121.6173]
+      ];
+
+      // Landmarks
+      const [h2x, h2y] = proj.toXY(HALL2.lat, HALL2.lng);
+      const [h1x, h1y] = proj.toXY(25.0566, 121.6182);
+      const [lalaX, lalaY] = proj.toXY(25.0587, 121.6179);
+      const [ctbcX, ctbcY] = proj.toXY(25.0595, 121.6151);
+      const [nkspX, nkspY] = proj.toXY(25.0575, 121.6122);
+      const [mrtExX, mrtExY] = proj.toXY(25.0553, 121.6173);
+      const [mrtSwX, mrtSwY] = proj.toXY(25.0598, 121.6159);
+      const [nkStX, nkStY] = proj.toXY(25.0528, 121.6071);
+      const [kyStX, kyStY] = proj.toXY(25.0505, 121.5933);
+
+      // Road labels
+      const [ngLblX, ngLblY] = proj.toXY(25.0545, isZoom ? 121.6114 : 121.6020);
+      const [jmLblX, jmLblY] = proj.toXY(25.0577, 121.6169);
+      const [scLblX, scLblY] = proj.toXY(25.0562, 121.6134);
+      const [xdLblX, xdLblY] = proj.toXY(25.0563, 121.6143);
+      const [znLblX, znLblY] = proj.toXY(25.0537, 121.6152);
+      const [yjLblX, yjLblY] = proj.toXY(25.0537, 121.6176);
+      const [zxLblX, zxLblY] = proj.toXY(25.0518, isZoom ? 121.6130 : 121.6015);
+      const [rvLblX, rvLblY] = proj.toXY(25.0612, isZoom ? 121.6122 : 121.6020);
+
+      const r300 = proj.metersToPx(300);
+      const r600 = proj.metersToPx(600);
+      const scaleMeters = isZoom ? 100 : 500;
+      const scalePx = proj.metersToPx(scaleMeters);
+
+      const h2W = isZoom ? 114 : 64, h2H = isZoom ? 72 : 40;
+      const h1W = isZoom ? 114 : 60, h1H = isZoom ? 72 : 38;
+      const lalaW = isZoom ? 114 : 62, lalaH = isZoom ? 64 : 34;
+      const ctbcW = isZoom ? 112 : 62, ctbcH = isZoom ? 62 : 34;
+      const nkspW = isZoom ? 104 : 56, nkspH = isZoom ? 54 : 30;
+
+      let svgContent = `
+        <defs>
+          <filter id="hallShadow" x="-15%" y="-15%" width="130%" height="135%">
+            <feDropShadow dx="0" dy="3" stdDeviation="3.5" flood-color="#2A3F32" flood-opacity="0.22"/>
+          </filter>
+          <filter id="pinShadow" x="-25%" y="-25%" width="150%" height="150%">
+            <feDropShadow dx="0" dy="1.5" stdDeviation="1.5" flood-color="#2E2620" flood-opacity="0.25"/>
+          </filter>
+        </defs>
+
+        <rect width="${MAP_W}" height="${MAP_H}" fill="#F4EFE6" />
+
+        <!-- Keelung River -->
+        <path d="${polyPath(proj, keelungRiver)}" fill="none" stroke="#DCE8DA" stroke-width="${isZoom ? 52 : 28}" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="${polyPath(proj, keelungRiver)}" fill="none" stroke="#C5DDE8" stroke-width="${isZoom ? 28 : 16}" stroke-linecap="round" stroke-linejoin="round"/>
+        <text x="${rvLblX}" y="${rvLblY}" font-size="12" fill="#5A7D8C" font-weight="600">基隆河</text>
+
+        <!-- Walking Radius Circles centered on 南港展覽館 2 館 -->
+        <circle cx="${h2x}" cy="${h2y}" r="${r300}" fill="#4F6D5A" opacity="0.06" stroke="#4F6D5A" stroke-width="1.2" stroke-dasharray="4 4"/>
+        <circle cx="${h2x}" cy="${h2y}" r="${r600}" fill="#C08334" opacity="0.025" stroke="#C5B69F" stroke-width="1.1" stroke-dasharray="5 5"/>
+        ${isZoom ? `
+          <text x="${h2x - r300 + 8}" y="${h2y - 10}" font-size="12" fill="#4F6D5A" font-weight="600">300m (~4分)</text>
+          <text x="${h2x - r600 + 10}" y="${h2y - 52}" font-size="12" fill="#8C7B6A">600m (~8分)</text>
+        ` : ``}
+
+        <!-- Secondary Streets -->
+        ${[xingdongSt, yuanquSt, jingmao2Ln157, zhongnanSt, xinghuaRd].map(st => `
+          <path d="${polyPath(proj, st)}" fill="none" stroke="#DDD2C0" stroke-width="${isZoom ? 10 : 6}" stroke-linecap="round"/>
+          <path d="${polyPath(proj, st)}" fill="none" stroke="#FFFDF9" stroke-width="${isZoom ? 7 : 4}" stroke-linecap="round"/>
+        `).join("")}
+
+        <!-- Major Arterial Roads -->
+        ${[sanchongRd, yanjiuyuanRd, civicBlvd, zhongxiaoRd, jingmao2Rd, nangangRd].map(road => `
+          <path d="${polyPath(proj, road)}" fill="none" stroke="#D8CBB8" stroke-width="${isZoom ? 16 : 10}" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="${polyPath(proj, road)}" fill="none" stroke="#FFFDF9" stroke-width="${isZoom ? 12 : 7}" stroke-linecap="round" stroke-linejoin="round"/>
+        `).join("")}
+
+        <!-- MRT Lines -->
+        <path d="${polyPath(proj, mrtBlue)}" fill="none" stroke="#2D7AB8" stroke-width="2.2" stroke-dasharray="5 4" opacity="0.65"/>
+        <path d="${polyPath(proj, mrtBrown)}" fill="none" stroke="#B68236" stroke-width="2.2" stroke-dasharray="5 4" opacity="0.7"/>
+
+        <!-- Building Footprints -->
+        <rect x="${nkspX - nkspW/2}" y="${nkspY - nkspH/2}" width="${nkspW}" height="${nkspH}" rx="8" fill="#EAE3D7" stroke="#D4C7B4" stroke-width="1.2"/>
+        <text x="${nkspX}" y="${nkspY + 4}" text-anchor="middle" font-size="12" font-weight="600" fill="#5C4E41">南港軟體園區</text>
+
+        <rect x="${ctbcX - ctbcW/2}" y="${ctbcY - ctbcH/2}" width="${ctbcW}" height="${ctbcH}" rx="10" fill="#EDE6DA" stroke="#D4C7B4" stroke-width="1.3"/>
+        <text x="${ctbcX}" y="${ctbcY + (isZoom ? 22 : 22)}" text-anchor="middle" font-size="12" font-weight="700" fill="#4A3D32">中信金融園區</text>
+
+        <rect x="${lalaX - lalaW/2}" y="${lalaY - lalaH/2}" width="${lalaW}" height="${lalaH}" rx="10" fill="#F2E8DA" stroke="#D6C2A5" stroke-width="1.3"/>
+        <text x="${lalaX}" y="${lalaY + (isZoom ? 24 : 24)}" text-anchor="middle" font-size="12" font-weight="700" fill="#5C4630">LaLaport 南港</text>
+
+        <!-- 南港展覽館 1 館 -->
+        <g filter="url(#hallShadow)">
+          <rect x="${h1x - h1W/2}" y="${h1y - h1H/2}" width="${h1W}" height="${h1H}" rx="11" fill="#557A64" stroke="#3B5B48" stroke-width="1.6"/>
+          <text x="${h1x}" y="${h1y - (isZoom ? 6 : -4)}" text-anchor="middle" font-size="${isZoom ? 13 : 12}" font-weight="700" fill="#FFFDF9">南港展覽館 1館</text>
+          ${isZoom ? `<text x="${h1x}" y="${h1y + 12}" text-anchor="middle" font-size="12" fill="#E3EFE6">經貿二路 1 號</text>` : ``}
+        </g>
+
+        <!-- PRIMARY ORIGIN: 南港展覽館 2 館 -->
+        <g filter="url(#hallShadow)">
+          <rect x="${h2x - h2W/2}" y="${h2y - h2H/2}" width="${h2W}" height="${h2H}" rx="12" fill="#2F523D" stroke="#1E3828" stroke-width="2.2"/>
+          <rect x="${h2x - 32}" y="${h2y - h2H/2 - 11}" width="64" height="20" rx="10" fill="#B85D43" stroke="#FFFDF9" stroke-width="1.5"/>
+          <text x="${h2x}" y="${h2y - h2H/2 + 3}" text-anchor="middle" font-size="12" font-weight="700" fill="#FFFDF9">起點基準</text>
+          <text x="${h2x}" y="${h2y + (isZoom ? 2 : 5)}" text-anchor="middle" font-size="${isZoom ? 14 : 12}" font-weight="700" fill="#FFFDF9">南港展覽館 2館</text>
+          ${isZoom ? `<text x="${h2x}" y="${h2y + 20}" text-anchor="middle" font-size="12" fill="#D4E5D8">經貿二路 2 號</text>` : ``}
+        </g>
+
+        <!-- MRT 南港展覽館站 -->
+        <g>
+          <rect x="${mrtExX - 58}" y="${mrtExY + 8}" width="116" height="22" rx="11" fill="#FFFDF9" stroke="#2F523D" stroke-width="1.4"/>
+          <circle cx="${mrtExX - 45}" cy="${mrtExY + 19}" r="4.5" fill="#0070BD"/>
+          <circle cx="${mrtExX - 34}" cy="${mrtExY + 19}" r="4.5" fill="#C48C31"/>
+          <text x="${mrtExX + 12}" y="${mrtExY + 23}" text-anchor="middle" font-size="12" font-weight="700" fill="#2A3F32">南港展覽館站</text>
+        </g>
+
+        ${isZoom ? `
+          <g>
+            <circle cx="${mrtSwX}" cy="${mrtSwY}" r="5" fill="#C48C31" stroke="#FFFDF9" stroke-width="1.5"/>
+            <text x="${mrtSwX + 9}" y="${mrtSwY + 4}" font-size="12" font-weight="600" fill="#7A5B2A">M 南港軟體園區站</text>
+          </g>
+        ` : `
+          <g>
+            <rect x="${nkStX - 52}" y="${nkStY + 14}" width="104" height="22" rx="8" fill="#FFFDF9" stroke="#2D7AB8" stroke-width="1.3"/>
+            <text x="${nkStX}" y="${nkStY + 29}" text-anchor="middle" font-size="12" font-weight="700" fill="#2E2620">南港車站 CITYLINK</text>
+          </g>
+          <g>
+            <rect x="${kyStX - 34}" y="${kyStY + 16}" width="68" height="22" rx="8" fill="#FFFDF9" stroke="#2D7AB8" stroke-width="1.3"/>
+            <text x="${kyStX}" y="${kyStY + 31}" text-anchor="middle" font-size="12" font-weight="700" fill="#2E2620">昆陽站</text>
+          </g>
+        `}
+
+        <!-- Road Labels -->
+        <text x="${ngLblX}" y="${ngLblY + 16}" font-size="12" font-weight="600" fill="#6E6054">南港路一段</text>
+        ${isZoom ? `
+          <text x="${jmLblX + 10}" y="${jmLblY}" font-size="12" font-weight="600" fill="#6E6054">經貿二路</text>
+          <text x="${scLblX - 42}" y="${scLblY}" font-size="12" fill="#7D6E60">三重路</text>
+          <text x="${xdLblX + 8}" y="${xdLblY}" font-size="12" fill="#7D6E60">興東街</text>
+          <text x="${znLblX - 42}" y="${znLblY}" font-size="12" fill="#7D6E60">中南街</text>
+          <text x="${yjLblX + 12}" y="${yjLblY}" font-size="12" fill="#7D6E60">研究院路一段</text>
+          <text x="${zxLblX}" y="${zxLblY + 14}" font-size="12" fill="#7D6E60">忠孝東路七段</text>
+        ` : `
+          <text x="${zxLblX}" y="${zxLblY + 16}" font-size="12" fill="#7D6E60">忠孝東路六・七段（板南線）</text>
+        `}
+
+        <!-- Scale Bar & Compass -->
+        <g transform="translate(24, ${MAP_H - 26})">
+          <rect x="-8" y="-14" width="${Math.max(scalePx + 66, 128)}" height="26" rx="8" fill="#FFFDF9" opacity="0.9" stroke="#DFD4C3" stroke-width="1"/>
+          <path d="M 4 2 L 4 6 L ${4 + scalePx} 6 L ${4 + scalePx} 2" fill="none" stroke="#4A3D32" stroke-width="1.8"/>
+          <text x="${12 + scalePx}" y="6" font-size="12" font-weight="600" fill="#4A3D32">${scaleMeters} m</text>
+        </g>
+
+        <g transform="translate(${MAP_W - 32}, 34)" opacity="0.75">
+          <circle cx="0" cy="0" r="15" fill="#FFFDF9" stroke="#CBBCA5" stroke-width="1.2"/>
+          <path d="M 0 -10 L 3.5 2 L 0 0 L -3.5 2 Z" fill="#B85D43"/>
+          <text x="0" y="11" text-anchor="middle" font-size="12" font-weight="700" fill="#4A3D32">N</text>
+        </g>
+
+        <g id="mapPins"></g>
+      `;
+
+      mapSvg.innerHTML = svgContent;
+      const pinsLayer = mapSvg.querySelector("#mapPins");
+
+      let offscreenCount = 0;
+      list.forEach((shop, idx) => {
+        const [rawX, rawY] = proj.toXY(shop.lat, shop.lng);
+        const x = rawX + (isZoom ? (shop.dx || 0) : (shop.dx || 0) * 0.55);
+        const y = rawY + (isZoom ? (shop.dy || 0) : (shop.dy || 0) * 0.55);
+
+        if (x < 14 || x > MAP_W - 14 || y < 14 || y > MAP_H - 14) {
+          offscreenCount++;
+          return;
+        }
+
+        const isSelected = state.selectedId === shop.id;
+        const isCoffee = shop.category === "coffee";
+        const pal = ratingPalette(shop.rating);
+        const g = document.createElementNS("http://www.w3.org/2000/svg", "g");
+        g.setAttribute("class", "pin-group");
+        g.setAttribute("filter", "url(#pinShadow)");
+
+        if (isSelected) {
+          const pulse = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+          pulse.setAttribute("cx", x);
+          pulse.setAttribute("cy", y);
+          pulse.setAttribute("r", "19");
+          pulse.setAttribute("fill", pal.bg);
+          pulse.setAttribute("opacity", "0.25");
+          g.appendChild(pulse);
+        }
+
+        if (isCoffee) {
+          // Rounded square badge for Coffee Shops
+          const size = isSelected ? 26 : 22;
+          const rect = document.createElementNS("http://www.w3.org/2000/svg", "rect");
+          rect.setAttribute("x", x - size / 2);
+          rect.setAttribute("y", y - size / 2);
+          rect.setAttribute("width", size);
+          rect.setAttribute("height", size);
+          rect.setAttribute("rx", "6");
+          rect.setAttribute("fill", pal.bg);
+          rect.setAttribute("stroke", "#FFFDF9");
+          rect.setAttribute("stroke-width", "2.2");
+          g.appendChild(rect);
+        } else {
+          // Circle pin for Hand-shaken Tea Shops
+          const circle = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+          circle.setAttribute("cx", x);
+          circle.setAttribute("cy", y);
+          circle.setAttribute("r", isSelected ? "13.5" : "11");
+          circle.setAttribute("fill", pal.bg);
+          circle.setAttribute("stroke", "#FFFDF9");
+          circle.setAttribute("stroke-width", "2.2");
+          g.appendChild(circle);
+        }
+
+        const num = document.createElementNS("http://www.w3.org/2000/svg", "text");
+        num.setAttribute("x", x);
+        num.setAttribute("y", y + 4);
+        num.setAttribute("text-anchor", "middle");
+        num.setAttribute("font-size", "12");
+        num.setAttribute("font-weight", "700");
+        num.setAttribute("fill", "#FFFDF9");
+        num.textContent = String(idx + 1);
+        g.appendChild(num);
+
+        const title = document.createElementNS("http://www.w3.org/2000/svg", "title");
+        title.textContent = `#${idx + 1} [${isCoffee ? "咖啡店" : "手搖飲"}] ${shop.brand}（${shop.branch}）★${shop.rating.toFixed(1)} (${shop.reviews}則)｜${shop.walkLabel}`;
+        g.appendChild(title);
+
+        g.addEventListener("click", () => {
+          selectShop(shop.id, true);
+        });
+
+        pinsLayer.appendChild(g);
+      });
+
+      if (isZoom && offscreenCount > 0) {
+        const badge = document.createElementNS("http://www.w3.org/2000/svg", "g");
+        badge.setAttribute("class", "pin-group");
+        badge.innerHTML = `
+          <rect x="16" y="14" width="256" height="28" rx="14" fill="#FFFDF9" stroke="#D8CBB8" stroke-width="1.2"/>
+          <text x="144" y="32" text-anchor="middle" font-size="12" font-weight="600" fill="#4F6D5A">← 另有 ${offscreenCount} 家在南港車站／昆陽（點此切全區）</text>
+        `;
+        badge.addEventListener("click", () => {
+          state.mapMode = "all";
+          renderMap(list);
+        });
+        pinsLayer.appendChild(badge);
+      }
+
+      if (state.selectedId) {
+        const s = list.find(item => item.id === state.selectedId);
+        if (s) {
+          const rank = list.indexOf(s) + 1;
+          const tag = s.category === "coffee" ? "☕ 咖啡店" : "🧋 手搖飲";
+          mapHintTextEl.textContent = `已標記 No.${rank} [${tag}] ${s.brand}（${s.branch}）｜★ ${s.rating.toFixed(1)}（${s.reviews.toLocaleString()} 則）｜距 2 館 ${s.walkLabel}`;
+          mapHintNavEl.href = walkingDirUrl(s);
+          mapHintEl.classList.remove("hidden");
+          mapHintEl.classList.add("flex");
+        } else {
+          mapHintEl.classList.add("hidden");
+        }
+      } else {
+        mapHintEl.classList.add("hidden");
+      }
+    }
+
+    function renderWaterfall(list) {
+      if (list.length === 0) {
+        gridEl.innerHTML = "";
+        emptyEl.classList.remove("hidden");
+        resultCountEl.textContent = "共 0 家門市";
+        return;
+      }
+
+      emptyEl.classList.add("hidden");
+      const teaN = list.filter(s => s.category === "tea").length;
+      const cofN = list.filter(s => s.category === "coffee").length;
+      resultCountEl.textContent = `目前顯示 ${list.length} 家（手搖飲 ${teaN} 家・咖啡店 ${cofN} 家）`;
+
+      gridEl.innerHTML = list.map((shop, idx) => {
+        const rank = idx + 1;
+        const isSelected = state.selectedId === shop.id;
+        const isCoffee = shop.category === "coffee";
+        const pal = ratingPalette(shop.rating);
+        const mapsUrl = walkingDirUrl(shop);
+        const typeBadge = isCoffee
+          ? `<span class="px-2 py-0.5 rounded-full text-xs font-semibold bg-[#F3E8DF] text-[#6B4226] border border-[#DFCBB8]">☕ 咖啡店</span>`
+          : `<span class="px-2 py-0.5 rounded-full text-xs font-semibold bg-[#EDF4EE] text-[#3B5E48] border border-[#CFE0D2]">🧋 手搖飲</span>`;
+
+        return `
+          <article id="card-${shop.id}" data-id="${shop.id}"
+            class="masonry-item paper-card paper-card-hover rounded-3xl overflow-hidden cursor-pointer ${isSelected ? "card-highlight" : ""}">
+
+            <div class="h-1.5 w-full" style="background: ${pal.bg}; opacity: 0.85;"></div>
+
+            <div class="p-4 sm:p-5 space-y-3.5">
+              <div class="flex items-start justify-between gap-2.5">
+                <div class="flex items-start gap-2.5 min-w-0">
+                  <span class="font-editorial inline-flex items-center justify-center w-7 h-7 ${isCoffee ? "rounded-lg" : "rounded-full"} text-xs font-bold shrink-0 text-white shadow-sm" style="background: ${pal.bg};">
+                    ${rank}
+                  </span>
+                  <div class="min-w-0">
+                    <h3 class="font-editorial text-base font-bold text-[#2A211B] leading-snug">${shop.brand}</h3>
+                    <div class="text-xs text-[#7D6E60] mt-0.5 truncate">${shop.branch}</div>
+                  </div>
+                </div>
+                <div class="text-right shrink-0">
+                  <div class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold tabular-nums border"
+                    style="background: ${pal.soft}; border-color: ${pal.border}; color: ${pal.text};">
+                    <span>★</span>
+                    <span>${shop.rating.toFixed(1)}</span>
+                  </div>
+                  <div class="text-xs text-[#8C7B6A] mt-1 tabular-nums">${shop.reviews.toLocaleString()} 則評論</div>
+                </div>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-1.5">
+                ${typeBadge}
+                <span class="px-2.5 py-0.5 rounded-full text-xs bg-[#F5EFE6] text-[#4F4338] border border-[#E6DCCE]">🚶 ${shop.walkLabel}</span>
+                <span class="px-2.5 py-0.5 rounded-full text-xs border ${stylePillColors(shop.style)}">${shop.style}</span>
+                <span class="px-2.5 py-0.5 rounded-full text-xs bg-[#FAF6F0] text-[#7D6E60] border border-[#EAE0D2]">${shop.price}</span>
+              </div>
+
+              <div class="space-y-1.5">
+                <div class="text-xs font-semibold text-[#5C4E41] tracking-wide">✦ 招牌必點</div>
+                <div class="flex flex-wrap gap-1.5">
+                  ${shop.signatures.map(d => `<span class="px-2.5 py-0.5 rounded-lg text-xs bg-[#FAF6F0] border border-[#E6DCCE] text-[#3B2F26]">${d}</span>`).join("")}
+                </div>
+              </div>
+
+              <p class="text-xs leading-relaxed text-[#635549]">
+                ${shop.note}
+              </p>
+
+              <div class="px-3 py-2 rounded-xl bg-[#FAF5EC] border border-dashed border-[#D8CBB8] text-xs text-[#4A3D32]">
+                ${isCoffee ? "☕" : "🍵"} ${shop.tip}
+              </div>
+
+              <div class="pt-3 border-t border-dashed border-[#E6DCCE] space-y-2.5">
+                <div class="text-xs text-[#7D6E60] truncate" title="${shop.address}">📍 ${shop.address}</div>
+                <div class="flex items-center justify-between gap-2">
+                  <button type="button" data-pin-id="${shop.id}"
+                    class="locate-btn px-3 py-1.5 rounded-full text-xs font-medium bg-[#F3ECE0] text-[#3F342B] border border-[#DFD4C3] hover:bg-[#E8DEC8] transition cursor-pointer">
+                    在地圖標記
+                  </button>
+                  <a href="${mapsUrl}" target="_blank" rel="noopener noreferrer"
+                    class="map-link px-3 py-1.5 rounded-full text-xs font-semibold text-[#456A54] hover:bg-[#EEF4F0] transition">
+                    2 館步行導航 ↗
+                  </a>
+                </div>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      gridEl.querySelectorAll("article").forEach(card => {
+        card.addEventListener("click", (e) => {
+          if (e.target.closest(".locate-btn") || e.target.closest(".map-link")) return;
+          openModal(card.dataset.id, list);
+        });
+      });
+
+      gridEl.querySelectorAll(".locate-btn").forEach(btn => {
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          const shop = SHOPS.find(s => s.id === btn.dataset.pinId);
+          if (shop && shop.walkMin > 10) state.mapMode = "all";
+          selectShop(btn.dataset.pinId, false);
+          document.getElementById("mapSection").scrollIntoView({ behavior: "smooth", block: "nearest" });
+        });
+      });
+    }
+
+    function selectShop(id, scrollToCard) {
+      state.selectedId = id;
+      const list = getFilteredAndSorted();
+      renderMap(list);
+      renderWaterfall(list);
+      if (scrollToCard) {
+        const el = document.getElementById(`card-${id}`);
+        if (el) el.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+    }
+
+    // Modal Logic
+    const modal = document.getElementById("detailModal");
+    let modalShopId = null;
+
+    function openModal(id, list) {
+      const idx = list.findIndex(s => s.id === id);
+      if (idx === -1) return;
+      const s = list[idx];
+      const isCoffee = s.category === "coffee";
+      modalShopId = s.id;
+
+      document.getElementById("modalRank").textContent = `No.${idx + 1}`;
+      const modalTypeEl = document.getElementById("modalType");
+      modalTypeEl.textContent = isCoffee ? "☕ 咖啡店" : "🧋 手搖飲";
+      modalTypeEl.className = isCoffee
+        ? "px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#F3E8DF] text-[#6B4226] border border-[#DFCBB8]"
+        : "px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#EDF4EE] text-[#3B5E48] border border-[#CFE0D2]";
+      document.getElementById("modalZone").textContent = `${s.zone}・${s.style}`;
+      document.getElementById("modalTitle").textContent = s.brand;
+      document.getElementById("modalBranch").textContent = s.branch;
+      document.getElementById("modalRating").textContent = `${s.rating.toFixed(1)} ★ (${s.reviews.toLocaleString()})`;
+      document.getElementById("modalWalk").textContent = s.walkLabel;
+      document.getElementById("modalPrice").textContent = s.price;
+      document.getElementById("modalDrinks").innerHTML = s.signatures
+        .map(d => `<span class="px-2.5 py-1 rounded-full text-xs bg-[#FAF6F0] border border-[#E5DAC8] text-[#3B2F26]">${d}</span>`)
+        .join("");
+      document.getElementById("modalNote").textContent = `${s.note} ${s.tip}。`;
+      document.getElementById("modalAddress").textContent = s.address;
+      document.getElementById("modalHours").textContent = s.hours;
+      document.getElementById("modalPhone").textContent = s.phone;
+      document.getElementById("modalMapLink").href = walkingDirUrl(s);
+
+      modal.classList.remove("hidden");
+    }
+
+    function closeModal() {
+      modal.classList.add("hidden");
+    }
+
+    document.getElementById("closeModalBtn").addEventListener("click", closeModal);
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) closeModal();
+    });
+    document.getElementById("modalFocusPinBtn").addEventListener("click", () => {
+      if (modalShopId) {
+        const shop = SHOPS.find(s => s.id === modalShopId);
+        if (shop && shop.walkMin > 10) state.mapMode = "all";
+        closeModal();
+        selectShop(modalShopId, false);
+        document.getElementById("mapSection").scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    });
+
+    // Event Listeners
+    document.getElementById("viewZoomBtn").addEventListener("click", () => {
+      state.mapMode = "zoom";
+      renderMap(getFilteredAndSorted());
+    });
+    document.getElementById("viewAllBtn").addEventListener("click", () => {
+      state.mapMode = "all";
+      renderMap(getFilteredAndSorted());
+    });
+
+    document.getElementById("searchInput").addEventListener("input", (e) => {
+      state.search = e.target.value;
+      render();
+    });
+
+    document.getElementById("sortSelect").addEventListener("change", (e) => {
+      state.sort = e.target.value;
+      render();
+    });
+
+    document.getElementById("clearSelectionBtn").addEventListener("click", () => {
+      state.selectedId = null;
+      render();
+    });
+
+    document.getElementById("resetFiltersBtn").addEventListener("click", () => {
+      state = { type: "all", search: "", sort: "rating_desc", zone: "全部區域", style: "全部風味", selectedId: null, mapMode: "zoom" };
+      document.getElementById("searchInput").value = "";
+      document.getElementById("sortSelect").value = "rating_desc";
+      render();
+    });
+
+    document.getElementById("mobileFilterToggle").addEventListener("click", () => {
+      const panel = document.getElementById("filterPanel");
+      panel.classList.toggle("hidden");
+      panel.classList.toggle("flex");
+    });
+
+    document.getElementById("toggleMapBtn").addEventListener("click", () => {
+      const sec = document.getElementById("mapSection");
+      const hidden = sec.classList.toggle("hidden");
+      document.getElementById("toggleMapText").textContent = hidden ? "展開地圖" : "收合地圖";
+    });
+
+    function render() {
+      renderTypeTabs();
+      renderFilterChips();
+      const list = getFilteredAndSorted();
+      renderMap(list);
+      renderWaterfall(list);
+    }
+
+    updateKPIs();
+    render();
+  </script>
+</body>
+</html>
