@@ -1209,6 +1209,9 @@
         border: 1px solid #cbd5e1;
         break-inside: avoid-page;
       }
+      body:not(.printing-single) .manual-section.hidden-by-filter {
+        display: block !important;
+      }
       body.printing-single .hero-card,
       body.printing-single .manual-section:not(.print-target) {
         display: none !important;
@@ -1431,8 +1434,7 @@
       </section>
 
       <nav class="filter-bar" aria-label="章節分類篩選">
-        <button type="button" class="filter-tab active" data-filter="all">全部內容</button>
-        <button type="button" class="filter-tab" data-filter="overview">總覽・繳交日期・聯絡</button>
+        <button type="button" class="filter-tab active" data-filter="overview">總覽・繳交日期・聯絡</button>
         <button type="button" class="filter-tab" data-filter="rules">參展規定事項 (1–21)</button>
         <button type="button" class="filter-tab" data-filter="forms">申請表單與附件 (FORM-01～18)</button>
         <button type="button" class="filter-tab" data-filter="maps">交通與場館附圖 (附圖 1–8)</button>
@@ -2245,19 +2247,20 @@
       });
       backdrop.addEventListener('click', closeDrawer);
 
-      // Category Filter Tabs
+      // Category Filter Tabs (4 tabs, default to overview)
       const filterTabs = document.querySelectorAll('.filter-tab');
       const visibleSections = document.querySelectorAll('#manualContent > .manual-section');
       function applyFilter(group) {
         filterTabs.forEach(t => t.classList.toggle('active', t.dataset.filter === group));
         visibleSections.forEach(sec => {
-          const match = group === 'all' || sec.dataset.group === group;
+          const match = sec.dataset.group === group;
           sec.classList.toggle('hidden-by-filter', !match);
         });
       }
       filterTabs.forEach(tab => {
         tab.addEventListener('click', () => applyFilter(tab.dataset.filter));
       });
+      applyFilter('overview');
 
       // Form Viewer Modal (mirrors Lightbox UX)
       const formModal = document.getElementById('formModal');
@@ -2328,14 +2331,13 @@
         if (e.target === formModal || e.target === fmStage) closeFormModal();
       });
 
-      // TOC links (scroll to section, or open modal for forms)
+      // TOC links (auto-switch tab and scroll, or open modal for forms)
       sidebar.querySelectorAll('.toc-link').forEach(a => {
         a.addEventListener('click', (e) => {
           const targetId = a.dataset.target;
           if (a.dataset.isForm === '1') {
             e.preventDefault();
-            const hub = document.getElementById('sec-forms-hub');
-            if (hub && hub.classList.contains('hidden-by-filter')) applyFilter('all');
+            applyFilter('forms');
             const card = document.getElementById('card-' + targetId);
             if (card) card.scrollIntoView({ behavior: 'smooth', block: 'center' });
             openFormModal(targetId);
@@ -2343,7 +2345,9 @@
             return;
           }
           const sec = document.getElementById(targetId);
-          if (sec && sec.classList.contains('hidden-by-filter')) applyFilter('all');
+          if (sec && sec.dataset.group) {
+            applyFilter(sec.dataset.group);
+          }
           closeDrawer();
         });
       });
@@ -2354,13 +2358,11 @@
           const id = link.getAttribute('href').slice(1);
           if (formIdOrder.includes(id)) {
             e.preventDefault();
-            const hub = document.getElementById('sec-forms-hub');
-            if (hub && hub.classList.contains('hidden-by-filter')) applyFilter('all');
             openFormModal(id);
             return;
           }
           const sec = document.getElementById(id);
-          if (sec && sec.classList.contains('hidden-by-filter')) applyFilter('all');
+          if (sec && sec.dataset.group) applyFilter(sec.dataset.group);
         });
       });
 
@@ -2453,6 +2455,8 @@
           if (modalHit) modalHit.scrollIntoView({ behavior: 'smooth', block: 'center' });
         } else {
           if (formModal.classList.contains('open')) closeFormModal();
+          const parentSec = cur.closest('#manualContent > .manual-section');
+          if (parentSec && parentSec.dataset.group) applyFilter(parentSec.dataset.group);
           cur.scrollIntoView({ behavior: 'smooth', block: 'center' });
         }
         searchStatus.textContent = `${hitIdx + 1} / ${hits.length}`;
@@ -2467,7 +2471,6 @@
           searchNext.classList.remove('visible');
           return;
         }
-        applyFilter('all');
         const lowerQ = q.toLowerCase();
         const walker = document.createTreeWalker(contentRoot, NodeFilter.SHOW_TEXT, {
           acceptNode(node) {
