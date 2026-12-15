@@ -1,0 +1,2011 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2027 智慧城市展暨淨零城市展 參展手冊（電子化六版）</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232c2e83'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23ffffff' font-family='sans-serif' font-size='28' font-weight='700'%3ESC%3C/text%3E%3C/svg%3E" />
+  <meta name="description" content="2027 智慧城市展暨淨零城市展參展手冊網頁版：含各項資料繳交日期、業務承辦人、匯款資訊、21 項參展規定、FORM-01 至附件 18 表單與南港展覽館 2 館交通／樓層平面附圖。" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --brand-indigo: #2c2e83;
+      --brand-indigo-dark: #1f2161;
+      --brand-teal: #00896b;
+      --brand-teal-soft: #ecfdf5;
+      --brand-sky: #e0f2fe;
+      --bg-page: #f4f6f9;
+      --bg-card: #ffffff;
+      --bg-subtle: #f8fafc;
+      --ink-primary: #1e293b;
+      --ink-secondary: #475569;
+      --ink-muted: #64748b;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --alert-red: #c5221f;
+      --alert-red-bg: #fef2f2;
+      --link-blue: #1d4ed8;
+      --sidebar-w: 296px;
+      --topbar-h: 62px;
+      --radius: 12px;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 4px 16px rgba(15, 23, 42, 0.08);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: calc(var(--topbar-h) + 18px); }
+    body {
+      margin: 0;
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      color: var(--ink-primary);
+      background: var(--bg-page);
+      line-height: 1.75;
+      font-size: 15px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Top Sticky Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      height: var(--topbar-h);
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 20px;
+      gap: 14px;
+    }
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+    .menu-toggle {
+      display: none;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 7px 10px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink-primary);
+      cursor: pointer;
+    }
+    .brand-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--brand-indigo);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .brand-sub {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--brand-teal);
+      margin-left: 6px;
+      padding: 2px 8px;
+      background: var(--brand-teal-soft);
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .topbar-search {
+      flex: 1;
+      max-width: 420px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-strong);
+      border-radius: 999px;
+      padding: 4px 12px;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    .topbar-search:focus-within {
+      border-color: var(--brand-indigo);
+      box-shadow: 0 0 0 3px rgba(44, 46, 131, 0.12);
+      background: #fff;
+    }
+    .topbar-search input {
+      border: none;
+      background: transparent;
+      outline: none;
+      width: 100%;
+      font-size: 14px;
+      font-family: inherit;
+      color: var(--ink-primary);
+    }
+    .search-status {
+      font-size: 12px;
+      color: var(--ink-muted);
+      white-space: nowrap;
+    }
+    .search-nav-btn {
+      border: none;
+      background: transparent;
+      color: var(--ink-secondary);
+      cursor: pointer;
+      padding: 2px 5px;
+      border-radius: 4px;
+      font-size: 12px;
+      display: none;
+    }
+    .search-nav-btn.visible { display: inline-block; }
+    .search-nav-btn:hover { background: var(--border); }
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .btn-primary {
+      background: var(--brand-indigo);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 7px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.15s;
+    }
+    .btn-primary:hover { background: var(--brand-indigo-dark); }
+
+    /* Layout Shell */
+    .shell {
+      display: flex;
+      max-width: 1480px;
+      margin: 0 auto;
+      min-height: calc(100vh - var(--topbar-h));
+    }
+
+    /* Left Sidebar TOC */
+    .sidebar {
+      width: var(--sidebar-w);
+      flex-shrink: 0;
+      position: sticky;
+      top: var(--topbar-h);
+      height: calc(100vh - var(--topbar-h));
+      overflow-y: auto;
+      background: #fff;
+      border-right: 1px solid var(--border);
+      padding: 16px 12px 28px;
+    }
+    .sidebar-head {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: var(--ink-muted);
+      padding: 0 8px 10px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .toc-group {
+      margin-bottom: 8px;
+    }
+    .toc-group summary {
+      list-style: none;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--brand-indigo);
+      padding: 7px 8px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      user-select: none;
+    }
+    .toc-group summary:hover { background: var(--bg-subtle); }
+    .toc-group summary::-webkit-details-marker { display: none; }
+    .toc-count {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      background: var(--bg-page);
+      padding: 1px 7px;
+      border-radius: 999px;
+    }
+    .toc-group ul {
+      list-style: none;
+      margin: 2px 0 6px;
+      padding: 0 0 0 6px;
+    }
+    .toc-link {
+      display: block;
+      padding: 5px 10px;
+      margin: 1px 0;
+      font-size: 13px;
+      line-height: 1.45;
+      color: var(--ink-secondary);
+      text-decoration: none;
+      border-radius: 6px;
+      border-left: 2px solid transparent;
+      transition: background 0.12s, color 0.12s;
+    }
+    .toc-link:hover {
+      background: var(--bg-subtle);
+      color: var(--ink-primary);
+    }
+    .toc-link.active {
+      background: #eef2ff;
+      color: var(--brand-indigo);
+      font-weight: 600;
+      border-left-color: var(--brand-indigo);
+    }
+
+    /* Main Content Area */
+    .main {
+      flex: 1;
+      min-width: 0;
+      padding: 22px 28px 64px;
+      max-width: 1080px;
+    }
+
+    /* Hero Banner */
+    .hero-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 18px;
+    }
+    .hero-banner-img {
+      display: block;
+      width: 100%;
+      height: auto;
+      background: #e0f2fe;
+    }
+    .hero-meta-bar {
+      padding: 18px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      border-top: 1px solid var(--border);
+    }
+    .hero-title-block h1 {
+      margin: 0 0 4px;
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--brand-indigo);
+      letter-spacing: 0.01em;
+    }
+    .hero-title-block p {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--ink-secondary);
+    }
+    .hero-facts {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .fact-chip {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-size: 12.5px;
+    }
+    .fact-chip strong {
+      display: block;
+      font-size: 11px;
+      color: var(--ink-muted);
+      font-weight: 600;
+    }
+    .fact-chip span {
+      color: var(--ink-primary);
+      font-weight: 600;
+    }
+
+    /* Category Filter Tabs */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+    .filter-tab {
+      background: #fff;
+      border: 1px solid var(--border-strong);
+      border-radius: 999px;
+      padding: 6px 15px;
+      font-size: 13px;
+      font-weight: 600;
+      font-family: inherit;
+      color: var(--ink-secondary);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .filter-tab:hover {
+      border-color: var(--brand-indigo);
+      color: var(--brand-indigo);
+    }
+    .filter-tab.active {
+      background: var(--brand-indigo);
+      border-color: var(--brand-indigo);
+      color: #fff;
+    }
+
+    /* Section Cards */
+    .manual-section {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 20px;
+      overflow: hidden;
+    }
+    .manual-section.hidden-by-filter { display: none; }
+    .sec-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 16px 24px;
+      background: linear-gradient(180deg, #fafbfd 0%, #f4f7fb 100%);
+      border-bottom: 1px solid var(--border);
+    }
+    .sec-title-wrap {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .sec-header h2 {
+      margin: 0;
+      font-size: 17.5px;
+      font-weight: 700;
+      color: var(--ink-primary);
+      line-height: 1.4;
+    }
+    .sec-tag {
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .tag-overview { background: #e0e7ff; color: var(--brand-indigo); }
+    .tag-rules { background: #e6f4f1; color: #006b54; }
+    .tag-forms { background: #fef3c7; color: #92400e; }
+    .tag-maps { background: #e0f2fe; color: #0369a1; }
+
+    .print-one-btn {
+      background: #fff;
+      border: 1px solid var(--border-strong);
+      border-radius: 7px;
+      padding: 5px 12px;
+      font-size: 12.5px;
+      font-weight: 600;
+      font-family: inherit;
+      color: var(--ink-secondary);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s;
+    }
+    .print-one-btn:hover {
+      border-color: var(--brand-indigo);
+      color: var(--brand-indigo);
+      background: #eef2ff;
+    }
+
+    .sec-body {
+      padding: 20px 24px 24px;
+    }
+
+    /* Document Typography */
+    .doc-p {
+      margin: 0 0 10px;
+      word-break: break-word;
+    }
+    .doc-p:last-child { margin-bottom: 0; }
+    .doc-h3 {
+      font-size: 15.5px;
+      font-weight: 700;
+      color: var(--brand-indigo);
+      margin-top: 16px;
+      padding-bottom: 4px;
+      border-bottom: 1px dashed var(--border);
+    }
+    .doc-item {
+      padding-left: 1.35em;
+      text-indent: -1.35em;
+    }
+    .doc-sub {
+      padding-left: 2.2em;
+      color: var(--ink-secondary);
+    }
+    .doc-callout {
+      background: #fffbeb;
+      border-left: 3px solid #d97706;
+      padding: 10px 14px;
+      border-radius: 0 8px 8px 0;
+      margin: 10px 0;
+      text-indent: 0;
+    }
+    .align-center { text-align: center; }
+    .align-right { text-align: right; }
+    .p-prefix { font-weight: 600; color: var(--brand-indigo); }
+
+    .r-bold { font-weight: 700; }
+    .r-red { color: var(--alert-red); font-weight: 600; }
+    .r-blue { color: var(--link-blue); }
+    .r-accent { color: var(--brand-teal); font-weight: 600; }
+    .r-mark { background: #fef08a; padding: 0 3px; border-radius: 3px; }
+
+    .ext-link, .mail-link {
+      color: var(--link-blue);
+      text-decoration: underline;
+      text-underline-offset: 2px;
+      word-break: break-all;
+    }
+    .ext-link:hover, .mail-link:hover { color: var(--brand-indigo); }
+    .att-jump {
+      display: inline-block;
+      color: var(--brand-indigo);
+      background: #eef2ff;
+      padding: 1px 8px;
+      border-radius: 6px;
+      font-weight: 600;
+      text-decoration: none;
+      font-size: 13.5px;
+      transition: background 0.12s;
+    }
+    .att-jump:hover {
+      background: var(--brand-indigo);
+      color: #fff;
+    }
+
+    /* Tables */
+    .tbl-wrap {
+      overflow-x: auto;
+      margin: 12px 0;
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+    }
+    .doc-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+      line-height: 1.6;
+      background: #fff;
+    }
+    .doc-table th, .doc-table td {
+      border: 1px solid var(--border);
+      padding: 9px 12px;
+      vertical-align: top;
+      text-align: left;
+    }
+    .doc-table tr.tbl-head-row th {
+      background: var(--brand-indigo);
+      color: #fff;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .doc-table tr.tbl-head-row th .r-red,
+    .doc-table tr.tbl-head-row th .p-prefix { color: #fff; }
+    .doc-table tr.tbl-banner-row td {
+      background: #eef2ff;
+      color: var(--brand-indigo);
+      font-weight: 600;
+    }
+    .doc-table tbody tr:nth-child(even) td {
+      background: #fafbfd;
+    }
+    .doc-table td .doc-p { margin-bottom: 4px; }
+    .doc-table td .doc-p:last-child { margin-bottom: 0; }
+    .col-date {
+      font-weight: 700;
+      color: var(--brand-indigo);
+      white-space: nowrap;
+      background: #f5f7ff !important;
+    }
+    .col-ext {
+      font-variant-numeric: tabular-nums;
+      font-weight: 600;
+      text-align: center !important;
+      white-space: nowrap;
+    }
+
+    /* Copy bar in Bank Info */
+    .copy-bar {
+      margin-top: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .copy-btn {
+      background: var(--brand-teal);
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      padding: 5px 12px;
+      font-size: 13px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+    }
+    .copy-btn:hover { background: #006f56; }
+    .copy-hint { font-size: 12.5px; color: var(--ink-muted); }
+
+    /* Figures & Maps */
+    .doc-figure {
+      margin: 14px 0;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      background: var(--bg-subtle);
+      cursor: zoom-in;
+    }
+    .fig-frame {
+      position: relative;
+      background: #fff;
+      text-align: center;
+      padding: 8px;
+    }
+    .fig-frame img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+      border-radius: 4px;
+    }
+    .fig-zoom-badge {
+      position: absolute;
+      right: 14px;
+      bottom: 14px;
+      background: rgba(15, 23, 42, 0.78);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      pointer-events: none;
+    }
+    .doc-figure figcaption {
+      padding: 10px 14px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--ink-primary);
+      border-top: 1px solid var(--border);
+      background: var(--bg-subtle);
+    }
+    .maps-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .maps-grid .doc-figure { margin: 0; }
+    .maps-grid .fig-frame img {
+      max-height: 290px;
+      object-fit: contain;
+    }
+
+    /* Search Highlight */
+    mark.search-hit {
+      background: #fde047;
+      color: #0f172a;
+      padding: 0 2px;
+      border-radius: 3px;
+    }
+    mark.search-hit.current-hit {
+      background: #f97316;
+      color: #fff;
+      outline: 2px solid #fb923c;
+    }
+
+    /* Lightbox Modal */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: rgba(15, 23, 42, 0.92);
+      display: none;
+      flex-direction: column;
+    }
+    .lightbox.open { display: flex; }
+    .lb-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 20px;
+      color: #fff;
+      background: rgba(15, 23, 42, 0.85);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      gap: 12px;
+    }
+    .lb-caption {
+      font-size: 14px;
+      font-weight: 600;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .lb-controls {
+      display: flex;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .lb-btn {
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 6px;
+      padding: 5px 12px;
+      font-size: 13px;
+      font-family: inherit;
+      cursor: pointer;
+    }
+    .lb-btn:hover { background: rgba(255, 255, 255, 0.25); }
+    .lb-stage {
+      flex: 1;
+      overflow: auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .lb-stage img {
+      max-width: 92vw;
+      max-height: 82vh;
+      background: #fff;
+      border-radius: 6px;
+      transition: transform 0.18s ease;
+    }
+
+    /* Back to Top */
+    .back-top {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      z-index: 40;
+      background: var(--brand-indigo);
+      color: #fff;
+      border: none;
+      border-radius: 999px;
+      padding: 10px 16px;
+      font-size: 13px;
+      font-weight: 600;
+      font-family: inherit;
+      box-shadow: var(--shadow-md);
+      cursor: pointer;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s;
+    }
+    .back-top.visible { opacity: 1; pointer-events: auto; }
+
+    /* Mobile Drawer Backdrop */
+    .drawer-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.45);
+      z-index: 60;
+    }
+    .drawer-backdrop.open { display: block; }
+
+    /* Responsive */
+    @media (max-width: 980px) {
+      .menu-toggle { display: inline-flex; align-items: center; }
+      .brand-sub { display: none; }
+      .sidebar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        bottom: 0;
+        height: 100vh;
+        z-index: 70;
+        transform: translateX(-100%);
+        transition: transform 0.22s ease;
+        box-shadow: var(--shadow-md);
+      }
+      .sidebar.open { transform: translateX(0); }
+      .main { padding: 16px 14px 56px; }
+      .sec-header, .sec-body { padding-left: 16px; padding-right: 16px; }
+      .maps-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 600px) {
+      .topbar { padding: 0 12px; gap: 8px; }
+      .brand-title { display: none; }
+      .topbar-search { max-width: none; }
+    }
+
+    /* Symmetric 4-column Form Table (20% / 30% / 20% / 30%) */
+    .tbl-sym-form {
+      table-layout: fixed;
+      width: 100%;
+    }
+    .tbl-sym-form th,
+    .tbl-sym-form td {
+      border: 1px solid #94a3b8;
+      vertical-align: middle;
+    }
+    .tbl-sym-form tr.form-sec-row th {
+      background: var(--brand-indigo);
+      color: #fff;
+      font-weight: 700;
+      text-align: left;
+      padding: 8px 12px;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    .tbl-sym-form tr.form-sec-row th .r-bold { color: #fff; }
+    .tbl-sym-form th.f-lbl {
+      background: #f1f5f9;
+      color: var(--ink-primary);
+      font-weight: 600;
+      text-align: center;
+      padding: 9px 8px;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    .tbl-sym-form td.f-val {
+      background: #fff !important;
+      padding: 9px 10px;
+      text-align: left;
+    }
+    .tbl-sym-form td.f-val-digits {
+      padding: 0 !important;
+    }
+    .digit-grid {
+      display: grid;
+      grid-template-columns: repeat(var(--cols, 8), 1fr);
+      width: 100%;
+      height: 100%;
+      min-height: 36px;
+    }
+    .digit-box {
+      border-right: 1px solid #cbd5e1;
+      min-height: 36px;
+      display: block;
+    }
+    .digit-box:last-child { border-right: none; }
+    .tbl-sym-form tr.f-stamp-row th.f-lbl,
+    .tbl-sym-form tr.f-stamp-row td.f-val {
+      height: 84px;
+      vertical-align: middle;
+    }
+
+    /* Print Styles */
+    @page {
+      size: A4 portrait;
+      margin: 10mm 11mm;
+    }
+    @media print {
+      body { background: #fff; font-size: 10.5pt; line-height: 1.5; }
+      .topbar, .sidebar, .filter-bar, .print-one-btn, .copy-bar, .fig-zoom-badge, .back-top, .lightbox, .drawer-backdrop {
+        display: none !important;
+      }
+      .shell { display: block; min-height: 0; }
+      .main { max-width: none; padding: 0; margin: 0; }
+      .manual-section {
+        box-shadow: none;
+        border: 1px solid #cbd5e1;
+        break-inside: avoid-page;
+      }
+      body.printing-single .hero-card,
+      body.printing-single .manual-section:not(.print-target) {
+        display: none !important;
+      }
+      body.printing-single .manual-section.print-target {
+        border: none;
+        margin: 0;
+        border-radius: 0;
+      }
+
+      /* Full-page A4 layout for FORM-01, FORM-02, FORM-04-II, FORM-05, FORM-10 */
+      .manual-section.print-one-page {
+        break-before: page;
+        page-break-before: always;
+        break-after: page;
+        page-break-after: always;
+        break-inside: avoid;
+        page-break-inside: avoid;
+        border: none;
+        margin: 0;
+        border-radius: 0;
+        overflow: visible;
+        min-height: 274mm;
+        display: flex;
+        flex-direction: column;
+      }
+      body.printing-single .manual-section.print-one-page.print-target {
+        break-before: auto;
+        page-break-before: auto;
+        break-after: auto;
+        page-break-after: auto;
+      }
+      .manual-section.print-one-page .sec-header {
+        padding: 7px 12px 8px;
+        background: #f8fafc !important;
+        border-bottom: 2px solid #2c2e83;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+        flex-shrink: 0;
+      }
+      .manual-section.print-one-page .sec-title-wrap {
+        gap: 8px;
+      }
+      .manual-section.print-one-page .sec-tag {
+        font-size: 9pt;
+        padding: 2px 8px;
+      }
+      .manual-section.print-one-page .sec-header h2 {
+        font-size: 14.5pt;
+        line-height: 1.3;
+      }
+      .manual-section.print-one-page .sec-body {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        padding: 10px 6px 4px;
+      }
+      .manual-section.print-one-page .doc-p {
+        font-size: 10.2pt;
+        line-height: 1.55;
+        margin: 0 0 5px;
+      }
+      .manual-section.print-one-page .doc-h3 {
+        font-size: 11pt;
+        margin-top: 6px;
+        padding-bottom: 2px;
+      }
+      .manual-section.print-one-page .doc-callout {
+        padding: 7px 11px;
+        margin: 6px 0 0;
+        font-size: 9.8pt;
+        line-height: 1.5;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .manual-section.print-one-page .tbl-wrap-sym {
+        margin: 8px 0;
+        border: 1.2px solid #475569;
+        border-radius: 3px;
+        overflow: visible;
+      }
+      .manual-section.print-one-page .tbl-sym-form {
+        font-size: 9.8pt;
+        line-height: 1.38;
+      }
+      .manual-section.print-one-page .tbl-sym-form th,
+      .manual-section.print-one-page .tbl-sym-form td {
+        border: 1px solid #64748b;
+        padding: 7px 8px;
+      }
+      .manual-section.print-one-page .tbl-sym-form tr.form-sec-row th {
+        padding: 6px 10px;
+        font-size: 10pt;
+      }
+      .manual-section.print-one-page .tbl-sym-form th.f-lbl {
+        padding: 7px 6px;
+      }
+      .manual-section.print-one-page .tbl-sym-form td .doc-p,
+      .manual-section.print-one-page .tbl-sym-form th .doc-p {
+        margin-bottom: 1px;
+        font-size: 9.6pt;
+        line-height: 1.35;
+      }
+      .manual-section.print-one-page .digit-grid,
+      .manual-section.print-one-page .digit-box {
+        min-height: 32px;
+      }
+      .manual-section.print-one-page .tbl-sym-form tr.f-stamp-row th.f-lbl,
+      .manual-section.print-one-page .tbl-sym-form tr.f-stamp-row td.f-val {
+        height: 28mm;
+      }
+
+      /* Per-form fine tuning so each fills A4 comfortably on exactly 1 page */
+      #sec-form-02.print-one-page .doc-p {
+        font-size: 9.6pt;
+        line-height: 1.46;
+        margin: 0 0 3.5px;
+      }
+      #sec-form-02.print-one-page .tbl-sym-form th,
+      #sec-form-02.print-one-page .tbl-sym-form td {
+        padding: 5.5px 7px;
+      }
+      #sec-form-02.print-one-page .tbl-sym-form tr.f-stamp-row th.f-lbl,
+      #sec-form-02.print-one-page .tbl-sym-form tr.f-stamp-row td.f-val {
+        height: 25mm;
+      }
+
+      #sec-form-04-2.print-one-page .doc-p {
+        font-size: 10.2pt;
+        line-height: 1.52;
+        margin: 0 0 4px;
+      }
+      #sec-form-04-2.print-one-page .tbl-sym-form th,
+      #sec-form-04-2.print-one-page .tbl-sym-form td {
+        padding: 7px 7px;
+      }
+      #sec-form-04-2.print-one-page .tbl-sym-form tr.f-stamp-row th.f-lbl,
+      #sec-form-04-2.print-one-page .tbl-sym-form tr.f-stamp-row td.f-val {
+        height: 26mm;
+      }
+
+      #sec-form-05.print-one-page .doc-p {
+        font-size: 9.6pt;
+        line-height: 1.44;
+        margin: 0 0 3.5px;
+      }
+      #sec-form-05.print-one-page .tbl-sym-form th,
+      #sec-form-05.print-one-page .tbl-sym-form td {
+        padding: 6.5px 7px;
+      }
+      #sec-form-05.print-one-page .tbl-sym-form tr.f-stamp-row th.f-lbl,
+      #sec-form-05.print-one-page .tbl-sym-form tr.f-stamp-row td.f-val {
+        height: 25mm;
+      }
+
+      #sec-form-10.print-one-page .doc-p {
+        font-size: 9.5pt;
+        line-height: 1.43;
+        margin: 0 0 3.5px;
+      }
+      #sec-form-10.print-one-page .tbl-sym-form th,
+      #sec-form-10.print-one-page .tbl-sym-form td {
+        padding: 6px 7px;
+      }
+      #sec-form-10.print-one-page .tbl-sym-form tr.f-stamp-row th.f-lbl,
+      #sec-form-10.print-one-page .tbl-sym-form tr.f-stamp-row td.f-val {
+        height: 25mm;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <button type="button" class="menu-toggle" id="menuToggle" aria-label="開啟目錄">☰ 目錄</button>
+      <div class="brand-title">2027 智慧城市展暨淨零城市展 參展手冊</div>
+      <span class="brand-sub">電子化六版</span>
+    </div>
+    <div class="topbar-search" role="search">
+      <input type="search" id="searchInput" placeholder="搜尋手冊內容（如：保證金、水電、包柱、氣球、15 公噸…）" autocomplete="off" />
+      <span class="search-status" id="searchStatus"></span>
+      <button type="button" class="search-nav-btn" id="searchPrev" title="上一個結果">▲</button>
+      <button type="button" class="search-nav-btn" id="searchNext" title="下一個結果">▼</button>
+    </div>
+    <div class="topbar-actions">
+      <button type="button" class="btn-primary" id="printAllBtn">列印 / 另存 PDF</button>
+    </div>
+  </header>
+
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+
+  <div class="shell">
+    <aside class="sidebar" id="sidebar" aria-label="手冊目錄">
+      <div class="sidebar-head">
+        <span>手冊目錄 TOC</span>
+        <span style="font-weight:500;">共 51 節</span>
+      </div>
+      <details class="toc-group" open><summary>一、手冊總覽與聯絡 <span class="toc-count">3</span></summary><ul><li><a class="toc-link" href="#sec-deadlines" data-target="sec-deadlines">各項資料繳交日期</a></li><li><a class="toc-link" href="#sec-contacts" data-target="sec-contacts">業務承辦人聯絡表</a></li><li><a class="toc-link" href="#sec-bank" data-target="sec-bank">匯款資訊</a></li></ul></details>
+<details class="toc-group" open><summary>二、參展規定事項（1–21） <span class="toc-count">21</span></summary><ul><li><a class="toc-link" href="#sec-rule-01" data-target="sec-rule-01">1. 展出日期及時間</a></li><li><a class="toc-link" href="#sec-rule-02" data-target="sec-rule-02">2. 參展廠商進場時間</a></li><li><a class="toc-link" href="#sec-rule-03" data-target="sec-rule-03">3. 展出地點</a></li><li><a class="toc-link" href="#sec-rule-04" data-target="sec-rule-04">4. 參觀辦法</a></li><li><a class="toc-link" href="#sec-rule-05" data-target="sec-rule-05">5. 展覽參展證</a></li><li><a class="toc-link" href="#sec-rule-06" data-target="sec-rule-06">6. 攤位佈置及進場時間</a></li><li><a class="toc-link" href="#sec-rule-07" data-target="sec-rule-07">7. 展品及攤位撤除時間</a></li><li><a class="toc-link" href="#sec-rule-08" data-target="sec-rule-08">8. 退展說明</a></li><li><a class="toc-link" href="#sec-rule-09" data-target="sec-rule-09">9. 水電設施</a></li><li><a class="toc-link" href="#sec-rule-10" data-target="sec-rule-10">10. 展品進出場注意事項</a></li><li><a class="toc-link" href="#sec-rule-11" data-target="sec-rule-11">11. 展出期間注意事項</a></li><li><a class="toc-link" href="#sec-rule-12" data-target="sec-rule-12">12. 攤位設備與裝潢注意事項</a></li><li><a class="toc-link" href="#sec-rule-13" data-target="sec-rule-13">13. 申請寬頻網路及電視播放</a></li><li><a class="toc-link" href="#sec-rule-14" data-target="sec-rule-14">14. 新聞稿發佈</a></li><li><a class="toc-link" href="#sec-rule-15" data-target="sec-rule-15">15. 宣傳活動暨音響、氣球</a></li><li><a class="toc-link" href="#sec-rule-16" data-target="sec-rule-16">16. 外貿協會參展一般規範</a></li><li><a class="toc-link" href="#sec-rule-17" data-target="sec-rule-17">17. 搭建二（多）層樓攤位須知</a></li><li><a class="toc-link" href="#sec-rule-18" data-target="sec-rule-18">18. 防焰材料裝修規定</a></li><li><a class="toc-link" href="#sec-rule-19" data-target="sec-rule-19">19. 展館作業技術規範</a></li><li><a class="toc-link" href="#sec-rule-20" data-target="sec-rule-20">20. 其他規定</a></li><li><a class="toc-link" href="#sec-rule-21" data-target="sec-rule-21">21. 展館公告</a></li></ul></details>
+<details class="toc-group" open><summary>三、申請表單與附件（FORM-01～FORM-18） <span class="toc-count">26</span></summary><ul><li><a class="toc-link" href="#sec-form-01" data-target="sec-form-01">FORM-01 安全衛生承諾書</a></li><li><a class="toc-link" href="#sec-form-02" data-target="sec-form-02">FORM-02 裝潢切結書</a></li><li><a class="toc-link" href="#sec-form-03-1" data-target="sec-form-03-1">FORM-03-Ⅰ 二層樓攤位須知</a></li><li><a class="toc-link" href="#sec-form-03-2" data-target="sec-form-03-2">FORM-03-Ⅱ 二層樓申請表</a></li><li><a class="toc-link" href="#sec-form-03-3" data-target="sec-form-03-3">FORM-03-Ⅲ 技師切結書</a></li><li><a class="toc-link" href="#sec-form-03-4" data-target="sec-form-03-4">FORM-03-IV 參展公司切結書</a></li><li><a class="toc-link" href="#sec-form-04-1" data-target="sec-form-04-1">FORM-04-Ⅰ 超高建築須知</a></li><li><a class="toc-link" href="#sec-form-04-2" data-target="sec-form-04-2">FORM-04-Ⅱ 超高建築申請表</a></li><li><a class="toc-link" href="#sec-form-04-3" data-target="sec-form-04-3">FORM-04-Ⅲ 技師切結書</a></li><li><a class="toc-link" href="#sec-form-04-4" data-target="sec-form-04-4">FORM-04-IV 廠商切結書</a></li><li><a class="toc-link" href="#sec-form-05" data-target="sec-form-05">FORM-05 懸升氣球申請書</a></li><li><a class="toc-link" href="#sec-form-06" data-target="sec-form-06">FORM-06 電視牆申請表</a></li><li><a class="toc-link" href="#sec-form-07" data-target="sec-form-07">FORM-07 舞台及音響申請書</a></li><li><a class="toc-link" href="#sec-form-08" data-target="sec-form-08">FORM-08 重型車輛入場表</a></li><li><a class="toc-link" href="#sec-form-09" data-target="sec-form-09">FORM-09 車輛及摩托車入場表</a></li><li><a class="toc-link" href="#sec-form-10" data-target="sec-form-10">FORM-10 包柱美化裝潢表</a></li><li><a class="toc-link" href="#sec-att-10-2" data-target="sec-att-10-2">FORM-10-Ⅱ 攤位臨柱示意圖</a></li><li><a class="toc-link" href="#sec-att-11" data-target="sec-att-11">FORM-11 水電申請與收費標準</a></li><li><a class="toc-link" href="#sec-att-12" data-target="sec-att-12">FORM-12 攤位基本設備申請表</a></li><li><a class="toc-link" href="#sec-att-13" data-target="sec-att-13">FORM-13 臨時電話租用申請書</a></li><li><a class="toc-link" href="#sec-att-14" data-target="sec-att-14">FORM-14 臨時光纖租用申請書</a></li><li><a class="toc-link" href="#sec-att-15" data-target="sec-att-15">FORM-15 放行條</a></li><li><a class="toc-link" href="#sec-att-16" data-target="sec-att-16">FORM-16 進撤場加班申請表</a></li><li><a class="toc-link" href="#sec-att-17" data-target="sec-att-17">FORM-17 進撤場檢查單</a></li><li><a class="toc-link" href="#sec-att-18-1" data-target="sec-att-18-1">FORM-18-Ⅰ 廠商新聞稿</a></li><li><a class="toc-link" href="#sec-att-18-2" data-target="sec-att-18-2">FORM-18-Ⅱ 攤位活動調查表</a></li></ul></details>
+<details class="toc-group" open><summary>四、交通與場館附圖（附圖 1–8） <span class="toc-count">1</span></summary><ul><li><a class="toc-link" href="#sec-maps" data-target="sec-maps">交通與場館附圖（附圖 1–8）</a></li></ul></details>
+    </aside>
+
+    <main class="main" id="manualContent">
+      <section class="hero-card">
+        <img class="hero-banner-img" src="assets/manual/image4.webp" alt="2027 智慧城市展暨淨零城市展 主視覺" />
+        <div class="hero-meta-bar">
+          <div class="hero-title-block">
+            <h1>2027 智慧城市展暨淨零城市展 參展手冊</h1>
+            <p>AI 驅動韌性永續城市（AI-Driven Resilient and Sustainable Cities）｜台北市電腦商業同業公會</p>
+          </div>
+          <div class="hero-facts">
+            <div class="fact-chip"><strong>展出日期</strong><span>2027/3/16 (二) – 3/19 (五)</span></div>
+            <div class="fact-chip"><strong>進場佈置</strong><span>3/14 (日) – 3/15 (一)</span></div>
+            <div class="fact-chip"><strong>展覽地點</strong><span>台北南港展覽館 2 館</span></div>
+          </div>
+        </div>
+      </section>
+
+      <nav class="filter-bar" aria-label="章節分類篩選">
+        <button type="button" class="filter-tab active" data-filter="all">全部內容</button>
+        <button type="button" class="filter-tab" data-filter="overview">總覽・繳交日期・聯絡</button>
+        <button type="button" class="filter-tab" data-filter="rules">參展規定事項 (1–21)</button>
+        <button type="button" class="filter-tab" data-filter="forms">申請表單與附件 (FORM-01～18)</button>
+        <button type="button" class="filter-tab" data-filter="maps">交通與場館附圖 (附圖 1–8)</button>
+      </nav>
+
+      
+    <section id="sec-deadlines" class="manual-section group-overview" data-group="overview">
+      <div class="sec-header">
+        <div class="sec-title-wrap">
+          <span class="sec-tag tag-overview">總覽資訊</span>
+          <h2>各項資料繳交日期</h2>
+        </div>
+        
+      </div>
+      <div class="sec-body">
+        <div class="tbl-wrap"><table class="doc-table tbl-deadlines"><tbody><tr class="tbl-head-row"><th><p class="doc-p"><span class="p-prefix"></span><span class="r-bold">截止日期</span></p></th><th><p class="doc-p align-center"><span class="p-prefix"></span><span class="r-bold">工作項目</span></p></th><th><p class="doc-p align-center"><span class="p-prefix"></span><span class="r-bold">說明</span></p></th><th><p class="doc-p align-center"><span class="p-prefix"></span><span class="r-bold">聯絡窗口</span></p></th></tr><tr><td rowspan="15" class="col-date"><p class="doc-p"><span class="p-prefix"></span><span class="r-bold">2 月 12 日</span></p></td><td><p class="doc-p"><span class="p-prefix"></span>*繳交中英文公司介紹</p></td><td><p class="doc-p"><span class="p-prefix"></span>  請盡速繳交</p></td><td rowspan="12"><p class="doc-p align-center"><span class="p-prefix"></span>台北市電腦公會</p><p class="doc-p align-center"><span class="p-prefix"></span>02-2577-4249 #249</p><p class="doc-p align-center"><span class="p-prefix"></span>謝秉睿</p><p class="doc-p"><span class="p-prefix"></span>響應環保，採雲端上傳<br><a class="ext-link" href="https://forms.gle/ZotGxKqtptxmnRLZ7" target="_blank" rel="noopener noreferrer">https://forms.gle/ZotGxKqtptxmnRLZ7</a></p></td></tr><tr><td class="col-date"><p class="doc-p"><span class="p-prefix"></span>*繳交裝潢保證金</p></td><td><p class="doc-p"><span class="p-prefix"></span>以匯款繳交，每家 5 萬元</p></td></tr><tr><td class="col-date"><p class="doc-p"><span class="p-prefix"></span>*繳交施工前安全衛生承諾書</p></td><td><p class="doc-p"><span class="p-prefix"></span><a class="att-jump" href="#sec-form-01">附件０１</a></p></td></tr><tr><td class="col-date"><p class="doc-p"><span class="p-prefix"></span>*繳交裝潢切結書</p></td><td><p class="doc-p"><span class="p-prefix"></span><a class="att-jump" href="#sec-form-02">附件０２</a></p></td></tr><tr><td class="col-date"><p class="doc-p"><span class="p-prefix"></span>申請搭建二（多）層樓攤位</p></td><td><p class="doc-p"><span class="p-prefix"></span><a class="att-jump" href="#sec-form-03-1">附件０３－Ⅰ～Ⅲ</a></p></td></tr><tr><td class="col-date"><p class="doc-p"><span class="p-prefix"></span>申請搭建超高建築</p></td><td><p class="doc-p"><span class="p-prefix"></span><a class="att-jump" href="#sec-form-04-1">附件０４－Ⅰ～IV</a></p></td></tr><tr><td class="col-date"><p class="doc-p"><span class="p-prefix"></span>申請攤位內懸升汽球</p></td><td><p class="doc-p"><span class="p-prefix"></span><a class="att-jump" href="#sec-form-05">附件０５</a></p></td></tr><tr><td class="col-date"><p class="doc-p"><span class="p-prefix"></span>申請設立電視牆</p></td><td><p class="doc-p"><span class="p-prefix"></span><a class="att-jump" href="#sec-form-06">附件０６</a></p></td></tr><tr><td class="col-date"><p class="doc-p"><span class="p-prefix"></span>申請設置音響設備</p></td><td><p class="doc-p"><span class="p-prefix"></span><a class="att-jump" href="#sec-form-07">附件０７</a></p></td></tr><tr><td class="col-date"><p class="doc-p"><span class="p-prefix"></span>申請重型車輛入場</p></td><td><p class="doc-p"><span class="p-prefix"></span><a class="att-jump" href="#sec-form-08">附件０８</a></p></td></tr><tr><td class="col-date"><p class="doc-p"><span class="p-prefix"></span>申請展期車輛及摩托車入場</p></td><td><p class="doc-p"><span class="p-prefix"></span><a class="att-jump" href="#sec-form-09">附件０９</a></p></td></tr><tr><td class="col-date"><p class="doc-p"><span class="p-prefix"></span>*申請包柱美化裝潢</p></td><td><p class="doc-p"><span class="p-prefix"></span><a class="att-jump" href="#sec-form-10">附件１０－Ⅰ～Ⅱ</a></p></td></tr><tr><td class="col-date"><p class="doc-p"><span class="p-prefix"></span>水電申請表</p></td><td><p class="doc-p"><span class="p-prefix"></span><a class="att-jump" href="#sec-att-11">附件１１</a></p></td><td rowspan="2"><p class="doc-p"><span class="p-prefix"></span>天力設計 張庭珊</p><p class="doc-p"><span class="p-prefix"></span>02-8961-3995#111</p><p class="doc-p"><span class="p-prefix"></span>0937-704-850</p><p class="doc-p"><span class="p-prefix"></span>天力設計 林麗娟</p><p class="doc-p"><span class="p-prefix"></span>02-8961-3995#103</p><p class="doc-p"><span class="p-prefix"></span>0920-021-949</p></td></tr><tr><td class="col-date"><p class="doc-p"><span class="p-prefix"></span>攤位裝潢諮詢</p><p class="doc-p"><span class="p-prefix"></span>租用攤位基本設備</p></td><td><p class="doc-p"><span class="p-prefix"></span><a class="att-jump" href="#sec-att-12">附件１２</a></p></td></tr><tr><td class="col-date"><p class="doc-p"><span class="p-prefix"></span>廠商新聞稿</p></td><td><p class="doc-p"><span class="p-prefix"></span><a class="att-jump" href="#sec-att-18-1">附件１８－Ⅰ</a></p></td><td rowspan="2"><p class="doc-p"><span class="p-prefix"></span>台北市電腦公會盧時軒</p><p class="doc-p"><span class="p-prefix"></span>02-2577-4249#895</p></td></tr><tr><td rowspan="3" class="col-date"><p class="doc-p"><span class="p-prefix"></span><span class="r-bold">2 月 26 日</span></p></td><td><p class="doc-p"><span class="p-prefix"></span>攤位活動調查表</p></td><td><p class="doc-p"><span class="p-prefix"></span><a class="att-jump" href="#sec-att-18-2">附件１８－Ⅱ</a></p></td></tr><tr><td class="col-date"><p class="doc-p"><span class="p-prefix"></span>臨時電話租用</p></td><td><p class="doc-p"><span class="p-prefix"></span><a class="att-jump" href="#sec-att-13">附件１３</a></p></td><td rowspan="2"><p class="doc-p"><span class="p-prefix"></span>中華電信</p><p class="doc-p"><span class="p-prefix"></span>臨時電話申請電話：</p><p class="doc-p"><span class="p-prefix"></span>02-2720-0149</p><p class="doc-p"><span class="p-prefix"></span>駐點施工班電話：</p><p class="doc-p"><span class="p-prefix"></span>02-2788-9944</p></td></tr><tr><td class="col-date"><p class="doc-p"><span class="p-prefix"></span>臨時光纖業務租用</p></td><td><p class="doc-p"><span class="p-prefix"></span><a class="att-jump" href="#sec-att-14">附件１４</a></p></td></tr><tr><td rowspan="2" class="col-date"><p class="doc-p"><span class="p-prefix"></span><span class="r-bold">3 月 15 日</span></p></td><td><p class="doc-p"><span class="p-prefix"></span>進場佈置</p></td><td rowspan="2"><p class="doc-p"><span class="p-prefix">1. </span>繳交</p><p class="doc-p"><span class="p-prefix"></span>【安全衛生承諾書】</p><p class="doc-p"><span class="p-prefix"></span>【裝潢切結書】依規定進場</p><p class="doc-p"><span class="p-prefix">2. </span>憑公司名片至服務台領取</p><p class="doc-p"><span class="p-prefix"></span>參展商識別證</p></td><td rowspan="2"><p class="doc-p"><span class="p-prefix"></span>南港展覽館 2 館一樓</p><p class="doc-p"><span class="p-prefix"></span>P 區大會服務台</p><p class="doc-p"><span class="p-prefix"></span>（進大門左手邊）</p></td></tr><tr><td class="col-date"><p class="doc-p"><span class="p-prefix"></span>領取參展商識別證</p></td></tr><tr><td class="col-date"><p class="doc-p align-center"><span class="p-prefix"></span><span class="r-bold">3 月 15 日</span></p><p class="doc-p align-center"><span class="p-prefix"></span>/</p><p class="doc-p align-center"><span class="p-prefix"></span><span class="r-bold">3 月 20 日</span></p></td><td><p class="doc-p"><span class="p-prefix"></span>進（撤）場檢查單</p></td><td><p class="doc-p"><span class="p-prefix"></span><a class="att-jump" href="#sec-att-17">附件１7</a></p><p class="doc-p"><span class="p-prefix"></span>進場與撤場離場前，參展廠商務必與大會檢查人員確認無遺留任何廢棄物，並完成進撤場檢查</p><p class="doc-p"><span class="p-prefix"></span>單簽名，才算完成進撤場手續。</p></td><td><p class="doc-p"><span class="p-prefix"></span>台北市電腦公會</p><p class="doc-p"><span class="p-prefix"></span>展場一樓負責李嘉容</p><p class="doc-p"><span class="p-prefix"></span>展場四樓負責蔡薰範</p></td></tr></tbody></table></div>
+      </div>
+    </section>
+    
+
+    <section id="sec-contacts" class="manual-section group-overview" data-group="overview">
+      <div class="sec-header">
+        <div class="sec-title-wrap">
+          <span class="sec-tag tag-overview">總覽資訊</span>
+          <h2>2027 智慧城市展暨淨零城市展 業務承辦人</h2>
+        </div>
+        
+      </div>
+      <div class="sec-body">
+        <div class="tbl-wrap"><table class="doc-table tbl-contacts"><tbody><tr class="tbl-banner-row"><td colspan="4"><p class="doc-p"><span class="p-prefix"></span><span class="r-bold">地址：105 台北市松山區八德路 3 段 2 號 3 樓 ｜ 電話：02-2577-4249</span></p><p class="doc-p"><span class="p-prefix"></span><span class="r-bold">傳真：02-2577-8095</span></p></td></tr><tr class="tbl-head-row"><th>業務內容</th><th>姓名</th><th>分機</th><th>電子郵件</th></tr><tr><td><p class="doc-p"><span class="p-prefix"></span>中央政府</p></td><td><p class="doc-p align-center"><span class="p-prefix"></span>邱婉妮</p></td><td class="col-ext"><p class="doc-p align-center"><span class="p-prefix"></span>805</p></td><td><p class="doc-p"><span class="p-prefix"></span><a class="ext-link" href="mailto:joannechiu@mail.tca.org.tw" target="_blank" rel="noopener noreferrer">joannechiu@mail.tca.org.tw</a></p></td></tr><tr><td><p class="doc-p"><span class="p-prefix"></span>地方政府、獎項</p></td><td><p class="doc-p align-center"><span class="p-prefix"></span>林恩汝</p></td><td class="col-ext"><p class="doc-p align-center"><span class="p-prefix"></span>824</p></td><td><p class="doc-p"><span class="p-prefix"></span><a class="ext-link" href="mailto:linda_lin@mail.tca.org.tw" target="_blank" rel="noopener noreferrer">linda_lin@mail.tca.org.tw</a></p></td></tr><tr><td><p class="doc-p"><span class="p-prefix"></span>淨零、能源、韌性城市</p></td><td><p class="doc-p align-center"><span class="p-prefix"></span>陳子碩</p></td><td class="col-ext"><p class="doc-p align-center"><span class="p-prefix"></span>854</p></td><td><p class="doc-p"><span class="p-prefix"></span><a class="ext-link" href="mailto:long@mail.tca.org.tw" target="_blank" rel="noopener noreferrer">long@mail.tca.org.tw</a></p></td></tr><tr><td><p class="doc-p"><span class="p-prefix"></span>安全城市、AI機器人、展場一樓</p></td><td><p class="doc-p align-center"><span class="p-prefix"></span>李嘉容</p></td><td class="col-ext"><p class="doc-p align-center"><span class="p-prefix"></span>336</p></td><td><p class="doc-p"><span class="p-prefix"></span><a class="ext-link" href="mailto:patty_lee@mail.tca.org.tw" target="_blank" rel="noopener noreferrer">patty_lee@mail.tca.org.tw</a></p></td></tr><tr><td><p class="doc-p"><span class="p-prefix"></span>展場四樓服務台</p></td><td><p class="doc-p align-center"><span class="p-prefix"></span>蔡薰範</p></td><td class="col-ext"><p class="doc-p align-center"><span class="p-prefix"></span>322</p></td><td><p class="doc-p"><span class="p-prefix"></span><a class="ext-link" href="mailto:ciara@mail.tca.org.tw" target="_blank" rel="noopener noreferrer">ciara@mail.tca.org.tw</a></p></td></tr><tr><td><p class="doc-p"><span class="p-prefix"></span>新創</p></td><td><p class="doc-p align-center"><span class="p-prefix"></span>郭芳萍</p></td><td class="col-ext"><p class="doc-p align-center"><span class="p-prefix"></span>859</p></td><td><p class="doc-p"><span class="p-prefix"></span><a class="mail-link" href="mailto:amy_kuo@mail.tca.org.tw">amy_kuo@mail.tca.org.tw</a></p></td></tr><tr><td><p class="doc-p"><span class="p-prefix"></span>媒體、宣傳</p></td><td><p class="doc-p align-center"><span class="p-prefix"></span>盧時軒</p></td><td class="col-ext"><p class="doc-p align-center"><span class="p-prefix"></span>895</p></td><td><p class="doc-p"><span class="p-prefix"></span><a class="ext-link" href="mailto:michael_lur@mail.tca.org.tw" target="_blank" rel="noopener noreferrer">michael_lur@mail.tca.org.tw</a></p></td></tr><tr><td><p class="doc-p"><span class="p-prefix"></span>醫療、大健康城市、大會手冊</p></td><td><p class="doc-p align-center"><span class="p-prefix"></span>謝秉睿</p></td><td class="col-ext"><p class="doc-p align-center"><span class="p-prefix"></span>249</p></td><td><p class="doc-p"><span class="p-prefix"></span><a class="ext-link" href="mailto:ray_hsieh@mail.tca.org.tw" target="_blank" rel="noopener noreferrer">ray_hsieh@mail.tca.org.tw</a></p></td></tr><tr><td><p class="doc-p"><span class="p-prefix"></span>專業論壇</p></td><td><p class="doc-p align-center"><span class="p-prefix"></span>陳威廷</p></td><td class="col-ext"><p class="doc-p align-center"><span class="p-prefix"></span>228</p></td><td><p class="doc-p"><span class="p-prefix"></span><a class="ext-link" href="mailto:henrychen@mail.tca.org.tw" target="_blank" rel="noopener noreferrer">henrychen@mail.tca.org.tw</a></p></td></tr><tr><td><p class="doc-p"><span class="p-prefix"></span>商機媒合</p></td><td><p class="doc-p align-center"><span class="p-prefix"></span>賴琬婷</p></td><td class="col-ext"><p class="doc-p align-center"><span class="p-prefix"></span>318</p></td><td><p class="doc-p"><span class="p-prefix"></span><a class="ext-link" href="mailto:sophielai@mail.tca.org.tw" target="_blank" rel="noopener noreferrer">sophielai@mail.tca.org.tw</a></p></td></tr><tr><td><p class="doc-p"><span class="p-prefix"></span>國際廠商、專業論壇</p></td><td><p class="doc-p align-center"><span class="p-prefix"></span>沈子信</p></td><td class="col-ext"><p class="doc-p align-center"><span class="p-prefix"></span>255</p></td><td><p class="doc-p"><span class="p-prefix"></span><a class="ext-link" href="mailto:sam_shen@mail.tca.org.tw" target="_blank" rel="noopener noreferrer">sam_shen@mail.tca.org.tw</a></p></td></tr></tbody></table></div>
+      </div>
+    </section>
+    
+
+    <section id="sec-bank" class="manual-section group-overview" data-group="overview">
+      <div class="sec-header">
+        <div class="sec-title-wrap">
+          <span class="sec-tag tag-overview">總覽資訊</span>
+          <h2>2027 智慧城市展暨淨零城市展 匯款資訊</h2>
+        </div>
+        
+      </div>
+      <div class="sec-body">
+        <div class="tbl-wrap"><table class="doc-table tbl-bank"><tbody><tr class="tbl-head-row"><th><p class="doc-p align-center"><span class="p-prefix"></span>銀行匯款資訊</p></th></tr><tr><td><p class="doc-p"><span class="p-prefix"></span>戶名：台北市電腦商業同業公會</p><p class="doc-p"><span class="p-prefix"></span>匯入銀行：國泰世華（銀行代碼 013），敦南分行（0534）</p><p class="doc-p"><span class="p-prefix"></span>匯入帳號：824066 + 貴公司統一編號（共 14 碼）</p><div class="copy-bar"><button type="button" class="copy-btn" data-copy="824066" title="複製匯款帳號前六碼">複製前六碼 824066</button><span class="copy-hint">（請於 824066 後接貴公司 8 碼統一編號，共 14 碼）</span></div></td></tr><tr><td><p class="doc-p"><span class="p-prefix">1. </span>以匯款繳交報名費、尾款及裝潢保證金。</p><p class="doc-p"><span class="p-prefix">2. </span>參展資格不符、報名表資料不全或攤位額滿無法參展者，其繳交之報名費、尾款及裝潢保證金將由台北市電腦商業同業公會無息退還。</p><p class="doc-p"><span class="p-prefix">3. </span>匯款手續費由報名廠商自行吸收，敬請留意以上費用不包含跨行匯款手續費，大會須收到足額報名費、尾款及裝潢保證金，如金額有誤差，請廠商自行補足。</p><p class="doc-p"><span class="p-prefix">4. </span>匯入帳號之公司統一編號，即為開立電子發票予貴公司的抬頭依據。</p><p class="doc-p"><span class="p-prefix">5. </span>為確保廠商繳款紀錄權益，請依照指定匯款方式繳納。</p><p class="doc-p"><span class="p-prefix">6. </span>禁止使用 ATM 個人轉帳。</p></td></tr></tbody></table></div>
+      </div>
+    </section>
+    
+
+    <section id="sec-rule-01" class="manual-section group-rules" data-group="rules">
+      <div class="sec-header">
+        <div class="sec-title-wrap">
+          <span class="sec-tag tag-rules">參展規定</span>
+          <h2>1. 展出日期及時間</h2>
+        </div>
+        
+      </div>
+      <div class="sec-body">
+        <p class="doc-p doc-item"><span class="p-prefix">(1) </span>展出日期：116 年 3 月 16 日（星期二）至 3 月 19 日（星期五），共四日。</p><p class="doc-p doc-item"><span class="p-prefix">(2) </span>展出時間：</p><p class="doc-p doc-sub"><span class="p-prefix"></span>每日上午 10：00 至下午 6：00（最後一日參觀至下午 5：00）</p><p class="doc-p doc-sub doc-callout"><span class="p-prefix"></span><span class="r-red">※116 年 3 月 16 日 上午 9：00 至上午 10：00 外賓專場時段</span></p>
+      </div>
+    </section>
+    
+
+    <section id="sec-rule-02" class="manual-section group-rules" data-group="rules">
+      <div class="sec-header">
+        <div class="sec-title-wrap">
+          <span class="sec-tag tag-rules">參展規定</span>
+          <h2>2. 展出期間：參展廠商（攤位工作人員）進場時間</h2>
+        </div>
+        
+      </div>
+      <div class="sec-body">
+        <p class="doc-p doc-item"><span class="p-prefix">(1) </span>116 年 3 月 16 日，上午 8：00。（展出首日）</p><p class="doc-p doc-item"><span class="p-prefix">(2) </span>116 年 3 月 17 日至 19 日，上午 9：30。</p><p class="doc-p doc-sub doc-callout"><span class="p-prefix"></span>※為避免展品遺失，敬請 &emsp; 貴公司參展人員遵守進、出場時間，不延後進場，不提前出場。</p>
+      </div>
+    </section>
+    
+
+    <section id="sec-rule-03" class="manual-section group-rules" data-group="rules">
+      <div class="sec-header">
+        <div class="sec-title-wrap">
+          <span class="sec-tag tag-rules">參展規定</span>
+          <h2>3. 展出地點</h2>
+        </div>
+        
+      </div>
+      <div class="sec-body">
+        <p class="doc-p doc-sub"><span class="p-prefix"></span>南港展覽館 2 館（台北市南港區經貿二路 2 號）</p>
+      </div>
+    </section>
+    
+
+    <section id="sec-rule-04" class="manual-section group-rules" data-group="rules">
+      <div class="sec-header">
+        <div class="sec-title-wrap">
+          <span class="sec-tag tag-rules">參展規定</span>
+          <h2>4. 參觀辦法</h2>
+        </div>
+        
+      </div>
+      <div class="sec-body">
+        <p class="doc-p doc-item"><span class="p-prefix">(1) </span>國外買主、國內業者憑名片免費換證入場。</p><p class="doc-p doc-item"><span class="p-prefix">(2) </span>線上預先登錄（<span class="r-blue"><a class="ext-link" href="https://smartcity.org.tw/m_login.php" target="_blank" rel="noopener noreferrer">https：//smartcity.org.tw/m_login.php</a></span>），現場憑 QRcode 入場參觀。</p><p class="doc-p doc-item"><span class="p-prefix">(3) </span>一般民眾購票參觀，門票每張 NT$200 元。</p><p class="doc-p doc-item"><span class="p-prefix">(4) </span>為避免展場四周交通擁塞，建議參觀之民眾利用大眾運輸工具前往南港展覽館參觀。</p><p class="doc-p doc-item"><span class="p-prefix">(5) </span>奇裝異服（宣傳表演人員除外）者，或攜帶危險物品者，嚴禁進入展場。一經發現立即驅離，情節嚴重者送警究辦。</p>
+      </div>
+    </section>
+    
+
+    <section id="sec-rule-05" class="manual-section group-rules" data-group="rules">
+      <div class="sec-header">
+        <div class="sec-title-wrap">
+          <span class="sec-tag tag-rules">參展規定</span>
+          <h2>5. 展覽參展證</h2>
+        </div>
+        
+      </div>
+      <div class="sec-body">
+        <p class="doc-p doc-item"><span class="p-prefix">(1) </span>請於 2 月 12 日前寄交<span class="r-bold">『施工前安全衛生承諾書』（附件 1）、『裝潢切結書』（附件 2）</span>未繳上述資料，恕無法領取參展廠商識別證、無法進場。</p><p class="doc-p doc-item"><span class="p-prefix">(2) </span>參展廠商識別證：請於進場報到時（<span class="r-mark">116 年 3 月 15 日下午 1：00 至下午 5：00</span>），憑公司名片至<span class="r-mark">南港二館一樓 P 區服務台</span>領取工作證，若有遺失，恕不補發。參展廠商於 115 年 3 月 16日至 3 月 19 日展出期間進出展場識別用。無證者不得進入展場。每一個攤位核發 4 張，2 個攤位 8 張，以此類推。</p>
+      </div>
+    </section>
+    
+
+    <section id="sec-rule-06" class="manual-section group-rules" data-group="rules">
+      <div class="sec-header">
+        <div class="sec-title-wrap">
+          <span class="sec-tag tag-rules">參展規定</span>
+          <h2>6. 攤位佈置及展品進場時間（進場）</h2>
+        </div>
+        
+      </div>
+      <div class="sec-body">
+        <p class="doc-p doc-sub"><span class="p-prefix"></span><span class="r-red r-mark">116 年 3 月 14 日（日）每日上午 4：00 至下午 4：00 結束</span></p><p class="doc-p doc-sub"><span class="p-prefix"></span><span class="r-red r-mark">116 年 3 月 15 日（一）每日上午 4：00 至下午 5：00 結束</span></p><p class="doc-p doc-sub doc-callout"><span class="p-prefix"></span>※ 未能如期完工而需加班者， 請於 3 月 15 日下午 3：00 前向大會提出申請，逾時不受理。撤場期間需要加班，請於 3 月 20 日上午 10：00 前提出申請<span class="r-bold">『進撤場加班申請表』（附件）</span></p><p class="doc-p doc-sub doc-callout"><span class="p-prefix"></span>※ 上述時間內如已佈置完成，仍請派員在攤位駐守，以免展品遺失。</p><p class="doc-p doc-sub doc-callout"><span class="p-prefix"></span>※ 基於展場之安全考量，主辦單位恕不接受任何提早進場之申請，請參展廠商於期限內完成所有裝潢佈置作業。</p><p class="doc-p doc-callout"><span class="p-prefix"></span>※ 若進出展場之貨車其總重在 15 公噸以上者（以車身或行車執照載明者為準），<span class="r-bold">『重型車輛入場申請表』（附件 8）</span>，事先向主辦單位申請。</p><p class="doc-p doc-sub doc-callout"><span class="p-prefix"></span>※ 裝潢剩餘之材料（含木屑、木條、木板…等），需於 3 月 21 日中午 12：00 前清理乾淨（不可遺留在公用走道上），主辦單位定期巡查會場，若違規之廠商，將拍照存證，所衍生之清潔費用，主辦單位將視情況扣除保證金。</p><p class="doc-p doc-sub doc-callout"><span class="p-prefix"></span>※ 所有車輛不得臨時停放於展場周邊道路。</p>
+      </div>
+    </section>
+    
+
+    <section id="sec-rule-07" class="manual-section group-rules" data-group="rules">
+      <div class="sec-header">
+        <div class="sec-title-wrap">
+          <span class="sec-tag tag-rules">參展規定</span>
+          <h2>7. 展品及攤位撤除時間（小撤場、撤場）</h2>
+        </div>
+        
+      </div>
+      <div class="sec-body">
+        <p class="doc-p doc-item"><span class="p-prefix">(1) </span>(小撤場)展品撤除（不包括攤位裝潢材料）：<span class="r-mark">3 月 19 日下午 5：00 至下午 6：00（禁止拆除裝潢品）</span>下午 5：00 開始撤除輕型及手提展品，車輛一律不准入場。所有參觀人員離場，參展廠商則駐留各自攤位打包展品並照料攤位。</p><p class="doc-p doc-item"><span class="p-prefix">(2) </span>(撤場)攤位裝潢拆除時間： <span class="r-red">3 月 20 日，上午 4：00 至中午 12：00</span>，參展廠商應將所有展品及地上物於退場時運出展覽館並全部清空，主辦單位將不負責展品保管之責任，如於退場後發現有遺留之展品及地上物，將視為廢棄物不另通知參展廠商，由清潔公司移除，所衍生費用，主辦單位將視情況扣除裝潢保證金。</p>
+      </div>
+    </section>
+    
+
+    <section id="sec-rule-08" class="manual-section group-rules" data-group="rules">
+      <div class="sec-header">
+        <div class="sec-title-wrap">
+          <span class="sec-tag tag-rules">參展規定</span>
+          <h2>8. 退展說明</h2>
+        </div>
+        
+      </div>
+      <div class="sec-body">
+        <p class="doc-p doc-note"><span class="p-prefix"></span>凡於「展前說明會」後退展者，填寫退展申請表後，原保留攤位予以取消並由主辦單位處理運用，所繳交費用恕不退還，該項費用將充作本展宣傳推廣之經費。</p>
+      </div>
+    </section>
+    
+
+    <section id="sec-rule-09" class="manual-section group-rules" data-group="rules">
+      <div class="sec-header">
+        <div class="sec-title-wrap">
+          <span class="sec-tag tag-rules">參展規定</span>
+          <h2>9. 水電設施</h2>
+        </div>
+        
+      </div>
+      <div class="sec-body">
+        <p class="doc-p doc-item"><span class="p-prefix">(1) </span>主辦單位免費提供每一攤位一般用電（110 伏特）500 瓦電量（依攤位數累計）。本會不提供免費插座，若有需求請自洽裝潢商。<span class="r-bold">110 伏特用電如超出上述累計電量或需使用 220 伏特 以上電力及用水者，均須於 </span><span class="r-bold r-mark">2/12 前</span><span class="r-bold">事先提出申請並付費，否則不予供水供電，『水電申請表』（附件 11）</span>。</p><p class="doc-p doc-item"><span class="p-prefix">(2) </span>南港 2 館：1 及 4 樓展場攤位電源係自溝槽內之分電盤引接。（借用單位及相關廠商不得於展場使用各型燃油式發電機組供電）</p><p class="doc-p doc-item"><span class="p-prefix">(3) </span>進場期間（3 月 14 日及 15 日）僅供應裝潢工作電源（110V）、展場壓縮空氣及天花板照明，供攤位裝潢及布置使用，惟不供應攤位用電。<span class="r-mark">展覽全面供電於 116 年 3 月 15 日（一）中午</span> <span class="r-mark">12：00 至下午 5：00 關閉電源。</span></p><p class="doc-p doc-item"><span class="p-prefix">(4) </span>展出期間展場供電時間</p><p class="doc-p doc-sub"><span class="p-prefix"></span>3 月 16 日，<span class="r-red">上午 7：30 至下午 6：30。</span></p><p class="doc-p doc-sub"><span class="p-prefix"></span>3 月 17 日至 3 月 19 日，上午 9：00 至下午 6：00。</p><p class="doc-p doc-item"><span class="p-prefix">(5) </span>為保護特殊展品之用電安全，請參展廠商視需要自行加裝穩壓器或不斷電系統。</p><p class="doc-p doc-item"><span class="p-prefix">(6) </span>參展廠商若因實際用電量超過申請用電量而造成跳電事實，參展廠商需自行負責並負擔復電之所有費用。</p>
+      </div>
+    </section>
+    
+
+    <section id="sec-rule-10" class="manual-section group-rules" data-group="rules">
+      <div class="sec-header">
+        <div class="sec-title-wrap">
+          <span class="sec-tag tag-rules">參展規定</span>
+          <h2>10. 展品進出場期間應注意事項</h2>
+        </div>
+        
+      </div>
+      <div class="sec-body">
+        <p class="doc-p doc-item"><span class="p-prefix">(1) </span>台北南港展覽館 2 館所在的區域未屬禁止大貨車管制範圍， 6.5 噸（含）以上大貨車不需申</p><p class="doc-p doc-sub"><span class="p-prefix"></span>請車輛通行證，請依道路交通規範行駛；通往台北南港展覽館 2 館之環東大道禁行大貨車以上車輛，北二高南港聯絡道禁行貨櫃車及聯結車。</p><p class="doc-p doc-item"><span class="p-prefix">(2) </span>進出場期間，小客車不得駛入，只限貨車進場並應按規範路線行駛<span class="r-bold">（1 樓詳附圖 3）、（4 樓詳附圖 6）</span>，展場貨車進出路線圖。註：休旅車依行照為憑，登記為自小客車亦不得駛入。</p><p class="doc-p doc-item"><span class="p-prefix">1. </span>南港 2 館實施人車分道，進出場期間所有車輛一律由經貿二路 62 巷及南港路一段之貨車出入口進出。4 樓展場車輛需由展館貨車斜坡道（或稱為迴旋坡道，寬度 5.5 公尺，高度為 4.2 公尺，車輛限高為 4 公尺，限長為 13 公尺）上樓。</p><p class="doc-p doc-sub"><span class="p-prefix"></span>２．車輛管制基準：1 樓展場車輛加貨物重 2 軸 20 噸，2 軸以上車輛 43 噸。</p><p class="doc-p doc-sub"><span class="p-prefix"></span>4 樓展場車輛加貨物重 2 軸 15 噸，3 軸 25 噸，4 軸 35 噸。</p><p class="doc-p doc-sub"><span class="p-prefix"></span>３．館內 3 米走道禁止臨停，車輛請停在館內 6.1 米主走道卸貨，再以手推車運至定點。</p><p class="doc-p doc-item"><span class="p-prefix">(3) </span>展場全區貨車限高 4 公尺，車輛高度超過 4 公尺者（包括超高貨櫃車 4. 25 公尺）需提出申</p><p class="doc-p"><span class="p-prefix"></span>請，經許可後依指定動線及時間入場，請詳<span class="r-bold">『外貿協會台北南港展覽館 2 館重型車輛入場申請表』（附件 8）、（1 樓詳附圖 3）、（4 樓詳附圖 6）</span>，以掛號寄回。各區貨車入口高度限制為： 【1樓展場】--P 區 4.8 公尺，Q 區 4. 8 公尺，【4 樓展場】--R 區 4. 8 公尺，S 區 4. 8 公尺</p><p class="doc-p doc-sub"><span class="p-prefix"></span>貨車斜坡道下層入口處 4 公尺，上層出口處 4 公尺。</p><p class="doc-p doc-note"><span class="p-prefix">(4) </span>抓斗車於外貿協會台北南港展覽館 2 館得進行以堆高機將木作裝潢廢棄物堆放至抓斗車上之裝載作業，惟不得於場館內進行任何廢棄物拆解動作，相關管制規範及申請作業請詳「外貿協會會展場所裝潢作業規範」第四章第五條之 6。</p><p class="doc-p doc-item"><span class="p-prefix">(5) </span>車身總重在 15 公噸以上之貨車（以車身或行車執照載明者為準），或任何噸位之起重機（吊車）、吊貨卡車等進場作業，應經由借用單位最遲於進（出）場 20 天前填妥<span class="r-bold">『外貿協會台北南港展覽館 2 館重型車輛入場申請表』（附件 8）</span>，向主辦單位提出書面入場申請。進場時須提示 <span class="r-bold r-red">24 小時內</span>之「地磅單」經本中心同意後於許可之時段內入場作業。</p><p class="doc-p doc-item"><span class="p-prefix">(6) </span>有關進撤場各式車輛載重限制及相關規範，請詳「外貿協會會展場所裝潢作業規範」第四章第一條。</p><p class="doc-p doc-item"><span class="p-prefix">(7) </span>為保障展館之結構體及地板安全，進出展場車輛之車身總重在 15 公噸（以車身或行車執照載明者為準）以上者，每一參展廠商進場車輛以一輛為限。本會將於車輛進場時登記其進場時間、車號、貨主攤位及負責人，並預收車輛進場管理費保證金新臺幣 3 仟元。車輛進入展場後，在</p><p class="doc-p doc-sub"><span class="p-prefix"></span>1 小時內出場者，保證金原數退還，逾時出場者，每小時以新臺幣 2 佰元計收（時間從入場時起算）。</p><p class="doc-p doc-note"><span class="p-prefix">(8) </span>因南港 2 館展場地面為硬化地坪，因此禁止抓斗車進入作業，請廠商注意配合。</p><p class="doc-p doc-item"><span class="p-prefix">(9) </span>貨車進場後應儘速卸貨離場，如因任意停放以致阻礙交通，且經勸告不配合者，視同參展違規並於查明車輛所屬之參展廠商（含裝潢商），將據以拒絕受理該商報名參加本項下屆展覽。</p><p class="doc-p doc-item"><span class="p-prefix">(10) </span>所有攤位裝潢及展品布置須於 3 月 15 日下午 5：00 前布置完畢。未能如期完工而需加班者，請於 3 月 15 日下午 3：00 前向大會提出申請，逾時不受理。撤場期間需要加班，請於 3 月</p><p class="doc-p doc-sub"><span class="p-prefix"></span>20 日上午 10：00 前提出申請。</p><p class="doc-p doc-item"><span class="p-prefix">(11) </span>進場期間 3 月 15 日下午 3：00 時前應將車輛駛離展場，並不得再進入。</p><p class="doc-p doc-item"><span class="p-prefix">(12) </span>進出場期間參展廠商須自行派員照料展品及裝潢材料，若有遺失，主辦單位恕不負責。</p><p class="doc-p doc-item"><span class="p-prefix">(13) </span>進出場施工及展覽期間不得於展覽館之場內使用中小型柴、汽油發電機（含移動式及置放車上型）。如需使用，請事先申請並依指定地點（館外）裝設。</p><p class="doc-p doc-item"><span class="p-prefix">(14) </span>參展廠商及所屬之裝潢商和貨運行請務必依照主辦單位安排之進出場時間作業。</p><p class="doc-p doc-item"><span class="p-prefix">(15) </span>進出場期間為維護展場車輛及人員安全，6.1 米走道及 3 米走道皆禁止堆放裝潢品、展品及雜物。</p>
+      </div>
+    </section>
+    
+
+    <section id="sec-rule-11" class="manual-section group-rules" data-group="rules">
+      <div class="sec-header">
+        <div class="sec-title-wrap">
+          <span class="sec-tag tag-rules">參展規定</span>
+          <h2>11. 展出期間應注意事項</h2>
+        </div>
+        
+      </div>
+      <div class="sec-body">
+        <p class="doc-p doc-item"><span class="p-prefix">(1) </span>展出期間，大型展品一律不得再運入或運出展場。</p><p class="doc-p doc-item"><span class="p-prefix">(2) </span>參展廠商若欲將輕便展品攜出展場，需向主辦單位申請並填妥<span class="r-bold r-mark">『放行條』（附件 15）</span>，經審核無誤，始可放行。</p><p class="doc-p doc-item"><span class="p-prefix">(3) </span>展出期間各參展廠商應以招牌或其他方式，於攤位明顯處標示公司名稱或品牌名稱及攤位號碼，若未標示、標示不明者或所標示之名稱與參展報名資格不符者，參展廠商應於主辦單位通知之 限期內完成修正，逾期未修正者，將立即勒令停止該參展廠商繼續展出。</p><p class="doc-p doc-item"><span class="p-prefix">(4) </span>攤位四周垂直範圍內，如需懸升普通空氣汽球，須於 2 月 12 日前向台北市電腦公會 智慧城市推動中心申請，並繳付新台幣 5 萬元之保證金；未申請而擅自懸掛，將強制拆除，拆除費用由借用單位或參展廠商負擔。懸升汽球僅限於攤位內架設，並須加以固定，不得飄移；大型廣告汽球頂端距地面不得超過 7 公尺，其頂端距地面 5 公尺（含）以上者，每個汽球需繳付使用費</p><p class="doc-p doc-sub"><span class="p-prefix"></span>新台幣 1 萬元，距地面 5 公尺以下者不收費；裝飾用小型汽球頂端距地面不得超過 4 公尺。汽</p><p class="doc-p doc-sub"><span class="p-prefix"></span>球如飄浮於展場天花板或於天花板管道懸掛絲線，未於出場前取下汽球，每個汽球罰新台幣 1</p><p class="doc-p"><span class="p-prefix"></span>萬元；天花板之絲線每條罰新台幣 1 萬元。因懸升汽球而發生任何意外，由借用單位或參展廠商自負一切法律及損害賠償責任<span class="r-bold">（申請辦法及申請表請參附件 5）</span>。</p><p class="doc-p doc-item"><span class="p-prefix">(5) </span>參展廠商於展出期間，現場機器操作或舉辦宣傳活動時，發出噪音（超過 85 分貝）、灰塵、惡臭或導致走道壅塞，影響其他參展廠商之展示時，經主辦單位勸告無效或情況急迫無從勸告時，得採取停止供應水、電或禁止參展廠商繼續展出之措施。</p><p class="doc-p doc-item"><span class="p-prefix">(6) </span>敬請參展單位謹守報名時所填寫之展出內容及產品。</p><p class="doc-p doc-item"><span class="p-prefix">(7) </span>凡未獲得政府准許進口之產品，均禁止在本展場展出。</p><p class="doc-p doc-note"><span class="p-prefix">(8) </span>參展單位對其展品及裝潢材料應視需要自行投保產險、火險、竊盗險、水漬險及公共意外責任險（包括天然災害附加險，如颱風、地震、洪水、豪雨及其他天然災害等），任何展品及裝潢品於上述期間在活動場地遺失或毀損，主辦單位恕不負賠償責任。</p><p class="doc-p doc-item"><span class="p-prefix">(9) </span>參展廠商攤位上之設施、物品及展覽品在展覽期間（包括展前佈置及展後拆除期間）因設置、操作、保養或管理不當或疏忽致其工作人員或第三人遭受傷亡或財物損失，應由引起傷亡損失事故之參展單位自負一切賠償及法律責任。</p><p class="doc-p doc-item"><span class="p-prefix">(10) </span>活動期間（包括活動前佈置及活動後拆除期間），參展單位對其展品、裝潢物料及工程設施應自行派員照料，貴重展品請自行投保並聘僱警衛加強保全，如有任何財物損失，應自負一切責任。</p><p class="doc-p doc-item"><span class="p-prefix">(11) </span>若發生天災、事變（例：罷工、火災、流行疫病、戰爭）等不可抗力事由，主辦單位有權評估展效並決定是否更動展覽會場、變更或取消展期。參展單位可選擇遞延使用攤位費用或退還攤位費用及保證金，除攤位費用及保證金外，大會不負責參展單位其他損失（例：攤位裝潢費、廣告費、人事費用等）。</p><p class="doc-p doc-item"><span class="p-prefix">(12) </span>展覽期間之宣傳活動：</p><p class="doc-p doc-item"><span class="p-prefix">1. </span>為維持展場秩序，嚴禁非參展廠商於展場內舉辦任何形式之推廣活動，參展廠商之攤位、所有宣傳活動看板、贈品及現場工作人員身上均不得出現或佩帶，或穿著印有非參展廠商</p><p class="doc-p doc-sub"><span class="p-prefix"></span>公司之名稱及 Logo，一經發現，現場認定，將立即勒令停止該活動舉辦並驅離該非參展廠商。</p><p class="doc-p doc-sub"><span class="p-prefix"></span>２．除主辦單位外，展出期間任何人不得佔用公共走道或於公共區域擺置物品，亦不得於攤位以外散發文宣品。如有違規放置之物品，主辦單位得以立即清除或沒收該物品，不負保管及原物歸還之責，清除所衍生之費用由該物品之所有人負擔。</p>
+      </div>
+    </section>
+    
+
+    <section id="sec-rule-12" class="manual-section group-rules" data-group="rules">
+      <div class="sec-header">
+        <div class="sec-title-wrap">
+          <span class="sec-tag tag-rules">參展規定</span>
+          <h2>12. 攤位設備租用及裝潢應注意事項</h2>
+        </div>
+        
+      </div>
+      <div class="sec-body">
+        <p class="doc-p doc-item"><span class="p-prefix">(1) </span>參展廠商租用之攤位僅為空地面積，未包含個別攤位隔間、地毯及任何展示設備。參展廠商應自行布置攤位、陳列展品，並作適當之裝潢。參展廠商可逕洽展覽裝潢公司承做，亦可洽大會合作之展覽工程承建商，並自行負擔所有費用。</p><p class="doc-p doc-item"><span class="p-prefix">(2) </span>參展廠商須注意裝潢特約承建商或其他裝潢商所提供之各項配備價格ヽ訂單回傳及付款時間等相關規定，並與該裝潢特約承建商確認所提需求以避免產生糾紛。</p><p class="doc-p doc-item"><span class="p-prefix">(3) </span>台北南港展覽館 2 館 1 樓與４樓展場中含有 42 根柱子，如參展廠商使用攤位範圍內外遇柱，皆須填具<span class="r-bold">『包柱美化裝潢申請表（附件１０-Ⅰ）』</span>，並檢附攤位設計圖（含平面圖、立面圖）於 2 月 12 日前送達展覽主辦單位，經取得施工許可後方可施行包柱美化。包柱方式說明</p><p class="doc-p doc-item"><span class="p-prefix">1. </span>下方必須抬高 50 公分，工作電源區域必須保持外露不得遮蔽，固定包柱裝修材的角料，可落於地面。</p><p class="doc-p doc-sub"><span class="p-prefix"></span>２．增設臨時包柱牆面高度不得高於 4 公尺，如欲高於 4 公尺須另申請超高建築。</p><p class="doc-p doc-sub"><span class="p-prefix"></span>３．展場柱子無組合式隔間，牆上不得直接吊掛、打釘或黏貼海報等裝潢品。</p><p class="doc-p doc-sub"><span class="p-prefix"></span>４．包柱如有設為儲藏室或會議室等封閉空間者，門不得落鎖，工作電源區域如發生問題，南港館方及本會相關單位可直接進入處理。</p><p class="doc-p doc-sub"><span class="p-prefix"></span>５．如違反上述相關規定，將逕予拆除，拆除費用由參展廠商負擔；另施工單位將依本展場 裝潢作業規定處以罰款。</p><p class="doc-p doc-sub"><span class="p-prefix"></span>６．攤位外臨走道之展場柱子作包柱裝潢而未申請者，經查獲除必須補填本申請表，並加倍 繳付保證金，計新台幣 2 萬元。未完成此程序之前，主辦單位得拆除相關臨走道部分之包柱裝潢，另代加收清除所衍生之費用。</p><p class="doc-p doc-sub"><span class="p-prefix"></span>７．走道上包柱時，展館柱面距離包柱牆面（含角料）不得超過 5 公分，不得懸掛電視及展示任何展品於走道上。</p><p class="doc-p doc-item"><span class="p-prefix">(4) </span>1 樓與４樓展場分別以 ６. 1 公尺走道劃分為各 9 個展覽攤位區（每區面積不得超過 3，000平方公尺）。以防止火災意外時火勢之蔓延擴大。另本展場所有攤位於使用地毯、窗簾、布幕及展示用廣告板等物品時，應採用防焰材料，並於該材料明顯角落貼設經專業單位驗證之防焰標章，並須於進場裝修起至展覽結束期間，於現場備妥其所使用防燄材料之有效證明文件，供消防單位備查。如有違反法令規定者，致本展館遭開立罰單或因而衍生之意外責任，概由相關違規廠商負一切責任。</p><p class="doc-p doc-item"><span class="p-prefix">(5) </span>攤位裝潢超過 ２. 5 米以上者，為不影響相鄰廠商權益須做美背處理（建議以素面裝潢材料為主），並不得出現公司名稱及公司 Logo 等圖樣。</p><p class="doc-p doc-item"><span class="p-prefix">(6) </span>申請搭建兩層樓攤位：廠商必須使用 4 個（含）以上攤位且成田字型之排列，於 2 月 12 日前提出申請。</p><p class="doc-p doc-item"><span class="p-prefix">(7) </span>申請展場搭建超高建築：參展廠商如需搭建超過 4 公尺但低於 6 公尺之超高建築，最遲應於</p><p class="doc-p doc-sub"><span class="p-prefix"></span>2 月 12 日前備齊資料向本會提出申請。</p><p class="doc-p doc-item"><span class="p-prefix">(8) </span>1 樓展場淨高 12 公尺，４樓展場淨高 9 公尺，請參展廠商自行估算安裝展品所需高度及吊車施作安全距離，本館既有設施無法配合拆除。</p>
+      </div>
+    </section>
+    
+
+    <section id="sec-rule-13" class="manual-section group-rules" data-group="rules">
+      <div class="sec-header">
+        <div class="sec-title-wrap">
+          <span class="sec-tag tag-rules">參展規定</span>
+          <h2>13. 申請寬頻網路（光纖網路）及電視播放</h2>
+        </div>
+        
+      </div>
+      <div class="sec-body">
+        <p class="doc-p doc-item"><span class="p-prefix">(1) </span>如需申請寬頻網路（光纖網路），請向中華電信公司洽租臨時光纖網路替代，服務電話：（02） 2720-0149 或南港展覽館 2 館駐點施工班電話：（02）2788-9944，請於 <span class="r-mark">2 月 26 日</span>前提出申請，逾時恕不受理。</p><p class="doc-p doc-item"><span class="p-prefix">(2) </span>申請單位須於展前 7 天提供展場規劃圖給該公司，以利作業。</p><p class="doc-p doc-item"><span class="p-prefix">(3) </span>於南港展覽館 2 館展出之廠商，展覽結束前 30 分鐘，請將光纖網路數據機交至 1 樓西側 P 區貨車出入口，辦理退機手續，未辦理退機手續前，請自行保管話機，以免遺失。</p><p class="doc-p doc-item"><span class="p-prefix">(4) </span>電視播放服務部分，可逕向中華電信公司申請使用數位電視盒。</p>
+      </div>
+    </section>
+    
+
+    <section id="sec-rule-14" class="manual-section group-rules" data-group="rules">
+      <div class="sec-header">
+        <div class="sec-title-wrap">
+          <span class="sec-tag tag-rules">參展規定</span>
+          <h2>14. 新聞稿發佈</h2>
+        </div>
+        
+      </div>
+      <div class="sec-body">
+        <p class="doc-p doc-sub"><span class="p-prefix"></span>為提供參展廠商更完善服務並協助推廣業務，若貴公司有任何新產品發表或展覽特別活動，欲作展前宣傳及造勢活動，歡迎提供相關資訊。</p><p class="doc-p doc-item"><span class="p-prefix">• </span>截止日期：2 月 12 日</p><p class="doc-p doc-item"><span class="p-prefix">• </span>提供格式：中文新聞稿電子檔（.doc 格式）</p><p class="doc-p doc-item"><span class="p-prefix">• </span>信件主旨：【廠商新聞稿_貴公司全稱】</p><p class="doc-p doc-item"><span class="p-prefix">• </span>投遞網址：<a class="ext-link" href="https://forms.gle/ZotGxKqtptxmnRLZ7" target="_blank" rel="noopener noreferrer">https://forms.gle/ZotGxKqtptxmnRLZ7</a></p><p class="doc-p doc-item"><span class="p-prefix">• </span>為響應環保，採電子表單上傳雲端</p>
+      </div>
+    </section>
+    
+
+    <section id="sec-rule-15" class="manual-section group-rules" data-group="rules">
+      <div class="sec-header">
+        <div class="sec-title-wrap">
+          <span class="sec-tag tag-rules">參展規定</span>
+          <h2>15. 宣傳活動暨音響、氣球說明</h2>
+        </div>
+        
+      </div>
+      <div class="sec-body">
+        <p class="doc-p doc-item"><span class="p-prefix">(1) </span>設置申請：</p><p class="doc-p doc-item"><span class="p-prefix">1. </span>攤位內懸升氣球，應於 2 月 12 日前提出申請，並繳交保證金（新台幣 5 萬元）及使用費</p><p class="doc-p"><span class="p-prefix"></span>（新台幣 1 萬元），請參<span class="r-bold">『攤位內懸升氣球申請書/切結書』（附件 5）。</span></p><p class="doc-p"><span class="p-prefix"></span>２．攤位內設置音響設備，應於 2 月 12 日前提出書面申請，並繳交保證金（新台幣 10 萬元），請參<span class="r-bold">『攤位內設置舞台及音響設備申請書/切結書』（附件 7）。</span></p><p class="doc-p doc-item"><span class="p-prefix">(2) </span>相關規定：</p><p class="doc-p doc-item"><span class="p-prefix">1. </span>未經申請者，參展廠商不得設立音響及氣球。一經查獲，參展廠商應立即拆除該設置物或立即補辦申請手續，否則主辦單位得強行拆除或沒收該設置物，並禁止該參展廠商於展覽期間繼續舉辦任何活動，其拆除所衍生之費用應由該參展廠商負擔。未完成申請手續前，參展廠商不得使用音響設備，關於舞台與音響相關設置規定請詳閱本手冊附件 7 說明。</p><p class="doc-p doc-sub"><span class="p-prefix"></span>２．為維持展場秩序，提供買主優良洽商採購環境，請確實遵守及閱讀『台北專業展參展一般規定』及『外貿協會南港展覽館裝潢作業守則』。</p>
+      </div>
+    </section>
+    
+
+    <section id="sec-rule-16" class="manual-section group-rules" data-group="rules">
+      <div class="sec-header">
+        <div class="sec-title-wrap">
+          <span class="sec-tag tag-rules">參展規定</span>
+          <h2>16. 外貿協會台灣國際專業展參展一般規範</h2>
+        </div>
+        
+      </div>
+      <div class="sec-body">
+        <p class="doc-p doc-sub"><span class="p-prefix"></span>參展廠商須嚴格遵守「外貿協會台灣國際專業展參展一般規範」，違規者除當場停止其展出外，將禁止其下一屆參加本項展覽。</p><p class="doc-p doc-item"><span class="p-prefix">(1) </span>一般事項（如有洽詢，請電 02-27255200 轉外貿協會展覽業務處展覽一組）</p><p class="doc-p doc-item"><span class="p-prefix">1. </span>展品需符合展出主題：</p><p class="doc-p doc-sub"><span class="p-prefix"></span>參展廠商所展示之產品，必須與本展主題有關，否則不得展出。如有矇混報名進場展出者，一經發現除立即停止其展出外，所收費用概不退還，並禁止其下一屆參加本項展覽。</p><p class="doc-p doc-item"><span class="p-prefix">2. </span>嚴禁展示侵害他人智慧財產權之產品：</p><p class="doc-p doc-sub"><span class="p-prefix"></span>為保護智慧財產權，本展覽嚴禁展示侵害他人專利權、商標權、著作權、營業秘密等智慧財產權之產品。</p><p class="doc-p doc-sub"><span class="p-prefix"></span>參展廠商如明知其參展產品業經法院判決確定有侵害他人智慧財產權之情事，而仍予以陳列時，一經發覺，本會除立即停止其全部產品之展出及沒收其所繳參展費用外，並得於下一屆禁止其參加本項展覽。參展廠商於參展期間若遭人檢舉展示之產品有侵害他人智慧財產權之情事，且檢舉人符合下列條件之一者，本會將立即停止該項產品之展出：</p><p class="doc-p doc-item"><span class="p-prefix">（1） </span>經法院一審判決確屬智慧財產權受害者。</p><p class="doc-p doc-item"><span class="p-prefix">（2） </span>經著作權審議及調解委員會調解認定確屬著作權受侵害者。</p><p class="doc-p doc-item"><span class="p-prefix">（3） </span>將可能侵害專利權之標的物送請專業機構鑑定，取得鑑定報告，且事先或同時通知可能侵害之製造商、進口商或代理商，請求排除侵害者。未踐行前述排除侵害通知，但已事先採取權利救濟程序，或已盡合理可能之注意義務，或通知已屬客觀不能，或有具體事證足認應受通知人已知悉侵權爭議之情形，視為已踐行排除侵害通知之程序。本會如因 此牽連涉訟或受有其他損害，參展廠商須負一切賠償責任。</p><p class="doc-p doc-sub"><span class="p-prefix"></span>３．嚴禁展示有違民法、消費者保護法、公平交易法、商品標示法、商品檢驗法、食品衛生管理法等相關法令之產品。本會如因此牽連涉訟或受有其他損害，參展廠商須負一切賠償責任。</p><p class="doc-p doc-sub"><span class="p-prefix"></span>４．展覽日期及地點之變更：</p><p class="doc-p doc-sub"><span class="p-prefix"></span>本會保留變更展出日期及地點之權，如因天災或其他不可抗力因素而須變更展覽日期或地點，本會已收之費用概不退還，亦不負其他賠償責任。</p><p class="doc-p doc-sub"><span class="p-prefix"></span>５．攤位轉讓（租）：</p><p class="doc-p doc-sub"><span class="p-prefix"></span>參展廠商所租攤位，不得私自轉讓（租）或以非報名時申請之公司名稱（包括贊助廠商名稱、子公司名稱、分公司名稱）參加展出。如有違反，本會除立即收回轉讓之攤位，停止非報名廠商繼續展出外，對於轉讓者及受讓者均禁止在下一屆參加本項展覽。</p><p class="doc-p doc-sub"><span class="p-prefix"></span>６．展出：</p><p class="doc-p doc-sub"><span class="p-prefix"></span>參展廠商在展覽期間不得製造 85 分貝以上之噪音，因示範、操作展品而產生煙霧、廢氣、灰塵、惡臭及刺激性氣體與揮發性有機化學溶劑汙染物等，需自備汙染處理設備，立即妥善處理，不得影響附近攤位及現場展出，否則本會得禁止現場示範操作或立即終止其展出。</p><p class="doc-p doc-sub"><span class="p-prefix"></span>７．攝錄影：</p><p class="doc-p doc-sub"><span class="p-prefix"></span>展出之產品如不願讓參觀者拍照或錄影；請自行加設「請勿拍照」或「請勿錄影」中英文標示牌，惟對持有本會所發記者證（MEDIA）及特約攝影者，請儘量配合以利宣傳工作之進行。</p><p class="doc-p doc-sub"><span class="p-prefix"></span>８．填寫廠商意見調查表：</p><p class="doc-p doc-sub"><span class="p-prefix"></span>請填寫「廠商意見調查表」交本會作為檢討改進之用。</p><p class="doc-p doc-item"><span class="p-prefix">(2) </span>展場裝潢：請參閱外貿協會會展場所裝潢作業規範</p><p class="doc-p doc-item"><span class="p-prefix">(3) </span>展場設施：請參閱外貿協會會展場所裝潢作業規範</p><p class="doc-p doc-item"><span class="p-prefix">(4) </span>展場秩序：（如欲洽詢，請電 02-27255200 轉南港展覽中心場地管理組）</p><p class="doc-p doc-item"><span class="p-prefix">1. </span>展出期間展場開放時間：</p><p class="doc-p doc-sub"><span class="p-prefix"></span>每日上午 9 時 30 分<span class="r-red">（展出首日上午 8 時 00 分） </span>開放參展廠商入場，以調整機器及整理與美化攤位，俾能於展館準時開放供買主入場，中午展覽照常開放。</p><p class="doc-p doc-sub"><span class="p-prefix"></span>２．展示範圍：</p><p class="doc-p doc-sub"><span class="p-prefix"></span>參展廠商之展示範圍僅限於各自攤位內，不得在攤位以外地區如公共設施、走道或牆柱上陳列商品或張貼任何宣傳物品或分發型錄、出版品、紀念品等宣傳資料。如有違反，本會得強制清除。</p><p class="doc-p doc-sub"><span class="p-prefix"></span>３．禁止項目：</p><p class="doc-p doc-sub"><span class="p-prefix"></span>凡易爆、易燃及其他危險物品、違禁品禁止攜入展場；如經發現，本會得強制予以搬離展場，由參展廠商負擔一切費用及責任。</p><p class="doc-p"><span class="p-prefix"></span>４．<span class="r-bold">安全及保險：</span></p><p class="doc-p doc-note doc-callout"><span class="p-prefix"></span>※（1）展覽期間（包括展前布置及展後拆除期間）本會管理人員負責管制展場出入口，維持人員及展品進出展場公共秩序，惟參展廠商對其展品、裝潢物料及工程設施均應自行派人照料，貴重展品請自行投保並聘僱警衛加強保全，如有遺失或毀損，本會不負賠償責任。</p><p class="doc-p doc-note doc-callout"><span class="p-prefix"></span>※（2）參展廠商自展品及裝潢品運至展場起，至展覽結束運離展場止，必須自行投保火險、竊盜險、水漬險及公共意外責任險（包括天然災害附加險，如颱風、地震、洪水、豪雨及其他天然災害等）；任何展品及裝潢品於上述期間在展出場地遺失或毀損，本會不負賠償責任。</p><p class="doc-p doc-note doc-callout"><span class="p-prefix"></span>※（3）參展廠商攤位上之設施、物品及展覽品在展覽期間（包括展前布置及展後拆除期間）因設置、操作、保養或管理不當或疏忽致其工作人員或第三人遭受傷亡或財物損失，應由引起傷亡損失事故之參展廠商自負一切賠償及法律責任。</p><p class="doc-p doc-note doc-callout"><span class="p-prefix"></span>※（4）參展廠商應注意展場消防安全，如因攤位之設計、施工及電器使用不當等情事而發生火災，罰款新臺幣 10 萬元，並需負相關法律責任及賠償一切損失。</p><p class="doc-p doc-note"><span class="p-prefix"></span>５．車輛進場管理：</p><p class="doc-p doc-note align-right doc-callout"><span class="p-prefix"></span>※（1）為保障台北南港展覽館 2 館之結構體及地板安全，進出展場貨車之車身總重在 15</p><p class="doc-p doc-note align-right"><span class="p-prefix"></span>公噸以上者（以車身或行車執照載明者為準）或任何噸位之起重機（吊車）、吊重</p><p class="doc-p doc-note"><span class="p-prefix"></span>卡車，應於進場兩週前提出申請，申請表格請參閱本手冊（附件 8）。</p><p class="doc-p doc-note doc-callout"><span class="p-prefix"></span>※（2）展品進場布置及撤除期間小客車不得駛入，限貨車進場並應遵守規定路線行駛，展品卸下後請儘速離場，以免交通阻塞。每一參展廠商進場車輛以一輛為限，外貿協會將於車輛進場時登記進場時間、車號、貨主攤位、負責人。應於入口處繳交進場保證金新臺幣 3 仟元。在一小時內出場者，保證金原數退還，逾時出場者自進入展</p><p class="doc-p doc-note"><span class="p-prefix"></span>場時起算，每小時以新臺幣 2 佰元計收。</p><p class="doc-p doc-sub"><span class="p-prefix"></span>６．禁止零售及提前撤離：</p><p class="doc-p doc-sub"><span class="p-prefix"></span>展出期間禁止在展場內零售。如有違反，本會除得強制停止繼續展出外，禁止其於下一屆參加本項展覽。所有展品必須展至最後一日（3 月 19 日）下午 5 時止，不得提前收拾或</p><p class="doc-p doc-sub"><span class="p-prefix"></span>撤離會場。展覽期間（3 月 16 日至 19 日），不得再將展品攜入或攜出展場，惟輕便隨身</p><p class="doc-p doc-sub"><span class="p-prefix"></span>物品不在此限，需要補充展品者，可於展出每日上午 9 時至 10 時為之。</p><p class="doc-p doc-sub"><span class="p-prefix"></span>７．憑證進出場：</p><p class="doc-p doc-sub"><span class="p-prefix"></span>參展廠商應於展品進場時向主辦單位服務台領取識別證，進場及展出期間必須佩戴進入展場。</p><p class="doc-p doc-sub"><span class="p-prefix"></span>８．花籃之處理：</p><p class="doc-p doc-sub"><span class="p-prefix"></span>為維護展場秩序及清潔，所有花圈及高架花籃請於進場最後一天（ 3 月 15 日 ）送至展</p><p class="doc-p doc-sub"><span class="p-prefix"></span>場，展覽期間（ 3 月 16 日至 19 日 ），一律不開放花商進出。</p><p class="doc-p doc-sub"><span class="p-prefix"></span>９．孩童禁止進入展場：</p><p class="doc-p doc-note"><span class="p-prefix"></span>展覽會期間禁止 12 歲以下兒童入場，以維護安全及秩序。</p><p class="doc-p doc-sub"><span class="p-prefix"></span>１０．除本會外，任何人不得於公共區域散發傳單，從事推廣活動或置放公司或私人物品。</p><p class="doc-p doc-sub"><span class="p-prefix"></span>１１．妨害展覽秩序之處罰：展覽期間（含進出場），參展廠商如因債務、個人恩怨或其他私人糾紛，導致他人至其攤位或展場內外鬧事或進行抗議，因而影響展覽之秩序或形象，而該參展廠商又不能有效處理時，主辦單位有權終止其展出，所繳費用概不退還；主辦單位如因此牽連涉訟或受到其他損害，該參展廠商並須負一切賠償責任。</p><p class="doc-p doc-item"><span class="p-prefix">(5) </span>違規處理：</p><p class="doc-p doc-sub"><span class="p-prefix"></span>參展廠商如違反本規範，經本會勸告無效或情況急迫無從勸告時，本會將立即停止水、電之供應及採停止展出之措施，並於下一屆禁止其參加本項展覽。</p><p class="doc-p doc-item"><span class="p-prefix">(6) </span>本規範如有未盡事宜，本會得隨時修訂之。</p>
+      </div>
+    </section>
+    
+
+    <section id="sec-rule-17" class="manual-section group-rules" data-group="rules">
+      <div class="sec-header">
+        <div class="sec-title-wrap">
+          <span class="sec-tag tag-rules">參展規定</span>
+          <h2>17. 申請搭建二（多）層樓攤位及超高建築須知</h2>
+        </div>
+        
+      </div>
+      <div class="sec-body">
+        <p class="doc-p doc-item"><span class="p-prefix">(1) </span>如參展廠商需要於攤位內申請搭建兩層樓攤位，請於 2 月 12 日前向大會提出申請，申請表請聯繫智慧城市暨淨零城市展李小姐（02-25774249#336）辦理，其規定重點臚列如下：</p><p class="doc-p doc-item"><span class="p-prefix">1. </span>每一展覽攤位如為 3 公尺× 3 公尺至少須承租 4 個攤位（含）以上，且成 6 公尺× 6 公尺之最小排列者，方得申請搭建兩層攤位。</p><p class="doc-p doc-item"><span class="p-prefix">2. </span>申請搭建兩層攤位者，請填寫相關表格後並備齊其他文件用印後提出，須於展覽進場日三十天前備齊下列資料，以掛號郵寄台北市電腦公會（以下簡稱本會）承辦單位，提送之資料有缺漏，經通知而未於期限前完成補件者，視同放棄申請。</p><p class="doc-p doc-item"><span class="p-prefix">（1） </span>申請表 1 份。</p><p class="doc-p doc-item"><span class="p-prefix">（2） </span>參展公司切結書 1 份。</p><p class="doc-p doc-item"><span class="p-prefix">（3） </span>建築師（或土木、結構技師）切結書 1 份。</p><p class="doc-p doc-item"><span class="p-prefix">（4） </span>經合格開業結構、建築師或土木技師簽證之設計圖、結構圖、及結構討算書（含女兒牆高度應符合職安法至少有 90 公分以上且需有強度計算，兩層樓底板載重及可供容</p><p class="doc-p doc-sub"><span class="p-prefix"></span>納人數）各 1 份；設計圖須包括平面圖、正立面圖、側立面圖。</p><p class="doc-p doc-item"><span class="p-prefix">（5） </span>建築師或土木、結構技師執照影本、開業證書影本及當年相關公會之會員證明文件影本各 1 份。</p><p class="doc-p doc-item"><span class="p-prefix">（6） </span>經本會核准搭建二樓攤位之廠商須投保每人每一事故保額新台幣 200 萬之意外險及</p><p class="doc-p doc-sub"><span class="p-prefix"></span>第三責任險，保險期間自進場第 1 日 0 時起至出場最後 1 日 24 時止。</p><p class="doc-p doc-item"><span class="p-prefix">（7） </span>施工廠商應遵守職安相關法規作業。</p><p class="doc-p doc-item"><span class="p-prefix">（8） </span>保證金新台幣 1 萬元。</p><p class="doc-p doc-sub"><span class="p-prefix"></span>３．搭建兩層攤位者，請儘早申請，審查核准後，須另行繳交 2 樓攤位使用費，收費標準以其</p><p class="doc-p doc-sub"><span class="p-prefix"></span>2 樓總面積（含樓梯）計算，本會審核需 10 個工作天，請於規定日期繳交完成。</p><p class="doc-p doc-sub"><span class="p-prefix"></span>４．搭建 2 層樓之使用費以設計圖審核後設計圖之 2F 面積除以 1F 面積乘以 1F 總攤位費</p><p class="doc-p doc-sub"><span class="p-prefix"></span>（含稅）。</p><p class="doc-p doc-sub"><span class="p-prefix"></span>５．簽證之建築師或土木、結構技師應負施工監造、結構安全及使用管理之責任。一切意外造成之損害及第三人身傷害概與本會無關。</p><p class="doc-p doc-sub"><span class="p-prefix"></span>６．二樓樓板之高度，自地面算起不得超過 2.5 公尺，兩層攤位之總高度不得超過 4 公尺。</p><p class="doc-p doc-sub"><span class="p-prefix"></span>７．二樓四周須設置安全護牆，其高度自二樓樓板算起，至少應達 90 公分，最高不得超過 150</p><p class="doc-p doc-sub"><span class="p-prefix"></span>公分，內部隔間之高度亦不得超過 150 公分，且不得設置天花板。</p><p class="doc-p doc-item"><span class="p-prefix">1. </span>搭建兩層樓樓板總面積（含樓梯）100 平方公尺以上含多層樓裝潢應遵守以下規定：</p><p class="doc-p doc-item"><span class="p-prefix">（1） </span>應全時聘請保全現場負責公共安全及展覽期間專責消防監視。</p><p class="doc-p doc-item"><span class="p-prefix">（2） </span>上下樓層每 50 平方公尺需增設滅火器 1 只。</p><p class="doc-p doc-sub"><span class="p-prefix"></span>９．搭建兩層樓面積達 100 平方公尺以上，該簽證之結構、建築師或土木技師應到場負監造之責。</p><p class="doc-p doc-sub"><span class="p-prefix"></span>１０．攤位之搭建不得破壞任何展場設施，不得在展場地板、水泥柱、牆壁等物體上使用釘具，</p><p class="doc-p doc-sub"><span class="p-prefix"></span>或自天花板懸吊任何物品，且不得封閉消防設施及水電管線，違者本會得強制立即拆除。</p><p class="doc-p doc-sub"><span class="p-prefix"></span>１１．攤位上方不得以布幔或木板封頂，如有特殊裝潢需求，參展廠商應提出申請，本會審查核准後始可施工。</p><p class="doc-p doc-sub"><span class="p-prefix"></span>１２．搭建兩層樓攤位時，攤位下層結構須設置橫向或側向支撐，可抗地震或水平力量搖晃，若無設置橫向或側向支撐係屬重大違規，得封閉攤位並立即改善，否則禁止展出。</p><p class="doc-p doc-sub"><span class="p-prefix"></span>１３．獲本會書面同意搭建兩層樓攤位後，如任意變更攤位設計或違反本須知之規定者，本會除立即停止供電、封閉攤位外，且將禁止參展者 2 年內參加於南港 2 館舉辦之活動，及本</p><p class="doc-p doc-sub"><span class="p-prefix"></span>會所舉辦之國內、外貿易推廣活動及展覽，施工包商亦將禁止於 2 年內進入本會營運管理</p><p class="doc-p doc-sub"><span class="p-prefix"></span>之展覽館承攬工程，本會 2 年內不受理該建築師或土木、結構技師之簽證。</p><p class="doc-p doc-sub"><span class="p-prefix"></span>１４．未經申請或未獲核准，而自行搭建兩層樓攤位者，一經查獲，需立即拆除，或於主辦單位同意後得補辦申請手續。於開展前（含展出期間）提出申請者，除需依相關申請規範辦理外，需繳交違規使用費新台幣 1 萬元。展出期間申請者，需繳交違規使用費新台幣 5 萬元。未完成此程序之前，主辦單位有權強制拆除或不供應該攤位之電力。</p><p class="doc-p doc-sub"><span class="p-prefix"></span>１５．本須知如有其他未規範之事項，悉依外貿協會各展覽館展場裝潢作業一般規範辦理。</p><p class="doc-p doc-item"><span class="p-prefix">(2) </span>參展廠商如欲搭建超過 4 公尺但低於 6 公尺之超高建築，請於 2 月 12 日前向大會提出申請，申請表請聯繫台北市電腦公會辦理，規範重點如下：</p><p class="doc-p doc-item"><span class="p-prefix">1. </span>每一展覽攤位如為 3 公尺× 3 公尺，至少須承租 4 個攤位（含）以上，且成半島型（即三面臨走道）或島型（即四面臨走道）者，方得申請超高建築。</p><p class="doc-p doc-item"><span class="p-prefix">2. </span>需備齊文件包括：</p><p class="doc-p doc-item"><span class="p-prefix">（1） </span>申請表 1 份。</p><p class="doc-p doc-item"><span class="p-prefix">（2） </span>參展公司切結書 1 份。</p><p class="doc-p doc-item"><span class="p-prefix">（3） </span>建築技師切結書 1 份。</p><p class="doc-p doc-item"><span class="p-prefix">（4） </span>經合格開業建築師或土木、結構技師簽證之設計圖、結構圖、及結構計算書各 1 份；設計圖須包括平面圖、正立面圖、側立面圖。</p><p class="doc-p doc-item"><span class="p-prefix">（5） </span>建築師或土木、結構技師執照影本、開業證書影本及當年相關公會之會員證明文件影本各 1 份。</p><p class="doc-p doc-item"><span class="p-prefix">（6） </span>每人每一事故保額新台幣 200 萬元之意外險及第三人責任險保單影本 1 份；保險期</p><p class="doc-p doc-sub"><span class="p-prefix"></span>間自進場第 1 日 0 時起至出場最後 1 日 24 時止。</p><p class="doc-p doc-item"><span class="p-prefix">（7） </span>施工廠商應遵守職安相關法規作業。</p><p class="doc-p doc-item"><span class="p-prefix">（8） </span>保證金新台幣 1 萬元。</p><p class="doc-p doc-sub"><span class="p-prefix"></span>３．搭建超高建築者，本會審核資料需 10 個工作天，請於規定日期內繳交完成。審查核准後，</p><p class="doc-p doc-sub"><span class="p-prefix"></span>須另行繳交超高建築使用費。超高建築使用費以審核後設計圖之上視圖投影面積 18 平方</p><p class="doc-p doc-sub"><span class="p-prefix"></span>公尺為 1 單位計收新台幣 10 萬元（含稅），如超過 18 平方公尺，則以超高建築上視</p><p class="doc-p doc-sub"><span class="p-prefix"></span>圖投影面積除以 18 平方公尺換算單位數，按單位數乘以新台幣 10 萬元計收。如搭建面</p><p class="doc-p doc-sub"><span class="p-prefix"></span>積少於 18 平方公尺，仍以新台幣 10 萬元計收超高建築使用費。</p><p class="doc-p doc-sub"><span class="p-prefix"></span>４．簽證之建築師或土木、結構技師應負監造之責。</p><p class="doc-p doc-sub"><span class="p-prefix"></span>５．每座超高建築物之高度不得超過 6 公尺。</p><p class="doc-p doc-sub"><span class="p-prefix"></span>６．超高建築與其他廠商攤位相連接之一面，牆版背側必須美化。違反者，本會有權委請合約裝潢商代為美化，所有費用由參展公司負擔，不得有任何異議。</p><p class="doc-p doc-sub"><span class="p-prefix"></span>７．攤位之搭建不得破壞任何展場設施，不得在展場地板、水泥柱、牆壁等物體上使用釘具，或自天花板懸吊任何物品，且不得封閉消防設施及水電管線，違者本會得強制立即拆除。</p><p class="doc-p doc-sub"><span class="p-prefix"></span>８．獲本會書面同意搭建超高建築後，如任意變更設計或違反本須知之規範者，本會除沒收前述保證金外，且將禁止參展者於兩年內參加本項展覽，施工包商亦將禁止於兩年內進入展覽大樓承攬工程，外貿協會兩年內不受理該建築師或土木、結構技師之簽證。</p><p class="doc-p doc-sub"><span class="p-prefix"></span>９．本須知如有其他未規範之事項，悉依外貿協會各展覽館展場裝潢作業一般規範辦理，如有未盡事宜，本會得隨時修訂之。</p><p class="doc-p doc-sub"><span class="p-prefix"></span>１０．未經申請或未獲核准，而自行搭建超高建築者，一經查獲，需立即拆除，或於本會同意後得補辦申請手續。於開展前（含進場期間）提出申請者，除需依相關申請規範辦理外，需繳交違規使用費新台幣 1 萬元。展出期間申請者，需繳交違規使用費新台幣 5 萬元。未完成此程序之前，主辦單位有權強制拆除或不供應該攤位之電力。</p>
+      </div>
+    </section>
+    
+
+    <section id="sec-rule-18" class="manual-section group-rules" data-group="rules">
+      <div class="sec-header">
+        <div class="sec-title-wrap">
+          <span class="sec-tag tag-rules">參展規定</span>
+          <h2>18. 外貿協會南港展覽館 2 館攤位須採防焰材料裝修規定說明</h2>
+        </div>
+        
+      </div>
+      <div class="sec-body">
+        <p class="doc-p doc-item"><span class="p-prefix">(1) </span>有關展覽場裝修須使用防焰物品之規範及法源說明：法源：依消防法第 11 條之規定，南港展覽館 2 館全區應遵守使用附有防焰標示之地毯、窗簾、布幕、展示用廣告板及其他指定之防焰物品。防焰物品或其材料之防焰標示，應經中央主管機關認證具有防焰功能。相關之防焰物品包括：</p><p class="doc-p doc-item"><span class="p-prefix">1. </span>地毯：梭織地毯、植簇地毯、合成纖維地毯、人工草皮等地坪舖設物。</p><p class="doc-p doc-sub"><span class="p-prefix"></span>２．窗簾：布質製窗簾（含布製一般窗簾，直葉式、橫葉式百葉窗簾）。</p><p class="doc-p doc-sub"><span class="p-prefix"></span>３．布幕：供舞台或攝影棚使用之布幕。</p><p class="doc-p doc-sub"><span class="p-prefix"></span>４．展示用廣告板：室內展示用廣告合板。</p><p class="doc-p doc-sub"><span class="p-prefix"></span>５．其他指定之防焰物品，係指網目大小在十二公釐以下之施工用帆布。</p><p class="doc-p doc-item"><span class="p-prefix">(2) </span>防焰材料其他說明：</p><p class="doc-p doc-item"><span class="p-prefix">1. </span>防焰物品的目的在於防止微小火源的擴大，使燃燒初期的火勢受到抑制，而不會繼續擴大蔓延燃燒，或是使火勢受到阻礙，延緩火勢蔓延的速度。</p><p class="doc-p doc-sub"><span class="p-prefix"></span>２．防焰物品本身並非不燃，而是其比一般物品更難以引燃而已。例如窗簾等物品，本身即可燃，但是因為經過防焰處理，所以較不易燃燒，而不是如鋼鐵、混凝土等不燃材料。因此，經過防焰處理後之物品，其本身在接觸火源時，起火燃燒之引燃時間比一般物品更長；已經起火燃燒的物品，則會延緩火焰蔓延擴大的時間，或於微小火源情況而自行熄滅。</p><p class="doc-p doc-sub"><span class="p-prefix"></span>３．本展場所有攤位須依上述說明，於使用地毯、窗簾、布幕及展示用廣告板等物品時，應採用防焰材料，並於該材料明顯角落貼設經專業單位驗證之防焰標章。</p><p class="doc-p doc-item"><span class="p-prefix">(3) </span>防焰性能試驗，依消防法施行細則第七條、防焰性能認證實施要點第 4 點規定，申請防焰性能試驗時應檢附試樣；惟因中央主管機關未具有完整的試驗設備及專門操作人員，故現階段消防署除地毯類物品外，尚無法受理其他樣品之防焰性能試驗。因此，消防署依據消防法施行細則第七條之規定，辦理防焰性能試驗機構評鑑，目前經評鑑合格之試驗機構如下：</p><p class="doc-p doc-item"><span class="p-prefix">1. </span>財團法人紡織產業綜合研究所</p><p class="doc-p doc-sub"><span class="p-prefix"></span>２．財團法人防焰安全中心基金會</p><p class="doc-p doc-sub"><span class="p-prefix"></span>各業者申請防焰性能試驗時，請檢送試樣至上述單位辦理。</p><p class="doc-p doc-item"><span class="p-prefix">(4) </span>南港展覽館 2 館管理單位及於該展館辦理展覽或活動之主辦單位，均須負責監督其相關廠商遵守上述消防法令規範，並依消防單位之要求規定各廠商，於進場裝修起至展覽出場結束期間，需於現場備妥其所使用防焰材料之有效證明文件，供消防單位查核。如有違反法令規定者，致本展館遭開立罰單或因而衍生之責任，概由違規廠商負一切責任。<span class="r-accent">（</span>有關防焰材料使用規定及詳細，說明請參閱「南港展覽館攤位須採防焰材料裝修規定說明」）。</p><p class="doc-p doc-item"><span class="p-prefix">(5) </span>嚴禁封閉配電箱、消防設備、逃生安全門及各類標誌，嚴禁任何裝潢品、材料或展品阻塞客梯動線，違規經通知仍未改善，主辦單位將強制移除，移除費用由參展廠商負擔。</p>
+      </div>
+    </section>
+    
+
+    <section id="sec-rule-19" class="manual-section group-rules" data-group="rules">
+      <div class="sec-header">
+        <div class="sec-title-wrap">
+          <span class="sec-tag tag-rules">參展規定</span>
+          <h2>19. 外貿協會台北南港展覽館作業技術規範</h2>
+        </div>
+        
+      </div>
+      <div class="sec-body">
+        <p class="doc-p doc-sub"><span class="p-prefix"></span>攤位裝潢須符合最新版「外貿協會台北南港展覽館 2 館展覽作業手冊_2026 年 11 月版」，若遭檢查而不符者，相關責任需由參展商自行負責，詳情可參考外貿協會 <a class="ext-link" href="https://www.tainex.com.tw/" target="_blank" rel="noopener noreferrer">https://www.tainex.com.tw/</a>。</p>
+      </div>
+    </section>
+    
+
+    <section id="sec-rule-20" class="manual-section group-rules" data-group="rules">
+      <div class="sec-header">
+        <div class="sec-title-wrap">
+          <span class="sec-tag tag-rules">參展規定</span>
+          <h2>20. 其他規定</h2>
+        </div>
+        
+      </div>
+      <div class="sec-body">
+        <p class="doc-p doc-sub"><span class="p-prefix"></span>本手冊相關規範如有未盡事宜，一律以主辦單位之認定及解釋為憑據。若有裝潢規範修正依「外貿協會台北南港展覽館 2 館展覽作業手冊_2026 年 11 月版」。</p>
+      </div>
+    </section>
+    
+
+    <section id="sec-rule-21" class="manual-section group-rules" data-group="rules">
+      <div class="sec-header">
+        <div class="sec-title-wrap">
+          <span class="sec-tag tag-rules">參展規定</span>
+          <h2>21. 展館公告</h2>
+        </div>
+        
+      </div>
+      <div class="sec-body">
+        <p class="doc-p doc-sub"><span class="p-prefix"></span>加強會展活動之職安管理，南港 1、2 館自 114 年起須持有職安卡及穿戴有公司名稱之衣、安全帽，方可進場施工。</p><p class="doc-p doc-sub"><span class="p-prefix"></span>詳細公告內容請參考外貿協會 <span class="r-blue"><a class="ext-link" href="https://www.tainex.com.tw/news/news/110" target="_blank" rel="noopener noreferrer">https：//www.tainex.com.tw/news/news/110</a></span>。</p>
+      </div>
+    </section>
+    
+
+    <section id="sec-form-01" class="manual-section group-forms print-one-page" data-group="forms">
+      <div class="sec-header">
+        <div class="sec-title-wrap">
+          <span class="sec-tag tag-forms">申請表單／附件</span>
+          <h2>【FORM-01】施工前安全衛生承諾書</h2>
+        </div>
+        <button type="button" class="print-one-btn" data-print-sec="sec-form-01" title="列印此表（單頁 A4）">列印此表（單頁 A4）</button>
+      </div>
+      <div class="sec-body">
+        <p class="doc-p align-center"><span class="p-prefix"></span><span class="r-bold">施工前安全衛生承諾書</span></p><p class="doc-p"><span class="p-prefix"></span>茲參加貴會於台北南港展覽館 2 館所舉辦之【<span class="r-bold">2027 智慧城市展暨淨零城市展】</span>（自 116 年 3 月 16 日至 116</p><p class="doc-p"><span class="p-prefix"></span>年 3 月 19 日），在施工前已至貴會參與廠商協調會暨場地安全衛生危害告知會議，本單位已確實瞭解施工場所安全衛生之設施及工作安全注意事項，在施工期間本單位及承攬廠商所僱用之勞工，均願確實遵守職業安全衛生法令及其他相關法令規定，若有再承攬情形，將轉告再承攬人應確實遵守職業安全衛生法令及其他相關法令規定。在施工或活動期間內倘有任何疏忽致發生職業災害或其他任何意外事故時，本單位及承攬廠商願負一切法律賠償責任，並負責賠償貴會因此而遭受之一切損失。在施工期間本單位及再承攬廠商對 貴會之設備或器具不得損壞，如有損壞，願照價賠償或無償修復。</p><p class="doc-p"><span class="p-prefix"></span>本單位及再承攬廠商保證於合約期間，要求所僱勞工確實遵守下列規定：</p><p class="doc-p doc-item"><span class="p-prefix">1. </span>外貿協會承攬廠商施工前標準作業規範</p><p class="doc-p doc-item"><span class="p-prefix">2. </span>外貿協會施工廠商安全衛生管理規範</p><p class="doc-p doc-item"><span class="p-prefix">3. </span>場地作業危害因素告知單</p><p class="doc-p doc-item"><span class="p-prefix">4. </span>本單位及再承攬廠商應前往 <span class="r-blue"><a class="ext-link" href="https://www.tainex.com.tw/venue/app-exhibition/2" target="_blank" rel="noopener noreferrer">https://www.tainex.com.tw/venue/app-exhibition/2</a></span><span class="r-blue"> </span>網頁和外貿協會經營管理台北南港展覽館1、2館展館租用及作業技術規範 <span class="r-bold r-accent">2026.11月</span><span class="r-accent">版</span>詳閱並確實了解職安相關規定，作業期間若有違規事項，願依規定接受處罰。</p><p class="doc-p"><span class="p-prefix"></span><span class="r-bold r-red">本單位知悉貴會已逐一告知上述職業安全衛生內容規定，並已充分閱讀且明瞭 貴會工作場所環境與注意事項之規定。</span></p><p class="doc-p"><span class="p-prefix"></span>此 &emsp; 致</p><p class="doc-p"><span class="p-prefix"></span>台北市電腦商業同業公會</p><div class="tbl-wrap tbl-wrap-sym"><table class="doc-table tbl-sym-form"><colgroup><col style="width:20%"><col style="width:30%"><col style="width:20%"><col style="width:30%"></colgroup><tbody><tr><th class="f-lbl"><p class="doc-p"><span class="p-prefix"></span><span class="r-bold">立承諾書廠商/機構/單位</span></p></th><td class="f-val">&nbsp;</td><th class="f-lbl"><p class="doc-p"><span class="p-prefix"></span><span class="r-bold r-red">攤位號碼</span></p></th><td class="f-val">&nbsp;</td></tr><tr><th class="f-lbl"><p class="doc-p"><span class="p-prefix"></span><span class="r-bold">負責人姓名</span></p></th><td class="f-val">&nbsp;</td><th class="f-lbl"><p class="doc-p"><span class="p-prefix"></span><span class="r-bold">統一編號</span></p></th><td class="f-val f-val-digits"><div class="digit-grid" style="--cols:8"><span class="digit-box"></span><span class="digit-box"></span><span class="digit-box"></span><span class="digit-box"></span><span class="digit-box"></span><span class="digit-box"></span><span class="digit-box"></span><span class="digit-box"></span></div></td></tr><tr><th class="f-lbl"><p class="doc-p"><span class="p-prefix"></span><span class="r-bold">聯絡人姓名</span></p></th><td class="f-val">&nbsp;</td><th class="f-lbl"><p class="doc-p"><span class="p-prefix"></span><span class="r-bold">聯絡人電話/手機</span></p></th><td class="f-val f-val-digits"><div class="digit-grid" style="--cols:10"><span class="digit-box"></span><span class="digit-box"></span><span class="digit-box"></span><span class="digit-box"></span><span class="digit-box"></span><span class="digit-box"></span><span class="digit-box"></span><span class="digit-box"></span><span class="digit-box"></span><span class="digit-box"></span></div></td></tr><tr><th class="f-lbl"><p class="doc-p"><span class="p-prefix"></span><span class="r-bold">公司電話</span></p></th><td class="f-val">&nbsp;</td><th class="f-lbl"><p class="doc-p"><span class="p-prefix"></span><span class="r-bold">公司地址</span></p></th><td class="f-val">&nbsp;</td></tr><tr class="f-stamp-row"><th class="f-lbl"><p class="doc-p"><span class="p-prefix"></span><span class="r-bold">參展公司印鑑章<br>（公司大章）</span></p></th><td class="f-val">&nbsp;</td><th class="f-lbl"><p class="doc-p"><span class="p-prefix"></span><span class="r-bold">負責人印鑑章<br>（負責人小章）</span></p></th><td class="f-val">&nbsp;</td></tr></tbody></table></div><p class="doc-p"><span class="p-prefix"></span>中華民國 年月日<br>為確實執行台北市政府勞動檢查處所要求事項，施工人員未依規定佩帶展場服務證或未穿著所核備之制服、未佩戴安全帽、高度 2 公尺以上作業未佩戴安全帶、吊掛作業或堆高機作業時未設置人員指揮管制作業區域、吊掛物下方未放置安全錐且未管制人員禁止進入者等，本會將拍照並罰款處分，以確保施工人員安全。</p><p class="doc-p doc-callout"><span class="p-prefix"></span>※請詳閱前述「外貿協會會展場所裝潢作業規範」所委託施工之廠商均已向本會完妥裝潢商資格登記後，填妥本件（請自行影印存參），連同【附件０２裝潢切結書】。</p>
+      </div>
+    </section>
+    
+
+    <section id="sec-form-02" class="manual-section group-forms print-one-page" data-group="forms">
+      <div class="sec-header">
+        <div class="sec-title-wrap">
+          <span class="sec-tag tag-forms">申請表單／附件</span>
+          <h2>【FORM-02】裝潢切結書</h2>
+        </div>
+        <button type="button" class="print-one-btn" data-print-sec="sec-form-02" title="列印此表（單頁 A4）">列印此表（單頁 A4）</button>
+      </div>
+      <div class="sec-body">
+        <p class="doc-p align-center"><span class="p-prefix"></span><span class="r-bold">裝潢切結書</span></p><p class="doc-p"><span class="p-prefix"></span>本公司參加【<span class="r-bold">2027 智慧城市展暨淨零城市展（攤位號碼：</span>   <span class="r-bold">）】</span>，將偕所委託之裝潢公司共同嚴守展場相關管理規則及裝潢作業（含防燄材料等）規定事項，並將責成裝潢公司派駐現場負責人指揮監督攤位現場一切裝潢作業，並於出場結束日前，將裝潢材料及廢料（包含攤位上之膠帶及殘膠）全部清除完畢並運離展場，如違反規定，願無條件接受貴會依規定處理，並負一切損害賠償及法律責任。</p><p class="doc-p"><span class="p-prefix"></span>本公司保證如因攤位之設計、施工、使用或拆除不當等情事而發生任何財物損失、人員傷亡、或其他侵權事故，除自負一切法律責任外，並保證使 貴會免於受到因此所衍生之任何民事、刑事訴追；否則本公司將負責賠償貴會包括訴訟費、律師費在內之一切損害。</p><p class="doc-p"><span class="p-prefix"></span>此致</p><p class="doc-p"><span class="p-prefix"></span>台北市電腦商業同業公會<br></p><div class="tbl-wrap tbl-wrap-sym"><table class="doc-table tbl-sym-form"><colgroup><col style="width:20%"><col style="width:30%"><col style="width:20%"><col style="width:30%"></colgroup><tbody><tr class="form-sec-row"><th colspan="4"><p class="doc-p"><span class="p-prefix"></span><span class="r-bold">一、 參展廠商與裝潢公司資訊</span></p></th></tr><tr><th class="f-lbl"><p class="doc-p"><span class="p-prefix"></span><span class="r-bold">參展公司全銜</span></p></th><td class="f-val">&nbsp;</td><th class="f-lbl"><p class="doc-p"><span class="p-prefix"></span><span class="r-bold r-red">攤位號碼</span></p></th><td class="f-val">&nbsp;</td></tr><tr><th class="f-lbl"><p class="doc-p"><span class="p-prefix"></span><span class="r-bold">裝潢聯絡人</span></p></th><td class="f-val">&nbsp;</td><th class="f-lbl"><p class="doc-p"><span class="p-prefix"></span><span class="r-bold">裝潢聯絡人手機</span></p></th><td class="f-val f-val-digits"><div class="digit-grid" style="--cols:10"><span class="digit-box"></span><span class="digit-box"></span><span class="digit-box"></span><span class="digit-box"></span><span class="digit-box"></span><span class="digit-box"></span><span class="digit-box"></span><span class="digit-box"></span><span class="digit-box"></span><span class="digit-box"></span></div></td></tr><tr><th class="f-lbl"><p class="doc-p"><span class="p-prefix"></span><span class="r-bold">受委託裝潢公司</span></p></th><td class="f-val">&nbsp;</td><th class="f-lbl"><p class="doc-p"><span class="p-prefix"></span><span class="r-bold">裝潢公司電話</span></p></th><td class="f-val">&nbsp;</td></tr><tr><th class="f-lbl"><p class="doc-p"><span class="p-prefix"></span><span class="r-bold">裝潢公司現場聯絡</span></p></th><td class="f-val">&nbsp;</td><th class="f-lbl"><p class="doc-p"><span class="p-prefix"></span><span class="r-bold">聯絡電話</span></p></th><td class="f-val">&nbsp;</td></tr><tr><th class="f-lbl"><p class="doc-p"><span class="p-prefix"></span><span class="r-bold">裝潢公司地址</span></p></th><td class="f-val" colspan="3">&nbsp;</td></tr><tr class="f-stamp-row"><th class="f-lbl"><p class="doc-p"><span class="p-prefix"></span><span class="r-bold">參展公司印鑑章<br>（公司大章）</span></p></th><td class="f-val">&nbsp;</td><th class="f-lbl"><p class="doc-p"><span class="p-prefix"></span><span class="r-bold">參展公司負責人印鑑章<br>（負責人小章）</span></p></th><td class="f-val">&nbsp;</td></tr><tr class="form-sec-row"><th colspan="4"><p class="doc-p"><span class="p-prefix"></span><span class="r-bold">二、 分包廠商資訊（若由裝潢公司統包負責則免填）</span></p></th></tr><tr><th class="f-lbl"><p class="doc-p"><span class="p-prefix"></span><span class="r-bold">水電承攬商全銜</span></p></th><td class="f-val">&nbsp;</td><th class="f-lbl"><p class="doc-p"><span class="p-prefix"></span><span class="r-bold">聯絡人電話</span></p></th><td class="f-val">&nbsp;</td></tr><tr><th class="f-lbl"><p class="doc-p"><span class="p-prefix"></span><span class="r-bold">水電現場聯絡人</span></p></th><td class="f-val">&nbsp;</td><th class="f-lbl"><p class="doc-p"><span class="p-prefix"></span><span class="r-bold">行動電話</span></p></th><td class="f-val">&nbsp;</td></tr><tr><th class="f-lbl"><p class="doc-p"><span class="p-prefix"></span><span class="r-bold">地毯承攬商全銜</span></p></th><td class="f-val">&nbsp;</td><th class="f-lbl"><p class="doc-p"><span class="p-prefix"></span><span class="r-bold">聯絡人電話</span></p></th><td class="f-val">&nbsp;</td></tr><tr><th class="f-lbl"><p class="doc-p"><span class="p-prefix"></span><span class="r-bold">地毯現場聯絡人</span></p></th><td class="f-val">&nbsp;</td><th class="f-lbl"><p class="doc-p"><span class="p-prefix"></span><span class="r-bold">行動電話</span></p></th><td class="f-val">&nbsp;</td></tr></tbody></table></div><p class="doc-p doc-item"><span class="p-prefix">1. </span><span class="r-bold r-red">未依規定送交本切結書者，恕不發給廠商參展識別證。</span></p><p class="doc-p doc-item"><span class="p-prefix">2. </span>請詳閱前述「外貿協會會展場所裝潢作業規範」所委託施工廠商均已向本會完妥裝潢商資格登記後，填妥本件（請自行影印存參），連同【附件０1 施工前安全衛生承諾書】，於 2 月 12 日前以電子郵件寄智慧城市暨淨零城展</p><p class="doc-p doc-item"><span class="p-prefix">3. </span>已繳交附件者，請參展廠商於進場期間（3 月 15 日下午 1 時至 5 時）憑公司名片至 1 樓 P 區服務台領取參展廠商識別證。</p><p class="doc-p doc-item"><span class="p-prefix">4. </span>以上工程若由裝潢公司統包，則由裝潢公司負擔一切責任。</p><p class="doc-p doc-item"><span class="p-prefix">5. </span>以上個人資料僅供外貿協會 2026-2027 年度透過電話、郵件等通訊方式與提供資料之個人聯繫接洽用。提供資料之個人可就其個人資料查詢或請求閱覽，請求製給複製本，請求補充或更正，請求停止蒐集、處理或利用，請求刪除。如欲行使以上權利可洽外貿協會該展承辦人。</p>
+      </div>
+    </section>
+    
+
+    <section id="sec-form-03-1" class="manual-section group-forms" data-group="forms">
+      <div class="sec-header">
+        <div class="sec-title-wrap">
+          <span class="sec-tag tag-forms">申請表單／附件</span>
+          <h2>【FORM-03】－Ⅰ 搭建二（多）層樓攤位須知</h2>
+        </div>
+        <button type="button" class="print-one-btn" data-print-sec="sec-form-03-1" title="列印此表">列印此表</button>
+      </div>
+      <div class="sec-body">
+        <p class="doc-p doc-item"><span class="p-prefix">1、 </span>外貿協會台北南港展覽館 2 館（以下簡稱「南港 2 館」）因參展公司搭建二（多）層樓攤位之需求，為維護展場公共安全與整體景觀，特訂定本須知。</p><p class="doc-p doc-item"><span class="p-prefix">2、 </span>二（多）樓攤位僅限貿易洽談之用，不得作為儲藏室、產品展示間、或說明會場等用途。</p><p class="doc-p doc-item"><span class="p-prefix">3、 </span>每一展覽攤位如為 3 公尺× 3 公尺（或 3 公尺× 2 公尺），至少須承租 4 個攤位（含）以上，且成 6</p><p class="doc-p doc-sub"><span class="p-prefix"></span>公尺× 6 公尺（或 6 公尺× 4 公尺）之最小排列者，方得申請搭建二（多）層樓攤位。</p><p class="doc-p doc-item"><span class="p-prefix">4、 </span>申請搭建二（多）層樓攤位者，最遲須於 2 月 12 日前備齊下列資料，以掛號郵寄借用單位，本會採「審件不審圖」方式接受申請。</p><p class="doc-p doc-item"><span class="p-prefix">（1） </span>申請表 1 份（請於線上申請後列印申請表，並用印）。</p><p class="doc-p doc-item"><span class="p-prefix">（2） </span>參展公司切結書 1 份。</p><p class="doc-p doc-item"><span class="p-prefix">（3） </span>結構師（或建築、土木）技師切結書 1 份。</p><p class="doc-p doc-item"><span class="p-prefix">（4） </span>經合格開業結構、建築師或土木技師簽證之設計圖、結構圖、及結構計算書（含 2 樓樓板載</p><p class="doc-p doc-sub"><span class="p-prefix"></span>重）各 1 份；設計圖須包括平面圖、正立面圖、側立面圖。</p><p class="doc-p doc-item"><span class="p-prefix">（5） </span>結構、建築師或土木技師執照影本、開業證書影本及當年相關公會之會員證明文件影本各 1</p><p class="doc-p doc-sub"><span class="p-prefix"></span>份。</p><p class="doc-p doc-item"><span class="p-prefix">（6） </span>每人每一事故保額新臺幣 200 萬元之意外險及第三人責任險保單影本 1 份；保險期間自進場第 1 日 0 時起至出場最後 1 日 24 時止。</p><p class="doc-p doc-item"><span class="p-prefix">（7） </span>施工廠商應提供墜落災害防止計畫書及施工圖說（包含安全上下設備，施工架，護欄，防墜措施設計，物件裝潢及拆除支撐方式 &emsp; 等）。</p><p class="doc-p doc-item"><span class="p-prefix">（8） </span>保證金新台幣 1 萬元。</p><p class="doc-p doc-item"><span class="p-prefix">5、 </span>搭建二（多）層樓攤位者，本會審核資料需 10 個工作天，請儘早申請，審查核准後，須另行繳交二</p><p class="doc-p doc-sub"><span class="p-prefix"></span>（多）層樓攤位使用費。</p><p class="doc-p doc-item"><span class="p-prefix">6、 </span>搭建二（多）層樓面積達 100 平方公尺以上，該簽證之結構、建築師或土木技師應到場負監造之責。</p><p class="doc-p doc-item"><span class="p-prefix">7、 </span>二（多）樓樓板之高度，自地面算起不得超過 2.5 公尺，二（多）層攤位之總高度不得超過 4 公尺。</p><p class="doc-p doc-item"><span class="p-prefix">8、 </span>二（多）樓四周須設置安全護牆，其高度自 2 樓樓板算起，至少應達 90 公分，最高不得超過 150</p><p class="doc-p doc-sub"><span class="p-prefix"></span>公分，內部隔間之高度亦不得超過 150 公分，且不得設置天花板。</p><p class="doc-p doc-item"><span class="p-prefix">9、 </span>二（多）樓四周設置之安全護牆，牆版背側必須美化；違反者，借用單位有權委請合約裝潢商代為美化，所有費用由參展公司負擔，不得有任何異議。</p><p class="doc-p doc-item"><span class="p-prefix">10、 </span>搭建二（多）樓樓板總面積（含樓梯）100 平方公尺以上含多層樓裝潢應遵守以下規定：</p><p class="doc-p doc-sub"><span class="p-prefix"></span>１．應全時聘請保全現場負責公共安全及展覽期間專責消防監視。</p><p class="doc-p doc-sub"><span class="p-prefix"></span>２．上下樓層每 50 平方公尺在明顯處放置滅火器。</p><p class="doc-p doc-item"><span class="p-prefix">11、 </span>攤位之搭建不得破壞任何展場設施，不得在展場地板、水泥柱、牆壁等物體上使用釘具，或自天花板懸吊任何物品，且不得封閉消防設施及水電管線，違者本會得強制立即拆除。</p><p class="doc-p doc-item"><span class="p-prefix">12、 </span>攤位上方不得以布幔或木板封頂，如有特殊裝潢需求，參展廠商應提出申請，本會審查核准後始可施工。</p><p class="doc-p doc-item"><span class="p-prefix">13、 </span>搭建二（多）層樓攤位時，攤位下層結構須設置橫向或側向支撐，可抗地震或水平力量搖晃，若無設置橫向或側向支撐係屬重大違規，得封閉攤位並立即改善，否則禁止展出。</p><p class="doc-p doc-item"><span class="p-prefix">14、 </span>攤位之搭建不得破壞任何展場設施，不得在展場地板、水泥柱、牆壁等物體上使用釘具，或自天花板懸吊任何物品，且不得封閉消防設施及水電管線，違者本會得強制立即拆除。</p><p class="doc-p doc-item"><span class="p-prefix">15、 </span>獲本會書面同意搭建二（多）層樓攤位後，如任意變更攤位設計或違反本須知之規定者，本會除立即停止供電、封閉攤位外，且將禁止參展者 2 年內參加於南港 2 館舉辦之活動，及本會所舉辦</p><p class="doc-p doc-sub"><span class="p-prefix"></span>之國內、外貿易推廣活動及展覽，施工包商亦將禁止於 2 年內進入本會營運管理之展覽館承攬工</p><p class="doc-p doc-sub"><span class="p-prefix"></span>程，本會 2 年內不受理該建築師或土木、結構技師之簽證。</p><p class="doc-p doc-item"><span class="p-prefix">16、 </span>本須知如有其他未規定之事項，悉依「外貿協會會展場所裝潢作業規範」辦理。十七、本須知如有未盡事宜，本會得隨時修訂之。</p><p class="doc-p doc-item"><span class="p-prefix">18、 </span>未經申辦或未獲核准，而自行搭建二（多）層樓攤位者，一經查獲，需立即拆除，或於主辦單位同意後得補辦申請手續。</p><p class="doc-p doc-item"><span class="p-prefix">19、 </span>補辦申請手續者，除需依相關申請辦法辦理外，並需繳交違規使用費新臺幣 1 萬元。展出期間提</p><p class="doc-p doc-sub"><span class="p-prefix"></span>出申請者，需繳交違規使用費 5 萬元。</p><p class="doc-p doc-sub"><span class="p-prefix"></span>二十、本會審核資料需 10 個作天，請盡早申請，線上申請後列印並連同設計圖及建築師或土木、結構 技師執照影本及當年相關工會之會員證明文件影本（所需文件詳細規定請見本附件之第四項規定）以 email 寄至台北市電腦公會窗口，審查核准後通知繳費。</p>
+      </div>
+    </section>
+    
+
+    <section id="sec-form-03-2" class="manual-section group-forms" data-group="forms">
+      <div class="sec-header">
+        <div class="sec-title-wrap">
+          <span class="sec-tag tag-forms">申請表單／附件</span>
+          <h2>【FORM-03】－Ⅱ 搭建二（多）層樓攤位申請表</h2>
+        </div>
+        <button type="button" class="print-one-btn" data-print-sec="sec-form-03-2" title="列印此表">列印此表</button>
+      </div>
+      <div class="sec-body">
+        <p class="doc-p align-center"><span class="p-prefix"></span><span class="r-bold">搭建二（多）層樓攤位申請表</span></p><p class="doc-p doc-sub"><span class="p-prefix"></span>本公司參加貴會於台北南港展覽館 2 館所舉辦之<span class="r-bold">【2027 智慧城市展暨淨零城市展】</span>，因展出需要，特申請搭建二（多）層樓攤位。本公司並完全遵照「外貿協會台北南港展覽館２館搭建二（多）層樓攤位須知」之規定辦理。</p><div class="tbl-wrap"><table class="doc-table"><tbody><tr class="tbl-head-row"><th><p class="doc-p"><span class="p-prefix"></span><span class="r-bold">參展公司全銜</span></p></th><th>&nbsp;</th><th><p class="doc-p"><span class="p-prefix"></span><span class="r-bold r-red">攤位號碼</span></p></th><th colspan="10">&nbsp;</th></tr><tr><td><p class="doc-p"><span class="p-prefix"></span><span class="r-bold">負責人</span></p></td><td>&nbsp;</td><td><p class="doc-p"><span class="p-prefix"></span><span class="r-bold">公司電話</span></p></td><td colspan="10">&nbsp;</td></tr><tr><td><p class="doc-p"><span class="p-prefix"></span><span class="r-bold">現場聯絡人</span></p></td><td>&nbsp;</td><td><p class="doc-p"><span class="p-prefix"></span><span class="r-bold">現場聯絡人手機</span></p></td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr><tr><td><p class="doc-p"><span class="p-prefix"></span><span class="r-bold">公司地址</span></p></td><td colspan="12">&nbsp;</td></tr><tr><td><p class="doc-p"><span class="p-prefix"></span><span class="r-bold">一樓攤位總面積</span></p></td><td><p class="doc-p"><span class="p-prefix"></span><span class="r-bold">________平方公尺</span></p></td><td><p class="doc-p"><span class="p-prefix"></span><span class="r-bold">二（多）層樓攤位使用面積(含樓梯)</span></p></td><td colspan="10"><p class="doc-p"><span class="p-prefix"></span><span class="r-bold">________平方公尺</span></p></td></tr><tr><td><p class="doc-p"><span class="p-prefix"></span><span class="r-bold">參展公司印鑑章<br>（公司大章）</span></p></td><td>&nbsp;</td><td><p class="doc-p"><span class="p-prefix"></span><span class="r-bold">負責人印鑑章<br>（負責人小章）</span></p></td><td colspan="10">&nbsp;</td></tr><tr><td colspan="13"><p class="doc-p"><span class="p-prefix"></span><span class="r-bold">二、 分包廠商資訊</span></p></td></tr><tr><td><p class="doc-p"><span class="p-prefix"></span><span class="r-bold">承攬工程之裝潢公司名稱</span></p></td><td>&nbsp;</td><td><p class="doc-p"><span class="p-prefix"></span><span class="r-bold">聯絡電話</span></p></td><td colspan="10">&nbsp;</td></tr><tr><td><p class="doc-p"><span class="p-prefix"></span><span class="r-bold">聯絡人</span></p></td><td>&nbsp;</td><td><p class="doc-p"><span class="p-prefix"></span><span class="r-bold">行動電話</span></p></td><td colspan="10">&nbsp;</td></tr><tr><td><p class="doc-p"><span class="p-prefix"></span><span class="r-bold">公司地址</span></p></td><td colspan="12">&nbsp;</td></tr></tbody></table></div><p class="doc-p doc-callout"><span class="p-prefix"></span>※本會審核資料需 10 個作天，請盡早申請，線上申請後列印，將本表連同附件 03-Ⅲ、03- IV、設計圖及建築師或土木、結構技師執照影本及當年相關工會之會員證明文件影本（所需文件詳細規定請見本附件之第四項規定）以 email 寄至台北市電腦公會窗口，審查核准後通知繳費。</p><p class="doc-p"><span class="p-prefix"></span>1.116 年 1 月 22 日（含）前提出申請者，收費標準依一樓參展費單位面積之 80%計收。</p><p class="doc-p"><span class="p-prefix"></span>2.116 年 2 月 12 日（含）提出申請者，收費標準依一樓參展費單位面積之 100%計收。</p><p class="doc-p"><span class="p-prefix"></span>3.116 年 2 月 13 日以後停止接受二（多）層樓攤位申請。</p>
+      </div>
+    </section>
+    
+
+    <section id="sec-form-03-3" class="manual-section group-forms" data-group="forms">
+      <div class="sec-header">
+        <div class="sec-title-wrap">
+          <span class="sec-tag tag-forms">申請表單／附件</span>
+          <h2>【FORM-03】－Ⅲ 搭建二（多）層樓攤位建築師（土木、結構技師）切結書</h2>
+        </div>
+        <button type="button" class="print-one-btn" data-print-sec="sec-form-03-3" title="列印此表">列印此表</button>
+      </div>
+      <div class="sec-body">
+        <p class="doc-p align-center"><span class="p-prefix"></span><span class="r-bold">搭建二（多）層樓攤位建築師（土木、結構技師）切結書</span></p><p class="doc-p doc-sub"><span class="p-prefix"></span>關於 &emsp; 公司參加貴會於外貿協會台北南港展覽館 2 館所舉辦之</p><p class="doc-p doc-sub"><span class="p-prefix"></span>【<span class="r-bold">2027 智慧暨淨零城市展（攤位號碼： &emsp; ）】</span>，申請搭建二層樓攤位一事，本事務所業已對其攤位設計、結構、材料予以審查，確認安全無虞，且符合「外貿協會會展場所裝潢作業規範」及「外貿協會台北南港展覽館 2 館搭建二層樓攤位須知」之各項規定，本事務所同意負責與設計及監造有關之一切法律責任。</p><p class="doc-p doc-sub"><span class="p-prefix"></span>此 致</p><p class="doc-p doc-sub"><span class="p-prefix"></span>台北市電腦商業同業公會</p><div class="tbl-wrap"><table class="doc-table"><tbody><tr class="tbl-head-row"><th colspan="2"><p class="doc-p align-center"><span class="p-prefix"></span><span class="r-bold">欄位名稱</span></p></th><th colspan="2"><p class="doc-p align-center"><span class="p-prefix"></span><span class="r-bold">內容</span></p></th></tr><tr><td colspan="2"><p class="doc-p"><span class="p-prefix"></span><span class="r-bold">結構師（土木、建築技師）事務所名稱</span></p></td><td colspan="2">&nbsp;</td></tr><tr><td colspan="2"><p class="doc-p"><span class="p-prefix"></span><span class="r-bold">聯絡地址</span></p></td><td colspan="2"><p class="doc-p"><span class="p-prefix"></span><span class="r-bold">□□□</span></p></td></tr><tr><td colspan="2"><p class="doc-p"><span class="p-prefix"></span><span class="r-bold">建築師（土木、結構技師）姓名</span></p></td><td colspan="2">&nbsp;</td></tr><tr><td colspan="2"><p class="doc-p"><span class="p-prefix"></span><span class="r-bold">電話</span></p></td><td colspan="2">&nbsp;</td></tr><tr><td colspan="2"><p class="doc-p"><span class="p-prefix"></span><span class="r-bold">行動電話 （務必填寫）</span></p></td><td colspan="2">&nbsp;</td></tr><tr><td><p class="doc-p"><span class="p-prefix"></span><span class="r-bold">建築師（土木、結構技師）事務所印鑑章</span></p></td><td>&nbsp;</td><td><p class="doc-p"><span class="p-prefix"></span><span class="r-bold">建築師（土木、結構技師）印鑑章</span></p></td><td>&nbsp;</td></tr></tbody></table></div><p class="doc-p doc-callout"><span class="p-prefix"></span>※以上個人資料僅供外貿協會 2026-2027 年度透過電話、郵件等通訊方式與提供資料之個人聯繫接洽用。提供資料之個人可就其個人資料查詢或請求閱覽，請求製給複製本，請求補充或更正，請求停止蒐集、處理或利用，請求刪除。如欲行使以上權利可洽外貿協會。</p>
+      </div>
+    </section>
+    
+
+    <section id="sec-form-03-4" class="manual-section group-forms" data-group="forms">
+      <div class="sec-header">
+        <div class="sec-title-wrap">
+          <span class="sec-tag tag-forms">申請表單／附件</span>
+          <h2>【FORM-03】－IV 搭建二（多）層樓攤位參展公司切結書</h2>
+        </div>
+        <button type="button" class="print-one-btn" data-print-sec="sec-form-03-4" title="列印此表">列印此表</button>
+      </div>
+      <div class="sec-body">
+        <p class="doc-p align-center"><span class="p-prefix"></span><span class="r-bold">搭建二（多）層樓攤位參展公司切結書</span></p><p class="doc-p"><span class="p-prefix"></span>本公司參加貴會於外貿協會台北南港展覽館 2 館所舉辦之【<span class="r-bold">2027 智慧城市展暨淨零城市展】</span></p><p class="doc-p doc-sub"><span class="p-prefix"></span>本公司保證確實依照合格開業結構師（或土木、建築技師）簽證之設計圖施工，除遵守「外貿協會會展場所裝潢作業規範」及「外貿協會台北南港展覽館 2 館搭建二（多）層樓攤位須知」之各項規定外，並就攤位之安全自負一切法律責任。如有任何破壞展場設施如柱面、天花板、灑水系統等情事發生，經過公正之第三方認定損害程度並預估修復成本後，本公司願意照價賠償。</p><p class="doc-p doc-sub"><span class="p-prefix"></span>本公司保證如因攤位之設計、施工、使用或拆除不當等情事而發生任何財物損失、人員傷亡、或其他侵權事故，除自負一切法律責任外，並保證使貴會免於受到因此所衍生之任何民事、刑事訴追；否則本公司將負責賠償貴會包括訴訟費、律師費在內之一切損害。</p><p class="doc-p doc-sub"><span class="p-prefix"></span>此 致</p><p class="doc-p doc-sub"><span class="p-prefix"></span>台北市電腦商業同業公會<br></p><div class="tbl-wrap"><table class="doc-table"><tbody><tr class="tbl-head-row"><th colspan="2"><p class="doc-p align-center"><span class="p-prefix"></span><span class="r-bold">欄位名稱</span></p></th><th colspan="2"><p class="doc-p align-center"><span class="p-prefix"></span><span class="r-bold">內容</span></p></th></tr><tr><td colspan="2"><p class="doc-p"><span class="p-prefix"></span><span class="r-bold">參展公司名稱</span></p></td><td colspan="2">&nbsp;</td></tr><tr><td colspan="2"><p class="doc-p"><span class="p-prefix"></span><span class="r-bold">聯絡地址</span></p></td><td colspan="2"><p class="doc-p"><span class="p-prefix"></span><span class="r-bold">□□□</span></p></td></tr><tr><td colspan="2"><p class="doc-p"><span class="p-prefix"></span><span class="r-bold">負責人姓名</span></p></td><td colspan="2">&nbsp;</td></tr><tr><td colspan="2"><p class="doc-p"><span class="p-prefix"></span><span class="r-bold">電話</span></p></td><td colspan="2">&nbsp;</td></tr><tr><td colspan="2"><p class="doc-p"><span class="p-prefix"></span><span class="r-bold">行動電話</span></p></td><td colspan="2">&nbsp;</td></tr><tr><td colspan="2"><p class="doc-p"><span class="p-prefix"></span><span class="r-bold">攤位號碼</span></p></td><td colspan="2">&nbsp;</td></tr><tr><td><p class="doc-p"><span class="p-prefix"></span><span class="r-bold">公司印鑑章</span></p></td><td>&nbsp;</td><td><p class="doc-p"><span class="p-prefix"></span><span class="r-bold">負責人印鑑章</span></p></td><td>&nbsp;</td></tr></tbody></table></div><p class="doc-p doc-callout"><span class="p-prefix"></span>※以上個人資料僅供外貿協會 2026-2027 年度透過電話、郵件等通訊方式與提供資料之個人聯繫接洽用。提供資料之個人可就其個人資料查詢或請求閱覽，請求製給複製本，請求補充或更正，請求停止蒐集、處理或利用，請求刪除。如欲行使以上權利可洽外貿協會該展承辦人。</p>
+      </div>
+    </section>
+    
+
+    <section id="sec-form-04-1" class="manual-section group-forms" data-group="forms">
+      <div class="sec-header">
+        <div class="sec-title-wrap">
+          <span class="sec-tag tag-forms">申請表單／附件</span>
+          <h2>【FORM-04】－Ⅰ 搭建超高建築須知</h2>
+        </div>
+        <button type="button" class="print-one-btn" data-print-sec="sec-form-04-1" title="列印此表">列印此表</button>
+      </div>
+      <div class="sec-body">
+        <p class="doc-p align-center"><span class="p-prefix"></span><span class="r-bold">搭建超高建築須知</span></p><p class="doc-p doc-item"><span class="p-prefix">1、 </span>外貿協會台北南港展覽館 2 館（以下簡稱「南港 2 館」）因參展公司搭建超高建築之需求，為維護展場公共安全與整體景觀，特訂定本須知。</p><p class="doc-p doc-item"><span class="p-prefix">2、 </span>每一展覽攤位如為 3 公尺× 3 公尺，至少須承租 4 個攤位（含）以上，且成半島型（即三面臨走道） 者或島型</p><p class="doc-p"><span class="p-prefix"></span>（即四面臨走道）者，方得申請超高建築。</p><p class="doc-p doc-item"><span class="p-prefix">3、 </span><span class="r-bold">申請搭建超高建築者，最遲須於 2 月 12 日前備齊下列資料，以掛號郵寄借用單位。</span></p><p class="doc-p doc-item"><span class="p-prefix">（1） </span><span class="r-bold">申請表 1 份。</span></p><p class="doc-p doc-item"><span class="p-prefix">（2） </span><span class="r-bold">參展公司切結書 1 份。</span></p><p class="doc-p doc-item"><span class="p-prefix">（3） </span><span class="r-bold">結構（或土木、建築技師）切結書 1 份。</span></p><p class="doc-p doc-item"><span class="p-prefix">（4） </span><span class="r-bold">經合格開業結構、土木技師或建築師、簽證之設計圖、結構圖、及結構計算書各 1 份；設計圖須包括平面圖、正立面圖、側立面圖。</span></p><p class="doc-p doc-item"><span class="p-prefix">（5） </span><span class="r-bold">結構、建築師或土木技師執照影本、開業證書影本及當年相關公會之會員證明文件影本各 1 份。</span></p><p class="doc-p doc-item"><span class="p-prefix">（6） </span><span class="r-bold">施工廠商應提供墜落災害防止計畫及施工圖說（包含高處作業相關危害預防圖說，如護欄高度、施工架搭設方式、材料裝潢及拆除支撐方式，或其他職業安全衛生相關法令要求墜落及物體飛落危害預防措施）。</span></p><p class="doc-p doc-item"><span class="p-prefix">（7） </span><span class="r-bold">每人每一事故保額新臺幣 200 萬元之意外險及第三人責任險保單影本 1 份；保險期間自進場第 1 日 0 時起</span></p><p class="doc-p"><span class="p-prefix"></span><span class="r-bold">至出場最後 1 日 24 時止。</span></p><p class="doc-p doc-item"><span class="p-prefix">（8） </span><span class="r-bold">以 e-mail 方式傳送以上文件者，其電子形式之檔案視同與正本文件具同等效力，特此聲明。</span></p><p class="doc-p doc-item"><span class="p-prefix">4、 </span>搭建超高建築者，本會審核資料需 7 個工作天，請儘早申請，審查核准後，須另行繳交超高建築使用費。超高建</p><p class="doc-p"><span class="p-prefix"></span>築使用費以設計圖之上視圖投影面積計算，18 平方公尺為 1 單位計收新臺幣 10 萬元（含稅），如超過 18 平方</p><p class="doc-p"><span class="p-prefix"></span>公尺，則以超高建築上視圖投影面積除以 18 平方公尺換算單位數，按單位數乘以新臺幣 10 萬元計收。如搭建面</p><p class="doc-p"><span class="p-prefix"></span>積少於 18 平方公尺，仍以新臺幣 10 萬元計收超高建築使用費。</p><p class="doc-p doc-item"><span class="p-prefix">5、 </span>簽證之結構、建築師或土木技師應負監造之責。</p><p class="doc-p doc-item"><span class="p-prefix">6、 </span>每座超高建築物之高度不得超過 6 公尺。</p><p class="doc-p doc-item"><span class="p-prefix">7、 </span>超高建築與其他廠商攤位相連接之一面，牆版背側必須美化。違反者，本會有權委請合約裝潢商代為美化，所有費用由參展公司負擔，不得有任何異議。</p><p class="doc-p doc-item"><span class="p-prefix">8、 </span>攤位之搭建不得破壞任何展場設施，不得在展場地板、水泥柱、牆壁等物體上使用釘具，或自天花板懸吊任何物品，且不得封閉消防設施及水電管線，違者本會得強制立即拆除。 </p><p class="doc-p doc-item"><span class="p-prefix">9、 </span>獲本會書面同意搭建超高建築後，如任意變更設計或違反本須知之規定者，本會除立即停止供電、封閉攤位外，且將禁止參展者２年內參加於南港 2 館舉辦之活動，及本會所舉辦之國內、外貿易推廣活動及展覽，施工包商亦將禁止於２年內進入本會營運管理之展覽館承攬工程，本會２年內不受理該建築師或土木、結構技師之簽證。</p><p class="doc-p doc-item"><span class="p-prefix">10、 </span>未經申辦或未獲核准，而自行搭建超高建築者，一經查獲，需立即拆除，或於主辦單位同意後得補辦申請手續。十一、本須知如有其他未規定之事項，悉依「外貿協會會展場所裝潢作業規範」辦理。</p><p class="doc-p"><span class="p-prefix"></span>十二、本須知如有未盡事宜，本會得隨時修訂之。</p>
+      </div>
+    </section>
+    
+
+    <section id="sec-form-04-2" class="manual-section group-forms print-one-page" data-group="forms">
+      <div class="sec-header">
+        <div class="sec-title-wrap">
+          <span class="sec-tag tag-forms">申請表單／附件</span>
+          <h2>【FORM-04】－Ⅱ 搭建超高建築申請表</h2>
+        </div>
+        <button type="button" class="print-one-btn" data-print-sec="sec-form-04-2" title="列印此表（單頁 A4）">列印此表（單頁 A4）</button>
+      </div>
+      <div class="sec-body">
+        <p class="doc-p align-center"><span class="p-prefix"></span><span class="r-bold">搭建超高建築申請表</span></p><p class="doc-p doc-sub"><span class="p-prefix"></span>本公司參加貴會於台北南港展覽館 2 館所舉辦之<span class="r-bold">【2027 智慧城市展暨淨零城市展】</span>，因展出需要，特申請搭建超高建築。本公司並完全遵照「外貿協會台北南港展覽館２館搭建超高建築須知」之規定辦理。</p><div class="tbl-wrap tbl-wrap-sym"><table class="doc-table tbl-sym-form"><colgroup><col style="width:20%"><col style="width:30%"><col style="width:20%"><col style="width:30%"></colgroup><tbody><tr><th class="f-lbl"><p class="doc-p"><span class="p-prefix"></span><span class="r-bold">參展公司全銜</span></p></th><td class="f-val">&nbsp;</td><th class="f-lbl"><p class="doc-p"><span class="p-prefix"></span><span class="r-bold r-red">攤位號碼</span></p></th><td class="f-val">&nbsp;</td></tr><tr><th class="f-lbl"><p class="doc-p"><span class="p-prefix"></span><span class="r-bold">負責人</span></p></th><td class="f-val">&nbsp;</td><th class="f-lbl"><p class="doc-p"><span class="p-prefix"></span><span class="r-bold">公司電話</span></p></th><td class="f-val">&nbsp;</td></tr><tr><th class="f-lbl"><p class="doc-p"><span class="p-prefix"></span><span class="r-bold">現場聯絡人</span></p></th><td class="f-val">&nbsp;</td><th class="f-lbl"><p class="doc-p"><span class="p-prefix"></span><span class="r-bold">現場聯絡人手機</span></p></th><td class="f-val f-val-digits"><div class="digit-grid" style="--cols:10"><span class="digit-box"></span><span class="digit-box"></span><span class="digit-box"></span><span class="digit-box"></span><span class="digit-box"></span><span class="digit-box"></span><span class="digit-box"></span><span class="digit-box"></span><span class="digit-box"></span><span class="digit-box"></span></div></td></tr><tr><th class="f-lbl"><p class="doc-p"><span class="p-prefix"></span><span class="r-bold">公司地址</span></p></th><td class="f-val" colspan="3">&nbsp;</td></tr><tr><th class="f-lbl"><p class="doc-p"><span class="p-prefix"></span><span class="r-bold">一樓攤位總面積</span></p></th><td class="f-val"><p class="doc-p"><span class="p-prefix"></span><span class="r-bold">________平方公尺</span></p></td><th class="f-lbl"><p class="doc-p"><span class="p-prefix"></span><span class="r-bold">二（多）層樓攤位使用面積(含樓梯): </span></p></th><td class="f-val"><p class="doc-p"><span class="p-prefix"></span><span class="r-bold">________平方公尺</span></p></td></tr><tr class="f-stamp-row"><th class="f-lbl"><p class="doc-p"><span class="p-prefix"></span><span class="r-bold">參展公司印鑑章<br>（公司大章）</span></p></th><td class="f-val">&nbsp;</td><th class="f-lbl"><p class="doc-p"><span class="p-prefix"></span><span class="r-bold">負責人印鑑章<br>（負責人小章）</span></p></th><td class="f-val">&nbsp;</td></tr><tr class="form-sec-row"><th colspan="4"><p class="doc-p"><span class="p-prefix"></span><span class="r-bold">二、 分包廠商資訊</span></p></th></tr><tr><th class="f-lbl"><p class="doc-p"><span class="p-prefix"></span><span class="r-bold">承攬工程之裝潢公司名稱</span></p></th><td class="f-val">&nbsp;</td><th class="f-lbl"><p class="doc-p"><span class="p-prefix"></span><span class="r-bold">聯絡電話</span></p></th><td class="f-val">&nbsp;</td></tr><tr><th class="f-lbl"><p class="doc-p"><span class="p-prefix"></span><span class="r-bold">聯絡人</span></p></th><td class="f-val">&nbsp;</td><th class="f-lbl"><p class="doc-p"><span class="p-prefix"></span><span class="r-bold">行動電話</span></p></th><td class="f-val">&nbsp;</td></tr><tr><th class="f-lbl"><p class="doc-p"><span class="p-prefix"></span><span class="r-bold">公司地址</span></p></th><td class="f-val" colspan="3">&nbsp;</td></tr></tbody></table></div><p class="doc-p doc-callout"><span class="p-prefix"></span>※參展廠商需搭建超高建築時，應於 116 年 2 月 12 日前填妥本表後併同附件 04-Ⅲ、04-IV、公共意外及第三人責任險保單影本、設計結構及設計地點圖說等文件一併以以雲端上傳，審查核准後通知繳費。</p><p class="doc-p align-right doc-callout"><span class="p-prefix"></span>※惟參展廠商需承租４個攤位以上，且成半島型（即三面臨走道）者，始得搭建超高建築，每座建築物之高度不得超過 6 公</p><p class="doc-p align-right"><span class="p-prefix"></span>尺。超高建築使用費以設計圖之上視圖投影面積計算，18 平方公尺為 1 單位計收新臺幣 10 萬元（含稅），如超過 18 平</p><p class="doc-p align-right"><span class="p-prefix"></span>方公尺，則以超高建築上視圖投影面積除以 18 平方公尺換算單位數，按單位數乘以新臺幣 10 萬元計收。如搭建面積少於</p><p class="doc-p"><span class="p-prefix"></span>18 平方公尺，仍以新臺幣 10 萬元計收超高建築使用費。</p>
+      </div>
+    </section>
+    
+
+    <section id="sec-form-04-3" class="manual-section group-forms" data-group="forms">
+      <div class="sec-header">
+        <div class="sec-title-wrap">
+          <span class="sec-tag tag-forms">申請表單／附件</span>
+          <h2>【FORM-04】－Ⅲ 搭建超高建築結構（土木、建築技師）切結書</h2>
+        </div>
+        <button type="button" class="print-one-btn" data-print-sec="sec-form-04-3" title="列印此表">列印此表</button>
+      </div>
+      <div class="sec-body">
+        <p class="doc-p align-center"><span class="p-prefix"></span><span class="r-bold">搭建超高建築結構（土木、建築技師）切結書</span></p><p class="doc-p doc-sub"><span class="p-prefix"></span>關於 &emsp; 公司參加於外貿協會台北南港展覽館 2 館所舉辦之</p><p class="doc-p"><span class="p-prefix"></span>【<span class="r-bold">2027 智慧城市展暨淨零城市展（攤位號碼： &emsp; ）】</span>，申請搭建超高建築一事，本事務所業已對其攤位設計、結構、材料予以審查，確認安全無虞，且符合「外貿協會會展場所裝潢作業規範」之各項規定，本事務所同意負責與設計及監造有關之一切法律責任。</p><p class="doc-p doc-sub"><span class="p-prefix"></span>此 致</p><p class="doc-p doc-sub"><span class="p-prefix"></span>台北市電腦商業同業公會</p><div class="tbl-wrap"><table class="doc-table"><tbody><tr class="tbl-head-row"><th colspan="2"><p class="doc-p align-center"><span class="p-prefix"></span><span class="r-bold">欄位名稱</span></p></th><th colspan="2"><p class="doc-p align-center"><span class="p-prefix"></span><span class="r-bold">內容</span></p></th></tr><tr><td colspan="2"><p class="doc-p"><span class="p-prefix"></span><span class="r-bold">結構師（土木、建築技師）事務所名稱</span></p></td><td colspan="2">&nbsp;</td></tr><tr><td colspan="2"><p class="doc-p"><span class="p-prefix"></span><span class="r-bold">聯絡地址</span></p></td><td colspan="2">&nbsp;</td></tr><tr><td colspan="2"><p class="doc-p"><span class="p-prefix"></span><span class="r-bold">建築師（土木、結構技師）姓名</span></p></td><td colspan="2">&nbsp;</td></tr><tr><td colspan="2"><p class="doc-p"><span class="p-prefix"></span><span class="r-bold">電話</span></p></td><td colspan="2">&nbsp;</td></tr><tr><td colspan="2"><p class="doc-p"><span class="p-prefix"></span><span class="r-bold">行動電話 （務必填寫）</span></p></td><td colspan="2">&nbsp;</td></tr><tr><td><p class="doc-p"><span class="p-prefix"></span><span class="r-bold">建築師（土木、結構技師）事務所印鑑章</span></p></td><td>&nbsp;</td><td><p class="doc-p"><span class="p-prefix"></span><span class="r-bold">建築師（土木、結構技師）印鑑章</span></p></td><td>&nbsp;</td></tr></tbody></table></div><p class="doc-p doc-callout"><span class="p-prefix"></span><br>※以上個人資料僅供主辦單位及外貿協會 2026-2027 年度透過電話、郵件等通訊方式與提供資料之個人聯繫接洽用。提供資料之個人可就其個人資料查詢或請求閱覽，請求製給複製本，請求補充或更正，請求停止蒐集、處理或利用，請求刪除。如欲行使以上權利可洽台北市電腦公會該展承辦人。</p>
+      </div>
+    </section>
+    
+
+    <section id="sec-form-04-4" class="manual-section group-forms" data-group="forms">
+      <div class="sec-header">
+        <div class="sec-title-wrap">
+          <span class="sec-tag tag-forms">申請表單／附件</span>
+          <h2>【FORM-04】－IV 搭建超高建築參展廠商切結書</h2>
+        </div>
+        <button type="button" class="print-one-btn" data-print-sec="sec-form-04-4" title="列印此表">列印此表</button>
+      </div>
+      <div class="sec-body">
+        <p class="doc-p align-center"><span class="p-prefix"></span><span class="r-bold">搭建超高建築參展廠商切結書</span></p><p class="doc-p"><span class="p-prefix"></span>本公司參加於外貿協會台北南港展覽館 2 館所舉辦之【<span class="r-bold">2027 智慧城市展暨淨零城市展】</span>，已申請搭建超高建築。</p><p class="doc-p doc-sub"><span class="p-prefix"></span>本公司保證確實依照合格開業結構師（或土木、建築技師）簽證之設計圖施工，除遵守「外貿協會會展場所裝潢作業規範」之各項規定外，並就攤位之安全負一切法律責任。</p><p class="doc-p doc-sub"><span class="p-prefix"></span>本公司保證如因攤位之設計、施工、使用或拆除不當等情事而發生任何財物損失、人員傷亡、或其他侵權事故，除自負一切法律責任外，並保證 貴會免於受到因此所衍生之任何民事、刑事訴追，否則本公司將負責賠償 貴會包括訴訟費、律師費在內之一切損害。</p><p class="doc-p doc-sub"><span class="p-prefix"></span>此 致</p><p class="doc-p doc-sub"><span class="p-prefix"></span>台北市電腦商業同業公會</p><div class="tbl-wrap"><table class="doc-table"><tbody><tr class="tbl-head-row"><th><p class="doc-p"><span class="p-prefix"></span><span class="r-bold">廠商/機構/單位</span></p></th><th>&nbsp;</th><th><p class="doc-p"><span class="p-prefix"></span><span class="r-bold r-red">攤位號碼</span></p></th><th colspan="16">&nbsp;</th></tr><tr><td><p class="doc-p"><span class="p-prefix"></span><span class="r-bold">負責人姓名</span></p></td><td>&nbsp;</td><td><p class="doc-p"><span class="p-prefix"></span><span class="r-bold">統一編號</span></p></td><td colspan="2">&nbsp;</td><td colspan="2">&nbsp;</td><td colspan="2">&nbsp;</td><td colspan="2">&nbsp;</td><td colspan="2">&nbsp;</td><td colspan="2">&nbsp;</td><td colspan="2">&nbsp;</td><td colspan="2">&nbsp;</td></tr><tr><td><p class="doc-p"><span class="p-prefix"></span><span class="r-bold">聯絡人姓名</span></p></td><td>&nbsp;</td><td><p class="doc-p"><span class="p-prefix"></span><span class="r-bold">聯絡人電話/手機</span></p></td><td>&nbsp;</td><td colspan="2">&nbsp;</td><td colspan="2">&nbsp;</td><td colspan="2">&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td colspan="2">&nbsp;</td><td colspan="2">&nbsp;</td><td colspan="2">&nbsp;</td><td>&nbsp;</td></tr><tr><td><p class="doc-p"><span class="p-prefix"></span><span class="r-bold">公司電話</span></p></td><td>&nbsp;</td><td><p class="doc-p"><span class="p-prefix"></span><span class="r-bold">公司地址</span></p></td><td colspan="16">&nbsp;</td></tr><tr><td><p class="doc-p"><span class="p-prefix"></span><span class="r-bold">參展公司印鑑章<br>（公司大章）</span></p></td><td>&nbsp;</td><td><p class="doc-p"><span class="p-prefix"></span><span class="r-bold">負責人印鑑章<br>（負責人小章）</span></p></td><td colspan="16">&nbsp;</td></tr></tbody></table></div><p class="doc-p doc-callout"><span class="p-prefix"></span>※以上個人資料僅供主辦單位及外貿協會 2026-2027 年度透過電話、郵件等通訊方式與提供資料之個人聯繫接洽用。提供資料之個人可就其個人資料查詢或請求閱覽，請求製給複製本，請求補充或更正，請求停止蒐集、處理或利用，請求刪除。如欲行使以上權利可洽台北市電腦公會該展承辦人。</p>
+      </div>
+    </section>
+    
+
+    <section id="sec-form-05" class="manual-section group-forms print-one-page" data-group="forms">
+      <div class="sec-header">
+        <div class="sec-title-wrap">
+          <span class="sec-tag tag-forms">申請表單／附件</span>
+          <h2>【FORM-05】攤位內懸升氣球申請／切結書</h2>
+        </div>
+        <button type="button" class="print-one-btn" data-print-sec="sec-form-05" title="列印此表（單頁 A4）">列印此表（單頁 A4）</button>
+      </div>
+      <div class="sec-body">
+        <p class="doc-p align-center"><span class="p-prefix"></span><span class="r-bold">攤位內懸升氣球申請／切結書</span></p><p class="doc-p"><span class="p-prefix"></span>本公司參加【<span class="r-bold">2027 智慧城市展暨淨零城市展】</span>，因展出需要，特申請於本公司攤位內懸升下列汽球（不含布條）：</p><p class="doc-p doc-sub"><span class="p-prefix"></span>□ 【大型廣告氣球（大顆）】</p><p class="doc-p doc-sub"><span class="p-prefix"></span>   • 高度規定：超過 4 公尺，上限 7 公尺（直徑小於 2 公尺）</p><p class="doc-p doc-sub"><span class="p-prefix"></span>   • 應繳費用：裝潢保證金 50,000 元 ＋【使用費 10,000 元 / 顆】（使用費不退還）</p><p class="doc-p doc-sub"><span class="p-prefix"></span>   • 申請數量：______ 顆（每家限申請 1 顆）</p><p class="doc-p doc-sub"><span class="p-prefix"></span>□ 【裝飾用小型氣球（小顆）】</p><p class="doc-p doc-sub"><span class="p-prefix"></span>   • 高度規定：距地面 4 公尺以下</p><p class="doc-p doc-sub"><span class="p-prefix"></span>   • 應繳費用：裝潢保證金 50,000 元 ＋【免收額外使用費】（0 元）</p><p class="doc-p doc-sub"><span class="p-prefix"></span>   • 申請數量：______ 顆，本公司保證汽球將確實固定於本公司攤位範圍內，且不超過規定之高度（註 1），如氣球飄升至屋頂或於天花板管道懸掛絲線，本公司將負責於展覽結束前清除，否則，貴會得扣繳新台幣 5 萬元之違約金，另加代清除所衍生之費用，保證金不足抵付時，本公司仍應負責清償；且因懸升汽球而發生任何財物損失、人員傷亡、或其他侵權事故，本公司除自負一切法律責任外，並保證使貴會免於受到因此所衍生之任何民事、刑事責任及賠償責任，否則本公司將賠償貴會訴訟費、律師費、其他費用及所受損害。</p><p class="doc-p doc-sub"><span class="p-prefix"></span>此致</p><p class="doc-p doc-sub"><span class="p-prefix"></span>台北市電腦商業同業公會</p><div class="tbl-wrap tbl-wrap-sym"><table class="doc-table tbl-sym-form"><colgroup><col style="width:20%"><col style="width:30%"><col style="width:20%"><col style="width:30%"></colgroup><tbody><tr><th class="f-lbl"><p class="doc-p"><span class="p-prefix"></span><span class="r-bold">廠商/機構/單位</span></p></th><td class="f-val">&nbsp;</td><th class="f-lbl"><p class="doc-p"><span class="p-prefix"></span><span class="r-bold r-red">攤位號碼</span></p></th><td class="f-val">&nbsp;</td></tr><tr><th class="f-lbl"><p class="doc-p"><span class="p-prefix"></span><span class="r-bold">負責人姓名</span></p></th><td class="f-val">&nbsp;</td><th class="f-lbl"><p class="doc-p"><span class="p-prefix"></span><span class="r-bold">統一編號</span></p></th><td class="f-val f-val-digits"><div class="digit-grid" style="--cols:8"><span class="digit-box"></span><span class="digit-box"></span><span class="digit-box"></span><span class="digit-box"></span><span class="digit-box"></span><span class="digit-box"></span><span class="digit-box"></span><span class="digit-box"></span></div></td></tr><tr><th class="f-lbl"><p class="doc-p"><span class="p-prefix"></span><span class="r-bold">聯絡人姓名</span></p></th><td class="f-val">&nbsp;</td><th class="f-lbl"><p class="doc-p"><span class="p-prefix"></span><span class="r-bold">聯絡人電話/手機</span></p></th><td class="f-val f-val-digits"><div class="digit-grid" style="--cols:10"><span class="digit-box"></span><span class="digit-box"></span><span class="digit-box"></span><span class="digit-box"></span><span class="digit-box"></span><span class="digit-box"></span><span class="digit-box"></span><span class="digit-box"></span><span class="digit-box"></span><span class="digit-box"></span></div></td></tr><tr><th class="f-lbl"><p class="doc-p"><span class="p-prefix"></span><span class="r-bold">公司電話</span></p></th><td class="f-val">&nbsp;</td><th class="f-lbl"><p class="doc-p"><span class="p-prefix"></span><span class="r-bold">公司地址</span></p></th><td class="f-val">&nbsp;</td></tr><tr class="f-stamp-row"><th class="f-lbl"><p class="doc-p"><span class="p-prefix"></span><span class="r-bold">參展公司印鑑章<br>（公司大章）</span></p></th><td class="f-val">&nbsp;</td><th class="f-lbl"><p class="doc-p"><span class="p-prefix"></span><span class="r-bold">負責人印鑑章<br>（負責人小章）</span></p></th><td class="f-val">&nbsp;</td></tr></tbody></table></div><p class="doc-p"><span class="p-prefix"></span><span class="r-bold">註：</span></p><p class="doc-p doc-item"><span class="p-prefix">1. </span>大型廣告汽球頂端距地面不得超過 7 公尺，每個氣球收費新臺幣 1 萬元，裝飾用小型汽球頂端距地面不得超過 4 公尺。</p><p class="doc-p doc-item"><span class="p-prefix">2. </span>保證金請匯款至 2027 智慧城市展暨淨零城市展匯款帳號。</p><p class="doc-p doc-item"><span class="p-prefix">3. </span>審查核准後，若申請超過 5 公尺大型氣球，將另行通知繳費。</p><p class="doc-p doc-item"><span class="p-prefix">4. </span>立切結公司如未違反上述規定，將於展後無息退還是項保證金。</p><p class="doc-p doc-item"><span class="p-prefix">5. </span>凡未申請而在展場懸升汽球者，經查獲必須立即拆除或補辦申請手續。補辦申請手續者，除需依相關申請辦法外，並需繳交違規使用費：逾申請期限，於（2 月 12 日）（含）前提出申請者，需繳交違規使用費新臺幣１萬元。展出期間申請者，需繳交違規使用費新臺幣３萬元。</p>
+      </div>
+    </section>
+    
+
+    <section id="sec-form-06" class="manual-section group-forms" data-group="forms">
+      <div class="sec-header">
+        <div class="sec-title-wrap">
+          <span class="sec-tag tag-forms">申請表單／附件</span>
+          <h2>【FORM-06】設立電視牆申請表</h2>
+        </div>
+        <button type="button" class="print-one-btn" data-print-sec="sec-form-06" title="列印此表">列印此表</button>
+      </div>
+      <div class="sec-body">
+        <p class="doc-p align-center"><span class="p-prefix"></span><span class="r-bold">設立電視牆申請表</span></p><p class="doc-p"><span class="p-prefix"></span>本公司參加【<span class="r-bold">2027 智慧城市展暨淨零城市展】</span>，因展出需要，特申請設置電視牆，並將嚴守一切有關設立電視牆之規定，如有違規行為，願接受貴會依規定處置。設置電視牆一般規定：</p><p class="doc-p doc-sub"><span class="p-prefix"></span>１．電視牆之高度不得超過 2.5 公尺，且電視牆正面必須距離攤位基線（靠近攤位者）1 公尺以上，或電視牆正面必須與攤位基線成 30 度以上之斜角。</p><p class="doc-p doc-sub"><span class="p-prefix"></span>２．如需超過 2.5 公尺高度者，最高不超過 4 公尺，且正面必須距離走道邊線 2 公尺以上或與走道邊</p><p class="doc-p doc-sub"><span class="p-prefix"></span>線成 30 度以上斜角。</p><p class="doc-p doc-sub"><span class="p-prefix"></span>３．電視牆放音音量不得超過 85 分貝。</p><p class="doc-p doc-note"><span class="p-prefix"></span><span class="r-red">４．電視牆應設置反傾倒設施（加裝側向支架、固定鋼索及尼龍繩、另電視牆底座須墊鋼板，遇地震搖換時，避免不均勻受力，造成倒塌之情形），若未設置係屬一般違規。</span></p><p class="doc-p doc-sub"><span class="p-prefix"></span>５．放映影片必須與展覽主題相符，不違反善良風俗。</p><p class="doc-p doc-sub"><span class="p-prefix"></span>６．凡設置電視牆之參展廠商如違反上述規定，一經查證屬實，即停止供電，並禁止參加下屆展覽。</p><p class="doc-p doc-item"><span class="p-prefix">1. </span>未經核准，逕設電視牆之廠商，恕不供電。此致</p><p class="doc-p doc-sub"><span class="p-prefix"></span>台北市電腦商業同業公會</p><div class="tbl-wrap"><table class="doc-table"><tbody><tr class="tbl-head-row"><th><p class="doc-p"><span class="p-prefix"></span><span class="r-bold">廠商/機構/單位</span></p></th><th>&nbsp;</th><th><p class="doc-p"><span class="p-prefix"></span><span class="r-bold r-red">攤位號碼</span></p></th><th colspan="16">&nbsp;</th></tr><tr><td><p class="doc-p"><span class="p-prefix"></span><span class="r-bold">負責人姓名</span></p></td><td>&nbsp;</td><td><p class="doc-p"><span class="p-prefix"></span><span class="r-bold">統一編號</span></p></td><td colspan="2">&nbsp;</td><td colspan="2">&nbsp;</td><td colspan="2">&nbsp;</td><td colspan="2">&nbsp;</td><td colspan="2">&nbsp;</td><td colspan="2">&nbsp;</td><td colspan="2">&nbsp;</td><td colspan="2">&nbsp;</td></tr><tr><td><p class="doc-p"><span class="p-prefix"></span><span class="r-bold">聯絡人姓名</span></p></td><td>&nbsp;</td><td><p class="doc-p"><span class="p-prefix"></span><span class="r-bold">聯絡人電話/手機</span></p></td><td>&nbsp;</td><td colspan="2">&nbsp;</td><td colspan="2">&nbsp;</td><td colspan="2">&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td colspan="2">&nbsp;</td><td colspan="2">&nbsp;</td><td colspan="2">&nbsp;</td><td>&nbsp;</td></tr><tr><td><p class="doc-p"><span class="p-prefix"></span><span class="r-bold">公司電話</span></p></td><td>&nbsp;</td><td><p class="doc-p"><span class="p-prefix"></span><span class="r-bold">公司地址</span></p></td><td colspan="16">&nbsp;</td></tr><tr><td><p class="doc-p"><span class="p-prefix"></span><span class="r-bold">參展公司印鑑章<br>（公司大章）</span></p></td><td>&nbsp;</td><td><p class="doc-p"><span class="p-prefix"></span><span class="r-bold">負責人印鑑章<br>（負責人小章）</span></p></td><td colspan="16">&nbsp;</td></tr></tbody></table></div><p class="doc-p doc-callout"><span class="p-prefix"></span>※以上個人資料僅供外貿協會 2026-2027 年度透過電話、郵件等通訊方式與提供資料之個人聯繫接洽用。提供資料之個人可就其個人資料查詢或請求閱覽，請求製給複製本，請求補充或更正，請求停止蒐集、處理或利用，請求刪除。如欲行使以上權利可洽外貿協會該展承辦人。</p>
+      </div>
+    </section>
+    
+
+    <section id="sec-form-07" class="manual-section group-forms" data-group="forms">
+      <div class="sec-header">
+        <div class="sec-title-wrap">
+          <span class="sec-tag tag-forms">申請表單／附件</span>
+          <h2>【FORM-07】攤位內設置舞台及音響設備申請書／切結書</h2>
+        </div>
+        <button type="button" class="print-one-btn" data-print-sec="sec-form-07" title="列印此表">列印此表</button>
+      </div>
+      <div class="sec-body">
+        <p class="doc-p align-center"><span class="p-prefix"></span><span class="r-bold">攤位內設置舞台及音響設備申請書/切結書</span></p><p class="doc-p"><span class="p-prefix"></span>本公司參加【<span class="r-bold">2027 智慧城市展暨淨零城市展】</span>，因展出需要，特申請於本公司攤位內設置 舞台 音響設 備，並將與委託之裝潢或音響商共同遵守「外貿協會會展場所裝潢作業規範」第三章第二項「特殊裝潢設」之 3：「舞台及音響設備」及 4「無線麥克風設備」，及主辦單位之一切相關規定。如有違反行為，願無條件接受主辦單位依下述罰則處理。</p><p class="doc-p"><span class="p-prefix"></span>此致 台北市電腦商業同業公會附件：</p><p class="doc-p doc-item"><span class="p-prefix">• </span>設計施工圖（請標示舞台退縮距離及喇叭位置）</p><p class="doc-p doc-item"><span class="p-prefix">• </span>預定舞台活動或播放音響時間（每場次應間隔 1 小時以上，每次以 15~20 分鐘為限）</p><div class="tbl-wrap"><table class="doc-table"><tbody><tr class="tbl-head-row"><th colspan="13"><p class="doc-p"><span class="p-prefix"></span><span class="r-bold">一、 參展廠商與裝潢公司資訊</span></p></th></tr><tr><td><p class="doc-p"><span class="p-prefix"></span><span class="r-bold">參展公司全銜</span></p></td><td>&nbsp;</td><td><p class="doc-p"><span class="p-prefix"></span><span class="r-bold r-red">攤位號碼</span></p></td><td colspan="10">&nbsp;</td></tr><tr><td><p class="doc-p"><span class="p-prefix"></span><span class="r-bold">聯絡人</span></p></td><td>&nbsp;</td><td><p class="doc-p"><span class="p-prefix"></span><span class="r-bold">聯絡電話</span></p></td><td colspan="10">&nbsp;</td></tr><tr><td><p class="doc-p"><span class="p-prefix"></span><span class="r-bold">受委託裝潢公司</span></p></td><td>&nbsp;</td><td><p class="doc-p"><span class="p-prefix"></span><span class="r-bold">裝潢公司電話</span></p></td><td colspan="10">&nbsp;</td></tr><tr><td><p class="doc-p"><span class="p-prefix"></span><span class="r-bold">裝潢公司現場聯絡</span></p></td><td>&nbsp;</td><td><p class="doc-p"><span class="p-prefix"></span><span class="r-bold">現場聯絡人手機</span></p></td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr><tr><td><p class="doc-p"><span class="p-prefix"></span><span class="r-bold">裝潢公司地址</span></p></td><td colspan="12">&nbsp;</td></tr><tr><td><p class="doc-p"><span class="p-prefix"></span><span class="r-bold">受委託裝潢公司印鑑章（公司大章）</span></p></td><td>&nbsp;</td><td><p class="doc-p"><span class="p-prefix"></span><span class="r-bold">受委託負責人印鑑章（負責人小章）</span></p></td><td colspan="10">&nbsp;</td></tr><tr><td colspan="13"><p class="doc-p"><span class="p-prefix"></span><span class="r-bold">二、 分包廠商資訊（若由裝潢公司統包負責則免填）</span></p></td></tr><tr><td><p class="doc-p"><span class="p-prefix"></span><span class="r-bold">音響承攬商全銜</span></p></td><td>&nbsp;</td><td><p class="doc-p"><span class="p-prefix"></span><span class="r-bold">聯絡人電話</span></p></td><td colspan="10">&nbsp;</td></tr><tr><td><p class="doc-p"><span class="p-prefix"></span><span class="r-bold">音響現場聯絡人</span></p></td><td>&nbsp;</td><td><p class="doc-p"><span class="p-prefix"></span><span class="r-bold">行動電話</span></p></td><td colspan="10">&nbsp;</td></tr><tr><td><p class="doc-p"><span class="p-prefix"></span><span class="r-bold">音響公司地址</span></p></td><td>&nbsp;</td><td><p class="doc-p"><span class="p-prefix"></span><span class="r-bold">無線麥克風頻率</span></p></td><td colspan="10">&nbsp;</td></tr><tr><td><p class="doc-p"><span class="p-prefix"></span><span class="r-bold">音響公司印鑑章<br>（公司大章）</span></p></td><td>&nbsp;</td><td><p class="doc-p"><span class="p-prefix"></span><span class="r-bold">音響負責人印鑑章（負責人小章）</span></p></td><td colspan="10">&nbsp;</td></tr></tbody></table></div><p class="doc-p"><span class="p-prefix"></span>設置音響設備規定事項：</p><p class="doc-p doc-item"><span class="p-prefix">2. </span>舞台外緣必須距離攤位基線 2 公尺以上，喇叭數量以 2 支為限，並須面向自己攤位內場及保持俯角，音量須保持在</p><p class="doc-p"><span class="p-prefix"></span>85 分貝以下（開展前須配合主辦單位將音響音量定格）；相鄰攤位不得同時辦理舞台活動或播放音響（須按主辦單位排定時程辦理，每場次應間隔 1 小時以上，每次以 15~20 分鐘為限）。</p><p class="doc-p doc-item"><span class="p-prefix">3. </span>主辦單位將成立稽查小組，隨時管制及取締場內噪音。</p><p class="doc-p doc-item"><span class="p-prefix">4. </span>參展廠商應繳交保證金新臺幣十萬元，主辦單位得視違規情況分三階段處理：</p><p class="doc-p doc-item"><span class="p-prefix">• </span>第一次違犯：現場測量放音量若超過 85 分貝，當場口頭警告後開立告發單，並註明第二次違犯將沒收新臺幣 10萬元保證金。</p><p class="doc-p doc-item"><span class="p-prefix">• </span>第二次違犯：現場測量放音量若超過 85 分貝，當場開立告發單後並逕行沒收上述保證金，並註明第三次違犯將立即停止攤位電力之供應。</p><p class="doc-p doc-item"><span class="p-prefix">• </span>第三次違犯：現場測量放音量若超過 85 分貝，除當場開立告發單外，並立即停止攤位電力之供應。且在二年內禁止該商參加本項展覽。</p><p class="doc-p doc-item"><span class="p-prefix">5. </span>音量測量方法：分貝計置於離地面或樓板 1.2 至 1.5 公尺之間，接近人耳高度；測量地點以擴音設施音源水平距離三公尺之位置測定。</p><p class="doc-p doc-item"><span class="p-prefix">6. </span>使用無線麥克風須先核備麥克頻率，並於獲同意後架設使用，倘違規逕於攤位架設使用，致干擾或影響展館其它會議活動，外貿協會除即要求停止使用相關設備外，並依前項三階段罰則處理。</p><p class="doc-p"><span class="p-prefix"></span>註：</p><p class="doc-p doc-item"><span class="p-prefix">1. </span>請於 2027 年 2 月 12 日前填妥本表併同新臺幣 10 萬元匯至 2027 智慧城市展暨淨零城市展匯款帳號。</p><p class="doc-p doc-item"><span class="p-prefix">2. </span>凡未申請者，經查獲必須補填本申請書／切結書，除保證金新臺幣 10 萬元外，另需繳交違規使用費。未完成此程序之前，主辦單位有權強制拆除或不供應該攤位之電力。</p><p class="doc-p doc-item"><span class="p-prefix">3. </span>如未違反上述規定，所繳保證金於展後無息退還。<span class="r-bold"><br></span></p>
+      </div>
+    </section>
+    
+
+    <section id="sec-form-08" class="manual-section group-forms" data-group="forms">
+      <div class="sec-header">
+        <div class="sec-title-wrap">
+          <span class="sec-tag tag-forms">申請表單／附件</span>
+          <h2>【FORM-08】重型車輛入場申請表</h2>
+        </div>
+        <button type="button" class="print-one-btn" data-print-sec="sec-form-08" title="列印此表">列印此表</button>
+      </div>
+      <div class="sec-body">
+        <p class="doc-p align-center"><span class="p-prefix"></span><span class="r-bold">重型車輛入場申請表</span></p><p class="doc-p doc-callout"><span class="p-prefix"></span>※以上資料僅供本會 2026-2027 年透過電話、郵件等通訊方式與提供資料之個人聯繫接洽用。提供資料之個人可就其個人資料：１．查詢或請求閱覽。２．請求製給複製本。３．請求補充或更正。４．請求停止蒐集、處理或利用。５．請求刪除。如欲行使以上權利，請洽本活動業務承辦人。</p>
+      </div>
+    </section>
+    
+
+    <section id="sec-form-09" class="manual-section group-forms" data-group="forms">
+      <div class="sec-header">
+        <div class="sec-title-wrap">
+          <span class="sec-tag tag-forms">申請表單／附件</span>
+          <h2>【FORM-09】展覽／活動期間車輛及摩托車入場申請表</h2>
+        </div>
+        <button type="button" class="print-one-btn" data-print-sec="sec-form-09" title="列印此表">列印此表</button>
+      </div>
+      <div class="sec-body">
+        <p class="doc-p align-center"><span class="p-prefix"></span><span class="r-bold">外貿協會台北南港展覽館2 館</span></p><p class="doc-p align-center"><span class="p-prefix"></span><span class="r-bold">展覽／活動期間車輛及摩托車入場申請表</span></p><p class="doc-p"><span class="p-prefix"></span>公司名稱：</p><p class="doc-p"><span class="p-prefix"></span>攤位號碼（如無攤位號碼可略）： </p><p class="doc-p"><span class="p-prefix"></span>聯絡人：</p><p class="doc-p"><span class="p-prefix"></span>電話：</p><p class="doc-p"><span class="p-prefix"></span><span class="r-bold r-red">手機號碼（必填）</span>： </p><p class="doc-p"><span class="p-prefix"></span>本公司將展示共　　　　輛車（如 2 輛車以上敬請依序填寫以下表格） </p><p class="doc-p"><span class="p-prefix"></span>車輛入場目的：展示 其他：</p><p class="doc-p"><span class="p-prefix"></span>預計入場、離場日期及時間： </p><div class="tbl-wrap"><table class="doc-table"><tbody><tr class="tbl-head-row"><th>&nbsp;</th><th><p class="doc-p align-center"><span class="p-prefix"></span>年</p></th><th><p class="doc-p align-center"><span class="p-prefix"></span>月</p></th><th><p class="doc-p align-center"><span class="p-prefix"></span>日</p></th><th><p class="doc-p align-center"><span class="p-prefix"></span>時</p></th><th><p class="doc-p align-center"><span class="p-prefix"></span>分</p></th></tr><tr><td><p class="doc-p align-center"><span class="p-prefix"></span>入場日期</p></td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr><tr><td><p class="doc-p align-center"><span class="p-prefix"></span>出場日期</p></td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr></tbody></table></div><p class="doc-p"><span class="p-prefix"></span>車種：電動車 機車 汽車 其他： </p><p class="doc-p"><span class="p-prefix"></span>車牌號碼（如無車牌，請寫說明）： </p><p class="doc-p"><span class="p-prefix"></span>廠牌：</p><p class="doc-p"><span class="p-prefix"></span>CC 數：___________________ </p><p class="doc-p"><span class="p-prefix"></span>（15 公噸以上重車請填下列車輛資料）</p><p class="doc-p"><span class="p-prefix"></span>車軸數：2 軸 3 軸 4 軸以上 ；車長：　　公尺 ；總載重（含車及貨物）：　　公噸 </p><p class="doc-p"><span class="p-prefix"></span><span class="r-bold r-red">請注意：車輛一旦入場定位後，請即熄火，並必須依出場之時間離場。 </span></p><p class="doc-p doc-callout"><span class="p-prefix"></span><span class="r-bold r-red">※請務必附上申請車輛照片 </span></p><p class="doc-p"><span class="p-prefix"></span>備註： </p><p class="doc-p doc-item"><span class="p-prefix">1. </span>請於2027年2月12日前填妥本申請表送交主辦單位核章<span class="r-blue">。</span></p><p class="doc-p doc-item"><span class="p-prefix">2. </span>如為展示或提供服務之車輛，請填寫本表，否則依展場之規定，進（出）場期間小客車不得駛入展場。</p><p class="doc-p doc-item"><span class="p-prefix">3. </span>為維護展場秩序，車輛僅用於展示或提供服務，進出場時不得載客或載貨。 </p><p class="doc-p doc-item"><span class="p-prefix">4. </span>為保持展場清潔，如有漏油或影響展場環境等問題，一律由申請公司自行負責（含清潔費及罰鍰）。 </p><p class="doc-p doc-item"><span class="p-prefix">5. </span>車輛不得於展覽或活動期間發動及駕駛於任何展場內且須熄火，僅限於展示或提供服務，如有違規將由館方開罰。 </p><p class="doc-p"><span class="p-prefix"></span>主辦單位核章： </p><p class="doc-p"><span class="p-prefix"></span>展覽／活動總窗口審核： </p>
+      </div>
+    </section>
+    
+
+    <section id="sec-form-10" class="manual-section group-forms print-one-page" data-group="forms">
+      <div class="sec-header">
+        <div class="sec-title-wrap">
+          <span class="sec-tag tag-forms">申請表單／附件</span>
+          <h2>【FORM-10】包柱美化裝潢申請表</h2>
+        </div>
+        <button type="button" class="print-one-btn" data-print-sec="sec-form-10" title="列印此表（單頁 A4）">列印此表（單頁 A4）</button>
+      </div>
+      <div class="sec-body">
+        <p class="doc-p align-center"><span class="p-prefix"></span><span class="r-bold">包柱美化裝潢申請表 </span></p><p class="doc-p"><span class="p-prefix"></span>本公司參加　   年　  月　 日至　   年　  月　 日台北南港展覽館 2 館所舉辦之</p><p class="doc-p"><span class="p-prefix"></span>【<span class="r-bold">2027智慧城市展暨淨零城市展】</span>，因承租攤位範圍包含柱子，為符合消防安全規定及美觀需求，本公司申請如下：</p><p class="doc-p"><span class="p-prefix"></span>辦理包柱美化裝潢。</p><p class="doc-p"><span class="p-prefix"></span>不辦理包柱美化裝潢。</p><p class="doc-p"><span class="p-prefix"></span>（註：無論包柱是否另增裝潢，皆需提供本表並檢附裝潢設計平、立面圖供審核）</p><div class="tbl-wrap tbl-wrap-sym"><table class="doc-table tbl-sym-form"><colgroup><col style="width:20%"><col style="width:30%"><col style="width:20%"><col style="width:30%"></colgroup><tbody><tr class="form-sec-row"><th colspan="4"><p class="doc-p"><span class="p-prefix"></span><span class="r-bold">一、 參展廠商與裝潢公司資訊</span></p></th></tr><tr><th class="f-lbl"><p class="doc-p"><span class="p-prefix"></span><span class="r-bold">參展公司全銜</span></p></th><td class="f-val">&nbsp;</td><th class="f-lbl"><p class="doc-p"><span class="p-prefix"></span><span class="r-bold r-red">攤位號碼</span></p></th><td class="f-val">&nbsp;</td></tr><tr><th class="f-lbl"><p class="doc-p"><span class="p-prefix"></span><span class="r-bold">本展聯絡人</span></p></th><td class="f-val">&nbsp;</td><th class="f-lbl"><p class="doc-p"><span class="p-prefix"></span><span class="r-bold">聯絡電話</span></p></th><td class="f-val">&nbsp;</td></tr><tr><th class="f-lbl"><p class="doc-p"><span class="p-prefix"></span><span class="r-bold">受委託裝潢公司</span></p></th><td class="f-val">&nbsp;</td><th class="f-lbl"><p class="doc-p"><span class="p-prefix"></span><span class="r-bold">裝潢公司電話</span></p></th><td class="f-val">&nbsp;</td></tr><tr><th class="f-lbl"><p class="doc-p"><span class="p-prefix"></span><span class="r-bold">裝潢公司現場聯絡</span></p></th><td class="f-val">&nbsp;</td><th class="f-lbl"><p class="doc-p"><span class="p-prefix"></span><span class="r-bold">裝潢聯絡人手機</span></p></th><td class="f-val f-val-digits"><div class="digit-grid" style="--cols:10"><span class="digit-box"></span><span class="digit-box"></span><span class="digit-box"></span><span class="digit-box"></span><span class="digit-box"></span><span class="digit-box"></span><span class="digit-box"></span><span class="digit-box"></span><span class="digit-box"></span><span class="digit-box"></span></div></td></tr><tr><th class="f-lbl"><p class="doc-p"><span class="p-prefix"></span><span class="r-bold">裝潢公司地址</span></p></th><td class="f-val" colspan="3">&nbsp;</td></tr><tr class="f-stamp-row"><th class="f-lbl"><p class="doc-p"><span class="p-prefix"></span><span class="r-bold">參展公司印鑑章<br>（公司大章）</span></p></th><td class="f-val">&nbsp;</td><th class="f-lbl"><p class="doc-p"><span class="p-prefix"></span><span class="r-bold">參展公司負責人印鑑章<br>（負責人小章）</span></p></th><td class="f-val">&nbsp;</td></tr></tbody></table></div><p class="doc-p doc-item"><span class="p-prefix">1. </span>請於 2027 年 2 月 12 日前完成申請，並連同裝潢設計圖說（含平、立面圖），以郵寄掛號至台北市電腦公會 智慧城市展收。彙整轉外貿協會南港國際展覽中心2館審查。</p><p class="doc-p doc-item"><span class="p-prefix">2. </span>參展廠商須經審查許可後，方可進場施工。包柱方式說明如下：</p><p class="doc-p"><span class="p-prefix"></span>（1）東、西側包柱柱面之裝修材料，必須抬高離地50公分，以不影響柱體下方工作電源為原則，而固定包柱裝修材之角料，可落於地面。</p><p class="doc-p"><span class="p-prefix"></span>（2）增設臨時包柱牆面高度不得高於4公尺，如欲高於4公尺須另申請超高建築。</p><p class="doc-p"><span class="p-prefix"></span>（3）展場既有之組合式隔間牆上不得吊掛、打釘或黏貼海報等裝潢品。以上如有現場工務疑義，請逕電洽外貿協會南港國際展覽中心2館工程組（TEL：02-2725-5200轉分機6666）。</p><p class="doc-p doc-item"><span class="p-prefix">3. </span>如違反上述相關規定，將逕予拆除，拆除費用由借用單位及參展廠商負擔；如施工內容不符消防規定且未及時改善，致消防單位開立罰單時，該罰款及相關責任概由借用單位及參展廠商負責。另施工單位將依本館展場裝潢作業規定處以罰款。</p><p class="doc-p doc-item"><span class="p-prefix">4. </span>以上個人資料僅供外貿協會2026-2027年度透過電話、郵件等通訊方式與提供資料之個人聯繫接洽用。提供資料之個人可就其個人資料查詢或請求閱覽，請求製給複製本，請求補充或更正，請求停止蒐集、處理或利用，請求刪除。如欲行使以上權利可洽外貿協會該展承辦人。</p>
+      </div>
+    </section>
+    
+
+    <section id="sec-att-10-2" class="manual-section group-forms" data-group="forms">
+      <div class="sec-header">
+        <div class="sec-title-wrap">
+          <span class="sec-tag tag-forms">申請表單／附件</span>
+          <h2>【FORM-10－Ⅱ】台北南港展覽館 2 館 攤位臨柱示意圖</h2>
+        </div>
+        <button type="button" class="print-one-btn" data-print-sec="sec-att-10-2" title="列印此表">列印此表</button>
+      </div>
+      <div class="sec-body">
+        <figure class="doc-figure" data-lightbox-cap="【FORM-10－Ⅱ】台北南港展覽館 2 館 攤位臨柱示意圖"><div class="fig-frame"><img src="assets/manual/image6.webp" alt="【FORM-10－Ⅱ】台北南港展覽館 2 館 攤位臨柱示意圖" loading="lazy" /><span class="fig-zoom-badge">點擊放大檢視</span></div><figcaption>【FORM-10－Ⅱ】台北南港展覽館 2 館 攤位臨柱示意圖</figcaption></figure>
+      </div>
+    </section>
+    
+
+    <section id="sec-att-11" class="manual-section group-forms" data-group="forms">
+      <div class="sec-header">
+        <div class="sec-title-wrap">
+          <span class="sec-tag tag-forms">申請表單／附件</span>
+          <h2>【FORM-11】水電申請表、水電配置圖及收費標準</h2>
+        </div>
+        <button type="button" class="print-one-btn" data-print-sec="sec-att-11" title="列印此表">列印此表</button>
+      </div>
+      <div class="sec-body">
+        <p class="doc-p doc-callout"><span class="p-prefix"></span><span class="r-red">※填妥本件（請自行影印存參），</span></p>
+<figure class="doc-figure" data-lightbox-cap="【FORM-11－Ⅰ】水電申請表"><div class="fig-frame"><img src="assets/manual/image8.webp" alt="【FORM-11－Ⅰ】水電申請表" loading="lazy" /><span class="fig-zoom-badge">點擊放大檢視</span></div><figcaption>【FORM-11－Ⅰ】水電申請表</figcaption></figure><p class="doc-p doc-h3"><span class="p-prefix"></span>【FORM１１－Ⅱ】附件、水電申請表【水電配置圖】<br></p>
+<figure class="doc-figure" data-lightbox-cap="【FORM-11－Ⅱ】水電申請表【水電配置圖】"><div class="fig-frame"><img src="assets/manual/image9.webp" alt="【FORM-11－Ⅱ】水電申請表【水電配置圖】" loading="lazy" /><span class="fig-zoom-badge">點擊放大檢視</span></div><figcaption>【FORM-11－Ⅱ】水電申請表【水電配置圖】</figcaption></figure><p class="doc-p doc-h3"><span class="p-prefix"></span>【FORM-１１－Ⅲ】、水電工程收費標準</p><figure class="doc-figure" data-lightbox-cap="【FORM-11－Ⅲ】水電工程收費標準"><div class="fig-frame"><img src="assets/manual/image10.webp" alt="【FORM-11－Ⅲ】水電工程收費標準" loading="lazy" /><span class="fig-zoom-badge">點擊放大檢視</span></div><figcaption>【FORM-11－Ⅲ】水電工程收費標準</figcaption></figure>
+      </div>
+    </section>
+    
+
+    <section id="sec-att-12" class="manual-section group-forms" data-group="forms">
+      <div class="sec-header">
+        <div class="sec-title-wrap">
+          <span class="sec-tag tag-forms">申請表單／附件</span>
+          <h2>【FORM-12】租用攤位基本設備申請表</h2>
+        </div>
+        <button type="button" class="print-one-btn" data-print-sec="sec-att-12" title="列印此表">列印此表</button>
+      </div>
+      <div class="sec-body">
+        <figure class="doc-figure" data-lightbox-cap="【FORM-12】租用攤位基本設備申請表"><div class="fig-frame"><img src="assets/manual/image11.webp" alt="【FORM-12】租用攤位基本設備申請表" loading="lazy" /><span class="fig-zoom-badge">點擊放大檢視</span></div><figcaption>【FORM-12】租用攤位基本設備申請表</figcaption></figure>
+      </div>
+    </section>
+    
+
+    <section id="sec-att-13" class="manual-section group-forms" data-group="forms">
+      <div class="sec-header">
+        <div class="sec-title-wrap">
+          <span class="sec-tag tag-forms">申請表單／附件</span>
+          <h2>【FORM-13】中華電信南港展覽二館臨時電話租用申請書</h2>
+        </div>
+        <button type="button" class="print-one-btn" data-print-sec="sec-att-13" title="列印此表">列印此表</button>
+      </div>
+      <div class="sec-body">
+        <p class="doc-p align-center"><span class="p-prefix"></span><span class="r-bold">中華電信南港展覽二館臨時電話租用申請書</span></p><p class="doc-p"><span class="p-prefix"></span><span class="r-bold">展名：2027 智慧城市展暨淨零城市展 （3/16-19） &emsp; </span>申請日期： &emsp; 年 &emsp; 月 &emsp; 日</p><div class="tbl-wrap"><table class="doc-table"><tbody><tr class="tbl-head-row"><th><p class="doc-p"><span class="p-prefix"></span>聯單號碼：</p><p class="doc-p"><span class="p-prefix"></span>電話號碼：</p></th><th>&nbsp;</th><th><p class="doc-p"><span class="p-prefix"></span>拆機聯單：</p></th><th colspan="2">&nbsp;</th><th><p class="doc-p"><span class="p-prefix"></span>（本欄由中華電信人員填寫）</p></th></tr><tr><td><p class="doc-p"><span class="p-prefix"></span><span class="r-bold">展期：</span></p></td><td>&nbsp;</td><td><p class="doc-p"><span class="p-prefix"></span>施工日期：</p></td><td colspan="2"><p class="doc-p"><span class="p-prefix"></span>拆機日期：</p></td><td>&nbsp;</td></tr><tr><td><p class="doc-p"><span class="p-prefix"></span>公司名稱：</p></td><td>&nbsp;</td><td>&nbsp;</td><td colspan="2"><p class="doc-p"><span class="p-prefix"></span>統一編號：</p></td><td>&nbsp;</td></tr><tr><td><p class="doc-p"><span class="p-prefix"></span>代表人：</p></td><td>&nbsp;</td><td>&nbsp;</td><td colspan="2"><p class="doc-p"><span class="p-prefix"></span>身分證字號：</p></td><td>&nbsp;</td></tr><tr><td colspan="6"><p class="doc-p"><span class="p-prefix"></span>帳單地址：</p></td></tr><tr><td><p class="doc-p"><span class="p-prefix"></span>裝機聯絡人</p></td><td colspan="3"><p class="doc-p"><span class="p-prefix"></span>姓名：</p></td><td colspan="2"><p class="doc-p"><span class="p-prefix"></span>連絡電話：</p></td></tr><tr><td><p class="doc-p"><span class="p-prefix"></span>裝機日期及地址</p></td><td><p class="doc-p"><span class="p-prefix"></span>展期：展區：</p><p class="doc-p"><span class="p-prefix"></span>本展位共需申請</p></td><td><p class="doc-p"><span class="p-prefix"></span>施工日期：展位號：</p><p class="doc-p"><span class="p-prefix"></span>線</p></td><td colspan="2"><p class="doc-p"><span class="p-prefix"></span>拆機日期</p></td><td>&nbsp;</td></tr><tr><td><p class="doc-p"><span class="p-prefix"></span>國際直撥</p></td><td colspan="5"><p class="doc-p"><span class="p-prefix"></span> 需要  不需要 【請勾選】</p></td></tr><tr><td><p class="doc-p"><span class="p-prefix"></span>話機提供</p></td><td colspan="5"><p class="doc-p"><span class="p-prefix"></span> 需要  不需要 【請勾選】</p></td></tr><tr><td rowspan="2"><p class="doc-p"><span class="p-prefix"></span>代辦單位</p></td><td colspan="5"><p class="doc-p"><span class="p-prefix"></span>單位名稱：</p></td></tr><tr><td colspan="3"><p class="doc-p"><span class="p-prefix"></span>聯絡人：</p></td><td colspan="2"><p class="doc-p"><span class="p-prefix"></span>連絡電話：</p></td></tr><tr><td><p class="doc-p"><span class="p-prefix"></span>客戶簽章</p></td><td colspan="5"><p class="doc-p"><span class="p-prefix"></span>（請蓋公司及負責人印章）</p></td></tr><tr><td><p class="doc-p"><span class="p-prefix"></span>受理人</p></td><td colspan="5">&nbsp;</td></tr><tr><td><p class="doc-p"><span class="p-prefix"></span>備註</p></td><td colspan="5"><p class="doc-p"><span class="p-prefix">1. </span>每線電話需繳交接線費 1,000 元、保證金 3,000 元（保證金於拆機 <span class="r-red">20 </span>天後可辦理退</p><p class="doc-p"><span class="p-prefix"></span>費）共計 4,000 元，另有電話日租費 15 元/日、使用費 1.6 元/ 3 分 <span class="r-bold">（此為概算價格，實際金額仍以帳務科出帳為準）</span>。</p><p class="doc-p"><span class="p-prefix">2. </span>臨時光纖與臨時電話同時申辦該專案免保證金。</p><p class="doc-p"><span class="p-prefix">3. </span><span class="r-mark">需於展覽 </span><span class="r-red r-mark">14 天前</span><span class="r-mark">申請完畢</span>並<span class="r-mark">提供展覽平面圖</span><span class="r-red r-mark">（需標示出線點位）</span></p><p class="doc-p"><span class="p-prefix">4. </span>施工問題或技術問題請電洽施工班：南港展覽館施工班聯電 02-27889944</p></td></tr></tbody></table></div><p class="doc-p"><span class="p-prefix"></span>中華電信台北東區服務中心臨時電話班</p><p class="doc-p"><span class="p-prefix"></span>地址：台北市信義區松仁路 130 號、 連絡電話：02-27200149</p><p class="doc-p"><span class="p-prefix"></span><span class="r-bold">【臨時電話業務收費說明</span>】</p><div class="tbl-wrap"><table class="doc-table"><tbody><tr class="tbl-head-row"><th><p class="doc-p"><span class="p-prefix"></span>申請項目</p></th><th><p class="doc-p"><span class="p-prefix"></span>收費方式</p></th></tr><tr><td><p class="doc-p"><span class="p-prefix"></span>臨時電話業務且無申請臨時光纖</p></td><td><p class="doc-p"><span class="p-prefix"></span>每線電話需繳交接線費 1,000 元、保證金 3,000 元</p></td></tr><tr><td><p class="doc-p"><span class="p-prefix"></span>臨時電話業務且同時申請臨時光纖</p></td><td><p class="doc-p"><span class="p-prefix"></span>每線電話需繳交接線費 1,000 元、免收保證金</p></td></tr></tbody></table></div><p class="doc-p"><span class="p-prefix"></span><span class="r-bold">【臨時市話業務申請租用流程及費用繳納方式</span>】</p><p class="doc-p doc-item"><span class="p-prefix">1、 </span><span class="r-bold">預先繳納臨時市話業務租用費用</span></p><div class="tbl-wrap"><table class="doc-table"><tbody><tr class="tbl-head-row"><th><p class="doc-p"><span class="p-prefix"></span>繳 納</p></th><th><p class="doc-p"><span class="p-prefix">1. </span>本展館所有臨時租用之<span class="r-bold">光纖電路、市話保證金等，均於申請時一次繳納。</span></p><p class="doc-p"><span class="p-prefix">2. </span>款項請以現金、台灣銀行即期支票或一般金融銀行所開立之即期支票繳納。</p><p class="doc-p"><span class="p-prefix">3. </span>以台灣銀行支票或一般金融銀行即期支票繳納者請連同申請書一併以掛號方式寄送至指定之臨時電話櫃檯受理，本公司將依帳單地址以掛號方式寄回發票及保證金收據。</p><p class="doc-p"><span class="p-prefix"></span><span class="r-red">抬頭：中華電信股份有限公司台灣北區電信分公司台北營運處</span></p><p class="doc-p"><span class="p-prefix">4. </span>以上費用不含市話租用費及通話費。（本費用於展覽結束後，將以電信費帳單通知</p><p class="doc-p"><span class="p-prefix"></span>繳納）</p></th></tr></tbody></table></div><p class="doc-p doc-note"><span class="p-prefix">2、 </span>【申請方式】</p><p class="doc-p"><span class="p-prefix"></span><span class="r-red">１．寄送方式：申請資料填妥後以掛號方式寄送到寄送地址，並於開展</span><span class="r-red r-mark">前 14 天完成申請</span></p><p class="doc-p"><span class="p-prefix"></span><span class="r-red">２．寄送地址：台北市信義區松仁路 130 號</span></p><p class="doc-p"><span class="p-prefix"></span><span class="r-red">收件人：中華電信台北東區服務中心臨時電話班收，連絡電話：02-27200149</span></p><p class="doc-p"><span class="p-prefix"></span>３．內含文件如下：</p><p class="doc-p doc-item"><span class="p-prefix">(1) </span>用印申請書：</p><p class="doc-p"><span class="p-prefix"></span>客戶名稱應為登記參展之公司，並加蓋公司及負責人印章【橡皮、塑膠章恕不受理】，印章內所刻文字必須與客戶名稱相符。</p><p class="doc-p doc-item"><span class="p-prefix">(2) </span>公司營業事業登記證、負責人身分證正反面影本。</p><p class="doc-p doc-item"><span class="p-prefix">(3) </span><span class="r-red r-mark">展覽攤位平面圖（需標示出線點位）</span></p><p class="doc-p doc-item"><span class="p-prefix">(4) </span><span class="r-red r-mark">繳費支票</span></p><p class="doc-p doc-note"><span class="p-prefix">3、 </span>【數據機及話機歸還方式】</p><p class="doc-p"><span class="p-prefix"></span>歸還地點：將Wi-Fi 基地台設備歸還至台北南港展覽館二館，展期結束後請將話機、數據機（含電源線及插座）及基地台設備（含電源線及插座）歸還並取得繳回收據，如有遺失或毀損應按本公司訂價賠償。</p><p class="doc-p doc-note"><span class="p-prefix"></span>展覽場服務及障礙維修電話：02-27889944</p>
+      </div>
+    </section>
+    
+
+    <section id="sec-att-14" class="manual-section group-forms" data-group="forms">
+      <div class="sec-header">
+        <div class="sec-title-wrap">
+          <span class="sec-tag tag-forms">申請表單／附件</span>
+          <h2>【FORM-14】中華電信 台北南港展覽館 2 館臨時光纖業務租用申請書</h2>
+        </div>
+        <button type="button" class="print-one-btn" data-print-sec="sec-att-14" title="列印此表">列印此表</button>
+      </div>
+      <div class="sec-body">
+        <p class="doc-p align-center"><span class="p-prefix"></span><span class="r-bold">中華電信 台北南港展覽館 2 館臨時光纖業務租用申請書</span></p><p class="doc-p"><span class="p-prefix"></span><span class="r-bold">展名： &emsp; </span>展 &emsp; 申請日期： &emsp; 年 &emsp; 月 &emsp; 日</p><div class="tbl-wrap"><table class="doc-table"><tbody><tr class="tbl-head-row"><th><p class="doc-p"><span class="p-prefix"></span><span class="r-bold">電路編號：</span></p></th><th colspan="2"><p class="doc-p align-center"><span class="p-prefix"></span><span class="r-bold">聯單號碼： &emsp; HN：</span></p></th><th>&nbsp;</th></tr><tr><td colspan="4"><p class="doc-p"><span class="p-prefix"></span><span class="r-bold">公司名稱：</span></p></td></tr><tr><td><p class="doc-p"><span class="p-prefix"></span><span class="r-bold">統一編號：</span></p></td><td colspan="2"><p class="doc-p"><span class="p-prefix"></span><span class="r-bold">負責人：</span></p></td><td>&nbsp;</td></tr><tr><td colspan="4"><p class="doc-p"><span class="p-prefix"></span><span class="r-bold">帳單地址：</span></p></td></tr><tr><td><p class="doc-p align-right"><span class="p-prefix"></span><span class="r-bold">裝機地址</span></p></td><td colspan="2"><p class="doc-p"><span class="p-prefix"></span>展期： &emsp; 施工日期： &emsp; 拆機日期：裝址：台北市南港區經貿二路 2 號</p><p class="doc-p"><span class="p-prefix"></span>展區： &emsp; 展位號碼： &emsp; 展位面積：</p><p class="doc-p"><span class="p-prefix"></span>台北南港展覽館二館會議室號碼：</p></td><td><p class="doc-p"><span class="p-prefix"></span>m2</p></td></tr><tr><td rowspan="2"><p class="doc-p"><span class="p-prefix"></span><span class="r-bold">裝機聯絡人</span></p></td><td colspan="3"><p class="doc-p"><span class="p-prefix"></span>姓名： &emsp; 行動電話：</p></td></tr><tr><td><p class="doc-p"><span class="p-prefix"></span>連絡電話：</p></td><td colspan="2"><p class="doc-p"><span class="p-prefix"></span>Email：</p></td></tr><tr><td rowspan="2"><p class="doc-p"><span class="p-prefix"></span><span class="r-bold">展務聯絡人</span></p></td><td colspan="3"><p class="doc-p"><span class="p-prefix"></span>姓名： &emsp; 行動電話：</p></td></tr><tr><td><p class="doc-p"><span class="p-prefix"></span>連絡電話：</p></td><td colspan="2"><p class="doc-p"><span class="p-prefix"></span>Email：</p></td></tr><tr><td><p class="doc-p align-right"><span class="p-prefix"></span><span class="r-bold">租用期間</span></p></td><td colspan="3"><p class="doc-p"><span class="p-prefix"></span>展覽期間：<span class="r-accent">按一下這裡以輸入日期。 </span>~<span class="r-accent">按一下這裡以輸入日期。 &emsp; </span>共計 &emsp; 天費用預定施工日：裝<span class="r-accent">按一下這裡以輸入日期。</span>拆<span class="r-accent">按一下這裡以輸入日期。</span></p></td></tr><tr><td><p class="doc-p align-center"><span class="p-prefix"></span><span class="r-bold">傳輸速率（bps）</span></p><p class="doc-p align-center"><span class="p-prefix"></span><span class="r-bold">（下行/上行）</span></p></td><td colspan="3"><p class="doc-p"><span class="p-prefix"></span> 10M/10M &emsp;  &emsp; 路 &emsp;  20M/20M &emsp;  &emsp; 路 &emsp;  50M/50M &emsp;  &emsp; 路</p><p class="doc-p"><span class="p-prefix"></span> 100M/100M  &emsp; 路 &emsp;  200M/200M  &emsp; 路 &emsp;  300M/300M  &emsp; 路</p><p class="doc-p"><span class="p-prefix"></span> 500M/500M  &emsp; 路</p><p class="doc-p"><span class="p-prefix"></span>備註：</p><p class="doc-p"><span class="p-prefix">• </span>20M/20M（含）以下費率，為 8 個固定IP</p><p class="doc-p"><span class="p-prefix">• </span>50M/50M（含）以上費率，為 16 個固定IP</p><p class="doc-p"><span class="p-prefix">• </span>路是網路單位，如需要兩條電路就填 2 路</p></td></tr><tr><td><p class="doc-p align-right"><span class="p-prefix"></span><span class="r-bold">客戶簽章</span></p></td><td colspan="3"><p class="doc-p"><span class="p-prefix"></span><span class="r-bold r-red">（請蓋公司及負責人印章）</span></p></td></tr></tbody></table></div><p class="doc-p"><span class="p-prefix"></span><span class="r-bold">【臨時光纖業務收費說明</span>】</p><p class="doc-p doc-item"><span class="p-prefix">1. </span>光纖有線網路費用皆為一次性專案價 （內含裝設費、設定費）</p><p class="doc-p doc-item"><span class="p-prefix">2. </span>臨時光纖費用均於申請時一次繳納</p><p class="doc-p doc-item"><span class="p-prefix">3. </span>收費費率表（1 路）：以下費用皆含稅</p><p class="doc-p"><span class="p-prefix"></span><span class="r-bold">【中華電信 切結書】</span></p><figure class="doc-figure" data-lightbox-cap="【FORM-14】附頁：中華電信 企業客戶申請切結書（第 1 頁，114.10.20 版）"><div class="fig-frame"><img src="assets/manual/image12.webp" alt="【FORM-14】附頁：中華電信 企業客戶申請切結書（第 1 頁，114.10.20 版）" loading="lazy" /><span class="fig-zoom-badge">點擊放大檢視</span></div><figcaption>【FORM-14】附頁：中華電信 企業客戶申請切結書（第 1 頁，114.10.20 版）</figcaption></figure><figure class="doc-figure" data-lightbox-cap="【FORM-14】附頁：中華電信 企業客戶申請切結書（第 2 頁，114.10.20 版）"><div class="fig-frame"><img src="assets/manual/image13.webp" alt="【FORM-14】附頁：中華電信 企業客戶申請切結書（第 2 頁，114.10.20 版）" loading="lazy" /><span class="fig-zoom-badge">點擊放大檢視</span></div><figcaption>【FORM-14】附頁：中華電信 企業客戶申請切結書（第 2 頁，114.10.20 版）</figcaption></figure><figure class="doc-figure" data-lightbox-cap="【FORM-14】附頁：中華電信 附件_使用人清冊（第 3 頁，114.10.20 版）"><div class="fig-frame"><img src="assets/manual/image14.webp" alt="【FORM-14】附頁：中華電信 附件_使用人清冊（第 3 頁，114.10.20 版）" loading="lazy" /><span class="fig-zoom-badge">點擊放大檢視</span></div><figcaption>【FORM-14】附頁：中華電信 附件_使用人清冊（第 3 頁，114.10.20 版）</figcaption></figure><p class="doc-p"><span class="p-prefix"></span><span class="r-bold">【臨時光纖業務申請租用流程及費用繳納方式</span>】</p><p class="doc-p"><span class="p-prefix"></span><span class="r-bold">一、預先繳納臨時光纖業務租用費用</span></p><div class="tbl-wrap"><table class="doc-table"><tbody><tr class="tbl-head-row"><th><p class="doc-p"><span class="p-prefix"></span>繳納方式</p></th><th><p class="doc-p"><span class="p-prefix">1. </span>本展館所有臨時租用之<span class="r-bold">光纖電路、市話保證金等，均於申請時一次繳納。</span></p><p class="doc-p"><span class="p-prefix">2. </span>款項請以現金、台灣銀行即期支票或一般金融銀行所開立之即期支票繳納。</p><p class="doc-p"><span class="p-prefix">3. </span>以台灣銀行支票或一般金融銀行即期支票繳納者請連同申請書一併以掛號方式寄送至指定之臨時電話櫃檯受理，本公司將依帳單地址以掛號方式寄回發票及保證金收據。</p><p class="doc-p"><span class="p-prefix"></span><span class="r-red">抬頭：中華電信股份有限公司台灣北區電信分公司台北營運處</span></p><p class="doc-p"><span class="p-prefix">4. </span><span class="r-bold">以上費用不含市話租用費及通話費。（本費用於展覽結束後，將以電信費帳單通知繳納）</span></p></th></tr></tbody></table></div><p class="doc-p doc-note"><span class="p-prefix"></span>三、【申請方式】</p><p class="doc-p"><span class="p-prefix"></span><span class="r-red">１．寄送方式：申請資料填妥後以掛號方式寄送到寄送地址，並於開展</span><span class="r-red r-mark">前 14 天完成申請</span></p><p class="doc-p"><span class="p-prefix"></span><span class="r-red">２．寄送地址：台北市信義區松仁路 130 號</span></p><p class="doc-p"><span class="p-prefix"></span><span class="r-red">收件人：中華電信台北東區服務中心臨時電話班收，連絡電話：02-27200149</span></p><p class="doc-p"><span class="p-prefix"></span>３．內含文件如下：</p><p class="doc-p doc-item"><span class="p-prefix">(1) </span>用印申請書：</p><p class="doc-p"><span class="p-prefix"></span>客戶名稱應為登記參展之公司，並加蓋公司及負責人印章【橡皮、塑膠章恕不受理】，印章內所刻文字必須與客戶名稱相符。</p><p class="doc-p doc-item"><span class="p-prefix">(2) </span>公司營業事業登記證、負責人身分證正反面影本。</p><p class="doc-p doc-item"><span class="p-prefix">(3) </span><span class="r-red r-mark">展覽攤位平面圖（需標示出線點位）</span></p><p class="doc-p doc-item"><span class="p-prefix">(4) </span><span class="r-red r-mark">繳費支票</span></p><p class="doc-p doc-note"><span class="p-prefix"></span>三、【數據機及話機歸還方式】</p><p class="doc-p"><span class="p-prefix"></span>歸還地點：將Wi-Fi 基地台設備歸還至台北南港展覽館二館，展期結束後請將話機、數據機（含電源線及插座）及基地台設備（含電源線及插座）歸還並取得繳回收據，如有遺失或毀損應按本公司訂價賠償。</p><p class="doc-p doc-note"><span class="p-prefix"></span>展覽場服務及障礙維修電話：02-27889944</p>
+      </div>
+    </section>
+    
+
+    <section id="sec-att-15" class="manual-section group-forms" data-group="forms">
+      <div class="sec-header">
+        <div class="sec-title-wrap">
+          <span class="sec-tag tag-forms">申請表單／附件</span>
+          <h2>【FORM-15】2027 智慧城市展暨淨零城市展 放行條</h2>
+        </div>
+        <button type="button" class="print-one-btn" data-print-sec="sec-att-15" title="列印此表">列印此表</button>
+      </div>
+      <div class="sec-body">
+        <p class="doc-p doc-sub"><span class="p-prefix"></span>兹有 攜出（入）物品如下</p><div class="tbl-wrap"><table class="doc-table"><tbody><tr class="tbl-head-row"><th colspan="2"><p class="doc-p"><span class="p-prefix"></span>申請日期</p></th><th>&nbsp;</th><th><p class="doc-p align-center"><span class="p-prefix"></span>攤位號碼</p></th><th>&nbsp;</th></tr><tr><td colspan="2"><p class="doc-p"><span class="p-prefix"></span>申請廠商</p></td><td colspan="3">&nbsp;</td></tr><tr><td colspan="2"><p class="doc-p"><span class="p-prefix"></span>申請人</p></td><td>&nbsp;</td><td><p class="doc-p align-center"><span class="p-prefix"></span>手機</p></td><td>&nbsp;</td></tr><tr><td colspan="3"><p class="doc-p align-center"><span class="p-prefix"></span>物品名稱</p></td><td><p class="doc-p align-center"><span class="p-prefix"></span>數量</p></td><td><p class="doc-p align-center"><span class="p-prefix"></span>備註</p></td></tr><tr><td><p class="doc-p align-center"><span class="p-prefix"></span>1</p></td><td colspan="2">&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr><tr><td><p class="doc-p align-center"><span class="p-prefix"></span>2</p></td><td colspan="2">&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr><tr><td><p class="doc-p align-center"><span class="p-prefix"></span>3</p></td><td colspan="2">&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr><tr><td><p class="doc-p align-center"><span class="p-prefix"></span>4</p></td><td colspan="2">&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr><tr><td><p class="doc-p align-center"><span class="p-prefix"></span>5</p></td><td colspan="2">&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr><tr><td><p class="doc-p align-center"><span class="p-prefix"></span>6</p></td><td colspan="2">&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr><tr><td>&nbsp;</td><td colspan="2"><p class="doc-p align-center"><span class="p-prefix"></span>總計件數</p></td><td>&nbsp;</td><td>&nbsp;</td></tr><tr><td>&nbsp;</td><td colspan="4"><p class="doc-p"><span class="p-prefix"></span>上項即希查驗後放行放行單位：</p><p class="doc-p"><span class="p-prefix"></span>值班單位：</p></td></tr></tbody></table></div>
+      </div>
+    </section>
+    
+
+    <section id="sec-att-16" class="manual-section group-forms" data-group="forms">
+      <div class="sec-header">
+        <div class="sec-title-wrap">
+          <span class="sec-tag tag-forms">申請表單／附件</span>
+          <h2>【FORM-16】2027 智慧城市展暨淨零城市展 進（撤）場加班申請表</h2>
+        </div>
+        <button type="button" class="print-one-btn" data-print-sec="sec-att-16" title="列印此表">列印此表</button>
+      </div>
+      <div class="sec-body">
+        <div class="tbl-wrap"><table class="doc-table"><tbody><tr class="tbl-head-row"><th><p class="doc-p align-center"><span class="p-prefix"></span>公司名稱</p></th><th colspan="2">&nbsp;</th><th><p class="doc-p align-center"><span class="p-prefix"></span>攤位號碼</p></th><th colspan="2">&nbsp;</th></tr><tr><td><p class="doc-p align-center"><span class="p-prefix"></span>申請人</p></td><td colspan="2">&nbsp;</td><td><p class="doc-p align-center"><span class="p-prefix"></span>手機號碼</p></td><td colspan="2">&nbsp;</td></tr><tr><td><p class="doc-p align-center"><span class="p-prefix"></span>加班時間</p></td><td colspan="5"><p class="doc-p align-center"><span class="p-prefix"></span> &emsp; 月 &emsp; 日 &emsp; 時 &emsp; 分 至 &emsp; 月 &emsp; 日 &emsp; 時 &emsp; 分</p></td></tr><tr><td><p class="doc-p align-center"><span class="p-prefix"></span>用電時間</p></td><td colspan="5"><p class="doc-p align-center"><span class="p-prefix"></span> &emsp; 月 &emsp; 日 &emsp; 時 &emsp; 分 至 &emsp; 月 &emsp; 日 &emsp; 時 &emsp; 分</p></td></tr><tr><td rowspan="5"><p class="doc-p"><span class="p-prefix"></span>進/撤場加班費用計算</p><p class="doc-p"><span class="p-prefix"></span>（每家/每小時/未稅）</p></td><td colspan="5"><p class="doc-p"><span class="p-prefix"></span>申請時段： 進場 &emsp; 撤場</p></td></tr><tr><td colspan="2"><p class="doc-p"><span class="p-prefix"></span>1F P區 NT＄100，000元</p></td><td colspan="3"><p class="doc-p align-center"><span class="p-prefix"></span> &emsp; 小時</p></td></tr><tr><td colspan="2"><p class="doc-p"><span class="p-prefix"></span>1F Q區 NT＄100，000元</p></td><td colspan="3"><p class="doc-p align-center"><span class="p-prefix"></span> &emsp; 小時</p></td></tr><tr><td colspan="2"><p class="doc-p"><span class="p-prefix"></span>4F R區 NT＄100，000元</p></td><td colspan="3"><p class="doc-p align-center"><span class="p-prefix"></span> &emsp; 小時</p></td></tr><tr><td colspan="2"><p class="doc-p"><span class="p-prefix"></span>4F S區 NT＄100，000元</p></td><td colspan="3"><p class="doc-p align-center"><span class="p-prefix"></span> &emsp; 小時</p></td></tr><tr><td><p class="doc-p align-center"><span class="p-prefix"></span>備註</p></td><td colspan="5"><p class="doc-p"><span class="p-prefix">1. </span><span class="r-red">如需進場加班請於 3 月 15 日（一）下午3：00前向大會提出申請，逾</span></p><p class="doc-p"><span class="p-prefix"></span><span class="r-red">時不受理。撤場期間需要加班，請於 3 月 20 日（六）上午10：00前提出申請。</span></p><p class="doc-p"><span class="p-prefix">2. </span>請申請人繳交一張名片，以作資料確認。</p><p class="doc-p"><span class="p-prefix">3. </span>大會將依「實際加班時間」於展後計算加班費，不足半小時，以半小時計價。</p><p class="doc-p"><span class="p-prefix">4. </span>以上金額皆<span class="r-bold r-red">未稅</span>，費用將先從保證金扣除，不足之費用請於 4 月 1 日</p><p class="doc-p"><span class="p-prefix"></span>之前繳清。</p></td></tr><tr><td><p class="doc-p align-center"><span class="p-prefix"></span>實際加班時間</p><p class="doc-p align-center"><span class="p-prefix"></span><span class="r-accent">（時間由大會填</span></p><p class="doc-p align-center"><span class="p-prefix"></span><span class="r-accent">寫）</span></p></td><td colspan="5"><p class="doc-p"><span class="p-prefix"></span> &emsp; 月 &emsp; 日 &emsp; 時 &emsp; 分 至 &emsp; 月 &emsp; 日 &emsp; 時 &emsp; 分，共計 &emsp; 小時</p></td></tr><tr><td rowspan="2"><p class="doc-p"><span class="p-prefix"></span>簽名確認</p></td><td colspan="2"><p class="doc-p align-center"><span class="p-prefix"></span>主辦單位</p></td><td colspan="3"><p class="doc-p align-center"><span class="p-prefix"></span>參展廠商代表</p></td></tr><tr><td><p class="doc-p"><span class="p-prefix"></span><span class="r-accent">（加班前）</span></p></td><td><p class="doc-p"><span class="p-prefix"></span><span class="r-accent">（加班後）</span></p></td><td colspan="2"><p class="doc-p"><span class="p-prefix"></span><span class="r-accent">（加班前）</span></p></td><td><p class="doc-p"><span class="p-prefix"></span><span class="r-accent">（加班後）</span></p></td></tr></tbody></table></div>
+      </div>
+    </section>
+    
+
+    <section id="sec-att-17" class="manual-section group-forms" data-group="forms">
+      <div class="sec-header">
+        <div class="sec-title-wrap">
+          <span class="sec-tag tag-forms">申請表單／附件</span>
+          <h2>【FORM-17】2027 智慧城市展暨淨零城市展 進撤場檢查單</h2>
+        </div>
+        <button type="button" class="print-one-btn" data-print-sec="sec-att-17" title="列印此表">列印此表</button>
+      </div>
+      <div class="sec-body">
+        <p class="doc-p"><span class="p-prefix"></span>本公司 &emsp; 參加【<span class="r-bold">2027 智慧城市展暨淨零城市展】</span>，已依據「外貿協會展覽場裝潢作業一般規定」之相關規定，完成進場（3 月 15日）與撤場（3 月 20 日）檢查工作</p><div class="tbl-wrap"><table class="doc-table"><tbody><tr class="tbl-head-row"><th><p class="doc-p align-center"><span class="p-prefix"></span>進場</p></th><th><p class="doc-p align-center"><span class="p-prefix"></span>撤場</p></th><th>&nbsp;</th></tr><tr><td><p class="doc-p align-center"><span class="p-prefix"></span></p></td><td><p class="doc-p align-center"><span class="p-prefix"></span></p></td><td><p class="doc-p"><span class="p-prefix"></span>一、經檢查攤位內及攤位外走道，現場無遺留任何展品</p></td></tr><tr><td><p class="doc-p align-center"><span class="p-prefix"></span></p></td><td><p class="doc-p align-center"><span class="p-prefix"></span></p></td><td><p class="doc-p"><span class="p-prefix"></span>二、攤位內外未遺留大件裝潢廢棄物（含木頭、木板、木條、地毯、珍珠 板、油漆塗料與其容器、玻璃、沙石類、各種溶劑與廢液及其容器等）</p></td></tr><tr><td><p class="doc-p align-center"><span class="p-prefix"></span></p></td><td><p class="doc-p align-center"><span class="p-prefix"></span></p></td><td><p class="doc-p"><span class="p-prefix"></span>三、無造成展場設施損壞</p></td></tr></tbody></table></div><p class="doc-p doc-note"><span class="p-prefix"></span>03-15 進場 檢查簽核</p><div class="tbl-wrap"><table class="doc-table"><tbody><tr class="tbl-head-row"><th><p class="doc-p"><span class="p-prefix"></span>參展廠商代表（簽章）</p></th><th><p class="doc-p"><span class="p-prefix"></span>主辦單位代表（簽章）</p></th><th><p class="doc-p"><span class="p-prefix"></span>檢查完畢時間</p></th></tr><tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr></tbody></table></div><p class="doc-p doc-note"><span class="p-prefix"></span>03-20 撤場 檢查簽核</p><div class="tbl-wrap"><table class="doc-table"><tbody><tr class="tbl-head-row"><th><p class="doc-p"><span class="p-prefix"></span>參展廠商代表（簽章）</p></th><th><p class="doc-p"><span class="p-prefix"></span>主辦單位代表（簽章）</p></th><th><p class="doc-p"><span class="p-prefix"></span>檢查完畢時間</p></th></tr><tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr></tbody></table></div><p class="doc-p doc-sub doc-callout"><span class="p-prefix"></span>※ &emsp; 請填妥此表並繳付名片 1 張，交由大會檢查人員現場清點確認。</p><p class="doc-p doc-note doc-callout"><span class="p-prefix"></span><span class="r-red">※ &emsp; 進場與撤場離場前，參展廠商務必與大會檢查人員確認無遺留任何廢棄物，並完成進撤場檢查單簽名，才算完成進撤場手續。</span></p><p class="doc-p doc-sub doc-callout"><span class="p-prefix"></span>※ &emsp; 罰款規定：未完成進場或撤場簽名手續，將分別從保證金中罰新台幣 3 萬元。</p>
+      </div>
+    </section>
+    
+
+    <section id="sec-att-18-1" class="manual-section group-forms" data-group="forms">
+      <div class="sec-header">
+        <div class="sec-title-wrap">
+          <span class="sec-tag tag-forms">申請表單／附件</span>
+          <h2>【FORM-18－Ⅰ】2027 智慧城市展暨淨零城市展【廠商新聞稿】</h2>
+        </div>
+        <button type="button" class="print-one-btn" data-print-sec="sec-att-18-1" title="列印此表">列印此表</button>
+      </div>
+      <div class="sec-body">
+        <p class="doc-p align-center"><span class="p-prefix"></span><span class="r-bold">2027 智慧城市展暨淨零城市展【廠商新聞稿】</span></p><p class="doc-p doc-sub"><span class="p-prefix"></span>為提供參展廠商更完善服務並協助推廣業務，若貴公司有任何新產品發表或展覽特別活動，欲作展前宣傳及造勢活動，歡迎提供相關資訊。</p><p class="doc-p doc-item"><span class="p-prefix">• </span>截止日期：<span class="r-bold r-red">2 月 12 日</span></p><p class="doc-p doc-item"><span class="p-prefix">• </span>提供格式：中文新聞稿Word 電子檔（.doc 格式）</p><p class="doc-p doc-item"><span class="p-prefix">• </span>信件主旨：【廠商新聞稿_貴公司全稱】</p><p class="doc-p doc-item"><span class="p-prefix">• </span>投遞信箱：統一由表單回覆（恕不受理傳真）</p><p class="doc-p doc-callout"><span class="p-prefix"></span><span class="r-bold">※以下格式僅供參考：</span></p><p class="doc-p doc-sub"><span class="p-prefix"></span><span class="r-accent">您的標題：  &emsp; </span></p><p class="doc-p doc-item"><span class="p-prefix">1、 </span><span class="r-accent">導言</span></p><p class="doc-p doc-item"><span class="p-prefix">2、 </span><span class="r-accent">產品/技術亮點（內文）</span></p><p class="doc-p doc-item"><span class="p-prefix">3、 </span><span class="r-accent">展位活動資訊（亮點造勢）</span></p><p class="doc-p doc-item"><span class="p-prefix">• </span><span class="r-accent">如有圖片請務必提供圖片說明</span></p><p class="doc-p doc-item"><span class="p-prefix">4、 </span><span class="r-accent">高層引言</span></p><p class="doc-p doc-item"><span class="p-prefix">5、 </span><span class="r-accent">媒體聯絡窗口</span></p><p class="doc-p doc-item"><span class="p-prefix">• </span><span class="r-accent">聯絡人：</span></p><p class="doc-p doc-item"><span class="p-prefix">• </span><span class="r-accent">職稱：</span></p><p class="doc-p doc-item"><span class="p-prefix">• </span><span class="r-accent">電話：</span></p><p class="doc-p doc-item"><span class="p-prefix">• </span><span class="r-accent">Email：</span></p>
+      </div>
+    </section>
+    
+
+    <section id="sec-att-18-2" class="manual-section group-forms" data-group="forms">
+      <div class="sec-header">
+        <div class="sec-title-wrap">
+          <span class="sec-tag tag-forms">申請表單／附件</span>
+          <h2>【FORM-18－Ⅱ】2027 智慧城市展暨淨零城市展【攤位活動調查表】</h2>
+        </div>
+        <button type="button" class="print-one-btn" data-print-sec="sec-att-18-2" title="列印此表">列印此表</button>
+      </div>
+      <div class="sec-body">
+        <p class="doc-p"><span class="p-prefix"></span><span class="r-bold">2027 智慧城市展暨淨零城市展【攤位活動調查表】</span></p><p class="doc-p"><span class="p-prefix"></span>敬請參展廠商配合填寫下方表格並於 <span class="r-bold r-red">2/26（四）前</span>完成回傳，包括展期間（2027/3/16-3/19）參展商預計於攤位內舉辦之開幕式/記者會/媒體聯訪/特別活動/重要論壇/儀式等活動資訊，大會將彙整進行展前聯合宣傳，<span class="r-bold r-red">展覽期間活動資訊若有更新，也請務必提前告知</span>，謝謝！</p><p class="doc-p doc-sub"><span class="p-prefix"></span>以下資訊蒐集，將於展前記者會及大會開幕典禮以「媒體資料袋方式」提供給大會媒體參閱。</p><p class="doc-p doc-callout"><span class="p-prefix"></span><span class="r-bold">※以下範例僅供參考：</span></p><p class="doc-p doc-callout"><span class="p-prefix"></span><span class="r-bold"><br><br>※參展商請填寫下方表格：</span></p><p class="doc-p doc-sub"><span class="p-prefix"></span>註：若有展期間重要活動/論壇議程表，歡迎另外附件提供檔案。</p>
+      </div>
+    </section>
+    
+
+        <section id="sec-maps" class="manual-section group-maps" data-group="maps">
+          <div class="sec-header">
+            <div class="sec-title-wrap">
+              <span class="sec-tag tag-maps">交通與場館附圖</span>
+              <h2>交通位置、周邊停車與展場平面／動線附圖（附圖 1–8）</h2>
+            </div>
+          </div>
+          <div class="sec-body">
+            <p class="doc-p doc-callout">點擊任一附圖即可開啟全螢幕檢視器，支援縮放與 90° 旋轉檢視細節。</p>
+            <div class="maps-grid">
+              <figure class="map-card doc-figure" data-lightbox-cap="附圖 1：台北南港展覽館 2 館 交通位置圖（捷運板南線／文湖線）"><div class="fig-frame"><img src="assets/manual/image16.webp" alt="附圖 1：台北南港展覽館 2 館 交通位置圖（捷運板南線／文湖線）" loading="lazy" /><span class="fig-zoom-badge">點擊放大／旋轉</span></div><figcaption>附圖 1：台北南港展覽館 2 館 交通位置圖（捷運板南線／文湖線）</figcaption></figure><figure class="map-card doc-figure" data-lightbox-cap="附圖 2：台北南港展覽館 2 館 周邊停車場與交通資訊圖"><div class="fig-frame"><img src="assets/manual/image17.webp" alt="附圖 2：台北南港展覽館 2 館 周邊停車場與交通資訊圖" loading="lazy" /><span class="fig-zoom-badge">點擊放大／旋轉</span></div><figcaption>附圖 2：台北南港展覽館 2 館 周邊停車場與交通資訊圖</figcaption></figure><figure class="map-card doc-figure" data-lightbox-cap="附圖 3：台北南港展覽館 2 館 1 樓展場貨車進出動線圖"><div class="fig-frame"><img src="assets/manual/image18.webp" alt="附圖 3：台北南港展覽館 2 館 1 樓展場貨車進出動線圖" loading="lazy" /><span class="fig-zoom-badge">點擊放大／旋轉</span></div><figcaption>附圖 3：台北南港展覽館 2 館 1 樓展場貨車進出動線圖</figcaption></figure><figure class="map-card doc-figure" data-lightbox-cap="附圖 4：台北南港展覽館 2 館 1 樓逃生動線圖（1F Emergency Exit Route）"><div class="fig-frame"><img src="assets/manual/image19.webp" alt="附圖 4：台北南港展覽館 2 館 1 樓逃生動線圖（1F Emergency Exit Route）" loading="lazy" /><span class="fig-zoom-badge">點擊放大／旋轉</span></div><figcaption>附圖 4：台北南港展覽館 2 館 1 樓逃生動線圖（1F Emergency Exit Route）</figcaption></figure><figure class="map-card doc-figure" data-lightbox-cap="附圖 5：台北南港展覽館 2 館 1 樓標準攤位平面圖"><div class="fig-frame"><img src="assets/manual/image20.webp" alt="附圖 5：台北南港展覽館 2 館 1 樓標準攤位平面圖" loading="lazy" /><span class="fig-zoom-badge">點擊放大／旋轉</span></div><figcaption>附圖 5：台北南港展覽館 2 館 1 樓標準攤位平面圖</figcaption></figure><figure class="map-card doc-figure" data-lightbox-cap="附圖 6：台北南港展覽館 2 館 4 樓展場貨車進出動線圖"><div class="fig-frame"><img src="assets/manual/image21.webp" alt="附圖 6：台北南港展覽館 2 館 4 樓展場貨車進出動線圖" loading="lazy" /><span class="fig-zoom-badge">點擊放大／旋轉</span></div><figcaption>附圖 6：台北南港展覽館 2 館 4 樓展場貨車進出動線圖</figcaption></figure><figure class="map-card doc-figure" data-lightbox-cap="附圖 7：台北南港展覽館 2 館 4 樓逃生動線圖（4F Emergency Exit Route）"><div class="fig-frame"><img src="assets/manual/image22.webp" alt="附圖 7：台北南港展覽館 2 館 4 樓逃生動線圖（4F Emergency Exit Route）" loading="lazy" /><span class="fig-zoom-badge">點擊放大／旋轉</span></div><figcaption>附圖 7：台北南港展覽館 2 館 4 樓逃生動線圖（4F Emergency Exit Route）</figcaption></figure><figure class="map-card doc-figure" data-lightbox-cap="附圖 8：台北南港展覽館 2 館 4 樓標準攤位平面圖"><div class="fig-frame"><img src="assets/manual/image23.webp" alt="附圖 8：台北南港展覽館 2 館 4 樓標準攤位平面圖" loading="lazy" /><span class="fig-zoom-badge">點擊放大／旋轉</span></div><figcaption>附圖 8：台北南港展覽館 2 館 4 樓標準攤位平面圖</figcaption></figure>
+            </div>
+          </div>
+        </section>
+        
+    </main>
+  </div>
+
+  <button type="button" class="back-top" id="backTopBtn">↑ 回到頂端</button>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="圖片檢視器">
+    <div class="lb-bar">
+      <div class="lb-caption" id="lbCaption"></div>
+      <div class="lb-controls">
+        <button type="button" class="lb-btn" id="lbZoomOut">縮小 −</button>
+        <button type="button" class="lb-btn" id="lbZoomIn">放大 ＋</button>
+        <button type="button" class="lb-btn" id="lbRotate">旋轉 90°</button>
+        <button type="button" class="lb-btn" id="lbReset">重設</button>
+        <button type="button" class="lb-btn" id="lbClose">關閉 ✕</button>
+      </div>
+    </div>
+    <div class="lb-stage" id="lbStage">
+      <img id="lbImg" src="" alt="" />
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      // Mobile TOC drawer
+      const sidebar = document.getElementById('sidebar');
+      const backdrop = document.getElementById('drawerBackdrop');
+      const menuToggle = document.getElementById('menuToggle');
+      function closeDrawer() {
+        sidebar.classList.remove('open');
+        backdrop.classList.remove('open');
+      }
+      menuToggle.addEventListener('click', () => {
+        sidebar.classList.toggle('open');
+        backdrop.classList.toggle('open');
+      });
+      backdrop.addEventListener('click', closeDrawer);
+      sidebar.querySelectorAll('.toc-link').forEach(a => {
+        a.addEventListener('click', () => {
+          // Ensure target section is visible even if filtered
+          const targetId = a.dataset.target;
+          const sec = document.getElementById(targetId);
+          if (sec && sec.classList.contains('hidden-by-filter')) {
+            applyFilter('all');
+          }
+          closeDrawer();
+        });
+      });
+
+      // Category Filter Tabs
+      const filterTabs = document.querySelectorAll('.filter-tab');
+      const allSections = document.querySelectorAll('.manual-section');
+      function applyFilter(group) {
+        filterTabs.forEach(t => t.classList.toggle('active', t.dataset.filter === group));
+        allSections.forEach(sec => {
+          const match = group === 'all' || sec.dataset.group === group;
+          sec.classList.toggle('hidden-by-filter', !match);
+        });
+      }
+      filterTabs.forEach(tab => {
+        tab.addEventListener('click', () => applyFilter(tab.dataset.filter));
+      });
+
+      // Attachment jump links inside deadlines table
+      document.querySelectorAll('.att-jump').forEach(link => {
+        link.addEventListener('click', () => {
+          const id = link.getAttribute('href').slice(1);
+          const sec = document.getElementById(id);
+          if (sec && sec.classList.contains('hidden-by-filter')) applyFilter('all');
+        });
+      });
+
+      // Scroll-spy active TOC link
+      const tocLinks = Array.from(document.querySelectorAll('.toc-link'));
+      const tocMap = new Map(tocLinks.map(l => [l.dataset.target, l]));
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            tocLinks.forEach(l => l.classList.remove('active'));
+            const link = tocMap.get(entry.target.id);
+            if (link) link.classList.add('active');
+          }
+        });
+      }, { rootMargin: '-80px 0px -75% 0px', threshold: 0 });
+      allSections.forEach(sec => observer.observe(sec));
+
+      // Copy bank account prefix
+      document.querySelectorAll('.copy-btn').forEach(btn => {
+        btn.addEventListener('click', async () => {
+          const text = btn.dataset.copy;
+          try {
+            await navigator.clipboard.writeText(text);
+            const orig = btn.textContent;
+            btn.textContent = '已複製 824066 ✓';
+            setTimeout(() => btn.textContent = orig, 1800);
+          } catch (e) {
+            alert('匯款帳號前六碼：' + text);
+          }
+        });
+      });
+
+      // Print whole manual or single form
+      function cleanupSinglePrint() {
+        document.body.classList.remove('printing-single');
+        document.querySelectorAll('.print-target').forEach(el => el.classList.remove('print-target'));
+      }
+      window.addEventListener('afterprint', cleanupSinglePrint);
+      document.getElementById('printAllBtn').addEventListener('click', () => {
+        cleanupSinglePrint();
+        window.print();
+      });
+      document.querySelectorAll('.print-one-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const sec = document.getElementById(btn.dataset.printSec);
+          if (!sec) return;
+          cleanupSinglePrint();
+          sec.classList.add('print-target');
+          document.body.classList.add('printing-single');
+          window.print();
+        });
+      });
+
+      // Full-text live search with highlight & next/prev navigation
+      const searchInput = document.getElementById('searchInput');
+      const searchStatus = document.getElementById('searchStatus');
+      const searchPrev = document.getElementById('searchPrev');
+      const searchNext = document.getElementById('searchNext');
+      const contentRoot = document.getElementById('manualContent');
+      let hits = [];
+      let hitIdx = -1;
+
+      function clearHighlights() {
+        contentRoot.querySelectorAll('mark.search-hit').forEach(m => {
+          const parent = m.parentNode;
+          parent.replaceChild(document.createTextNode(m.textContent), m);
+          parent.normalize();
+        });
+        hits = [];
+        hitIdx = -1;
+      }
+
+      function focusHit(idx) {
+        if (!hits.length) return;
+        hits.forEach(h => h.classList.remove('current-hit'));
+        hitIdx = (idx + hits.length) % hits.length;
+        const cur = hits[hitIdx];
+        cur.classList.add('current-hit');
+        cur.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        searchStatus.textContent = `${hitIdx + 1} / ${hits.length}`;
+      }
+
+      function runSearch() {
+        clearHighlights();
+        const q = searchInput.value.trim();
+        if (!q) {
+          searchStatus.textContent = '';
+          searchPrev.classList.remove('visible');
+          searchNext.classList.remove('visible');
+          return;
+        }
+        applyFilter('all');
+        const lowerQ = q.toLowerCase();
+        const walker = document.createTreeWalker(contentRoot, NodeFilter.SHOW_TEXT, {
+          acceptNode(node) {
+            if (!node.nodeValue || !node.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
+            const p = node.parentNode;
+            if (!p || p.tagName === 'SCRIPT' || p.tagName === 'STYLE' || p.tagName === 'BUTTON') return NodeFilter.FILTER_REJECT;
+            return node.nodeValue.toLowerCase().includes(lowerQ) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_SKIP;
+          }
+        });
+        const nodes = [];
+        let n;
+        while ((n = walker.nextNode())) nodes.push(n);
+
+        nodes.forEach(textNode => {
+          const val = textNode.nodeValue;
+          const lower = val.toLowerCase();
+          const frag = document.createDocumentFragment();
+          let last = 0;
+          let pos;
+          while ((pos = lower.indexOf(lowerQ, last)) !== -1) {
+            if (pos > last) frag.appendChild(document.createTextNode(val.slice(last, pos)));
+            const mark = document.createElement('mark');
+            mark.className = 'search-hit';
+            mark.textContent = val.slice(pos, pos + q.length);
+            frag.appendChild(mark);
+            hits.push(mark);
+            last = pos + q.length;
+          }
+          if (last < val.length) frag.appendChild(document.createTextNode(val.slice(last)));
+          textNode.parentNode.replaceChild(frag, textNode);
+        });
+
+        if (hits.length) {
+          searchPrev.classList.add('visible');
+          searchNext.classList.add('visible');
+          focusHit(0);
+        } else {
+          searchStatus.textContent = '無符合';
+          searchPrev.classList.remove('visible');
+          searchNext.classList.remove('visible');
+        }
+      }
+
+      let searchTimer;
+      searchInput.addEventListener('input', () => {
+        clearTimeout(searchTimer);
+        searchTimer = setTimeout(runSearch, 220);
+      });
+      searchInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' && hits.length) {
+          e.preventDefault();
+          focusHit(e.shiftKey ? hitIdx - 1 : hitIdx + 1);
+        }
+      });
+      searchPrev.addEventListener('click', () => focusHit(hitIdx - 1));
+      searchNext.addEventListener('click', () => focusHit(hitIdx + 1));
+
+      // Lightbox with zoom & rotate
+      const lb = document.getElementById('lightbox');
+      const lbImg = document.getElementById('lbImg');
+      const lbCap = document.getElementById('lbCaption');
+      let lbScale = 1;
+      let lbDeg = 0;
+      function updateLbTransform() {
+        lbImg.style.transform = `scale(${lbScale}) rotate(${lbDeg}deg)`;
+      }
+      function openLightbox(src, cap) {
+        lbImg.src = src;
+        lbCap.textContent = cap || '檢視原圖';
+        lbScale = 1;
+        lbDeg = 0;
+        updateLbTransform();
+        lb.classList.add('open');
+        document.body.style.overflow = 'hidden';
+      }
+      function closeLightbox() {
+        lb.classList.remove('open');
+        document.body.style.overflow = '';
+      }
+      document.querySelectorAll('.doc-figure').forEach(fig => {
+        fig.addEventListener('click', () => {
+          const imgEl = fig.querySelector('img');
+          if (imgEl) openLightbox(imgEl.src, fig.dataset.lightboxCap);
+        });
+      });
+      document.getElementById('lbZoomIn').addEventListener('click', () => { lbScale = Math.min(3, +(lbScale + 0.35).toFixed(2)); updateLbTransform(); });
+      document.getElementById('lbZoomOut').addEventListener('click', () => { lbScale = Math.max(0.5, +(lbScale - 0.35).toFixed(2)); updateLbTransform(); });
+      document.getElementById('lbRotate').addEventListener('click', () => { lbDeg = (lbDeg + 90) % 360; updateLbTransform(); });
+      document.getElementById('lbReset').addEventListener('click', () => { lbScale = 1; lbDeg = 0; updateLbTransform(); });
+      document.getElementById('lbClose').addEventListener('click', closeLightbox);
+      lb.addEventListener('click', (e) => { if (e.target === lb || e.target.id === 'lbStage') closeLightbox(); });
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && lb.classList.contains('open')) closeLightbox(); });
+
+      // Back to top button
+      const backTopBtn = document.getElementById('backTopBtn');
+      window.addEventListener('scroll', () => {
+        backTopBtn.classList.toggle('visible', window.scrollY > 480);
+      }, { passive: true });
+      backTopBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+    })();
+  </script>
+</body>
+</html>
