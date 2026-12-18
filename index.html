@@ -734,9 +734,10 @@ const HOTSPOTS = {
   selection: [
     { id: 'st1', label: '➊ 收名片／唱名區', desc: '位於 B103 舞台右側。廠商聽到唱名後先至此處繳交名片 1 張並確認身分，隨後依動線前往 ➋ 區。', staff: '薰範（唱名+收名片／名片確認）、方玟（引導 ➊→➋）' },
     { id: 'st2', label: '➋ 平面圖白板／攤位圈選', desc: '位於 B102 舞台中央。參展商（每家至多 2 人上台）於白板平面圖上進行攤位圈選，並由專人進行攤位編號唱名。', staff: 'Jerry、Betty（總控/協助圈選）、Henry（攤位編號唱名）' },
-    { id: 'st3', label: '➌ 攤位確認表／收執聯', desc: '位於 B101 舞台左側。圈選完畢後至此核對攤位編號並簽收【攤位號碼確認單】廠商收執聯。', staff: 'Long、嘉容（簽名確認/收執聯）、Amy（引導 ➋→➌）' },
-    { id: 'ask', label: '廠商詢問／機動區', desc: '設置於 B101–B102 與 B102–B103 座位區走道，協助解答廠商攤位與參展疑問。', staff: 'Ray（左側走道）、恩汝（右側走道）' },
+    { id: 'st3', label: '➌ 攤位確認表／收執聯', desc: '位於 B101 舞台左側。圈選完畢後至此核對攤位編號並簽收【攤位號碼確認單】廠商收執聯。', staff: 'Long、嘉容（簽名確認/收執聯）' },
     { id: 'rec', label: '全程錄影／拍照區', desc: '位於中央走道後方視野佳處，負責攤位圈選全程錄影存證與活動紀錄。', staff: 'Michael（照相、確認錄影）' },
+    { id: 'guide', label: '廠商動線引導（Amy）', desc: '位於 B102–B103 走道（錄影區下方），負責引導廠商完成 ➋ 攤位圈選後順暢前往 ➌ 攤位確認與收執聯簽收區。', staff: 'Amy（引導 ➋→➌）' },
+    { id: 'ask', label: '廠商詢問／機動區', desc: '設置於 B101–B102 走道及 B103 後方走道，協助解答廠商攤位與參展疑問。', staff: 'Ray（左側走道）、恩汝（B103 後方走道）' },
     { id: 'reg', label: '報到台（場外）', desc: '位於 B102 入口外。受理廠商簽到（繳交名片 1 張）、發放公會藍袋與參觀券，並提供茶水咖啡。', staff: '恩汝、薰範（報到台）｜宗柏、淑惠（貴賓接待）' }
   ],
   briefing: [
@@ -925,7 +926,7 @@ function renderIsoMap() {
       // Station 3 (Left / B101 front): 攤位確認表、收執聯
       svgContent += `<g class="iso-hotspot ${selectedHotspotId==='st3'?'selected':''}" data-hotspot="st3" onclick="selectHotspot('st3')">`;
       svgContent += isoBox(24, 22, 74, 22, 14, '#a7f3d0', '#10b981', '#047857');
-      svgContent += isoLabel(61, 33, 34, '➌ 攤位確認/收執聯', '#047857', '#ffffff', 12, currentRole === 'staff' ? 'Long/嘉容・Amy引導' : '簽收確認單');
+      svgContent += isoLabel(61, 33, 34, '➌ 攤位確認/收執聯', '#047857', '#ffffff', 12, currentRole === 'staff' ? 'Long/嘉容' : '簽收確認單');
       svgContent += `</g>`;
 
       // Animated Flow Path: ➊ -> ➋ -> ➌
@@ -938,26 +939,33 @@ function renderIsoMap() {
         <path d="M ${f3[0]} ${f3[1]} L ${f4[0]} ${f4[1]}" stroke="#10b981" stroke-width="3.5" fill="none" class="flow-arrow-path"/>
       `;
 
-      // Aisle Inquiry Stations
-      svgContent += `<g class="iso-hotspot ${selectedHotspotId==='ask'?'selected':''}" data-hotspot="ask" onclick="selectHotspot('ask')">`;
-      svgContent += isoBox(122, 152, 16, 16, 12, '#fed7aa', '#fb923c', '#ea580c');
-      svgContent += isoBox(260, 152, 16, 16, 12, '#fed7aa', '#fb923c', '#ea580c');
-      svgContent += isoLabel(130, 160, 26, currentRole === 'staff' ? '詢問：Ray' : '廠商詢問', '#c2410c', '#ffffff', 12);
-      svgContent += isoLabel(268, 160, 26, currentRole === 'staff' ? '詢問：恩汝' : '廠商詢問', '#c2410c', '#ffffff', 12);
-      svgContent += `</g>`;
-
       // Recording Station (Staff Highlight)
       svgContent += `<g class="iso-hotspot ${selectedHotspotId==='rec'?'selected':''}" data-hotspot="rec" onclick="selectHotspot('rec')">`;
-      svgContent += isoBox(254, 108, 18, 18, 16, '#fecdd3', '#f43f5e', '#be123c');
-      svgContent += isoLabel(263, 117, 30, currentRole === 'staff' ? '錄影：Michael' : '全程錄影', '#be123c', '#ffffff', 12);
+      svgContent += isoBox(244, 100, 18, 18, 16, '#fecdd3', '#f43f5e', '#be123c');
+      svgContent += isoLabel(252, 108, flip ? 28 : 30, currentRole === 'staff' ? '錄影：Michael' : '全程錄影', '#be123c', '#ffffff', 12);
+      svgContent += `</g>`;
+
+      // Traffic Guide Station (Amy — positioned directly below Michael)
+      svgContent += `<g class="iso-hotspot ${selectedHotspotId==='guide'?'selected':''}" data-hotspot="guide" onclick="selectHotspot('guide')">`;
+      svgContent += isoBox(258, 154, 16, 16, 12, '#e9d5ff', '#a855f7', '#7e22ce');
+      svgContent += isoLabel(266, 162, flip ? 4 : 26, currentRole === 'staff' ? '引導：Amy' : '動線引導', '#7e22ce', '#ffffff', 12);
+      svgContent += `</g>`;
+
+      // Aisle Inquiry Stations (Ray on left aisle, 恩汝 cleanly separated in B103 rear aisle)
+      svgContent += `<g class="iso-hotspot ${selectedHotspotId==='ask'?'selected':''}" data-hotspot="ask" onclick="selectHotspot('ask')">`;
+      svgContent += isoBox(122, 152, 16, 16, 12, '#fed7aa', '#fb923c', '#ea580c');
+      svgContent += isoBox(350, 204, 16, 16, 12, '#fed7aa', '#fb923c', '#ea580c');
+      svgContent += isoLabel(130, 160, 26, currentRole === 'staff' ? '詢問：Ray' : '廠商詢問', '#c2410c', '#ffffff', 12);
+      svgContent += isoLabel(358, 212, 24, currentRole === 'staff' ? '詢問：恩汝' : '廠商詢問', '#c2410c', '#ffffff', 12);
       svgContent += `</g>`;
 
       legendHtml = `
         <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-amber-500 inline-block"></span>➊ 唱名收名片</span>
         <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-sky-600 inline-block"></span>➋ 白板圈選區</span>
         <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-emerald-600 inline-block"></span>➌ 確認簽收區</span>
-        <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-orange-500 inline-block"></span>廠商詢問</span>
         <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-rose-600 inline-block"></span>全程錄影</span>
+        <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-purple-600 inline-block"></span>動線引導</span>
+        <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-orange-500 inline-block"></span>廠商詢問</span>
       `;
     } else {
       // BRIEFING MODE (Slide 4)
