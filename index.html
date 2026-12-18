@@ -6,6 +6,17 @@
   <title>2027 智慧城市展 展前說明會 電子手冊</title>
   <meta name="description" content="2027 智慧城市展展前說明會電子手冊：45度立體平面圖、3D電子骰子抽籤決定圈選順序、議程與現場分工檢核。" />
   <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = { darkMode: 'class' };
+    (function () {
+      try {
+        var saved = localStorage.getItem('scse2027_theme');
+        var isDark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+        document.documentElement.classList.toggle('dark', isDark);
+        document.documentElement.classList.toggle('light', !isDark);
+      } catch (e) {}
+    })();
+  </script>
   <style>
   :root {
     --background: #f8fafc;
@@ -15,15 +26,13 @@
     --border: #e2e8f0;
     --primary: #0284c7;
   }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --background: #0f172a;
-      --card: #1e293b;
-      --foreground: #f8fafc;
-      --muted-foreground: #94a3b8;
-      --border: #334155;
-      --primary: #38bdf8;
-    }
+  html.dark {
+    --background: #0f172a;
+    --card: #1e293b;
+    --foreground: #f8fafc;
+    --muted-foreground: #94a3b8;
+    --border: #334155;
+    --primary: #38bdf8;
   }
 </style>
   <style>
@@ -163,9 +172,9 @@
         </div>
       </div>
 
-      <!-- Perspective Switcher + Prominent Dice Quick Jump -->
+      <!-- Theme Toggle + Perspective Switcher (Hidden by default) + Prominent Dice Quick Jump -->
       <div class="flex items-center gap-2 flex-wrap">
-        <div id="role-switcher" class="inline-flex rounded-lg border border-[var(--border)] bg-[var(--card)] p-0.5 text-xs" role="group" aria-label="手冊視角切換">
+        <div id="role-switcher" class="hidden inline-flex rounded-lg border border-[var(--border)] bg-[var(--card)] p-0.5 text-xs" role="group" aria-label="手冊視角切換">
           <button id="role-vendor-btn" onclick="setRole('vendor')" class="px-3 py-1.5 rounded-md font-semibold transition-colors">
             廠商說明版
           </button>
@@ -173,6 +182,10 @@
             工作人員版
           </button>
         </div>
+        <button id="theme-toggle-btn" onclick="toggleTheme()" class="px-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--card)] hover:bg-[var(--background)] text-[var(--foreground)] font-semibold text-xs sm:text-sm transition-colors flex items-center gap-1.5 cursor-pointer" aria-label="切換淺色或深色模式" title="切換淺色／深色模式">
+          <span id="theme-toggle-icon">🌙</span>
+          <span id="theme-toggle-label">深色</span>
+        </button>
         <button id="header-dice-cta" onclick="switchTab('dice')" class="px-3.5 py-2 rounded-lg bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold text-xs sm:text-sm shadow-sm transition-all flex items-center gap-1.5 cursor-pointer">
           <span>🎲</span>
           <span>電子骰子抽籤</span>
@@ -1414,22 +1427,44 @@ window.addEventListener('keydown', e => {
   }
 });
 
+// ==================== THEME TOGGLE ====================
+function applyTheme(theme, persist = false) {
+  const isDark = theme === 'dark';
+  document.documentElement.classList.toggle('dark', isDark);
+  document.documentElement.classList.toggle('light', !isDark);
+  if (persist) {
+    try { localStorage.setItem('scse2027_theme', theme); } catch (e) {}
+  }
+  const iconEl = document.getElementById('theme-toggle-icon');
+  const labelEl = document.getElementById('theme-toggle-label');
+  if (iconEl && labelEl) {
+    iconEl.textContent = isDark ? '☀️' : '🌙';
+    labelEl.textContent = isDark ? '淺色' : '深色';
+  }
+  window.dispatchEvent(new Event('themechange'));
+}
+
+function toggleTheme() {
+  const isDark = document.documentElement.classList.contains('dark');
+  applyTheme(isDark ? 'light' : 'dark', true);
+}
+
 // Live theme sync for SVG map
 window.addEventListener('themechange', () => {
   if (currentTab === 'floorplan') renderIsoMap();
 });
 
 // ==================== INIT ====================
+applyTheme(document.documentElement.classList.contains('dark') ? 'dark' : 'light', false);
 buildDieDOM(document.getElementById('die-1'));
 buildDieDOM(document.getElementById('die-2'));
 const urlMode = new URLSearchParams(window.location.search).get('mode');
-if (urlMode === 'exhibitor' || urlMode === 'vendor') {
-  lockedExhibitorMode = true;
-  document.getElementById('role-switcher').classList.add('hidden');
-  setRole('vendor');
-} else if (urlMode === 'staff') {
+if (urlMode === 'staff') {
+  document.getElementById('role-switcher').classList.remove('hidden');
   setRole('staff');
 } else {
+  lockedExhibitorMode = true;
+  document.getElementById('role-switcher').classList.add('hidden');
   setRole('vendor');
 }
 setMapMode('selection');
