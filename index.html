@@ -738,7 +738,7 @@ const HOTSPOTS = {
     { id: 'rec', label: '全程錄影／拍照區', desc: '位於中央走道後方視野佳處，負責攤位圈選全程錄影存證與活動紀錄。', staff: 'Michael（照相、確認錄影）' },
     { id: 'guide', label: '廠商動線引導（Amy）', desc: '位於 B102–B103 走道（錄影區下方），負責引導廠商完成 ➋ 攤位圈選後順暢前往 ➌ 攤位確認與收執聯簽收區。', staff: 'Amy（引導 ➋→➌）' },
     { id: 'ask', label: '廠商詢問／機動區', desc: '設置於 B101–B102 走道及 B103 後方走道，協助解答廠商攤位與參展疑問。', staff: 'Ray（左側走道）、恩汝（B103 後方走道）' },
-    { id: 'reg', label: '報到台（場外）', desc: '位於 B102 入口外。受理廠商簽到（繳交名片 1 張）、發放公會藍袋與參觀券，並提供茶水咖啡。', staff: '恩汝、薰範（報到台）｜宗柏、淑惠（貴賓接待）' }
+    { id: 'reg', label: '報到台（場外）', desc: '位於 B102 入口外。報到階段受理廠商簽到（繳交名片 1 張）、發放公會藍袋與參觀券，並提供茶水咖啡。', staff: '（攤位圈選階段無駐點人員）' }
   ],
   briefing: [
     { id: 'podium', label: '講台與簡報人', desc: '位於 B102–B103 前方舞台，由嘉容、範、Sam、Sophie 依序進行展覽重要事項、廣告與 Smart City Online、展覽宣傳及 B2B 媒合簡報。', staff: '司儀：Henry｜簡報人：嘉容、範、Sam、Sophie' },
@@ -900,7 +900,7 @@ function renderIsoMap() {
     // Corridor & Entrance / Registration Desk outside (y = 246)
     svgContent += `<g class="iso-hotspot ${selectedHotspotId==='reg'?'selected':''}" data-hotspot="reg" onclick="selectHotspot('reg')">`;
     svgContent += isoBox(152, 250, 96, 20, 14, '#fde68a', '#f59e0b', '#d97706');
-    svgContent += isoLabel(200, 260, 26, '報到台', '#b45309', '#ffffff', 12, currentRole === 'staff' ? '恩汝・薰範' : '');
+    svgContent += isoLabel(200, 260, 26, '報到台', '#b45309', '#ffffff', 12, currentRole === 'staff' && currentMapMode === 'briefing' ? '薰範' : '');
     svgContent += `</g>`;
 
     // Door & Emergency Exit (bottom left)
