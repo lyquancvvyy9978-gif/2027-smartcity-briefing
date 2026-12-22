@@ -399,6 +399,120 @@
       color: #fff;
     }
 
+    /* Custom Booth Size (長 × 寬) */
+    .custom-size-wrap {
+      margin-top: 8px;
+      padding: 9px 10px;
+      background: var(--bg-subtle);
+      border: 1.5px dashed var(--border-strong);
+      border-radius: 9px;
+      transition: border-color 0.14s ease, background 0.14s ease;
+    }
+    .custom-size-wrap:focus-within {
+      border-style: solid;
+      border-color: var(--active-domain-color, var(--accent-blue));
+      background: var(--active-domain-bg, #eff6ff);
+    }
+    .custom-size-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 7px;
+    }
+    .custom-size-title {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-primary);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .custom-size-badge {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      font-variant-numeric: tabular-nums;
+      background: rgba(255,255,255,0.85);
+      padding: 1px 6px;
+      border-radius: 5px;
+      border: 1px solid rgba(15,23,42,0.08);
+    }
+    .custom-size-row {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .custom-dim-field {
+      flex: 1;
+      min-width: 0;
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+    .custom-dim-tag {
+      position: absolute;
+      left: 7px;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+    .custom-dim-input {
+      width: 100%;
+      height: 32px;
+      padding: 0 5px 0 23px;
+      border: 1px solid var(--border-strong);
+      border-radius: 6px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-primary);
+      background: #fff;
+      text-align: center;
+      font-variant-numeric: tabular-nums;
+      outline: none;
+      transition: border-color 0.14s ease, box-shadow 0.14s ease;
+    }
+    .custom-dim-input:focus {
+      border-color: var(--active-domain-color, var(--accent-blue));
+      box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.12);
+    }
+    .custom-dim-x {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-muted);
+      flex-shrink: 0;
+    }
+    .custom-spawn-btn {
+      height: 32px;
+      padding: 0 10px;
+      border: none;
+      border-radius: 6px;
+      background: var(--active-domain-color, var(--accent-blue));
+      color: #fff;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: grab;
+      flex-shrink: 0;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      transition: opacity 0.14s ease, transform 0.1s ease;
+    }
+    .custom-spawn-btn:hover { opacity: 0.92; transform: translateY(-1px); }
+    .custom-spawn-btn:active { cursor: grabbing; transform: translateY(0); }
+    .custom-size-hint {
+      font-size: 10.5px;
+      color: var(--text-muted);
+      margin-top: 5px;
+      display: flex;
+      justify-content: space-between;
+      gap: 4px;
+    }
+
     /* Quick Exhibitor Input */
     .input-field {
       width: 100%;
@@ -1365,6 +1479,39 @@
             </div>
             <div id="ai-subcat-grid" class="subcat-grid"></div>
           </div>
+          <div id="custom-size-box" class="custom-size-wrap">
+            <div class="custom-size-header">
+              <span class="custom-size-title">
+                <span id="custom-domain-dot" class="domain-swatch" style="width:10px;height:10px;border-radius:3px;"></span>
+                自訂攤位大小
+              </span>
+              <span id="custom-size-preview" class="custom-size-badge">6 格 (9m×6m)</span>
+            </div>
+            <div class="custom-size-row">
+              <div class="custom-dim-field">
+                <span class="custom-dim-tag">長</span>
+                <input id="custom-cols" class="custom-dim-input" type="number" min="1" max="40" step="1" value="3"
+                       aria-label="自訂攤位長度（格數）"
+                       oninput="updateCustomSizePreview()"
+                       onkeydown="if(event.key==='Enter'){event.preventDefault();spawnCustomBooth();}" />
+              </div>
+              <span class="custom-dim-x">×</span>
+              <div class="custom-dim-field">
+                <span class="custom-dim-tag">寬</span>
+                <input id="custom-rows" class="custom-dim-input" type="number" min="1" max="40" step="1" value="2"
+                       aria-label="自訂攤位寬度（格數）"
+                       oninput="updateCustomSizePreview()"
+                       onkeydown="if(event.key==='Enter'){event.preventDefault();spawnCustomBooth();}" />
+              </div>
+              <button id="custom-spawn-btn" class="custom-spawn-btn" type="button"
+                      title="點擊生成或拖曳至平面圖"
+                      onpointerdown="startCustomPaletteDrag(event)">+ 生成</button>
+            </div>
+            <div class="custom-size-hint">
+              <span>單位：格（1格 = 3m×3m）</span>
+              <span>點擊或拖曳至平面圖</span>
+            </div>
+          </div>
         </div>
 
         <div class="panel-section">
@@ -1741,6 +1888,7 @@
       initInspectorSelects();
       renderDomainPalette();
       renderTierPalette();
+      updateCustomSizePreview();
       loadFloor(state.currentFloor, true);
       pushHistory();
       bindEvents();
@@ -1943,6 +2091,16 @@
       const tierGrid = document.getElementById('tier-grid');
       tierGrid.style.setProperty('--active-domain-color', activeDom.color);
       tierGrid.style.setProperty('--active-domain-bg', activeDom.bg);
+
+      const customBox = document.getElementById('custom-size-box');
+      if (customBox) {
+        customBox.style.setProperty('--active-domain-color', activeDom.color);
+        customBox.style.setProperty('--active-domain-bg', activeDom.bg);
+      }
+      const customDot = document.getElementById('custom-domain-dot');
+      if (customDot) {
+        customDot.style.background = activeDom.color;
+      }
     }
 
     function selectActiveDomain(domainId) {
@@ -1953,6 +2111,52 @@
     function selectActiveSubcat(subcat) {
       state.activeSubcat = subcat;
       renderDomainPalette();
+    }
+
+    function getCustomDims(showError = false) {
+      const colsVal = Number(document.getElementById('custom-cols')?.value);
+      const rowsVal = Number(document.getElementById('custom-rows')?.value);
+      const cols = Math.round(colsVal);
+      const rows = Math.round(rowsVal);
+      if (!Number.isFinite(colsVal) || !Number.isFinite(rowsVal) || cols < 1 || rows < 1 || cols > 40 || rows > 40) {
+        if (showError) showToast('請輸入 1 ~ 40 之間的正整數（長 × 寬）');
+        return null;
+      }
+      return { cols, rows, size: cols * rows };
+    }
+
+    function updateCustomSizePreview() {
+      const badge = document.getElementById('custom-size-preview');
+      if (!badge) return;
+      const dims = getCustomDims(false);
+      if (!dims) {
+        badge.textContent = '請輸入 1~40';
+        return;
+      }
+      badge.textContent = `${dims.size} 格 (${dims.cols * 3}m×${dims.rows * 3}m)`;
+    }
+
+    function startCustomPaletteDrag(e) {
+      if (e.button !== 0) return;
+      e.preventDefault();
+      const dims = getCustomDims(true);
+      if (!dims) return;
+      paletteDrag = {
+        size: dims.size,
+        cols: dims.cols,
+        rows: dims.rows,
+        startX: e.clientX,
+        startY: e.clientY,
+        hasDragged: false
+      };
+    }
+
+    function spawnCustomBooth() {
+      const dims = getCustomDims(true);
+      if (!dims) return;
+      const rect = stageEl.getBoundingClientRect();
+      const center = clientToWorld(rect.left + rect.width / 2, rect.top + rect.height / 2);
+      createBoothAt(dims.size, center.x, center.y, true, dims.cols, dims.rows);
     }
 
     function renderTierPalette() {
@@ -2018,9 +2222,9 @@
       return { x: cx, y: cy, blocked: false };
     }
 
-    function createBoothAt(size, wx, wy, avoidOverlap = false) {
+    function createBoothAt(size, wx, wy, avoidOverlap = false, customCols = null, customRows = null) {
       const shapes = getShapesForSize(size);
-      const [cols, rows] = shapes[0];
+      const [cols, rows] = (customCols && customRows) ? [customCols, customRows] : shapes[0];
       const cfg = FLOORS[state.currentFloor];
       let snapped = snapWorldPos(wx - (cols * cfg.cellW) / 2, wy - (rows * cfg.cellH) / 2, cols, rows);
 
@@ -2080,7 +2284,7 @@
       pushHistory();
       saveToStorage();
       renderAll();
-      showToast(`已新增 ${size} 格攤位（${DOMAIN_MAP[booth.domain].name}${booth.subcat ? '·' + booth.subcat : ''}）`);
+      showToast(`已新增 ${size} 格攤位 ${cols}×${rows}（${DOMAIN_MAP[booth.domain].name}${booth.subcat ? '·' + booth.subcat : ''}）`);
     }
 
     function getSelectedBooth() {
@@ -2378,7 +2582,13 @@
         }
         tierSel.value = String(b.size);
 
-        const shapes = getShapesForSize(b.size);
+        const shapes = getShapesForSize(b.size).slice();
+        if (!shapes.some(([c, r]) => c === b.cols && r === b.rows)) {
+          shapes.unshift([b.cols, b.rows]);
+          if (b.cols !== b.rows && !shapes.some(([c, r]) => c === b.rows && r === b.cols)) {
+            shapes.splice(1, 0, [b.rows, b.cols]);
+          }
+        }
         document.getElementById('insp-shapes').innerHTML = shapes.map(([c, r]) => `
           <button class="shape-pill ${(b.cols === c && b.rows === r) ? 'active' : ''}"
                   onclick="setSelectedShape(${c}, ${r})">${c}×${r}</button>
@@ -2671,13 +2881,13 @@
                            e.clientY >= rect.top && e.clientY <= rect.bottom;
             if (inside) {
               const wPos = clientToWorld(e.clientX, e.clientY);
-              createBoothAt(pd.size, wPos.x, wPos.y);
+              createBoothAt(pd.size, wPos.x, wPos.y, false, pd.cols, pd.rows);
             }
           } else {
             // Clicked the tier button -> spawn in center of current viewport (avoid overlap)
             const rect = stageEl.getBoundingClientRect();
             const center = clientToWorld(rect.left + rect.width / 2, rect.top + rect.height / 2);
-            createBoothAt(pd.size, center.x, center.y, true);
+            createBoothAt(pd.size, center.x, center.y, true, pd.cols, pd.rows);
           }
         }
       });
@@ -3620,8 +3830,8 @@
     };
 
     const _origCreateBoothAt = createBoothAt;
-    createBoothAt = function(size, wx, wy, avoidOverlap) {
-      _origCreateBoothAt(size, wx, wy, avoidOverlap);
+    createBoothAt = function(...args) {
+      _origCreateBoothAt(...args);
       if (window.innerWidth <= 920) closeMobileDrawers();
     };
 
