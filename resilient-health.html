@@ -1313,11 +1313,20 @@
       color: #ffffff;
     }
 
+    .agenda-header .agenda-en {
+      margin: 0 0 8px;
+      font-size: 13.5px;
+      font-weight: 500;
+      letter-spacing: 0.01em;
+      color: #88cfc5;
+      max-width: 680px;
+    }
+
     .agenda-header p {
       margin: 0;
       font-size: 14px;
       color: var(--ink-on-deep-muted);
-      max-width: 620px;
+      max-width: 640px;
     }
 
     .agenda-chips {
@@ -1342,7 +1351,7 @@
 
     .schedule-row {
       display: grid;
-      grid-template-columns: 150px minmax(0, 1fr) 170px;
+      grid-template-columns: 165px minmax(0, 1fr) 210px;
       gap: 16px;
       align-items: center;
       padding: 16px 28px;
@@ -1357,10 +1366,23 @@
       background: #f3f9f8;
     }
 
+    .schedule-row.break-slot {
+      background: #faf9f6;
+    }
+
     .schedule-time {
       font-size: 13.5px;
       font-weight: 700;
       color: var(--brand);
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .schedule-duration {
+      font-size: 11.5px;
+      font-weight: 500;
+      color: var(--ink-muted);
     }
 
     .schedule-topic {
@@ -1371,7 +1393,7 @@
 
     .schedule-sub {
       display: block;
-      margin-top: 2px;
+      margin-top: 3px;
       font-size: 13px;
       font-weight: 400;
       color: var(--ink-muted);
@@ -1396,6 +1418,14 @@
     .schedule-badge.venue {
       background: var(--bronze-soft);
       color: var(--bronze);
+    }
+
+    .agenda-footnote {
+      padding: 12px 28px;
+      background: var(--bg-paper);
+      border-top: 1px solid var(--line-subtle);
+      font-size: 12.5px;
+      color: var(--ink-muted);
     }
 
     /* ================= TIMELINE ================= */
@@ -2351,8 +2381,8 @@
             <span class="pillar-index">02 / 高峰論壇</span>
             <span class="pillar-date tabular">3/17 (三) 下午</span>
           </div>
-          <h3>韌性醫療高峰論壇</h3>
-          <p>於南港展覽館 2 館舉辦 100 人規模專題論壇，集結中央政策、指標醫院、社區照護與產業領袖共探韌性醫療網絡。</p>
+          <h3>2027 韌性醫療國際高峰論壇</h3>
+          <p>於南港展覽館 2 館大會舞台舉辦全英文國際論壇，匯聚海內外城市首長、指標醫學中心、醫療建築與科技產業領袖共探韌性醫療網絡。</p>
           <ul class="pillar-list">
             <li>領航夥伴專屬 20 分鐘產業專題演講席次</li>
             <li>共創夥伴受邀參與高峰對談與談交流</li>
@@ -2667,7 +2697,7 @@
 
       <div class="agenda-switch" role="tablist" aria-label="重點活動議程切換">
         <button type="button" id="tab-forum" class="agenda-tab active" role="tab" aria-selected="true" aria-controls="panel-forum">
-          3/17 (三) 韌性醫療高峰論壇
+          3/17 (三) 韌性醫療國際高峰論壇
         </button>
         <button type="button" id="tab-visit" class="agenda-tab" role="tab" aria-selected="false" aria-controls="panel-visit">
           3/18 (四) 國際貴賓場域參訪
@@ -2679,71 +2709,128 @@
         <div class="agenda-box">
           <div class="agenda-header">
             <div>
-              <h3>韌性醫療高峰論壇－智慧城市・韌性守護</h3>
-              <p>匯聚政府、醫療、科技及產業專家，以 AI 與智慧科技串聯醫院與城市，打造平時智慧照護、災時持續運作的韌性醫療網絡。</p>
+              <h3>2027 韌性醫療國際高峰論壇－智慧城市・韌性醫療・共創健康未來</h3>
+              <p class="agenda-en">Smart Cities, Resilient Healthcare: Shaping a Healthier Future Together</p>
+              <p>匯聚海內外城市首長、指標醫學中心、醫療建築與科技產業領袖，從國際需求到跨國實戰案例，攜手共創智慧韌性醫療未來。</p>
             </div>
             <div class="agenda-chips tabular">
-              <span class="agenda-chip">2027/3/17 (三) 14:00–16:40</span>
-              <span class="agenda-chip">台北南港展覽館 2 館</span>
-              <span class="agenda-chip">規劃 100 人</span>
+              <span class="agenda-chip">2027/03/17 (三) 13:00–17:00</span>
+              <span class="agenda-chip">台北南港展覽館 2 館｜大會舞台</span>
+              <span class="agenda-chip">語言：英文</span>
             </div>
           </div>
 
           <div class="schedule-list tabular">
             <div class="schedule-row">
-              <div class="schedule-time">13:45 – 14:00</div>
-              <div class="schedule-topic">來賓報到及交流</div>
+              <div class="schedule-time">
+                <span>13:00 – 13:30</span>
+                <span class="schedule-duration">30 分鐘</span>
+              </div>
+              <div class="schedule-topic">
+                來賓報到與展前交流
+                <span class="schedule-sub">Check-in &amp; Pre-Event Networking</span>
+              </div>
               <div class="schedule-badge">開放報到</div>
             </div>
             <div class="schedule-row">
-              <div class="schedule-time">14:00 – 14:20</div>
-              <div class="schedule-topic">開場致詞（主辦單位／貴賓）及合影</div>
-              <div class="schedule-badge">主辦單位／貴賓</div>
+              <div class="schedule-time">
+                <span>13:30 – 13:45</span>
+                <span class="schedule-duration">15 分鐘</span>
+              </div>
+              <div class="schedule-topic">開場致詞（主辦單位／海內外貴賓）及大合影</div>
+              <div class="schedule-badge">主辦單位／海內外貴賓</div>
             </div>
             <div class="schedule-row">
-              <div class="schedule-time">14:20 – 14:40</div>
-              <div class="schedule-topic">專題演講一〈中央政府：政策方向〉</div>
-              <div class="schedule-badge">中央政策代表</div>
+              <div class="schedule-time">
+                <span>13:45 – 14:05</span>
+                <span class="schedule-duration">20 分鐘</span>
+              </div>
+              <div class="schedule-topic">
+                國際城市需求｜從挑戰到行動（暫定）
+                <span class="schedule-sub">From Challenge to Action｜擬邀城市首長：洛杉磯／休士頓／鳳凰城（暫定）</span>
+              </div>
+              <div class="schedule-badge">城市首長（暫定）</div>
             </div>
             <div class="schedule-row">
-              <div class="schedule-time">14:40 – 15:00</div>
-              <div class="schedule-topic">專題演講二〈醫院：實戰經驗〉</div>
-              <div class="schedule-badge">指標醫院代表</div>
+              <div class="schedule-time">
+                <span>14:05 – 14:25</span>
+                <span class="schedule-duration">20 分鐘</span>
+              </div>
+              <div class="schedule-topic">
+                國際案例｜智慧醫療解方的規模化：從臨床試點到跨國實際影響（暫定）
+                <span class="schedule-sub">Scaling Smart Healthcare Solutions: From Clinical Pilots to Real-World Impact｜擬邀機構：德州醫學中心／梅約臨床醫學中心（暫定）</span>
+              </div>
+              <div class="schedule-badge">指標廠商（暫定）</div>
             </div>
             <div class="schedule-row">
-              <div class="schedule-time">15:00 – 15:20</div>
-              <div class="schedule-topic">專題演講三〈社區：實務分享〉</div>
-              <div class="schedule-badge">社區照護代表</div>
+              <div class="schedule-time">
+                <span>14:25 – 14:45</span>
+                <span class="schedule-duration">20 分鐘</span>
+              </div>
+              <div class="schedule-topic">國際案例｜醫院更新如何兼顧醫療服務持續</div>
+              <div class="schedule-badge">新加坡 NUHS 代表</div>
+            </div>
+            <div class="schedule-row">
+              <div class="schedule-time">
+                <span>14:45 – 15:05</span>
+                <span class="schedule-duration">20 分鐘</span>
+              </div>
+              <div class="schedule-topic">台灣案例｜醫療建築的防災設計與既有院舍加固</div>
+              <div class="schedule-badge">潘冀聯合建築師事務所</div>
+            </div>
+            <div class="schedule-row break-slot">
+              <div class="schedule-time">
+                <span>15:05 – 15:20</span>
+                <span class="schedule-duration">15 分鐘</span>
+              </div>
+              <div class="schedule-topic">休息與茶敘</div>
+              <div class="schedule-badge">中場交流</div>
             </div>
             <div class="schedule-row partner-slot">
-              <div class="schedule-time">15:20 – 15:40</div>
+              <div class="schedule-time">
+                <span>15:20 – 15:40</span>
+                <span class="schedule-duration">20 分鐘</span>
+              </div>
               <div class="schedule-topic">
-                專題演講四〈產業：基礎韌性〉
-                <span class="schedule-sub">暫定主題｜聚焦通訊網路、能源備援與關鍵醫療基礎設施</span>
+                台灣案例｜通訊網路與能源備援
+                <span class="schedule-sub">聚焦關鍵醫療通訊網路、能源備援與基礎設施韌性</span>
               </div>
               <div class="schedule-badge partner">邀請領航夥伴發表</div>
             </div>
             <div class="schedule-row partner-slot">
-              <div class="schedule-time">15:40 – 16:00</div>
+              <div class="schedule-time">
+                <span>15:40 – 16:00</span>
+                <span class="schedule-duration">20 分鐘</span>
+              </div>
               <div class="schedule-topic">
-                專題演講五〈產業：智慧應用〉
-                <span class="schedule-sub">暫定主題｜聚焦 AI 智慧醫療、遠距照護與健康數據整合</span>
+                台灣案例｜AI 智慧醫療、遠距與健康數據
+                <span class="schedule-sub">聚焦 AI 智慧醫療、遠距照護與健康數據整合應用</span>
               </div>
               <div class="schedule-badge partner">邀請領航夥伴發表</div>
             </div>
             <div class="schedule-row partner-slot">
-              <div class="schedule-time">16:00 – 16:30</div>
-              <div class="schedule-topic">
-                高峰對談：韌性醫療網絡：醫院、城市與產業如何聯手
-                <span class="schedule-sub">跨領域深度對談，探討平時照護與災時應變協作模式</span>
+              <div class="schedule-time">
+                <span>16:00 – 16:30</span>
+                <span class="schedule-duration">30 分鐘</span>
               </div>
-              <div class="schedule-badge partner">邀請共創夥伴（3 位）</div>
+              <div class="schedule-topic">
+                國際高峰對談：韌性醫療網絡—醫院、城市與產業如何跨國聯手
+                <span class="schedule-sub">跨國深度對談，探討醫院、城市與產業跨界協作模式</span>
+              </div>
+              <div class="schedule-badge partner">邀請領航及共創夥伴</div>
             </div>
             <div class="schedule-row">
-              <div class="schedule-time">16:30 – 16:40</div>
-              <div class="schedule-topic">結語與賦歸</div>
-              <div class="schedule-badge">活動圓滿結束</div>
+              <div class="schedule-time">
+                <span>16:30 – 17:00</span>
+                <span class="schedule-duration">30 分鐘</span>
+              </div>
+              <div class="schedule-topic">跨國試點媒合與自由交流時間（Open Networking）</div>
+              <div class="schedule-badge">自由交流與賦歸</div>
             </div>
+          </div>
+
+          <div class="agenda-footnote">
+            議程草案｜邀約名單及講題依後續確認為準。
           </div>
         </div>
 
@@ -3216,8 +3303,8 @@
           showSpeaker: false,
           showAttendees: true,
           benefits: [
-            '2027/3/17 (三) 14:00–16:40 南港展覽館 2 館',
-            '完整參與五場產官醫專題演講與高峰對談',
+            '2027/03/17 (三) 13:00–17:00 南港展覽館 2 館 大會舞台（語言：英文）',
+            '完整參與海內外專題演講、國際高峰對談與跨國試點媒合交流',
             '3/12 發送行前提醒通知與現場報到資訊'
           ]
         }
