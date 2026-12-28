@@ -130,14 +130,14 @@
     }
     .topbar-search {
       flex: 1;
-      max-width: 420px;
+      max-width: 470px;
       display: flex;
       align-items: center;
       gap: 6px;
       background: var(--bg-subtle);
       border: 1px solid var(--border-strong);
       border-radius: 999px;
-      padding: 4px 12px;
+      padding: 3px 4px 3px 12px;
       transition: border-color 0.15s, box-shadow 0.15s;
     }
     .topbar-search:focus-within {
@@ -150,6 +150,7 @@
       background: transparent;
       outline: none;
       width: 100%;
+      min-width: 0;
       font-size: 14px;
       font-family: inherit;
       color: var(--ink-primary);
@@ -171,6 +172,41 @@
     }
     .search-nav-btn.visible { display: inline-block; }
     .search-nav-btn:hover { background: var(--border); }
+    @keyframes searchBtnBurst {
+      0% { transform: scale(0.95); box-shadow: 0 0 8px rgba(37, 99, 235, 0.6); }
+      45% { transform: scale(1.04); box-shadow: 0 0 18px rgba(37, 99, 235, 0.88), 0 0 36px rgba(14, 165, 233, 0.58); }
+      100% { transform: scale(1); }
+    }
+    .search-submit-btn {
+      border: 1px solid var(--brand-indigo);
+      background: var(--brand-indigo);
+      color: #fff;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: all 0.2s ease;
+    }
+    .search-submit-btn:hover {
+      background: linear-gradient(135deg, #1d4ed8 0%, #0284c7 100%);
+      border-color: #38bdf8;
+      box-shadow: 0 0 10px rgba(37, 99, 235, 0.45);
+    }
+    .search-submit-btn.glowing {
+      background: linear-gradient(135deg, #1d4ed8 0%, #0284c7 100%);
+      border-color: #38bdf8;
+      color: #fff;
+      text-shadow: 0 0 8px rgba(255, 255, 255, 0.55);
+      box-shadow: 0 0 14px rgba(37, 99, 235, 0.72), 0 0 28px rgba(14, 165, 233, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+      animation: tabGlowLight 2.4s ease-in-out infinite;
+    }
+    .search-submit-btn.burst {
+      animation: searchBtnBurst 0.55s ease-out, tabGlowLight 2.4s ease-in-out 0.55s infinite;
+    }
     .topbar-actions {
       display: flex;
       align-items: center;
@@ -919,11 +955,15 @@
       }
       .topbar-search {
         max-width: none;
-        padding: 5px 10px;
+        padding: 3px 4px 3px 10px;
         min-width: 0;
       }
       .topbar-search input {
         font-size: 16px; /* Prevents iOS Safari zoom-on-focus */
+      }
+      .search-submit-btn {
+        padding: 5px 10px;
+        font-size: 12px;
       }
       .theme-toggle {
         padding: 7px 9px;
@@ -1390,6 +1430,25 @@
     [data-theme="dark"] .btn-primary:hover {
       background: #0369a1;
     }
+    [data-theme="dark"] .search-submit-btn {
+      background: #0284c7;
+      border-color: #0284c7;
+      color: #fff;
+    }
+    [data-theme="dark"] .search-submit-btn:hover,
+    [data-theme="dark"] .search-submit-btn.glowing {
+      background: linear-gradient(135deg, #0284c7 0%, #06b6d4 100%);
+      border-color: #7dd3fc;
+      color: #fff;
+      text-shadow: 0 0 10px rgba(255, 255, 255, 0.58);
+      box-shadow: 0 0 16px rgba(56, 189, 248, 0.8), 0 0 32px rgba(6, 182, 212, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.42);
+    }
+    [data-theme="dark"] .search-submit-btn.glowing {
+      animation: tabGlowDark 2.4s ease-in-out infinite;
+    }
+    [data-theme="dark"] .search-submit-btn.burst {
+      animation: searchBtnBurst 0.55s ease-out, tabGlowDark 2.4s ease-in-out 0.55s infinite;
+    }
     [data-theme="dark"] .filter-tab.active {
       background: linear-gradient(135deg, #0284c7 0%, #06b6d4 100%);
       border-color: #7dd3fc;
@@ -1832,6 +1891,7 @@
       <span class="search-status" id="searchStatus"></span>
       <button type="button" class="search-nav-btn" id="searchPrev" title="上一個結果">▲</button>
       <button type="button" class="search-nav-btn" id="searchNext" title="下一個結果">▼</button>
+      <button type="button" class="search-submit-btn" id="searchSubmitBtn" title="立即搜尋手冊內容">立即搜尋</button>
     </div>
     <div class="topbar-actions">
       <button type="button" class="theme-toggle" id="themeToggle" aria-pressed="false" title="切換淺色／深色模式"><span class="theme-ico">🌙</span><span class="theme-label"> 深色</span></button>
@@ -2994,9 +3054,26 @@
       const searchStatus = document.getElementById('searchStatus');
       const searchPrev = document.getElementById('searchPrev');
       const searchNext = document.getElementById('searchNext');
+      const searchSubmitBtn = document.getElementById('searchSubmitBtn');
       const contentRoot = document.getElementById('manualContent');
       let hits = [];
       let hitIdx = -1;
+      let lastSearchedQuery = '';
+      let glowResetTimer;
+
+      function triggerSearchGlow(keepOn) {
+        clearTimeout(glowResetTimer);
+        searchSubmitBtn.classList.remove('burst');
+        void searchSubmitBtn.offsetWidth;
+        searchSubmitBtn.classList.add('glowing', 'burst');
+        if (!keepOn) {
+          glowResetTimer = setTimeout(() => {
+            if (!searchInput.value.trim()) {
+              searchSubmitBtn.classList.remove('glowing', 'burst');
+            }
+          }, 1200);
+        }
+      }
 
       function clearHighlights() {
         contentRoot.querySelectorAll('mark.search-hit').forEach(m => {
@@ -3031,10 +3108,12 @@
       function runSearch() {
         clearHighlights();
         const q = searchInput.value.trim();
+        lastSearchedQuery = q;
         if (!q) {
           searchStatus.textContent = '';
           searchPrev.classList.remove('visible');
           searchNext.classList.remove('visible');
+          searchSubmitBtn.classList.remove('glowing', 'burst');
           return;
         }
         const lowerQ = q.toLowerCase();
@@ -3088,9 +3167,31 @@
         searchTimer = setTimeout(runSearch, 220);
       });
       searchInput.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter' && hits.length) {
+        if (e.key === 'Enter') {
           e.preventDefault();
-          focusHit(e.shiftKey ? hitIdx - 1 : hitIdx + 1);
+          const q = searchInput.value.trim();
+          triggerSearchGlow(!!q);
+          if (q && q === lastSearchedQuery && hits.length) {
+            focusHit(e.shiftKey ? hitIdx - 1 : hitIdx + 1);
+          } else {
+            clearTimeout(searchTimer);
+            runSearch();
+          }
+        }
+      });
+      searchSubmitBtn.addEventListener('click', () => {
+        clearTimeout(searchTimer);
+        const q = searchInput.value.trim();
+        if (!q) {
+          triggerSearchGlow(false);
+          searchInput.focus();
+          return;
+        }
+        triggerSearchGlow(true);
+        if (q === lastSearchedQuery && hits.length) {
+          focusHit(hitIdx + 1);
+        } else {
+          runSearch();
         }
       });
       searchPrev.addEventListener('click', () => focusHit(hitIdx - 1));
