@@ -350,7 +350,8 @@
       flex-wrap: wrap;
       align-items: center;
       gap: 6px;
-      margin-bottom: 18px;
+      padding: 4px 2px;
+      margin-bottom: 16px;
     }
     .filter-tab {
       display: inline-flex;
@@ -365,7 +366,7 @@
       font-family: inherit;
       color: var(--ink-secondary);
       cursor: pointer;
-      transition: all 0.15s;
+      transition: all 0.2s ease;
     }
     .filter-step-num {
       display: inline-flex;
@@ -397,14 +398,37 @@
     .filter-tab:hover .filter-step-num {
       background: rgba(30, 58, 138, 0.16);
     }
+    @keyframes tabGlowLight {
+      0%, 100% {
+        box-shadow: 0 0 10px rgba(37, 99, 235, 0.52), 0 0 22px rgba(14, 165, 233, 0.30), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+      }
+      50% {
+        box-shadow: 0 0 15px rgba(37, 99, 235, 0.72), 0 0 30px rgba(14, 165, 233, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+      }
+    }
+    @keyframes tabGlowDark {
+      0%, 100% {
+        box-shadow: 0 0 12px rgba(56, 189, 248, 0.65), 0 0 26px rgba(14, 165, 233, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.38);
+      }
+      50% {
+        box-shadow: 0 0 18px rgba(56, 189, 248, 0.88), 0 0 36px rgba(6, 182, 212, 0.52), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+      }
+    }
     .filter-tab.active {
-      background: var(--brand-indigo);
-      border-color: var(--brand-indigo);
+      background: linear-gradient(135deg, #1d4ed8 0%, #0284c7 100%);
+      border-color: #38bdf8;
       color: #fff;
+      text-shadow: 0 0 8px rgba(255, 255, 255, 0.45);
+      box-shadow: 0 0 12px rgba(37, 99, 235, 0.58), 0 0 24px rgba(14, 165, 233, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+      animation: tabGlowLight 2.4s ease-in-out infinite;
     }
     .filter-tab.active .filter-step-num {
-      background: rgba(255, 255, 255, 0.24);
+      background: rgba(255, 255, 255, 0.28);
       color: #fff;
+      box-shadow: 0 0 6px rgba(255, 255, 255, 0.45);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .filter-tab.active { animation: none !important; }
     }
     .filter-tab-ext {
       text-decoration: none;
@@ -931,9 +955,9 @@
         overflow-x: auto;
         -webkit-overflow-scrolling: touch;
         scrollbar-width: none;
-        padding-bottom: 4px;
-        margin-bottom: 14px;
-        gap: 7px;
+        padding: 8px 4px;
+        margin-bottom: 12px;
+        gap: 6px;
       }
       .filter-bar::-webkit-scrollbar { display: none; }
       .filter-tab {
@@ -1035,8 +1059,14 @@
       }
       .mbn-btn .mbn-ico { font-size: 16px; line-height: 1.1; }
       .mbn-btn.active {
-        color: var(--brand-indigo);
-        background: var(--brand-sky);
+        color: #fff;
+        background: linear-gradient(135deg, #1d4ed8 0%, #0284c7 100%);
+        box-shadow: 0 0 10px rgba(37, 99, 235, 0.48), 0 0 18px rgba(14, 165, 233, 0.28);
+      }
+      [data-theme="dark"] .mbn-btn.active {
+        color: #fff;
+        background: linear-gradient(135deg, #0284c7 0%, #06b6d4 100%);
+        box-shadow: 0 0 12px rgba(56, 189, 248, 0.65), 0 0 22px rgba(6, 182, 212, 0.35);
       }
       [data-theme="dark"] .mobile-bottom-nav {
         box-shadow: 0 -2px 16px rgba(0, 0, 0, 0.45);
@@ -1361,9 +1391,12 @@
       background: #0369a1;
     }
     [data-theme="dark"] .filter-tab.active {
-      background: #0284c7;
-      border-color: #0284c7;
+      background: linear-gradient(135deg, #0284c7 0%, #06b6d4 100%);
+      border-color: #7dd3fc;
       color: #fff;
+      text-shadow: 0 0 10px rgba(255, 255, 255, 0.55);
+      box-shadow: 0 0 14px rgba(56, 189, 248, 0.72), 0 0 28px rgba(14, 165, 233, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+      animation: tabGlowDark 2.4s ease-in-out infinite;
     }
     [data-theme="dark"] .filter-step-num {
       background: rgba(56, 189, 248, 0.16);
