@@ -2240,10 +2240,18 @@
     /* Export Dropdown */
     .fm-export-wrap { position: relative; display: inline-flex; align-items: center; }
     .fm-upload-bar { position: relative; z-index: 30; overflow: visible; }
+    .fm-upload-steps .fm-step-combo {
+      gap: 4px;
+      padding: 3px 6px 3px 14px;
+    }
+    .fm-upload-steps #fmStepExportGroup {
+      align-items: center;
+      gap: 6px;
+    }
     .fm-upload-steps #fmExportBtn {
-      padding: 4px 14px;
+      padding: 2px 12px;
       border-radius: 999px;
-      font-size: 14.5px;
+      font-size: 14px;
       font-weight: 700;
       line-height: 1.4;
       box-shadow: 0 2px 6px rgba(2, 132, 199, 0.25);
@@ -3860,10 +3868,8 @@
     </div>
     <div class="fm-upload-bar" id="fmUploadBar" style="display:none;">
       <div class="fm-upload-steps">
-        <span class="fm-step-chip">① 線上填寫</span>
-        <span class="fm-step-arrow" id="fmStepExportArrow">→</span>
-        <span class="fm-export-wrap" id="fmStepExportWrap">
-          <button type="button" class="fm-tool-btn primary" id="fmExportBtn" aria-expanded="false" aria-haspopup="menu">② 💾 下載用印 ▾</button>
+        <span class="fm-step-chip fm-step-combo">① 線上填寫<span id="fmStepExportGroup">及 <span class="fm-export-wrap" id="fmStepExportWrap">
+          <button type="button" class="fm-tool-btn primary" id="fmExportBtn" aria-expanded="false" aria-haspopup="menu">💾 下載用印 ▾</button>
           <div class="fm-export-menu" id="fmExportMenu" role="menu">
             <button type="button" class="fm-export-item" data-export="html" role="menuitem">
               <strong>📄 匯出可列印網頁檔（.html）</strong>
@@ -3875,9 +3881,9 @@
             </button>
           </div>
           <input type="file" id="fmImportFile" accept=".json,application/json" style="display:none;" />
-        </span>
+        </span></span></span>
         <span class="fm-step-arrow">→</span>
-        <span class="fm-step-chip">③ 列印並蓋公司大小章<span id="fmStepUploadSuffix">，掃描後<a id="fmStepUploadLink" class="fm-step-upload-link" href="https://lyquancvvyy9978-gif.github.io/2027-smartcity-briefing/safety-upload.html" target="_blank" rel="noopener noreferrer" title="前往線上收件系統上傳用印檔案">上傳</a></span></span>
+        <span class="fm-step-chip">② 蓋公司大小章<span id="fmStepUploadSuffix">並上傳</span></span>
       </div>
     </div>
     <div class="fm-stage" id="fmStage">
@@ -4392,11 +4398,9 @@
 
         if (fmUploadBar) {
           fmUploadBar.style.display = (isFillable || uploadInfo) ? 'flex' : 'none';
-          const stepExportArrow = document.getElementById('fmStepExportArrow');
-          const stepExportWrap = document.getElementById('fmStepExportWrap');
+          const stepExportGroup = document.getElementById('fmStepExportGroup');
           const stepUploadSuffix = document.getElementById('fmStepUploadSuffix');
-          if (stepExportArrow) stepExportArrow.style.display = isFillable ? '' : 'none';
-          if (stepExportWrap) stepExportWrap.style.display = isFillable ? 'inline-flex' : 'none';
+          if (stepExportGroup) stepExportGroup.style.display = isFillable ? 'inline-flex' : 'none';
           if (stepUploadSuffix) stepUploadSuffix.style.display = uploadInfo ? '' : 'none';
         }
 
@@ -4443,15 +4447,6 @@
         return `${SAFETY_UPLOAD_URL}?${params.toString()}`;
       }
 
-      const fmStepUploadLink = document.getElementById('fmStepUploadLink');
-      if (fmStepUploadLink) {
-        fmStepUploadLink.addEventListener('click', () => {
-          const secId = currentFormIdx >= 0 ? formIdOrder[currentFormIdx] : '';
-          if (secId && formModal.classList.contains('open') && fmSheet.querySelector('[data-field]')) {
-            persistLiveForm(secId);
-          }
-        });
-      }
       if (formsHubUploadLink) {
         formsHubUploadLink.addEventListener('click', (e) => {
           e.preventDefault();
