@@ -1321,6 +1321,39 @@
       padding: 24px 28px 28px;
       box-shadow: 0 12px 36px rgba(0, 0, 0, 0.35);
     }
+    .fm-bottom-actions {
+      max-width: 920px;
+      margin: 18px auto 0;
+      display: flex;
+      justify-content: center;
+    }
+    .fm-bottom-print-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-width: 180px;
+      padding: 12px 32px;
+      border-radius: 10px;
+      border: none;
+      background: linear-gradient(135deg, #059669 0%, #0d9488 100%);
+      color: #fff;
+      font-family: inherit;
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(5, 150, 105, 0.35);
+      transition: transform 0.14s ease, box-shadow 0.16s ease, filter 0.15s ease;
+    }
+    .fm-bottom-print-btn:hover {
+      filter: brightness(1.06);
+      box-shadow: 0 8px 22px rgba(5, 150, 105, 0.45);
+      transform: translateY(-1px);
+    }
+    .fm-bottom-print-btn:active {
+      transform: translateY(0);
+    }
 
     /* Raw form sections stay hidden on screen (shown in modal) and visible on print */
     .forms-print-source { display: none; }
@@ -3868,13 +3901,16 @@
     </div>
     <div class="fm-upload-bar" id="fmUploadBar" style="display:none;">
       <div class="fm-upload-steps">
-        <span class="fm-step-chip">① 線上填寫及下載用印</span>
+        <span class="fm-step-chip">① 線上填寫及列印</span>
         <span class="fm-step-arrow">→</span>
         <span class="fm-step-chip">② 蓋公司大小章<span id="fmStepUploadSuffix">並上傳</span></span>
       </div>
     </div>
     <div class="fm-stage" id="fmStage">
       <div class="fm-sheet" id="fmSheet"></div>
+      <div class="fm-bottom-actions fi-no-print">
+        <button type="button" class="fm-bottom-print-btn" id="fmBottomPrint">🖨️ 列印</button>
+      </div>
     </div>
   </div>
 
@@ -4792,6 +4828,12 @@
           printSingleSection(btn.dataset.printSec);
         });
       });
+      const fmBottomPrint = document.getElementById('fmBottomPrint');
+      if (fmBottomPrint) {
+        fmBottomPrint.addEventListener('click', () => {
+          if (currentFormIdx >= 0) printSingleSection(formIdOrder[currentFormIdx]);
+        });
+      }
 
       // Full-text live search with highlight & next/prev navigation (including inside forms)
       const searchInput = document.getElementById('searchInput');
