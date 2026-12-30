@@ -526,6 +526,29 @@
       text-decoration: none;
     }
 
+    .top-back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-secondary);
+      font-size: 12.5px;
+      font-weight: 500;
+      text-decoration: none;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .top-back-link:hover {
+      background: var(--primary-soft);
+      border-color: var(--primary-border);
+      color: var(--primary);
+      text-decoration: none;
+    }
+
     /* Handoff Banner from Exhibitor Manual */
     .handoff-banner {
       display: none;
@@ -533,7 +556,7 @@
       border: 1.5px solid #6ee7b7;
       border-radius: var(--radius-card);
       padding: 16px 20px;
-      margin-bottom: 12px;
+      margin-bottom: 14px;
       box-shadow: var(--shadow-card);
     }
 
@@ -541,7 +564,7 @@
       display: block;
     }
 
-    .handoff-banner-top {
+    .handoff-top {
       display: flex;
       align-items: flex-start;
       justify-content: space-between;
@@ -549,108 +572,92 @@
       flex-wrap: wrap;
     }
 
-    .handoff-banner-title {
+    .handoff-title {
       margin: 0 0 4px;
       font-size: 15px;
       font-weight: 700;
       color: #065f46;
-    }
-
-    .handoff-banner-desc {
-      margin: 0;
-      font-size: 13px;
-      color: #047857;
-      line-height: 1.55;
-    }
-
-    .handoff-banner-actions {
       display: flex;
       align-items: center;
       gap: 8px;
       flex-wrap: wrap;
-      margin-top: 10px;
     }
 
-    .btn-handoff-primary {
+    .handoff-pill {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      padding: 6px 13px;
-      border-radius: 6px;
-      border: none;
+      padding: 2px 9px;
+      border-radius: 999px;
       background: #059669;
       color: #fff;
-      font-family: inherit;
-      font-size: 12.5px;
+      font-size: 11.5px;
       font-weight: 600;
-      cursor: pointer;
-      transition: background 0.15s ease;
     }
 
-    .btn-handoff-primary:hover {
-      background: #047857;
+    .handoff-desc {
+      margin: 0;
+      font-size: 13px;
+      color: #1f2937;
+      line-height: 1.55;
     }
 
-    .btn-handoff-secondary {
-      display: inline-flex;
+    .handoff-actions {
+      display: flex;
       align-items: center;
-      gap: 6px;
-      padding: 6px 12px;
-      border-radius: 6px;
-      border: 1px solid #a7f3d0;
-      background: #fff;
-      color: #065f46;
-      font-family: inherit;
-      font-size: 12.5px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: background 0.15s ease;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 12px;
     }
 
-    .btn-handoff-secondary:hover {
-      background: #f0fdf4;
-    }
-
-    .g-card.is-handoff-target {
-      border-color: #10b981;
-      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.18), var(--shadow-focus);
-    }
-
-    .g-card.is-handoff-target::before {
-      background: #059669;
-    }
-
-    .handoff-target-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      font-size: 11px;
-      font-weight: 700;
-      padding: 2px 8px;
-      border-radius: 999px;
-      background: #d1fae5;
-      color: #065f46;
-      border: 1px solid #6ee7b7;
-    }
-
-    .btn-back-manual {
+    .handoff-btn {
       display: inline-flex;
       align-items: center;
       gap: 5px;
-      padding: 5px 11px;
+      padding: 6px 12px;
       border-radius: 6px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--primary);
-      text-decoration: none;
+      border: 1px solid #a7f3d0;
+      background: #ffffff;
+      color: #065f46;
+      font-family: inherit;
       font-size: 12.5px;
       font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
       transition: background 0.15s ease, border-color 0.15s ease;
     }
 
-    .btn-back-manual:hover {
-      background: var(--primary-soft);
-      border-color: var(--primary-border);
+    .handoff-btn:hover {
+      background: #d1fae5;
+      border-color: #34d399;
+      text-decoration: none;
+    }
+
+    .handoff-btn.primary {
+      background: #059669;
+      border-color: #059669;
+      color: #ffffff;
+    }
+
+    .handoff-btn.primary:hover {
+      background: #047857;
+      border-color: #047857;
+    }
+
+    /* Focused single-form highlight */
+    .g-card.is-focused-target {
+      border-color: #10b981;
+      border-left: 6px solid #059669;
+      box-shadow: 0 3px 12px rgba(5, 150, 105, 0.16);
+    }
+
+    .g-card.is-hidden-by-focus {
+      display: none;
+    }
+
+    .q-badge.target {
+      background: #d1fae5;
+      color: #065f46;
+      border: 1px solid #6ee7b7;
     }
 
     /* Dropzone + Google Forms Add File Button */
@@ -1321,7 +1328,7 @@
       </div>
 
       <div class="top-actions">
-        <a href="exhibitor-manual.html" id="back-to-manual-link" class="btn-back-manual">← 返回參展手冊</a>
+        <a class="top-back-link" href="exhibitor-manual.html">← 返回參展手冊</a>
         <div id="top-progress-pill" class="progress-pill" aria-live="polite">
           <span id="req-label">必繳文件</span> <strong id="req-count">0/2</strong> · 已選 <strong id="total-file-count">0</strong> 份
         </div>
@@ -1353,17 +1360,21 @@
         </div>
       </section>
 
-      <!-- Handoff Banner (shown when arriving from exhibitor-manual.html) -->
-      <section id="manual-handoff-banner" class="handoff-banner" aria-live="polite">
-        <div class="handoff-banner-top">
+      <!-- Handoff Banner from Exhibitor Manual -->
+      <section id="handoff-banner" class="handoff-banner" aria-live="polite">
+        <div class="handoff-top">
           <div>
-            <h2 id="handoff-title" class="handoff-banner-title">已從《2027 參展手冊》自動帶入廠商基本資料</h2>
-            <p id="handoff-desc" class="handoff-banner-desc"></p>
+            <h2 class="handoff-title">
+              <span class="handoff-pill" id="handoff-pill">單表快速上傳</span>
+              <span id="handoff-title-text">已從參展手冊帶入資料</span>
+            </h2>
+            <p class="handoff-desc" id="handoff-desc-text">請確認下方廠商基本資料無誤後，直接上傳已加蓋公司大小章之掃描檔或照片。</p>
           </div>
         </div>
-        <div class="handoff-banner-actions">
-          <button type="button" id="handoff-jump-btn" class="btn-handoff-primary" style="display:none;">⬇ 前往指定表單上傳區</button>
-          <button type="button" id="handoff-mode-toggle" class="btn-handoff-secondary" style="display:none;">切換為整批繳交模式</button>
+        <div class="handoff-actions">
+          <button type="button" id="handoff-jump-btn" class="handoff-btn primary">↓ 前往上傳區</button>
+          <button type="button" id="handoff-toggle-mode-btn" class="handoff-btn">📋 顯示全部 10 項表單</button>
+          <a id="handoff-edit-form-link" class="handoff-btn" href="exhibitor-manual.html">✏️ 返回手冊編輯此表</a>
         </div>
       </section>
 
@@ -1548,6 +1559,7 @@
           <div class="receipt-actions">
             <button type="button" id="print-receipt-btn" class="btn-submit">列印 / 儲存收執聯</button>
             <button type="button" id="submit-another-btn" class="btn-clear">提交另一份表單</button>
+            <a class="btn-clear" href="exhibitor-manual.html" style="text-decoration:none;">← 返回參展手冊</a>
           </div>
         </div>
       </div>
@@ -1587,79 +1599,81 @@
     const MAX_FILE_SIZE_BYTES = MAX_FILE_SIZE_MB * 1024 * 1024;
     const MAX_FILES_PER_ITEM = 5;
     const ACCEPTED_EXTS = ['.pdf', '.jpg', '.jpeg', '.png', '.webp', '.doc', '.docx'];
-
-    let uploadMode = 'batch'; // 'batch' (01+02 required) | 'single' (focused item or >=1 file)
+    const MANUAL_FORM_ID_MAP = {
+      '01': 'sec-form-01',
+      '02': 'sec-form-02',
+      '03': 'sec-form-03-2',
+      '04': 'sec-form-04-2',
+      '05': 'sec-form-05',
+      '06': 'sec-form-06',
+      '07': 'sec-form-07',
+      '08': 'sec-form-08',
+      '09': 'sec-form-09',
+      '10': 'sec-form-10',
+    };
     let focusedItemCode = '';
+    let focusedManualFormId = '';
+    let singleFormMode = false;
 
     const DOC_ITEMS = [
       {
         code: '01',
         title: '繳交施工前安全衛生承諾書',
         required: true,
-        manualSecId: 'sec-form-01',
         hint: '請上傳已簽署並加蓋公司大小章之施工前安全衛生承諾書掃描檔（PDF / 圖檔）。',
       },
       {
         code: '02',
         title: '繳交裝潢切結書',
         required: true,
-        manualSecId: 'sec-form-02',
         hint: '請上傳參展廠商與裝潢商共同簽章之裝潢切結書。',
       },
       {
         code: '03',
         title: '申請搭建二（多）層樓攤位',
         required: false,
-        manualSecId: 'sec-form-03-2',
         hint: '如需搭建二層或以上結構攤位，請檢附申請表與結構技師簽證圖說。',
       },
       {
         code: '04',
         title: '申請搭建超高建築',
         required: false,
-        manualSecId: 'sec-form-04-2',
         hint: '攤位裝潢高度超過規定限高者，請檢附超高建築申請表及相關圖面。',
       },
       {
         code: '05',
         title: '申請攤位內懸升汽球',
         required: false,
-        manualSecId: 'sec-form-05',
         hint: '如需於攤位上方懸升空飄汽球，請上傳申請表與安全固定說明。',
       },
       {
         code: '06',
         title: '申請設立電視牆',
         required: false,
-        manualSecId: 'sec-form-06',
         hint: '如攤位內設有大型 LED 電視牆或視訊牆，請上傳申請表與配置圖。',
       },
       {
         code: '07',
         title: '申請設置音響設備',
         required: false,
-        manualSecId: 'sec-form-07',
         hint: '如需於攤位內架設擴音或舞台音響設備，請檢附申請表並遵守音量規範。',
       },
       {
         code: '08',
         title: '申請重型車輛入場',
         required: false,
-        manualSecId: 'sec-form-08',
         hint: '進退場期間如需大型貨車、吊車或堆高機等重型車輛入場，請上傳申請表。',
       },
       {
         code: '09',
         title: '申請展期車輛及摩托車入場',
         required: false,
-        manualSecId: 'sec-form-09',
         hint: '展覽期間如需展示車輛或摩托車進駐攤位，請檢附相關入場申請文件。',
       },
       {
         code: '10',
         title: '申請包柱美化裝潢',
         required: false,
-        manualSecId: 'sec-form-10',
         hint: '如攤位內有柱體並需進行包柱美化裝潢，請上傳申請表及設計示意圖。',
       },
     ];
@@ -1728,31 +1742,22 @@
         card.id = `doc-card-${item.code}`;
         card.dataset.code = item.code;
 
-        const isFocused = focusedItemCode === item.code;
-        if (isFocused) card.classList.add('is-handoff-target');
-
-        const isReqNow = uploadMode === 'single' ? isFocused : item.required;
-        const errMsg = uploadMode === 'single'
-          ? '請上傳至少一份已用印之表單檔案'
-          : '此項目為必繳文件，請上傳至少一份檔案';
-
         card.innerHTML = `
           <div class="q-header">
             <div class="q-title-wrap">
               <span class="q-index">${item.code}</span>
               <h3 class="q-title">
-                ${item.title}${isReqNow ? ' <span class="req-star">*</span>' : ''}
+                ${item.title}${item.required ? ' <span class="req-star">*</span>' : ''}
               </h3>
-              ${isFocused ? '<span class="handoff-target-pill">📌 本次指定上傳</span>' : ''}
             </div>
-            <span id="badge-${item.code}" class="q-badge ${isReqNow ? 'required' : 'optional'}">
-              ${isReqNow ? (uploadMode === 'single' ? '指定上傳' : '必繳項目') : '選填申請'}
+            <span id="badge-${item.code}" class="q-badge ${item.required ? 'required' : 'optional'}">
+              ${item.required ? '必繳項目' : '選填申請'}
             </span>
           </div>
-          <div class="q-helper">
+          <p class="q-helper">
             <span>${item.hint}</span>
-            <a class="q-fill-link" href="exhibitor-manual.html?openForm=${item.manualSecId}" target="_blank" rel="noopener">✏️ 線上填寫表單</a>
-          </div>
+            ${MANUAL_FORM_ID_MAP[item.code] ? `<a class="q-fill-link" href="exhibitor-manual.html?openForm=${MANUAL_FORM_ID_MAP[item.code]}" title="前往參展手冊線上填寫並印出用印">✏️ 線上填寫此表</a>` : ''}
+          </p>
 
           <div class="upload-zone" id="dropzone-${item.code}">
             <div class="upload-zone-left">
@@ -1780,7 +1785,7 @@
 
           <div class="card-error" id="error-${item.code}">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg>
-            <span>${errMsg}</span>
+            <span>此項目為必繳文件，請上傳至少一份檔案</span>
           </div>
         `;
 
@@ -1927,11 +1932,21 @@
       if (entries.length > 0) {
         badgeEl.className = 'q-badge uploaded';
         badgeEl.textContent = `已附加 ${entries.length} 份`;
+      } else if (singleFormMode && focusedItemCode === item.code) {
+        badgeEl.className = 'q-badge target';
+        badgeEl.textContent = '本次上傳目標';
       } else {
-        const isReqNow = uploadMode === 'single' ? focusedItemCode === item.code : item.required;
-        badgeEl.className = `q-badge ${isReqNow ? 'required' : 'optional'}`;
-        badgeEl.textContent = isReqNow ? (uploadMode === 'single' ? '指定上傳' : '必繳項目') : '選填申請';
+        badgeEl.className = `q-badge ${item.required ? 'required' : 'optional'}`;
+        badgeEl.textContent = item.required ? '必繳項目' : '選填申請';
       }
+    }
+
+    function getActiveRequiredItems() {
+      if (singleFormMode && focusedItemCode) {
+        const target = DOC_ITEMS.find((d) => d.code === focusedItemCode);
+        if (target) return [target];
+      }
+      return DOC_ITEMS.filter((d) => d.required);
     }
 
     function clearCardError(code) {
@@ -1950,6 +1965,27 @@
       };
     }
 
+    function loadSharedProfile() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_SHARED_KEY) || '{}') || {};
+      } catch (e) {
+        return {};
+      }
+    }
+
+    function saveBasicToSharedProfile() {
+      try {
+        const info = getBasicInfoValues();
+        const shared = loadSharedProfile();
+        if (info.company) shared.company_name = info.company;
+        if (info.booth) shared.booth_no = info.booth;
+        if (info.contact) shared.contact_name = info.contact;
+        if (info.phone) shared.contact_mobile = info.phone;
+        if (info.email) shared.email = info.email;
+        localStorage.setItem(STORAGE_SHARED_KEY, JSON.stringify(shared));
+      } catch (e) {}
+    }
+
     function isValidEmail(email) {
       return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
     }
@@ -1963,33 +1999,24 @@
       if (info.phone) basicDone++;
       if (isValidEmail(info.email)) basicDone++;
 
+      const requiredItems = getActiveRequiredItems();
+      const reqDocsDone = requiredItems.filter((d) => filesByItem[d.code].length > 0).length;
       const totalFiles = Object.values(filesByItem).reduce((sum, arr) => sum + arr.length, 0);
-      const reqLabelEl = document.getElementById('req-label');
-      const reqCountEl = document.getElementById('req-count');
-      const pill = document.getElementById('top-progress-pill');
 
-      let totalReq;
-      let totalDone;
-
-      if (uploadMode === 'single') {
-        const docDone = totalFiles > 0 ? 1 : 0;
-        totalReq = 6; // 5 basic fields + at least 1 uploaded file
-        totalDone = basicDone + docDone;
-        if (reqLabelEl) reqLabelEl.textContent = focusedItemCode ? `單表上傳(${focusedItemCode})` : '單表上傳';
-        reqCountEl.textContent = `${docDone}/1`;
-        pill.classList.toggle('all-ready', docDone === 1);
-      } else {
-        const requiredItems = DOC_ITEMS.filter((d) => d.required);
-        const reqDocsDone = requiredItems.filter((d) => filesByItem[d.code].length > 0).length;
-        totalReq = 5 + requiredItems.length;
-        totalDone = basicDone + reqDocsDone;
-        if (reqLabelEl) reqLabelEl.textContent = '必繳文件';
-        reqCountEl.textContent = `${reqDocsDone}/${requiredItems.length}`;
-        pill.classList.toggle('all-ready', reqDocsDone === requiredItems.length);
-      }
-
+      const totalReq = 5 + requiredItems.length;
+      const totalDone = basicDone + reqDocsDone;
       const pct = Math.round((totalDone / totalReq) * 100);
+
+      const reqLabelEl = document.getElementById('req-label');
+      if (reqLabelEl) {
+        reqLabelEl.textContent = (singleFormMode && focusedItemCode) ? `本次上傳` : `必繳文件`;
+      }
+      document.getElementById('req-count').textContent = `${reqDocsDone}/${requiredItems.length}`;
       document.getElementById('total-file-count').textContent = String(totalFiles);
+
+      const pill = document.getElementById('top-progress-pill');
+      pill.classList.toggle('all-ready', reqDocsDone === requiredItems.length);
+
       document.getElementById('footer-progress-fill').style.width = `${pct}%`;
       document.getElementById('footer-progress-text').textContent = `必填完成 ${totalDone} / ${totalReq}`;
     }
@@ -2019,40 +2046,135 @@
       const basicCard = document.querySelector('[data-card="basic-info"]');
       basicCard.classList.toggle('has-error', basicHasError);
 
-      document.querySelectorAll('.g-card[data-code]').forEach((c) => c.classList.remove('has-error'));
-
-      if (uploadMode === 'single') {
-        const totalFiles = Object.values(filesByItem).reduce((sum, arr) => sum + arr.length, 0);
-        if (totalFiles === 0) {
-          const targetCode = focusedItemCode || '01';
-          const card = document.getElementById(`doc-card-${targetCode}`);
-          if (card) {
-            card.classList.add('has-error');
-            if (!firstErrorEl) firstErrorEl = card;
-          }
+      const requiredCodes = new Set(getActiveRequiredItems().map((d) => d.code));
+      DOC_ITEMS.forEach((item) => {
+        const card = document.getElementById(`doc-card-${item.code}`);
+        if (!requiredCodes.has(item.code)) {
+          card.classList.remove('has-error');
+          return;
         }
-      } else {
-        DOC_ITEMS.forEach((item) => {
-          if (!item.required) return;
-          const ok = filesByItem[item.code].length > 0;
-          const card = document.getElementById(`doc-card-${item.code}`);
-          card.classList.toggle('has-error', !ok);
-          if (!ok && !firstErrorEl) {
-            firstErrorEl = card;
-          }
-        });
-      }
+        const ok = filesByItem[item.code].length > 0;
+        card.classList.toggle('has-error', !ok);
+        if (!ok && !firstErrorEl) {
+          firstErrorEl = card;
+        }
+      });
 
       if (firstErrorEl) {
         firstErrorEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
         showToast(
-          uploadMode === 'single'
-            ? '請完成必填基本資料，並上傳至少一份已用印之表單檔案'
+          singleFormMode && focusedItemCode
+            ? `請完成必填基本資料並上傳項目 ${focusedItemCode} 用印檔案`
             : '請完成所有標示 * 的必填資料與必繳文件'
         );
         return false;
       }
       return true;
+    }
+
+    function syncFocusUI() {
+      const banner = document.getElementById('handoff-banner');
+      const pill = document.getElementById('handoff-pill');
+      const titleText = document.getElementById('handoff-title-text');
+      const descText = document.getElementById('handoff-desc-text');
+      const toggleBtn = document.getElementById('handoff-toggle-mode-btn');
+      const jumpBtn = document.getElementById('handoff-jump-btn');
+      const editLink = document.getElementById('handoff-edit-form-link');
+      const targetItem = DOC_ITEMS.find((d) => d.code === focusedItemCode);
+
+      DOC_ITEMS.forEach((item) => {
+        const card = document.getElementById(`doc-card-${item.code}`);
+        if (!card) return;
+        const isTarget = Boolean(focusedItemCode) && item.code === focusedItemCode;
+        card.classList.toggle('is-focused-target', isTarget);
+        card.classList.toggle('is-hidden-by-focus', Boolean(singleFormMode && focusedItemCode && !isTarget));
+        card.classList.remove('has-error');
+        renderFileList(item.code);
+      });
+
+      if (banner && targetItem) {
+        banner.classList.add('is-visible');
+        if (singleFormMode) {
+          pill.textContent = '單表快速上傳模式';
+          titleText.textContent = `項目 ${targetItem.code}：${targetItem.title}`;
+          descText.textContent = '已自動帶入您在參展手冊填寫的廠商資料。確認基本資料無誤後，即可直接上傳此份已加蓋公司大小章之掃描檔或照片（不需等待其他表單）。';
+          toggleBtn.textContent = '📋 顯示全部 10 項表單（一次繳交）';
+        } else {
+          pill.textContent = '完整繳交模式';
+          titleText.textContent = `已鎖定項目 ${targetItem.code}：${targetItem.title}`;
+          descText.textContent = '目前顯示全部 10 項表單（項目 01、02 為必繳項目），您可一次上傳多份用印文件。';
+          toggleBtn.textContent = `🎯 僅顯示項目 ${targetItem.code}（單表上傳）`;
+        }
+        jumpBtn.style.display = 'inline-flex';
+        const formTarget = focusedManualFormId || MANUAL_FORM_ID_MAP[targetItem.code] || '';
+        if (formTarget) {
+          editLink.href = `exhibitor-manual.html?openForm=${encodeURIComponent(formTarget)}`;
+          editLink.style.display = 'inline-flex';
+        }
+      } else if (banner) {
+        banner.classList.remove('is-visible');
+      }
+
+      updateProgress();
+    }
+
+    function applyHandoffFromParams() {
+      const params = new URLSearchParams(window.location.search);
+      const shared = loadSharedProfile();
+
+      const prefillMap = [
+        ['input-company', params.get('company') || shared.company_name || ''],
+        ['input-booth', params.get('booth') || shared.booth_no || ''],
+        ['input-contact', params.get('contact') || shared.contact_name || ''],
+        ['input-phone', params.get('phone') || shared.contact_mobile || shared.company_phone || ''],
+        ['input-email', params.get('email') || shared.email || ''],
+      ];
+
+      let prefilledCount = 0;
+      prefillMap.forEach(([id, val]) => {
+        const el = document.getElementById(id);
+        if (el && val && !el.value.trim()) {
+          el.value = val.trim();
+          prefilledCount++;
+        }
+      });
+
+      const itemParam = (params.get('item') || '').trim().padStart(2, '0');
+      const formParam = (params.get('form') || '').trim();
+      const validItem = DOC_ITEMS.find((d) => d.code === itemParam);
+
+      if (validItem) {
+        focusedItemCode = validItem.code;
+        focusedManualFormId = formParam || MANUAL_FORM_ID_MAP[validItem.code] || '';
+        singleFormMode = true;
+        syncFocusUI();
+
+        const info = getBasicInfoValues();
+        const allBasicReady = Boolean(info.company && info.booth && info.contact && info.phone && isValidEmail(info.email));
+        setTimeout(() => {
+          if (allBasicReady) {
+            const targetCard = document.getElementById(`doc-card-${focusedItemCode}`);
+            if (targetCard) {
+              setActiveCard(targetCard);
+              targetCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
+          } else {
+            const firstEmpty = ['input-company', 'input-booth', 'input-contact', 'input-phone', 'input-email']
+              .map((id) => document.getElementById(id))
+              .find((el) => el && !el.value.trim());
+            if (firstEmpty) {
+              firstEmpty.scrollIntoView({ behavior: 'smooth', block: 'center' });
+              firstEmpty.focus();
+            }
+          }
+        }, 200);
+        showToast(`已帶入參展手冊資料，請上傳項目 ${validItem.code} 用印檔案`);
+      } else if (prefilledCount > 0 && params.get('from') === 'manual') {
+        updateProgress();
+        showToast('已自動帶入參展手冊之廠商基本資料');
+      } else {
+        updateProgress();
+      }
     }
 
     function fileToBase64(file) {
@@ -2319,183 +2441,36 @@
       return new Promise((resolve) => setTimeout(resolve, ms));
     }
 
-    function loadSharedProfile() {
-      try {
-        return JSON.parse(localStorage.getItem(STORAGE_SHARED_KEY) || '{}') || {};
-      } catch (e) {
-        return {};
-      }
-    }
-
-    function syncSharedProfileFromInputs() {
-      const info = getBasicInfoValues();
-      const shared = loadSharedProfile();
-      let changed = false;
-      const map = [
-        ['company_name', info.company],
-        ['booth_no', info.booth],
-        ['contact_name', info.contact],
-        ['contact_mobile', info.phone],
-        ['email', info.email],
-      ];
-      map.forEach(([key, val]) => {
-        if (val && shared[key] !== val) {
-          shared[key] = val;
-          changed = true;
-        }
-      });
-      if (changed) {
-        try {
-          localStorage.setItem(STORAGE_SHARED_KEY, JSON.stringify(shared));
-        } catch (e) {}
-      }
-    }
-
-    function updateHandoffBannerUI(fromManual, autoFilledCount) {
-      const banner = document.getElementById('manual-handoff-banner');
-      const titleEl = document.getElementById('handoff-title');
-      const descEl = document.getElementById('handoff-desc');
-      const jumpBtn = document.getElementById('handoff-jump-btn');
-      const toggleBtn = document.getElementById('handoff-mode-toggle');
-      if (!banner) return;
-
-      const targetItem = DOC_ITEMS.find((d) => d.code === focusedItemCode) || null;
-      if (!fromManual && !targetItem && autoFilledCount === 0) {
-        banner.classList.remove('is-visible');
-        return;
-      }
-
-      banner.classList.add('is-visible');
-      const missingEmail = !isValidEmail(document.getElementById('input-email').value.trim());
-
-      if (targetItem) {
-        titleEl.textContent = `📤 已定位至【項目 ${targetItem.code} ${targetItem.title}】`;
-        if (uploadMode === 'single') {
-          descEl.textContent =
-            (autoFilledCount > 0 ? `已自動帶入 ${autoFilledCount} 項廠商基本資料。` : '') +
-            (missingEmail ? '請先補填接收收執聯的 Email，' : '確認下方基本資料無誤後，') +
-            '即可直接上傳本表單加蓋公司大小章後之掃描檔或照片（單表上傳模式不強制同時繳交其他必繳表單）。';
-          toggleBtn.textContent = '切換為整批繳交模式（須含 01、02）';
-        } else {
-          descEl.textContent =
-            (autoFilledCount > 0 ? `已自動帶入 ${autoFilledCount} 項廠商基本資料。` : '') +
-            '目前已切換為「整批繳交模式」，可一次上傳必繳項目 01、02 及其他申請表單。';
-          toggleBtn.textContent = `切換回單表上傳模式（僅須上傳項目 ${targetItem.code}）`;
-        }
-        jumpBtn.style.display = 'inline-flex';
-        jumpBtn.textContent = `⬇ 前往項目 ${targetItem.code} 上傳區`;
-        toggleBtn.style.display = 'inline-flex';
-      } else {
-        titleEl.textContent = '✅ 已從《2027 參展手冊》自動帶入廠商基本資料';
-        descEl.textContent =
-          (autoFilledCount > 0 ? `已帶入 ${autoFilledCount} 項基本資料。` : '') +
-          '請確認聯絡資訊與 Email 後，於下方上傳已加蓋公司大小章之掃描檔或照片。';
-        jumpBtn.style.display = 'none';
-        toggleBtn.style.display = 'none';
-      }
-    }
-
-    function applyManualHandoff() {
-      const params = new URLSearchParams(window.location.search);
-      const fromManual = params.get('from') === 'manual';
-      const rawItem = (params.get('item') || '').trim().padStart(2, '0');
-      const formSec = (params.get('form') || '').trim();
-
-      if (formSec) {
-        const backLink = document.getElementById('back-to-manual-link');
-        if (backLink) {
-          backLink.href = `exhibitor-manual.html?openForm=${encodeURIComponent(formSec)}`;
-        }
-      }
-
-      if (params.get('item') && DOC_ITEMS.some((d) => d.code === rawItem)) {
-        focusedItemCode = rawItem;
-        uploadMode = 'single';
-      }
-
-      const shared = loadSharedProfile();
-      const fillMap = [
-        ['input-company', params.get('company') || shared.company_name || ''],
-        ['input-booth', params.get('booth') || shared.booth_no || ''],
-        ['input-contact', params.get('contact') || shared.contact_name || ''],
-        ['input-phone', params.get('phone') || shared.contact_mobile || shared.company_phone || ''],
-        ['input-email', params.get('email') || shared.email || ''],
-      ];
-
-      let autoFilledCount = 0;
-      fillMap.forEach(([id, val]) => {
-        const el = document.getElementById(id);
-        const trimmed = String(val || '').trim();
-        if (el && trimmed && !el.value.trim()) {
-          el.value = trimmed;
-          autoFilledCount++;
-        }
-      });
-
-      if (autoFilledCount > 0) {
-        syncSharedProfileFromInputs();
-      }
-
-      return { fromManual, autoFilledCount };
-    }
-
     // Initialize
     document.addEventListener('DOMContentLoaded', () => {
-      const { fromManual, autoFilledCount } = applyManualHandoff();
       renderDocCards();
       updateDriveStatusUI();
-      updateHandoffBannerUI(fromManual, autoFilledCount);
-      updateProgress();
+      applyHandoffFromParams();
 
-      const jumpBtn = document.getElementById('handoff-jump-btn');
-      if (jumpBtn) {
-        jumpBtn.addEventListener('click', () => {
-          if (!focusedItemCode) return;
-          const card = document.getElementById(`doc-card-${focusedItemCode}`);
-          if (card) {
-            setActiveCard(card);
-            card.scrollIntoView({ behavior: 'smooth', block: 'center' });
-          }
-        });
-      }
-
-      const modeToggleBtn = document.getElementById('handoff-mode-toggle');
-      if (modeToggleBtn) {
-        modeToggleBtn.addEventListener('click', () => {
-          uploadMode = uploadMode === 'single' ? 'batch' : 'single';
-          renderDocCards();
-          DOC_ITEMS.forEach((item) => renderFileList(item.code));
-          updateHandoffBannerUI(fromManual, autoFilledCount);
-          updateProgress();
-          showToast(uploadMode === 'single' ? '已切換為單表上傳模式' : '已切換為整批繳交模式');
-        });
-      }
-
-      if (focusedItemCode) {
-        const info = getBasicInfoValues();
-        const allBasicReady =
-          info.company && info.booth && info.contact && info.phone && isValidEmail(info.email);
-        if (allBasicReady) {
-          setTimeout(() => {
-            const card = document.getElementById(`doc-card-${focusedItemCode}`);
-            if (card) {
-              setActiveCard(card);
-              card.scrollIntoView({ behavior: 'smooth', block: 'center' });
-            }
-          }, 180);
-        }
-      }
-
-      // Active card highlight on basic info inputs + keep shared profile synced
+      // Active card highlight on basic info inputs + sync back to shared profile
       const basicCard = document.querySelector('[data-card="basic-info"]');
       basicCard.querySelectorAll('.g-input').forEach((input) => {
         input.addEventListener('focus', () => setActiveCard(basicCard));
         input.addEventListener('input', () => {
           const group = input.closest('.field-group');
           if (group) group.classList.remove('invalid');
-          syncSharedProfileFromInputs();
+          saveBasicToSharedProfile();
           updateProgress();
         });
+      });
+
+      document.getElementById('handoff-jump-btn')?.addEventListener('click', () => {
+        if (!focusedItemCode) return;
+        const targetCard = document.getElementById(`doc-card-${focusedItemCode}`);
+        if (targetCard) {
+          setActiveCard(targetCard);
+          targetCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+      });
+
+      document.getElementById('handoff-toggle-mode-btn')?.addEventListener('click', () => {
+        singleFormMode = !singleFormMode;
+        syncFocusUI();
       });
 
       document.getElementById('safety-upload-form').addEventListener('submit', handleSubmit);

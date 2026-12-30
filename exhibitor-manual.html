@@ -1931,11 +1931,6 @@
       background: rgba(16, 185, 129, 0.2);
       border-color: rgba(16, 185, 129, 0.45);
     }
-    #sec-deadlines .att-fill-btn,
-    #sec-deadlines .att-filled-dot,
-    #sec-deadlines .att-dl-btn {
-      display: none !important;
-    }
 
     /* Modal Fill / Export Toolbar */
     .fm-action-bar {
@@ -2054,6 +2049,7 @@
       background: #059669;
       border-color: #059669;
       color: #fff;
+      font-weight: 700;
     }
     .fm-tool-btn.upload:hover {
       background: #047857;
@@ -2102,7 +2098,7 @@
       align-items: center;
       padding: 2px 9px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.8);
+      background: rgba(255, 255, 255, 0.85);
       border: 1px solid #a7f3d0;
       color: #065f46;
       font-size: 12px;
@@ -2151,48 +2147,67 @@
     .fm-upload-cta:active {
       transform: translateY(0);
     }
+
+    /* Forms Hub Upload Workflow Banner */
     .hub-upload-banner {
       display: flex;
       align-items: center;
       justify-content: space-between;
       flex-wrap: wrap;
-      gap: 10px 16px;
+      gap: 12px 16px;
+      padding: 14px 18px;
       margin: 0 0 16px;
-      padding: 12px 16px;
-      border-radius: 10px;
+      border-radius: 12px;
       background: linear-gradient(135deg, #ecfdf5 0%, #eff6ff 100%);
-      border: 1px solid #a7f3d0;
+      border: 1.5px solid #a7f3d0;
     }
     [data-theme="dark"] .hub-upload-banner {
-      background: linear-gradient(135deg, rgba(6, 78, 59, 0.45) 0%, rgba(30, 58, 138, 0.35) 100%);
+      background: linear-gradient(135deg, rgba(6, 78, 59, 0.4) 0%, rgba(30, 58, 138, 0.32) 100%);
       border-color: rgba(16, 185, 129, 0.4);
     }
-    .hub-upload-banner-text {
-      font-size: 13.5px;
-      color: #064e3b;
+    .hub-upload-info {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .hub-upload-title {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: #065f46;
+    }
+    [data-theme="dark"] .hub-upload-title {
+      color: #6ee7b7;
+    }
+    .hub-upload-sub {
+      font-size: 12.5px;
+      color: var(--ink-soft);
       line-height: 1.5;
     }
-    [data-theme="dark"] .hub-upload-banner-text {
-      color: #d1fae5;
-    }
-    .hub-upload-banner-btn {
+    .hub-upload-btn {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 8px 16px;
-      border-radius: 8px;
-      background: #059669;
-      color: #fff !important;
-      text-decoration: none;
+      padding: 9px 16px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, #059669 0%, #0d9488 100%);
+      color: #fff;
       font-size: 13px;
       font-weight: 700;
-      box-shadow: 0 2px 6px rgba(5, 150, 105, 0.25);
-      transition: background 0.15s ease, transform 0.12s ease;
+      text-decoration: none;
+      box-shadow: 0 2px 8px rgba(5, 150, 105, 0.28);
+      transition: transform 0.12s ease, box-shadow 0.15s ease, filter 0.15s ease;
       white-space: nowrap;
     }
-    .hub-upload-banner-btn:hover {
-      background: #047857;
+    .hub-upload-btn:hover {
+      filter: brightness(1.06);
+      box-shadow: 0 4px 12px rgba(5, 150, 105, 0.38);
       transform: translateY(-1px);
+      text-decoration: none;
+    }
+    @media (max-width: 640px) {
+      .fm-upload-bar { padding: 8px 12px; }
+      .fm-upload-cta { width: 100%; justify-content: center; }
+      .hub-upload-btn { width: 100%; justify-content: center; }
     }
 
     /* Export Dropdown */
@@ -2457,8 +2472,6 @@
       .att-fill-btn,
       .att-filled-dot,
       .fm-action-bar,
-      .fm-upload-bar,
-      .hub-upload-banner,
       .fi-stamp-hint,
       .fi-row-add,
       .fi-row-del,
@@ -2500,654 +2513,6 @@
         color: #0f172a !important;
         border-color: #475569 !important;
       }
-      #sec-safety-upload,
-      .su-modal-backdrop,
-      .su-toast {
-        display: none !important;
-      }
-    }
-
-    /* ===== Embedded Safety Upload Center (.su-*) ===== */
-    .tag-upload {
-      background: #ecfdf5;
-      color: #047857;
-      border: 1px solid #a7f3d0;
-    }
-    [data-theme="dark"] .tag-upload {
-      background: rgba(16, 185, 129, 0.16);
-      color: #6ee7b7;
-      border-color: rgba(16, 185, 129, 0.4);
-    }
-    .su-top-strip {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 10px 14px;
-      padding: 12px 16px;
-      border-radius: 10px;
-      background: linear-gradient(135deg, #ecfdf5 0%, #eff6ff 100%);
-      border: 1px solid #a7f3d0;
-      margin-bottom: 16px;
-    }
-    [data-theme="dark"] .su-top-strip {
-      background: linear-gradient(135deg, rgba(6, 78, 59, 0.45) 0%, rgba(30, 58, 138, 0.32) 100%);
-      border-color: rgba(16, 185, 129, 0.38);
-    }
-    .su-status-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 12.5px;
-      font-weight: 600;
-      color: #047857;
-      background: #d1fae5;
-      border: 1px solid #6ee7b7;
-      padding: 4px 10px;
-      border-radius: 999px;
-    }
-    [data-theme="dark"] .su-status-pill {
-      background: rgba(16, 185, 129, 0.2);
-      color: #6ee7b7;
-      border-color: rgba(16, 185, 129, 0.45);
-    }
-    .su-progress-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 12.5px;
-      font-weight: 600;
-      padding: 4px 12px;
-      border-radius: 999px;
-      background: var(--surface, #fff);
-      border: 1px solid var(--border, #cbd5e1);
-      color: var(--ink-secondary, #475569);
-    }
-    .su-progress-pill strong { color: #2563eb; }
-    .su-progress-pill.all-ready {
-      background: #ecfdf5;
-      border-color: #6ee7b7;
-      color: #047857;
-    }
-    .su-progress-pill.all-ready strong { color: #047857; }
-    [data-theme="dark"] .su-progress-pill {
-      background: #0f172a;
-      border-color: #334155;
-      color: #cbd5e1;
-    }
-    [data-theme="dark"] .su-progress-pill strong { color: #38bdf8; }
-    [data-theme="dark"] .su-progress-pill.all-ready {
-      background: rgba(16, 185, 129, 0.2);
-      border-color: rgba(16, 185, 129, 0.5);
-      color: #6ee7b7;
-    }
-    .su-ext-link {
-      font-size: 12.5px;
-      font-weight: 600;
-      color: #2563eb;
-      text-decoration: none;
-    }
-    .su-ext-link:hover { text-decoration: underline; }
-    [data-theme="dark"] .su-ext-link { color: #38bdf8; }
-
-    .su-handoff-banner {
-      display: none;
-      padding: 14px 18px;
-      border-radius: 10px;
-      background: #ecfdf5;
-      border: 1.5px solid #34d399;
-      margin-bottom: 16px;
-    }
-    .su-handoff-banner.is-visible { display: block; }
-    [data-theme="dark"] .su-handoff-banner {
-      background: rgba(6, 78, 59, 0.45);
-      border-color: #10b981;
-    }
-    .su-handoff-title {
-      margin: 0 0 4px;
-      font-size: 15px;
-      font-weight: 700;
-      color: #065f46;
-    }
-    .su-handoff-desc {
-      margin: 0;
-      font-size: 13px;
-      color: #047857;
-      line-height: 1.55;
-    }
-    [data-theme="dark"] .su-handoff-title { color: #a7f3d0; }
-    [data-theme="dark"] .su-handoff-desc { color: #d1fae5; }
-    .su-handoff-actions {
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 10px;
-    }
-    .su-btn-sm {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      padding: 5px 12px;
-      border-radius: 7px;
-      font-family: inherit;
-      font-size: 12.5px;
-      font-weight: 600;
-      cursor: pointer;
-      border: 1px solid #a7f3d0;
-      background: #fff;
-      color: #065f46;
-      transition: background 0.14s ease;
-    }
-    .su-btn-sm:hover { background: #f0fdf4; }
-    .su-btn-sm.primary {
-      background: #059669;
-      border-color: #059669;
-      color: #fff;
-    }
-    .su-btn-sm.primary:hover { background: #047857; }
-    [data-theme="dark"] .su-btn-sm {
-      background: #0f172a;
-      border-color: rgba(16, 185, 129, 0.45);
-      color: #a7f3d0;
-    }
-    [data-theme="dark"] .su-btn-sm.primary {
-      background: #059669;
-      border-color: #10b981;
-      color: #fff;
-    }
-
-    .su-card {
-      position: relative;
-      background: var(--surface, #ffffff);
-      border: 1px solid var(--border, #e2e8f0);
-      border-radius: 12px;
-      padding: 18px 20px;
-      margin-bottom: 14px;
-      transition: border-color 0.18s ease, box-shadow 0.18s ease;
-    }
-    [data-theme="dark"] .su-card {
-      background: #1e293b;
-      border-color: #334155;
-    }
-    .su-card.has-error {
-      border-color: #dc2626;
-      box-shadow: 0 0 0 2px rgba(220, 38, 38, 0.14);
-    }
-    .su-card.is-target {
-      border-color: #10b981;
-      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.2);
-    }
-    .su-card-sec-title {
-      margin: 0 0 4px;
-      font-size: 16px;
-      font-weight: 700;
-      color: var(--ink-primary, #0f172a);
-    }
-    .su-card-sec-sub {
-      margin: 0 0 14px;
-      font-size: 13px;
-      color: var(--ink-secondary, #64748b);
-    }
-    .su-info-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 14px 18px;
-    }
-    .su-field {
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
-    }
-    .su-field.full { grid-column: 1 / -1; }
-    .su-label {
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--ink-primary, #1e293b);
-    }
-    .su-req { color: #dc2626; font-weight: 700; }
-    .su-input {
-      width: 100%;
-      padding: 8px 11px;
-      border-radius: 8px;
-      border: 1px solid #cbd5e1;
-      background: #fff;
-      color: #0f172a;
-      font-family: inherit;
-      font-size: 14px;
-      outline: none;
-      transition: border-color 0.15s, box-shadow 0.15s;
-    }
-    .su-input:focus {
-      border-color: #2563eb;
-      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
-    }
-    [data-theme="dark"] .su-input {
-      background: #0f172a;
-      border-color: #475569;
-      color: #f1f5f9;
-    }
-    [data-theme="dark"] .su-input:focus {
-      border-color: #38bdf8;
-      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.18);
-    }
-    .su-field.invalid .su-input { border-color: #dc2626; }
-    .su-err-msg {
-      display: none;
-      font-size: 12px;
-      color: #dc2626;
-      font-weight: 600;
-      margin-top: 2px;
-    }
-    .su-field.invalid .su-err-msg,
-    .su-card.has-error .su-card-err { display: block; }
-    .su-card-err {
-      display: none;
-      margin-top: 10px;
-      font-size: 12.5px;
-      color: #dc2626;
-      font-weight: 600;
-    }
-
-    .su-q-head {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 6px;
-      flex-wrap: wrap;
-    }
-    .su-q-left {
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-    .su-q-code {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      min-width: 26px;
-      height: 22px;
-      padding: 0 7px;
-      border-radius: 5px;
-      background: #eff6ff;
-      color: #1d4ed8;
-      font-size: 12px;
-      font-weight: 700;
-    }
-    [data-theme="dark"] .su-q-code {
-      background: rgba(56, 189, 248, 0.18);
-      color: #7dd3fc;
-    }
-    .su-q-title {
-      margin: 0;
-      font-size: 15px;
-      font-weight: 700;
-      color: var(--ink-primary, #0f172a);
-    }
-    .su-target-pill {
-      font-size: 11px;
-      font-weight: 700;
-      padding: 2px 8px;
-      border-radius: 999px;
-      background: #d1fae5;
-      color: #065f46;
-      border: 1px solid #6ee7b7;
-    }
-    .su-q-right {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-    .su-fill-trigger {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      padding: 3px 9px;
-      border-radius: 6px;
-      border: 1px solid #bfdbfe;
-      background: #eff6ff;
-      color: #1d4ed8;
-      font-family: inherit;
-      font-size: 12px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-    .su-fill-trigger:hover { background: #dbeafe; }
-    [data-theme="dark"] .su-fill-trigger {
-      background: rgba(56, 189, 248, 0.15);
-      border-color: rgba(56, 189, 248, 0.4);
-      color: #7dd3fc;
-    }
-    .su-badge {
-      font-size: 11px;
-      font-weight: 700;
-      padding: 2px 9px;
-      border-radius: 999px;
-      white-space: nowrap;
-    }
-    .su-badge.required { background: #fee2e2; color: #b91c1c; }
-    .su-badge.optional { background: #f1f5f9; color: #475569; border: 1px solid #cbd5e1; }
-    .su-badge.uploaded { background: #dcfce7; color: #15803d; border: 1px solid #86efac; }
-    [data-theme="dark"] .su-badge.required { background: rgba(239, 68, 68, 0.2); color: #fca5a5; }
-    [data-theme="dark"] .su-badge.optional { background: #0f172a; color: #94a3b8; border-color: #334155; }
-    [data-theme="dark"] .su-badge.uploaded { background: rgba(16, 185, 129, 0.2); color: #6ee7b7; border-color: rgba(16, 185, 129, 0.45); }
-
-    .su-q-hint {
-      margin: 0 0 12px;
-      font-size: 12.5px;
-      color: var(--ink-secondary, #64748b);
-    }
-    .su-dropzone {
-      border: 1.5px dashed #94a3b8;
-      border-radius: 8px;
-      padding: 12px 14px;
-      background: #f8fafc;
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      flex-wrap: wrap;
-      transition: border-color 0.15s, background 0.15s;
-    }
-    .su-dropzone.drag-over {
-      border-color: #059669;
-      background: #ecfdf5;
-    }
-    [data-theme="dark"] .su-dropzone {
-      background: #0f172a;
-      border-color: #475569;
-    }
-    [data-theme="dark"] .su-dropzone.drag-over {
-      border-color: #10b981;
-      background: rgba(6, 78, 59, 0.4);
-    }
-    .su-pick-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 7px 14px;
-      border-radius: 7px;
-      border: 1px solid #cbd5e1;
-      background: #fff;
-      color: #1d4ed8;
-      font-family: inherit;
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-    .su-pick-btn:hover { background: #eff6ff; border-color: #93c5fd; }
-    [data-theme="dark"] .su-pick-btn {
-      background: #1e293b;
-      border-color: #475569;
-      color: #7dd3fc;
-    }
-    .su-drop-hint {
-      font-size: 12px;
-      color: var(--ink-secondary, #64748b);
-    }
-    .su-file-list {
-      display: flex;
-      flex-direction: column;
-      gap: 7px;
-      margin-top: 10px;
-    }
-    .su-file-list:empty { display: none; }
-    .su-file-chip {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 7px 11px;
-      border-radius: 8px;
-      border: 1px solid #cbd5e1;
-      background: #fff;
-    }
-    [data-theme="dark"] .su-file-chip {
-      background: #0f172a;
-      border-color: #334155;
-    }
-    .su-file-info {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      min-width: 0;
-      flex: 1;
-    }
-    .su-file-thumb {
-      width: 32px;
-      height: 32px;
-      border-radius: 5px;
-      object-fit: cover;
-      border: 1px solid #cbd5e1;
-      flex-shrink: 0;
-    }
-    .su-file-ico {
-      width: 32px;
-      height: 32px;
-      border-radius: 5px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 10px;
-      font-weight: 800;
-      flex-shrink: 0;
-      background: #e2e8f0;
-      color: #334155;
-    }
-    .su-file-ico.pdf { background: #fee2e2; color: #b91c1c; }
-    .su-file-ico.doc { background: #dbeafe; color: #1d4ed8; }
-    .su-file-meta {
-      min-width: 0;
-      display: flex;
-      flex-direction: column;
-    }
-    .su-file-name {
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--ink-primary, #0f172a);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .su-file-size { font-size: 11.5px; color: var(--ink-secondary, #64748b); }
-    .su-file-rm {
-      border: none;
-      background: transparent;
-      color: #64748b;
-      width: 26px;
-      height: 26px;
-      border-radius: 50%;
-      cursor: pointer;
-      font-size: 15px;
-      flex-shrink: 0;
-    }
-    .su-file-rm:hover { background: #fee2e2; color: #dc2626; }
-
-    .su-footer {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-top: 18px;
-      padding: 16px 18px;
-      border-radius: 12px;
-      background: var(--surface, #fff);
-      border: 1px solid var(--border, #e2e8f0);
-    }
-    [data-theme="dark"] .su-footer {
-      background: #1e293b;
-      border-color: #334155;
-    }
-    .su-submit-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 10px 22px;
-      border: none;
-      border-radius: 9px;
-      background: linear-gradient(135deg, #059669 0%, #0d9488 100%);
-      color: #fff;
-      font-family: inherit;
-      font-size: 14px;
-      font-weight: 700;
-      cursor: pointer;
-      box-shadow: 0 3px 10px rgba(5, 150, 105, 0.3);
-      transition: transform 0.12s, filter 0.15s;
-    }
-    .su-submit-btn:hover { filter: brightness(1.06); transform: translateY(-1px); }
-    .su-clear-btn {
-      padding: 8px 14px;
-      border-radius: 8px;
-      border: 1px solid #cbd5e1;
-      background: transparent;
-      color: var(--ink-secondary, #475569);
-      font-family: inherit;
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-    .su-clear-btn:hover { background: #fee2e2; border-color: #fca5a5; color: #b91c1c; }
-    .su-progress-wrap {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-    .su-progress-track {
-      width: 130px;
-      height: 8px;
-      border-radius: 999px;
-      background: #dbeafe;
-      overflow: hidden;
-    }
-    .su-progress-fill {
-      height: 100%;
-      width: 0%;
-      background: #059669;
-      transition: width 0.25s ease;
-    }
-    .su-progress-txt {
-      font-size: 12.5px;
-      font-weight: 600;
-      color: var(--ink-secondary, #475569);
-    }
-
-    .su-receipt { display: none; }
-    .su-receipt.is-visible { display: block; }
-    .su-receipt-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 10px 16px;
-      padding: 14px 16px;
-      border-radius: 10px;
-      background: #f8fafc;
-      border: 1px solid #e2e8f0;
-      margin: 14px 0;
-      font-size: 13px;
-    }
-    [data-theme="dark"] .su-receipt-grid {
-      background: #0f172a;
-      border-color: #334155;
-    }
-    .su-receipt-grid span { display: block; font-size: 11.5px; color: var(--ink-secondary, #64748b); }
-    .su-receipt-files {
-      list-style: none;
-      margin: 10px 0 0;
-      padding: 0;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-    .su-receipt-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 10px 12px;
-      border: 1px solid var(--border, #e2e8f0);
-      border-radius: 8px;
-      font-size: 13px;
-    }
-
-    .su-modal-backdrop {
-      position: fixed;
-      inset: 0;
-      z-index: 3500;
-      background: rgba(15, 23, 42, 0.6);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-    }
-    .su-modal-backdrop.is-open { display: flex; }
-    .su-modal-box {
-      width: 100%;
-      max-width: 460px;
-      background: var(--surface, #fff);
-      color: var(--ink-primary, #0f172a);
-      border-radius: 14px;
-      padding: 22px 24px;
-      box-shadow: 0 18px 48px rgba(0, 0, 0, 0.28);
-    }
-    [data-theme="dark"] .su-modal-box {
-      background: #1e293b;
-      color: #f1f5f9;
-      border: 1px solid #334155;
-    }
-    .su-bar-track {
-      width: 100%;
-      height: 10px;
-      border-radius: 999px;
-      background: #dbeafe;
-      overflow: hidden;
-      margin: 12px 0;
-    }
-    .su-bar-fill {
-      height: 100%;
-      width: 0%;
-      background: #059669;
-      transition: width 0.25s ease;
-    }
-    .su-log {
-      list-style: none;
-      padding: 0;
-      margin: 10px 0 0;
-      max-height: 210px;
-      overflow-y: auto;
-      font-size: 12.5px;
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
-    }
-    .su-log li.done { color: #059669; }
-    .su-log li.err { color: #dc2626; }
-
-    .su-toast {
-      position: fixed;
-      bottom: 28px;
-      left: 50%;
-      transform: translateX(-50%) translateY(16px);
-      background: #1e293b;
-      color: #fff;
-      padding: 10px 18px;
-      border-radius: 8px;
-      font-size: 13px;
-      font-weight: 600;
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.2s, transform 0.2s;
-      z-index: 3600;
-    }
-    .su-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
-
-    @media (max-width: 640px) {
-      .su-info-grid,
-      .su-receipt-grid { grid-template-columns: 1fr; }
-      .su-footer { flex-direction: column; align-items: stretch; }
-      .su-submit-btn { justify-content: center; }
     }
   </style>
 </head>
@@ -3179,11 +2544,10 @@
         <span>手冊目錄 TOC</span>
         <span style="font-weight:500;">共 51 節</span>
       </div>
-      <details class="toc-group" open><summary>一、聯絡人・一覽大表 <span class="toc-count">3</span></summary><ul><li><a class="toc-link" href="#sec-deadlines" data-target="sec-deadlines" data-is-form="0">各項資料繳交日期</a></li><li><a class="toc-link" href="#sec-contacts" data-target="sec-contacts" data-is-form="0">業務承辦人聯絡表</a></li><li><a class="toc-link" href="#sec-bank" data-target="sec-bank" data-is-form="0">匯款資訊</a></li></ul></details>
-<details class="toc-group" open><summary>二、一鍵表單上傳系統(用大小印後上傳) <span class="toc-count">1</span></summary><ul><li><a class="toc-link" href="#sec-safety-upload" data-target="sec-safety-upload" data-is-form="0">📤 安全承諾書暨施工申請上傳</a></li></ul></details>
-<details class="toc-group" open><summary>三、參展規定事項 <span class="toc-count">21</span></summary><ul><li><a class="toc-link" href="#sec-rule-01" data-target="sec-rule-01" data-is-form="0">1. 展出日期及時間</a></li><li><a class="toc-link" href="#sec-rule-02" data-target="sec-rule-02" data-is-form="0">2. 參展廠商進場時間</a></li><li><a class="toc-link" href="#sec-rule-03" data-target="sec-rule-03" data-is-form="0">3. 展出地點</a></li><li><a class="toc-link" href="#sec-rule-04" data-target="sec-rule-04" data-is-form="0">4. 參觀辦法</a></li><li><a class="toc-link" href="#sec-rule-05" data-target="sec-rule-05" data-is-form="0">5. 展覽參展證</a></li><li><a class="toc-link" href="#sec-rule-06" data-target="sec-rule-06" data-is-form="0">6. 攤位佈置及進場時間</a></li><li><a class="toc-link" href="#sec-rule-07" data-target="sec-rule-07" data-is-form="0">7. 展品及攤位撤除時間</a></li><li><a class="toc-link" href="#sec-rule-08" data-target="sec-rule-08" data-is-form="0">8. 退展說明</a></li><li><a class="toc-link" href="#sec-rule-09" data-target="sec-rule-09" data-is-form="0">9. 水電設施</a></li><li><a class="toc-link" href="#sec-rule-10" data-target="sec-rule-10" data-is-form="0">10. 展品進出場注意事項</a></li><li><a class="toc-link" href="#sec-rule-11" data-target="sec-rule-11" data-is-form="0">11. 展出期間注意事項</a></li><li><a class="toc-link" href="#sec-rule-12" data-target="sec-rule-12" data-is-form="0">12. 攤位設備與裝潢注意事項</a></li><li><a class="toc-link" href="#sec-rule-13" data-target="sec-rule-13" data-is-form="0">13. 申請寬頻網路及電視播放</a></li><li><a class="toc-link" href="#sec-rule-14" data-target="sec-rule-14" data-is-form="0">14. 新聞稿發佈</a></li><li><a class="toc-link" href="#sec-rule-15" data-target="sec-rule-15" data-is-form="0">15. 宣傳活動暨音響、氣球</a></li><li><a class="toc-link" href="#sec-rule-16" data-target="sec-rule-16" data-is-form="0">16. 外貿協會參展一般規範</a></li><li><a class="toc-link" href="#sec-rule-17" data-target="sec-rule-17" data-is-form="0">17. 搭建二（多）層樓攤位須知</a></li><li><a class="toc-link" href="#sec-rule-18" data-target="sec-rule-18" data-is-form="0">18. 防焰材料裝修規定</a></li><li><a class="toc-link" href="#sec-rule-19" data-target="sec-rule-19" data-is-form="0">19. 展館作業技術規範</a></li><li><a class="toc-link" href="#sec-rule-20" data-target="sec-rule-20" data-is-form="0">20. 其他規定</a></li><li><a class="toc-link" href="#sec-rule-21" data-target="sec-rule-21" data-is-form="0">21. 展館公告</a></li></ul></details>
-<details class="toc-group" open><summary>四、申請表單與附件 <span class="toc-count">26</span></summary><ul><li><a class="toc-link" href="#sec-form-01" data-target="sec-form-01" data-is-form="1">FORM-01 安全衛生承諾書</a></li><li><a class="toc-link" href="#sec-form-02" data-target="sec-form-02" data-is-form="1">FORM-02 裝潢切結書</a></li><li><a class="toc-link" href="#sec-form-03-1" data-target="sec-form-03-1" data-is-form="1">FORM-03-Ⅰ 二層樓攤位須知</a></li><li><a class="toc-link" href="#sec-form-03-2" data-target="sec-form-03-2" data-is-form="1">FORM-03-Ⅱ 二層樓申請表</a></li><li><a class="toc-link" href="#sec-form-03-3" data-target="sec-form-03-3" data-is-form="1">FORM-03-Ⅲ 技師切結書</a></li><li><a class="toc-link" href="#sec-form-03-4" data-target="sec-form-03-4" data-is-form="1">FORM-03-IV 參展公司切結書</a></li><li><a class="toc-link" href="#sec-form-04-1" data-target="sec-form-04-1" data-is-form="1">FORM-04-Ⅰ 超高建築須知</a></li><li><a class="toc-link" href="#sec-form-04-2" data-target="sec-form-04-2" data-is-form="1">FORM-04-Ⅱ 超高建築申請表</a></li><li><a class="toc-link" href="#sec-form-04-3" data-target="sec-form-04-3" data-is-form="1">FORM-04-Ⅲ 技師切結書</a></li><li><a class="toc-link" href="#sec-form-04-4" data-target="sec-form-04-4" data-is-form="1">FORM-04-IV 廠商切結書</a></li><li><a class="toc-link" href="#sec-form-05" data-target="sec-form-05" data-is-form="1">FORM-05 懸升氣球申請書</a></li><li><a class="toc-link" href="#sec-form-06" data-target="sec-form-06" data-is-form="1">FORM-06 電視牆申請表</a></li><li><a class="toc-link" href="#sec-form-07" data-target="sec-form-07" data-is-form="1">FORM-07 舞台及音響申請書</a></li><li><a class="toc-link" href="#sec-form-08" data-target="sec-form-08" data-is-form="1">FORM-08 重型車輛入場表</a></li><li><a class="toc-link" href="#sec-form-09" data-target="sec-form-09" data-is-form="1">FORM-09 車輛及摩托車入場表</a></li><li><a class="toc-link" href="#sec-form-10" data-target="sec-form-10" data-is-form="1">FORM-10 包柱美化裝潢表</a></li><li><a class="toc-link" href="#sec-att-10-2" data-target="sec-att-10-2" data-is-form="1">FORM-10-Ⅱ 攤位臨柱示意圖</a></li><li><a class="toc-link" href="#sec-att-11" data-target="sec-att-11" data-is-form="1">FORM-11 水電申請與收費標準</a></li><li><a class="toc-link" href="#sec-att-12" data-target="sec-att-12" data-is-form="1">FORM-12 攤位基本設備申請表</a></li><li><a class="toc-link" href="#sec-att-13" data-target="sec-att-13" data-is-form="1">FORM-13 臨時電話租用申請書</a></li><li><a class="toc-link" href="#sec-att-14" data-target="sec-att-14" data-is-form="1">FORM-14 臨時光纖租用申請書</a></li><li><a class="toc-link" href="#sec-att-15" data-target="sec-att-15" data-is-form="1">FORM-15 放行條</a></li><li><a class="toc-link" href="#sec-att-16" data-target="sec-att-16" data-is-form="1">FORM-16 進撤場加班申請表</a></li><li><a class="toc-link" href="#sec-att-17" data-target="sec-att-17" data-is-form="1">FORM-17 進撤場檢查單</a></li><li><a class="toc-link" href="#sec-att-18-1" data-target="sec-att-18-1" data-is-form="1">FORM-18-Ⅰ 廠商新聞稿</a></li><li><a class="toc-link" href="#sec-att-18-2" data-target="sec-att-18-2" data-is-form="1">FORM-18-Ⅱ 攤位活動調查表</a></li></ul></details>
-<details class="toc-group" open><summary>五、交通與場館附圖 <span class="toc-count">1</span></summary><ul><li><a class="toc-link" href="#sec-maps" data-target="sec-maps" data-is-form="0">交通與場館附圖（附圖 1–8）</a></li></ul></details>
+      <details class="toc-group" open><summary>一、手冊總覽與聯絡 <span class="toc-count">3</span></summary><ul><li><a class="toc-link" href="#sec-deadlines" data-target="sec-deadlines" data-is-form="0">各項資料繳交日期</a></li><li><a class="toc-link" href="#sec-contacts" data-target="sec-contacts" data-is-form="0">業務承辦人聯絡表</a></li><li><a class="toc-link" href="#sec-bank" data-target="sec-bank" data-is-form="0">匯款資訊</a></li></ul></details>
+<details class="toc-group" open><summary>二、參展規定事項（1–21） <span class="toc-count">21</span></summary><ul><li><a class="toc-link" href="#sec-rule-01" data-target="sec-rule-01" data-is-form="0">1. 展出日期及時間</a></li><li><a class="toc-link" href="#sec-rule-02" data-target="sec-rule-02" data-is-form="0">2. 參展廠商進場時間</a></li><li><a class="toc-link" href="#sec-rule-03" data-target="sec-rule-03" data-is-form="0">3. 展出地點</a></li><li><a class="toc-link" href="#sec-rule-04" data-target="sec-rule-04" data-is-form="0">4. 參觀辦法</a></li><li><a class="toc-link" href="#sec-rule-05" data-target="sec-rule-05" data-is-form="0">5. 展覽參展證</a></li><li><a class="toc-link" href="#sec-rule-06" data-target="sec-rule-06" data-is-form="0">6. 攤位佈置及進場時間</a></li><li><a class="toc-link" href="#sec-rule-07" data-target="sec-rule-07" data-is-form="0">7. 展品及攤位撤除時間</a></li><li><a class="toc-link" href="#sec-rule-08" data-target="sec-rule-08" data-is-form="0">8. 退展說明</a></li><li><a class="toc-link" href="#sec-rule-09" data-target="sec-rule-09" data-is-form="0">9. 水電設施</a></li><li><a class="toc-link" href="#sec-rule-10" data-target="sec-rule-10" data-is-form="0">10. 展品進出場注意事項</a></li><li><a class="toc-link" href="#sec-rule-11" data-target="sec-rule-11" data-is-form="0">11. 展出期間注意事項</a></li><li><a class="toc-link" href="#sec-rule-12" data-target="sec-rule-12" data-is-form="0">12. 攤位設備與裝潢注意事項</a></li><li><a class="toc-link" href="#sec-rule-13" data-target="sec-rule-13" data-is-form="0">13. 申請寬頻網路及電視播放</a></li><li><a class="toc-link" href="#sec-rule-14" data-target="sec-rule-14" data-is-form="0">14. 新聞稿發佈</a></li><li><a class="toc-link" href="#sec-rule-15" data-target="sec-rule-15" data-is-form="0">15. 宣傳活動暨音響、氣球</a></li><li><a class="toc-link" href="#sec-rule-16" data-target="sec-rule-16" data-is-form="0">16. 外貿協會參展一般規範</a></li><li><a class="toc-link" href="#sec-rule-17" data-target="sec-rule-17" data-is-form="0">17. 搭建二（多）層樓攤位須知</a></li><li><a class="toc-link" href="#sec-rule-18" data-target="sec-rule-18" data-is-form="0">18. 防焰材料裝修規定</a></li><li><a class="toc-link" href="#sec-rule-19" data-target="sec-rule-19" data-is-form="0">19. 展館作業技術規範</a></li><li><a class="toc-link" href="#sec-rule-20" data-target="sec-rule-20" data-is-form="0">20. 其他規定</a></li><li><a class="toc-link" href="#sec-rule-21" data-target="sec-rule-21" data-is-form="0">21. 展館公告</a></li></ul></details>
+<details class="toc-group" open><summary>三、申請表單與附件（FORM-01～FORM-18） <span class="toc-count">26</span></summary><ul><li><a class="toc-link" href="#sec-form-01" data-target="sec-form-01" data-is-form="1">FORM-01 安全衛生承諾書</a></li><li><a class="toc-link" href="#sec-form-02" data-target="sec-form-02" data-is-form="1">FORM-02 裝潢切結書</a></li><li><a class="toc-link" href="#sec-form-03-1" data-target="sec-form-03-1" data-is-form="1">FORM-03-Ⅰ 二層樓攤位須知</a></li><li><a class="toc-link" href="#sec-form-03-2" data-target="sec-form-03-2" data-is-form="1">FORM-03-Ⅱ 二層樓申請表</a></li><li><a class="toc-link" href="#sec-form-03-3" data-target="sec-form-03-3" data-is-form="1">FORM-03-Ⅲ 技師切結書</a></li><li><a class="toc-link" href="#sec-form-03-4" data-target="sec-form-03-4" data-is-form="1">FORM-03-IV 參展公司切結書</a></li><li><a class="toc-link" href="#sec-form-04-1" data-target="sec-form-04-1" data-is-form="1">FORM-04-Ⅰ 超高建築須知</a></li><li><a class="toc-link" href="#sec-form-04-2" data-target="sec-form-04-2" data-is-form="1">FORM-04-Ⅱ 超高建築申請表</a></li><li><a class="toc-link" href="#sec-form-04-3" data-target="sec-form-04-3" data-is-form="1">FORM-04-Ⅲ 技師切結書</a></li><li><a class="toc-link" href="#sec-form-04-4" data-target="sec-form-04-4" data-is-form="1">FORM-04-IV 廠商切結書</a></li><li><a class="toc-link" href="#sec-form-05" data-target="sec-form-05" data-is-form="1">FORM-05 懸升氣球申請書</a></li><li><a class="toc-link" href="#sec-form-06" data-target="sec-form-06" data-is-form="1">FORM-06 電視牆申請表</a></li><li><a class="toc-link" href="#sec-form-07" data-target="sec-form-07" data-is-form="1">FORM-07 舞台及音響申請書</a></li><li><a class="toc-link" href="#sec-form-08" data-target="sec-form-08" data-is-form="1">FORM-08 重型車輛入場表</a></li><li><a class="toc-link" href="#sec-form-09" data-target="sec-form-09" data-is-form="1">FORM-09 車輛及摩托車入場表</a></li><li><a class="toc-link" href="#sec-form-10" data-target="sec-form-10" data-is-form="1">FORM-10 包柱美化裝潢表</a></li><li><a class="toc-link" href="#sec-att-10-2" data-target="sec-att-10-2" data-is-form="1">FORM-10-Ⅱ 攤位臨柱示意圖</a></li><li><a class="toc-link" href="#sec-att-11" data-target="sec-att-11" data-is-form="1">FORM-11 水電申請與收費標準</a></li><li><a class="toc-link" href="#sec-att-12" data-target="sec-att-12" data-is-form="1">FORM-12 攤位基本設備申請表</a></li><li><a class="toc-link" href="#sec-att-13" data-target="sec-att-13" data-is-form="1">FORM-13 臨時電話租用申請書</a></li><li><a class="toc-link" href="#sec-att-14" data-target="sec-att-14" data-is-form="1">FORM-14 臨時光纖租用申請書</a></li><li><a class="toc-link" href="#sec-att-15" data-target="sec-att-15" data-is-form="1">FORM-15 放行條</a></li><li><a class="toc-link" href="#sec-att-16" data-target="sec-att-16" data-is-form="1">FORM-16 進撤場加班申請表</a></li><li><a class="toc-link" href="#sec-att-17" data-target="sec-att-17" data-is-form="1">FORM-17 進撤場檢查單</a></li><li><a class="toc-link" href="#sec-att-18-1" data-target="sec-att-18-1" data-is-form="1">FORM-18-Ⅰ 廠商新聞稿</a></li><li><a class="toc-link" href="#sec-att-18-2" data-target="sec-att-18-2" data-is-form="1">FORM-18-Ⅱ 攤位活動調查表</a></li></ul></details>
+<details class="toc-group" open><summary>四、交通與場館附圖（附圖 1–8） <span class="toc-count">1</span></summary><ul><li><a class="toc-link" href="#sec-maps" data-target="sec-maps" data-is-form="0">交通與場館附圖（附圖 1–8）</a></li></ul></details>
     </aside>
 
     <main class="main" id="manualContent">
@@ -3276,15 +2640,13 @@
       </section>
 
       <nav class="filter-bar" aria-label="章節分類篩選">
-        <button type="button" class="filter-tab active" data-filter="overview"><span class="filter-step-num">1</span>聯絡人・一覽大表</button>
+        <button type="button" class="filter-tab active" data-filter="overview"><span class="filter-step-num">1</span>總覽・繳交日期・聯絡</button>
         <span class="filter-step-arrow" aria-hidden="true">›</span>
-        <button type="button" class="filter-tab" data-filter="upload"><span class="filter-step-num">2</span>一鍵表單上傳系統(用大小印後上傳)</button>
+        <button type="button" class="filter-tab" data-filter="rules"><span class="filter-step-num">2</span>參展規定事項 (1–21)</button>
         <span class="filter-step-arrow" aria-hidden="true">›</span>
-        <button type="button" class="filter-tab" data-filter="rules"><span class="filter-step-num">3</span>參展規定事項</button>
+        <button type="button" class="filter-tab" data-filter="forms"><span class="filter-step-num">3</span>申請表單與附件 (FORM-01～18)</button>
         <span class="filter-step-arrow" aria-hidden="true">›</span>
-        <button type="button" class="filter-tab" data-filter="forms"><span class="filter-step-num">4</span>申請表單與附件</button>
-        <span class="filter-step-arrow" aria-hidden="true">›</span>
-        <button type="button" class="filter-tab" data-filter="maps"><span class="filter-step-num">5</span>交通與場館附圖</button>
+        <button type="button" class="filter-tab" data-filter="maps"><span class="filter-step-num">4</span>交通與場館附圖 (附圖 1–8)</button>
         <a class="filter-tab filter-tab-ext" href="https://lyquancvvyy9978-gif.github.io/2027-smartcity-briefing/nangang-drinks.html" target="_blank" rel="noopener noreferrer">智慧城市茶咖誌 ↗</a>
       </nav>
 
@@ -3298,7 +2660,7 @@
         
       </div>
       <div class="sec-body">
-        <div class="tbl-wrap"><table class="doc-table tbl-deadlines"><tbody><tr class="tbl-head-row"><th><p class="doc-p"><span class="p-prefix"></span><span class="r-bold">截止日期</span></p></th><th><p class="doc-p align-center"><span class="p-prefix"></span><span class="r-bold">工作項目</span></p></th><th><p class="doc-p align-center"><span class="p-prefix"></span><span class="r-bold">說明</span></p></th><th><p class="doc-p align-center"><span class="p-prefix"></span><span class="r-bold">聯絡窗口</span></p></th></tr><tr><td rowspan="15" class="col-date"><p class="doc-p"><span class="p-prefix"></span><span class="r-bold">2 月 12 日</span></p></td><td><p class="doc-p"><span class="p-prefix"></span>*繳交中英文公司介紹</p></td><td><p class="doc-p"><span class="p-prefix"></span>請盡速繳交<br><a class="ext-link" href="https://smartcity-app.w5url.cc/" target="_blank" rel="noopener noreferrer">https://smartcity-app.w5url.cc/</a></p></td><td rowspan="12"><p class="doc-p align-center"><span class="p-prefix"></span>台北市電腦公會</p><p class="doc-p align-center"><span class="p-prefix"></span>02-2577-4249 #249</p><p class="doc-p align-center"><span class="p-prefix"></span>謝秉睿</p><p class="doc-p align-center" style="margin-top:8px;"><button type="button" class="su-btn-sm primary" id="deadlinesUploadJumpBtn">📤 一鍵表單上傳系統</button></p></td></tr><tr><td class="col-date"><p class="doc-p"><span class="p-prefix"></span>*繳交裝潢保證金</p></td><td><p class="doc-p"><span class="p-prefix"></span>以匯款繳交，每家 5 萬元</p></td></tr><tr><td class="col-date"><p class="doc-p"><span class="p-prefix"></span>*繳交施工前安全衛生承諾書</p></td><td><p class="doc-p"><span class="p-prefix"></span><span class="att-action-wrap"><button type="button" class="att-fill-btn" data-open-form="sec-form-01" title="線上填寫、列印與匯出存檔">✏️ 線上填寫</button> <a class="att-jump" href="#sec-form-01">附件０１</a> <a class="att-dl-btn" href="assets/manual/forms/FORM-01.pdf" download="FORM-01_施工前安全衛生承諾書.pdf" target="_blank" rel="noopener noreferrer" title="下載 FORM-01_施工前安全衛生承諾書.pdf">⬇ 下載</a></span></p></td></tr><tr><td class="col-date"><p class="doc-p"><span class="p-prefix"></span>*繳交裝潢切結書</p></td><td><p class="doc-p"><span class="p-prefix"></span><span class="att-action-wrap"><button type="button" class="att-fill-btn" data-open-form="sec-form-02" title="線上填寫、列印與匯出存檔">✏️ 線上填寫</button> <a class="att-jump" href="#sec-form-02">附件０２</a> <a class="att-dl-btn" href="assets/manual/forms/FORM-02.pdf" download="FORM-02_裝潢切結書.pdf" target="_blank" rel="noopener noreferrer" title="下載 FORM-02_裝潢切結書.pdf">⬇ 下載</a></span></p></td></tr><tr><td class="col-date"><p class="doc-p"><span class="p-prefix"></span>申請搭建二（多）層樓攤位</p></td><td><p class="doc-p"><span class="p-prefix"></span><span class="att-action-wrap"><button type="button" class="att-fill-btn" data-open-form="sec-form-03-2" title="線上填寫、列印與匯出存檔">✏️ 線上填寫</button> <a class="att-jump" href="#sec-form-03-1">附件０３－Ⅰ～Ⅲ</a> <a class="att-dl-btn" href="assets/manual/forms/FORM-03.pdf" download="FORM-03_搭建二層樓攤位申請與切結書.pdf" target="_blank" rel="noopener noreferrer" title="下載 FORM-03_搭建二層樓攤位申請與切結書.pdf">⬇ 下載</a></span></p></td></tr><tr><td class="col-date"><p class="doc-p"><span class="p-prefix"></span>申請搭建超高建築</p></td><td><p class="doc-p"><span class="p-prefix"></span><span class="att-action-wrap"><button type="button" class="att-fill-btn" data-open-form="sec-form-04-2" title="線上填寫、列印與匯出存檔">✏️ 線上填寫</button> <a class="att-jump" href="#sec-form-04-1">附件０４－Ⅰ～IV</a> <a class="att-dl-btn" href="assets/manual/forms/FORM-04.pdf" download="FORM-04_搭建超高建築申請與切結書.pdf" target="_blank" rel="noopener noreferrer" title="下載 FORM-04_搭建超高建築申請與切結書.pdf">⬇ 下載</a></span></p></td></tr><tr><td class="col-date"><p class="doc-p"><span class="p-prefix"></span>申請攤位內懸升汽球</p></td><td><p class="doc-p"><span class="p-prefix"></span><span class="att-action-wrap"><button type="button" class="att-fill-btn" data-open-form="sec-form-05" title="線上填寫、列印與匯出存檔">✏️ 線上填寫</button> <a class="att-jump" href="#sec-form-05">附件０５</a> <a class="att-dl-btn" href="assets/manual/forms/FORM-05.pdf" download="FORM-05_攤位內懸升氣球申請切結書.pdf" target="_blank" rel="noopener noreferrer" title="下載 FORM-05_攤位內懸升氣球申請切結書.pdf">⬇ 下載</a></span></p></td></tr><tr><td class="col-date"><p class="doc-p"><span class="p-prefix"></span>申請設立電視牆</p></td><td><p class="doc-p"><span class="p-prefix"></span><span class="att-action-wrap"><button type="button" class="att-fill-btn" data-open-form="sec-form-06" title="線上填寫、列印與匯出存檔">✏️ 線上填寫</button> <a class="att-jump" href="#sec-form-06">附件０６</a> <a class="att-dl-btn" href="assets/manual/forms/FORM-06.pdf" download="FORM-06_設立電視牆申請表.pdf" target="_blank" rel="noopener noreferrer" title="下載 FORM-06_設立電視牆申請表.pdf">⬇ 下載</a></span></p></td></tr><tr><td class="col-date"><p class="doc-p"><span class="p-prefix"></span>申請設置音響設備</p></td><td><p class="doc-p"><span class="p-prefix"></span><span class="att-action-wrap"><button type="button" class="att-fill-btn" data-open-form="sec-form-07" title="線上填寫、列印與匯出存檔">✏️ 線上填寫</button> <a class="att-jump" href="#sec-form-07">附件０７</a> <a class="att-dl-btn" href="assets/manual/forms/FORM-07.pdf" download="FORM-07_攤位內設置舞台及音響設備申請書.pdf" target="_blank" rel="noopener noreferrer" title="下載 FORM-07_攤位內設置舞台及音響設備申請書.pdf">⬇ 下載</a></span></p></td></tr><tr><td class="col-date"><p class="doc-p"><span class="p-prefix"></span>申請重型車輛入場</p></td><td><p class="doc-p"><span class="p-prefix"></span><span class="att-action-wrap"><button type="button" class="att-fill-btn" data-open-form="sec-form-08" title="線上填寫、列印與匯出存檔">✏️ 線上填寫</button> <a class="att-jump" href="#sec-form-08">附件０８</a> <a class="att-dl-btn" href="assets/manual/forms/FORM-08.pdf" download="FORM-08_重型車輛入場申請表.pdf" target="_blank" rel="noopener noreferrer" title="下載 FORM-08_重型車輛入場申請表.pdf">⬇ 下載</a></span></p></td></tr><tr><td class="col-date"><p class="doc-p"><span class="p-prefix"></span>申請展期車輛及摩托車入場</p></td><td><p class="doc-p"><span class="p-prefix"></span><span class="att-action-wrap"><button type="button" class="att-fill-btn" data-open-form="sec-form-09" title="線上填寫、列印與匯出存檔">✏️ 線上填寫</button> <a class="att-jump" href="#sec-form-09">附件０９</a> <a class="att-dl-btn" href="assets/manual/forms/FORM-09.pdf" download="FORM-09_展覽期間車輛及摩托車入場申請表.pdf" target="_blank" rel="noopener noreferrer" title="下載 FORM-09_展覽期間車輛及摩托車入場申請表.pdf">⬇ 下載</a></span></p></td></tr><tr><td class="col-date"><p class="doc-p"><span class="p-prefix"></span>*申請包柱美化裝潢</p></td><td><p class="doc-p"><span class="p-prefix"></span><span class="att-action-wrap"><button type="button" class="att-fill-btn" data-open-form="sec-form-10" title="線上填寫、列印與匯出存檔">✏️ 線上填寫</button> <a class="att-jump" href="#sec-form-10">附件１０－Ⅰ～Ⅱ</a> <a class="att-dl-btn" href="assets/manual/forms/FORM-10.pdf" download="FORM-10_包柱美化裝潢申請表與臨柱示意圖.pdf" target="_blank" rel="noopener noreferrer" title="下載 FORM-10_包柱美化裝潢申請表與臨柱示意圖.pdf">⬇ 下載</a></span></p></td></tr><tr><td class="col-date"><p class="doc-p"><span class="p-prefix"></span>水電申請表</p></td><td><p class="doc-p"><span class="p-prefix"></span><span class="att-action-wrap"><button type="button" class="att-fill-btn" data-open-form="sec-att-11" title="線上填寫、列印與匯出存檔">✏️ 線上填寫</button> <a class="att-jump" href="#sec-att-11">附件１１</a> <a class="att-dl-btn" href="assets/manual/forms/FORM-11.pdf" download="FORM-11_水電申請表與收費標準.pdf" target="_blank" rel="noopener noreferrer" title="下載 FORM-11_水電申請表與收費標準.pdf">⬇ 下載</a></span></p></td><td rowspan="2"><p class="doc-p"><span class="p-prefix"></span>天力設計 張庭珊</p><p class="doc-p"><span class="p-prefix"></span>02-8961-3995#111</p><p class="doc-p"><span class="p-prefix"></span>0937-704-850</p><p class="doc-p"><span class="p-prefix"></span>天力設計 林麗娟</p><p class="doc-p"><span class="p-prefix"></span>02-8961-3995#103</p><p class="doc-p"><span class="p-prefix"></span>0920-021-949</p></td></tr><tr><td class="col-date"><p class="doc-p"><span class="p-prefix"></span>攤位裝潢諮詢</p><p class="doc-p"><span class="p-prefix"></span>租用攤位基本設備</p></td><td><p class="doc-p"><span class="p-prefix"></span><span class="att-action-wrap"><button type="button" class="att-fill-btn" data-open-form="sec-att-12" title="線上填寫、列印與匯出存檔">✏️ 線上填寫</button> <a class="att-jump" href="#sec-att-12">附件１２</a> <a class="att-dl-btn" href="assets/manual/forms/FORM-12.pdf" download="FORM-12_租用攤位基本設備申請表.pdf" target="_blank" rel="noopener noreferrer" title="下載 FORM-12_租用攤位基本設備申請表.pdf">⬇ 下載</a></span></p></td></tr><tr><td class="col-date"><p class="doc-p"><span class="p-prefix"></span>廠商新聞稿</p></td><td><p class="doc-p"><span class="p-prefix"></span><span class="att-action-wrap"><button type="button" class="att-fill-btn" data-open-form="sec-att-18-1" title="線上填寫、列印與匯出存檔">✏️ 線上填寫</button> <a class="att-jump" href="#sec-att-18-1">附件１８－Ⅰ</a> <a class="att-dl-btn" href="assets/manual/forms/FORM-18-1.pdf" download="FORM-18-1_廠商新聞稿.pdf" target="_blank" rel="noopener noreferrer" title="下載 FORM-18-1_廠商新聞稿.pdf">⬇ 下載</a></span></p></td><td rowspan="2"><p class="doc-p"><span class="p-prefix"></span>台北市電腦公會盧時軒</p><p class="doc-p"><span class="p-prefix"></span>02-2577-4249#895</p></td></tr><tr><td rowspan="3" class="col-date"><p class="doc-p"><span class="p-prefix"></span><span class="r-bold">2 月 26 日</span></p></td><td><p class="doc-p"><span class="p-prefix"></span>攤位活動調查表</p></td><td><p class="doc-p"><span class="p-prefix"></span><span class="att-action-wrap"><button type="button" class="att-fill-btn" data-open-form="sec-att-18-2" title="線上填寫、列印與匯出存檔">✏️ 線上填寫</button> <a class="att-jump" href="#sec-att-18-2">附件１８－Ⅱ</a> <a class="att-dl-btn" href="assets/manual/forms/FORM-18-2.pdf" download="FORM-18-2_攤位活動調查表.pdf" target="_blank" rel="noopener noreferrer" title="下載 FORM-18-2_攤位活動調查表.pdf">⬇ 下載</a></span></p></td></tr><tr><td class="col-date"><p class="doc-p"><span class="p-prefix"></span>臨時電話租用</p></td><td><p class="doc-p"><span class="p-prefix"></span><span class="att-action-wrap"><button type="button" class="att-fill-btn" data-open-form="sec-att-13" title="線上填寫、列印與匯出存檔">✏️ 線上填寫</button> <a class="att-jump" href="#sec-att-13">附件１３</a> <a class="att-dl-btn" href="assets/manual/forms/FORM-13.pdf" download="FORM-13_中華電信臨時電話租用申請書.pdf" target="_blank" rel="noopener noreferrer" title="下載 FORM-13_中華電信臨時電話租用申請書.pdf">⬇ 下載</a></span></p></td><td rowspan="2"><p class="doc-p"><span class="p-prefix"></span>中華電信</p><p class="doc-p"><span class="p-prefix"></span>臨時電話申請電話：</p><p class="doc-p"><span class="p-prefix"></span>02-2720-0149</p><p class="doc-p"><span class="p-prefix"></span>駐點施工班電話：</p><p class="doc-p"><span class="p-prefix"></span>02-2788-9944</p></td></tr><tr><td class="col-date"><p class="doc-p"><span class="p-prefix"></span>臨時光纖業務租用</p></td><td><p class="doc-p"><span class="p-prefix"></span><span class="att-action-wrap"><button type="button" class="att-fill-btn" data-open-form="sec-att-14" title="線上填寫、列印與匯出存檔">✏️ 線上填寫</button> <a class="att-jump" href="#sec-att-14">附件１４</a> <a class="att-dl-btn" href="assets/manual/forms/FORM-14.pdf" download="FORM-14_中華電信臨時光纖租用申請書與切結書.pdf" target="_blank" rel="noopener noreferrer" title="下載 FORM-14_中華電信臨時光纖租用申請書與切結書.pdf">⬇ 下載</a></span></p></td></tr><tr><td rowspan="2" class="col-date"><p class="doc-p"><span class="p-prefix"></span><span class="r-bold">3 月 15 日</span></p></td><td><p class="doc-p"><span class="p-prefix"></span>進場佈置</p></td><td rowspan="2"><p class="doc-p"><span class="p-prefix">1. </span>完成繳交</p><p class="doc-p"><span class="p-prefix"></span>【安全衛生承諾書】</p><p class="doc-p"><span class="p-prefix"></span>【裝潢切結書】並依規定進場</p><p class="doc-p"><span class="p-prefix">2. </span>憑公司名片至服務台領取</p><p class="doc-p"><span class="p-prefix"></span>參展商識別證</p></td><td rowspan="2"><p class="doc-p"><span class="p-prefix"></span>南港展覽館 2 館一樓</p><p class="doc-p"><span class="p-prefix"></span>P 區大會服務台</p><p class="doc-p"><span class="p-prefix"></span>（進大門左手邊）</p></td></tr><tr><td class="col-date"><p class="doc-p"><span class="p-prefix"></span>領取參展商識別證</p></td></tr><tr><td class="col-date"><p class="doc-p align-center"><span class="p-prefix"></span><span class="r-bold">3 月 15 日</span></p><p class="doc-p align-center"><span class="p-prefix"></span>/</p><p class="doc-p align-center"><span class="p-prefix"></span><span class="r-bold">3 月 20 日</span></p></td><td><p class="doc-p"><span class="p-prefix"></span>進（撤）場檢查單</p></td><td><p class="doc-p"><span class="p-prefix"></span><span class="att-action-wrap"><button type="button" class="att-fill-btn" data-open-form="sec-att-17" title="線上填寫、列印與匯出存檔">✏️ 線上填寫</button> <a class="att-jump" href="#sec-att-17">附件１７</a> <a class="att-dl-btn" href="assets/manual/forms/FORM-17.pdf" download="FORM-17_進撤場檢查單.pdf" target="_blank" rel="noopener noreferrer" title="下載 FORM-17_進撤場檢查單.pdf">⬇ 下載</a></span></p><p class="doc-p"><span class="p-prefix"></span>進場與撤場離場前，參展廠商務必與大會檢查人員確認無遺留任何廢棄物，並完成進撤場檢查單簽名，才算完成進撤場手續。</p></td><td><p class="doc-p"><span class="p-prefix"></span>台北市電腦公會</p><p class="doc-p"><span class="p-prefix"></span>展場一樓負責李嘉容</p><p class="doc-p"><span class="p-prefix"></span>展場四樓負責蔡薰範</p></td></tr></tbody></table></div>
+        <div class="tbl-wrap"><table class="doc-table tbl-deadlines"><tbody><tr class="tbl-head-row"><th><p class="doc-p"><span class="p-prefix"></span><span class="r-bold">截止日期</span></p></th><th><p class="doc-p align-center"><span class="p-prefix"></span><span class="r-bold">工作項目</span></p></th><th><p class="doc-p align-center"><span class="p-prefix"></span><span class="r-bold">說明</span></p></th><th><p class="doc-p align-center"><span class="p-prefix"></span><span class="r-bold">聯絡窗口</span></p></th></tr><tr><td rowspan="15" class="col-date"><p class="doc-p"><span class="p-prefix"></span><span class="r-bold">2 月 12 日</span></p></td><td><p class="doc-p"><span class="p-prefix"></span>*繳交中英文公司介紹</p></td><td><p class="doc-p"><span class="p-prefix"></span>請盡速繳交<br><a class="ext-link" href="https://smartcity-app.w5url.cc/" target="_blank" rel="noopener noreferrer">https://smartcity-app.w5url.cc/</a></p></td><td rowspan="12"><p class="doc-p align-center"><span class="p-prefix"></span>台北市電腦公會</p><p class="doc-p align-center"><span class="p-prefix"></span>02-2577-4249 #249</p><p class="doc-p align-center"><span class="p-prefix"></span>謝秉睿</p><p class="doc-p"><span class="p-prefix"></span>響應環保，採雲端上傳<br><a class="ext-link" href="https://lyquancvvyy9978-gif.github.io/2027-smartcity-briefing/safety-upload.html" target="_blank" rel="noopener noreferrer" title="https://lyquancvvyy9978-gif.github.io/2027-smartcity-briefing/safety-upload.html">.../safety-upload.html</a></p></td></tr><tr><td class="col-date"><p class="doc-p"><span class="p-prefix"></span>*繳交裝潢保證金</p></td><td><p class="doc-p"><span class="p-prefix"></span>以匯款繳交，每家 5 萬元</p></td></tr><tr><td class="col-date"><p class="doc-p"><span class="p-prefix"></span>*繳交施工前安全衛生承諾書</p></td><td><p class="doc-p"><span class="p-prefix"></span><span class="att-action-wrap"><button type="button" class="att-fill-btn" data-open-form="sec-form-01" title="線上填寫、列印與匯出存檔">✏️ 線上填寫</button> <a class="att-jump" href="#sec-form-01">附件０１</a> <a class="att-dl-btn" href="assets/manual/forms/FORM-01.pdf" download="FORM-01_施工前安全衛生承諾書.pdf" target="_blank" rel="noopener noreferrer" title="下載 FORM-01_施工前安全衛生承諾書.pdf">⬇ 下載</a></span></p></td></tr><tr><td class="col-date"><p class="doc-p"><span class="p-prefix"></span>*繳交裝潢切結書</p></td><td><p class="doc-p"><span class="p-prefix"></span><span class="att-action-wrap"><button type="button" class="att-fill-btn" data-open-form="sec-form-02" title="線上填寫、列印與匯出存檔">✏️ 線上填寫</button> <a class="att-jump" href="#sec-form-02">附件０２</a> <a class="att-dl-btn" href="assets/manual/forms/FORM-02.pdf" download="FORM-02_裝潢切結書.pdf" target="_blank" rel="noopener noreferrer" title="下載 FORM-02_裝潢切結書.pdf">⬇ 下載</a></span></p></td></tr><tr><td class="col-date"><p class="doc-p"><span class="p-prefix"></span>申請搭建二（多）層樓攤位</p></td><td><p class="doc-p"><span class="p-prefix"></span><span class="att-action-wrap"><button type="button" class="att-fill-btn" data-open-form="sec-form-03-2" title="線上填寫、列印與匯出存檔">✏️ 線上填寫</button> <a class="att-jump" href="#sec-form-03-1">附件０３－Ⅰ～Ⅲ</a> <a class="att-dl-btn" href="assets/manual/forms/FORM-03.pdf" download="FORM-03_搭建二層樓攤位申請與切結書.pdf" target="_blank" rel="noopener noreferrer" title="下載 FORM-03_搭建二層樓攤位申請與切結書.pdf">⬇ 下載</a></span></p></td></tr><tr><td class="col-date"><p class="doc-p"><span class="p-prefix"></span>申請搭建超高建築</p></td><td><p class="doc-p"><span class="p-prefix"></span><span class="att-action-wrap"><button type="button" class="att-fill-btn" data-open-form="sec-form-04-2" title="線上填寫、列印與匯出存檔">✏️ 線上填寫</button> <a class="att-jump" href="#sec-form-04-1">附件０４－Ⅰ～IV</a> <a class="att-dl-btn" href="assets/manual/forms/FORM-04.pdf" download="FORM-04_搭建超高建築申請與切結書.pdf" target="_blank" rel="noopener noreferrer" title="下載 FORM-04_搭建超高建築申請與切結書.pdf">⬇ 下載</a></span></p></td></tr><tr><td class="col-date"><p class="doc-p"><span class="p-prefix"></span>申請攤位內懸升汽球</p></td><td><p class="doc-p"><span class="p-prefix"></span><span class="att-action-wrap"><button type="button" class="att-fill-btn" data-open-form="sec-form-05" title="線上填寫、列印與匯出存檔">✏️ 線上填寫</button> <a class="att-jump" href="#sec-form-05">附件０５</a> <a class="att-dl-btn" href="assets/manual/forms/FORM-05.pdf" download="FORM-05_攤位內懸升氣球申請切結書.pdf" target="_blank" rel="noopener noreferrer" title="下載 FORM-05_攤位內懸升氣球申請切結書.pdf">⬇ 下載</a></span></p></td></tr><tr><td class="col-date"><p class="doc-p"><span class="p-prefix"></span>申請設立電視牆</p></td><td><p class="doc-p"><span class="p-prefix"></span><span class="att-action-wrap"><button type="button" class="att-fill-btn" data-open-form="sec-form-06" title="線上填寫、列印與匯出存檔">✏️ 線上填寫</button> <a class="att-jump" href="#sec-form-06">附件０６</a> <a class="att-dl-btn" href="assets/manual/forms/FORM-06.pdf" download="FORM-06_設立電視牆申請表.pdf" target="_blank" rel="noopener noreferrer" title="下載 FORM-06_設立電視牆申請表.pdf">⬇ 下載</a></span></p></td></tr><tr><td class="col-date"><p class="doc-p"><span class="p-prefix"></span>申請設置音響設備</p></td><td><p class="doc-p"><span class="p-prefix"></span><span class="att-action-wrap"><button type="button" class="att-fill-btn" data-open-form="sec-form-07" title="線上填寫、列印與匯出存檔">✏️ 線上填寫</button> <a class="att-jump" href="#sec-form-07">附件０７</a> <a class="att-dl-btn" href="assets/manual/forms/FORM-07.pdf" download="FORM-07_攤位內設置舞台及音響設備申請書.pdf" target="_blank" rel="noopener noreferrer" title="下載 FORM-07_攤位內設置舞台及音響設備申請書.pdf">⬇ 下載</a></span></p></td></tr><tr><td class="col-date"><p class="doc-p"><span class="p-prefix"></span>申請重型車輛入場</p></td><td><p class="doc-p"><span class="p-prefix"></span><span class="att-action-wrap"><button type="button" class="att-fill-btn" data-open-form="sec-form-08" title="線上填寫、列印與匯出存檔">✏️ 線上填寫</button> <a class="att-jump" href="#sec-form-08">附件０８</a> <a class="att-dl-btn" href="assets/manual/forms/FORM-08.pdf" download="FORM-08_重型車輛入場申請表.pdf" target="_blank" rel="noopener noreferrer" title="下載 FORM-08_重型車輛入場申請表.pdf">⬇ 下載</a></span></p></td></tr><tr><td class="col-date"><p class="doc-p"><span class="p-prefix"></span>申請展期車輛及摩托車入場</p></td><td><p class="doc-p"><span class="p-prefix"></span><span class="att-action-wrap"><button type="button" class="att-fill-btn" data-open-form="sec-form-09" title="線上填寫、列印與匯出存檔">✏️ 線上填寫</button> <a class="att-jump" href="#sec-form-09">附件０９</a> <a class="att-dl-btn" href="assets/manual/forms/FORM-09.pdf" download="FORM-09_展覽期間車輛及摩托車入場申請表.pdf" target="_blank" rel="noopener noreferrer" title="下載 FORM-09_展覽期間車輛及摩托車入場申請表.pdf">⬇ 下載</a></span></p></td></tr><tr><td class="col-date"><p class="doc-p"><span class="p-prefix"></span>*申請包柱美化裝潢</p></td><td><p class="doc-p"><span class="p-prefix"></span><span class="att-action-wrap"><button type="button" class="att-fill-btn" data-open-form="sec-form-10" title="線上填寫、列印與匯出存檔">✏️ 線上填寫</button> <a class="att-jump" href="#sec-form-10">附件１０－Ⅰ～Ⅱ</a> <a class="att-dl-btn" href="assets/manual/forms/FORM-10.pdf" download="FORM-10_包柱美化裝潢申請表與臨柱示意圖.pdf" target="_blank" rel="noopener noreferrer" title="下載 FORM-10_包柱美化裝潢申請表與臨柱示意圖.pdf">⬇ 下載</a></span></p></td></tr><tr><td class="col-date"><p class="doc-p"><span class="p-prefix"></span>水電申請表</p></td><td><p class="doc-p"><span class="p-prefix"></span><span class="att-action-wrap"><button type="button" class="att-fill-btn" data-open-form="sec-att-11" title="線上填寫、列印與匯出存檔">✏️ 線上填寫</button> <a class="att-jump" href="#sec-att-11">附件１１</a> <a class="att-dl-btn" href="assets/manual/forms/FORM-11.pdf" download="FORM-11_水電申請表與收費標準.pdf" target="_blank" rel="noopener noreferrer" title="下載 FORM-11_水電申請表與收費標準.pdf">⬇ 下載</a></span></p></td><td rowspan="2"><p class="doc-p"><span class="p-prefix"></span>天力設計 張庭珊</p><p class="doc-p"><span class="p-prefix"></span>02-8961-3995#111</p><p class="doc-p"><span class="p-prefix"></span>0937-704-850</p><p class="doc-p"><span class="p-prefix"></span>天力設計 林麗娟</p><p class="doc-p"><span class="p-prefix"></span>02-8961-3995#103</p><p class="doc-p"><span class="p-prefix"></span>0920-021-949</p></td></tr><tr><td class="col-date"><p class="doc-p"><span class="p-prefix"></span>攤位裝潢諮詢</p><p class="doc-p"><span class="p-prefix"></span>租用攤位基本設備</p></td><td><p class="doc-p"><span class="p-prefix"></span><span class="att-action-wrap"><button type="button" class="att-fill-btn" data-open-form="sec-att-12" title="線上填寫、列印與匯出存檔">✏️ 線上填寫</button> <a class="att-jump" href="#sec-att-12">附件１２</a> <a class="att-dl-btn" href="assets/manual/forms/FORM-12.pdf" download="FORM-12_租用攤位基本設備申請表.pdf" target="_blank" rel="noopener noreferrer" title="下載 FORM-12_租用攤位基本設備申請表.pdf">⬇ 下載</a></span></p></td></tr><tr><td class="col-date"><p class="doc-p"><span class="p-prefix"></span>廠商新聞稿</p></td><td><p class="doc-p"><span class="p-prefix"></span><span class="att-action-wrap"><button type="button" class="att-fill-btn" data-open-form="sec-att-18-1" title="線上填寫、列印與匯出存檔">✏️ 線上填寫</button> <a class="att-jump" href="#sec-att-18-1">附件１８－Ⅰ</a> <a class="att-dl-btn" href="assets/manual/forms/FORM-18-1.pdf" download="FORM-18-1_廠商新聞稿.pdf" target="_blank" rel="noopener noreferrer" title="下載 FORM-18-1_廠商新聞稿.pdf">⬇ 下載</a></span></p></td><td rowspan="2"><p class="doc-p"><span class="p-prefix"></span>台北市電腦公會盧時軒</p><p class="doc-p"><span class="p-prefix"></span>02-2577-4249#895</p></td></tr><tr><td rowspan="3" class="col-date"><p class="doc-p"><span class="p-prefix"></span><span class="r-bold">2 月 26 日</span></p></td><td><p class="doc-p"><span class="p-prefix"></span>攤位活動調查表</p></td><td><p class="doc-p"><span class="p-prefix"></span><span class="att-action-wrap"><button type="button" class="att-fill-btn" data-open-form="sec-att-18-2" title="線上填寫、列印與匯出存檔">✏️ 線上填寫</button> <a class="att-jump" href="#sec-att-18-2">附件１８－Ⅱ</a> <a class="att-dl-btn" href="assets/manual/forms/FORM-18-2.pdf" download="FORM-18-2_攤位活動調查表.pdf" target="_blank" rel="noopener noreferrer" title="下載 FORM-18-2_攤位活動調查表.pdf">⬇ 下載</a></span></p></td></tr><tr><td class="col-date"><p class="doc-p"><span class="p-prefix"></span>臨時電話租用</p></td><td><p class="doc-p"><span class="p-prefix"></span><span class="att-action-wrap"><button type="button" class="att-fill-btn" data-open-form="sec-att-13" title="線上填寫、列印與匯出存檔">✏️ 線上填寫</button> <a class="att-jump" href="#sec-att-13">附件１３</a> <a class="att-dl-btn" href="assets/manual/forms/FORM-13.pdf" download="FORM-13_中華電信臨時電話租用申請書.pdf" target="_blank" rel="noopener noreferrer" title="下載 FORM-13_中華電信臨時電話租用申請書.pdf">⬇ 下載</a></span></p></td><td rowspan="2"><p class="doc-p"><span class="p-prefix"></span>中華電信</p><p class="doc-p"><span class="p-prefix"></span>臨時電話申請電話：</p><p class="doc-p"><span class="p-prefix"></span>02-2720-0149</p><p class="doc-p"><span class="p-prefix"></span>駐點施工班電話：</p><p class="doc-p"><span class="p-prefix"></span>02-2788-9944</p></td></tr><tr><td class="col-date"><p class="doc-p"><span class="p-prefix"></span>臨時光纖業務租用</p></td><td><p class="doc-p"><span class="p-prefix"></span><span class="att-action-wrap"><button type="button" class="att-fill-btn" data-open-form="sec-att-14" title="線上填寫、列印與匯出存檔">✏️ 線上填寫</button> <a class="att-jump" href="#sec-att-14">附件１４</a> <a class="att-dl-btn" href="assets/manual/forms/FORM-14.pdf" download="FORM-14_中華電信臨時光纖租用申請書與切結書.pdf" target="_blank" rel="noopener noreferrer" title="下載 FORM-14_中華電信臨時光纖租用申請書與切結書.pdf">⬇ 下載</a></span></p></td></tr><tr><td rowspan="2" class="col-date"><p class="doc-p"><span class="p-prefix"></span><span class="r-bold">3 月 15 日</span></p></td><td><p class="doc-p"><span class="p-prefix"></span>進場佈置</p></td><td rowspan="2"><p class="doc-p"><span class="p-prefix">1. </span>完成繳交</p><p class="doc-p"><span class="p-prefix"></span>【安全衛生承諾書】</p><p class="doc-p"><span class="p-prefix"></span>【裝潢切結書】並依規定進場</p><p class="doc-p"><span class="p-prefix">2. </span>憑公司名片至服務台領取</p><p class="doc-p"><span class="p-prefix"></span>參展商識別證</p></td><td rowspan="2"><p class="doc-p"><span class="p-prefix"></span>南港展覽館 2 館一樓</p><p class="doc-p"><span class="p-prefix"></span>P 區大會服務台</p><p class="doc-p"><span class="p-prefix"></span>（進大門左手邊）</p></td></tr><tr><td class="col-date"><p class="doc-p"><span class="p-prefix"></span>領取參展商識別證</p></td></tr><tr><td class="col-date"><p class="doc-p align-center"><span class="p-prefix"></span><span class="r-bold">3 月 15 日</span></p><p class="doc-p align-center"><span class="p-prefix"></span>/</p><p class="doc-p align-center"><span class="p-prefix"></span><span class="r-bold">3 月 20 日</span></p></td><td><p class="doc-p"><span class="p-prefix"></span>進（撤）場檢查單</p></td><td><p class="doc-p"><span class="p-prefix"></span><span class="att-action-wrap"><button type="button" class="att-fill-btn" data-open-form="sec-att-17" title="線上填寫、列印與匯出存檔">✏️ 線上填寫</button> <a class="att-jump" href="#sec-att-17">附件１７</a> <a class="att-dl-btn" href="assets/manual/forms/FORM-17.pdf" download="FORM-17_進撤場檢查單.pdf" target="_blank" rel="noopener noreferrer" title="下載 FORM-17_進撤場檢查單.pdf">⬇ 下載</a></span></p><p class="doc-p"><span class="p-prefix"></span>進場與撤場離場前，參展廠商務必與大會檢查人員確認無遺留任何廢棄物，並完成進撤場檢查單簽名，才算完成進撤場手續。</p></td><td><p class="doc-p"><span class="p-prefix"></span>台北市電腦公會</p><p class="doc-p"><span class="p-prefix"></span>展場一樓負責李嘉容</p><p class="doc-p"><span class="p-prefix"></span>展場四樓負責蔡薰範</p></td></tr></tbody></table></div>
       </div>
     </section>
     
@@ -3633,13 +2995,13 @@
         </div>
       </div>
       <div class="sec-body">
-        <p class="doc-p doc-callout">點擊任一表單卡片即可開啟完整檢視視窗（支援線上填寫、上／下一份切換與圖片放大），或直接點選卡片右上角按鈕一鍵列印；標示「單頁 A4」之表單已最佳化為單張滿版左右對稱列印。</p>
+        <p class="doc-p doc-callout">點擊任一表單卡片即可開啟完整檢視視窗（支援上／下一份切換與圖片放大），或直接點選卡片右上角按鈕一鍵列印；標示「單頁 A4」之表單已最佳化為單張滿版左右對稱列印。</p>
         <div class="hub-upload-banner">
-          <div class="hub-upload-banner-text">
-            <strong>📤 FORM-01～FORM-10 用印後線上上傳：</strong>
-            表單線上填寫並<strong>列印加蓋公司大小章</strong>後，可透過雲端收件表單直接上傳掃描檔／照片（自動帶入已填廠商資料）。
+          <div class="hub-upload-info">
+            <div class="hub-upload-title">📤 FORM-01～10 線上填寫 → 列印用印 → 直接雲端上傳</div>
+            <div class="hub-upload-sub">點選表單線上填寫完成後，列印並加蓋公司大小章，掃描或拍照即可直接上傳至大會雲端收件系統（自動帶入已填廠商基本資料）。</div>
           </div>
-          <a href="safety-upload.html" id="formsHubUploadLink" class="hub-upload-banner-btn" target="_blank" rel="noopener">📤 前往表單上傳中心 →</a>
+          <a class="hub-upload-btn" id="formsHubUploadLink" href="safety-upload.html" target="_blank" rel="noopener noreferrer">📤 前往用印表單上傳系統 →</a>
         </div>
         <div class="forms-grid">
           <article class="form-card" id="card-sec-form-01" data-open-form="sec-form-01" tabindex="0" role="button" aria-label="檢視 【FORM-01】施工前安全衛生承諾書"><div class="fc-header"><div class="fc-doc-top"><span class="fc-code-pill">FORM-01</span><span class="fc-badge fc-badge-a4">單頁 A4</span></div><button type="button" class="fc-print-btn" data-print-sec="sec-form-01" title="列印單頁 A4">列印單頁 A4</button></div><div class="fc-doc-preview"><div class="fc-doc-title">安全衛生承諾書</div><p class="fc-doc-desc">進場施工前必繳｜職業安全衛生承諾與廠商印鑑用印（2/12 前）</p></div></article><article class="form-card" id="card-sec-form-02" data-open-form="sec-form-02" tabindex="0" role="button" aria-label="檢視 【FORM-02】裝潢切結書"><div class="fc-header"><div class="fc-doc-top"><span class="fc-code-pill">FORM-02</span><span class="fc-badge fc-badge-a4">單頁 A4</span></div><button type="button" class="fc-print-btn" data-print-sec="sec-form-02" title="列印單頁 A4">列印單頁 A4</button></div><div class="fc-doc-preview"><div class="fc-doc-title">裝潢切結書</div><p class="fc-doc-desc">進場施工前必繳｜裝潢商與水電／地毯分包資訊及用印（2/12 前）</p></div></article><article class="form-card" id="card-sec-form-03-1" data-open-form="sec-form-03-1" tabindex="0" role="button" aria-label="檢視 【FORM-03】－Ⅰ 搭建二（多）層樓攤位須知"><div class="fc-header"><div class="fc-doc-top"><span class="fc-code-pill">FORM-03-Ⅰ</span></div><button type="button" class="fc-print-btn" data-print-sec="sec-form-03-1" title="列印此表">列印此表</button></div><div class="fc-doc-preview"><div class="fc-doc-title">二層樓攤位須知</div><p class="fc-doc-desc">4 個以上攤位成田字型排列適用｜申請要件、保險與安全規範</p></div></article><article class="form-card" id="card-sec-form-03-2" data-open-form="sec-form-03-2" tabindex="0" role="button" aria-label="檢視 【FORM-03】－Ⅱ 搭建二（多）層樓攤位申請表"><div class="fc-header"><div class="fc-doc-top"><span class="fc-code-pill">FORM-03-Ⅱ</span></div><button type="button" class="fc-print-btn" data-print-sec="sec-form-03-2" title="列印此表">列印此表</button></div><div class="fc-doc-preview"><div class="fc-doc-title">二層樓申請表</div><p class="fc-doc-desc">二（多）層樓攤位正式申請表格與面積、裝潢商資料填報</p></div></article><article class="form-card" id="card-sec-form-03-3" data-open-form="sec-form-03-3" tabindex="0" role="button" aria-label="檢視 【FORM-03】－Ⅲ 搭建二（多）層樓攤位建築師（土木、結構技師）切結書"><div class="fc-header"><div class="fc-doc-top"><span class="fc-code-pill">FORM-03-Ⅲ</span></div><button type="button" class="fc-print-btn" data-print-sec="sec-form-03-3" title="列印此表">列印此表</button></div><div class="fc-doc-preview"><div class="fc-doc-title">技師切結書</div><p class="fc-doc-desc">建築師、土木或結構技師簽證切結書格式</p></div></article><article class="form-card" id="card-sec-form-03-4" data-open-form="sec-form-03-4" tabindex="0" role="button" aria-label="檢視 【FORM-03】－IV 搭建二（多）層樓攤位參展公司切結書"><div class="fc-header"><div class="fc-doc-top"><span class="fc-code-pill">FORM-03-IV</span></div><button type="button" class="fc-print-btn" data-print-sec="sec-form-03-4" title="列印此表">列印此表</button></div><div class="fc-doc-preview"><div class="fc-doc-title">參展公司切結書</div><p class="fc-doc-desc">參展公司搭建二（多）層樓攤位安全與拆除責任切結書</p></div></article><article class="form-card" id="card-sec-form-04-1" data-open-form="sec-form-04-1" tabindex="0" role="button" aria-label="檢視 【FORM-04】－Ⅰ 搭建超高建築須知"><div class="fc-header"><div class="fc-doc-top"><span class="fc-code-pill">FORM-04-Ⅰ</span></div><button type="button" class="fc-print-btn" data-print-sec="sec-form-04-1" title="列印此表">列印此表</button></div><div class="fc-doc-preview"><div class="fc-doc-title">超高建築須知</div><p class="fc-doc-desc">搭建超過 4 公尺、低於 6 公尺超高建築申請要件與收費說明</p></div></article><article class="form-card" id="card-sec-form-04-2" data-open-form="sec-form-04-2" tabindex="0" role="button" aria-label="檢視 【FORM-04】－Ⅱ 搭建超高建築申請表"><div class="fc-header"><div class="fc-doc-top"><span class="fc-code-pill">FORM-04-Ⅱ</span><span class="fc-badge fc-badge-a4">單頁 A4</span></div><button type="button" class="fc-print-btn" data-print-sec="sec-form-04-2" title="列印單頁 A4">列印單頁 A4</button></div><div class="fc-doc-preview"><div class="fc-doc-title">超高建築申請表</div><p class="fc-doc-desc">超高建築正式申請表格｜攤位面積、分包資訊與用印（2/12 前）</p></div></article><article class="form-card" id="card-sec-form-04-3" data-open-form="sec-form-04-3" tabindex="0" role="button" aria-label="檢視 【FORM-04】－Ⅲ 搭建超高建築結構（土木、建築技師）切結書"><div class="fc-header"><div class="fc-doc-top"><span class="fc-code-pill">FORM-04-Ⅲ</span></div><button type="button" class="fc-print-btn" data-print-sec="sec-form-04-3" title="列印此表">列印此表</button></div><div class="fc-doc-preview"><div class="fc-doc-title">技師切結書</div><p class="fc-doc-desc">結構、土木或建築技師簽證切結書格式</p></div></article><article class="form-card" id="card-sec-form-04-4" data-open-form="sec-form-04-4" tabindex="0" role="button" aria-label="檢視 【FORM-04】－IV 搭建超高建築參展廠商切結書"><div class="fc-header"><div class="fc-doc-top"><span class="fc-code-pill">FORM-04-IV</span></div><button type="button" class="fc-print-btn" data-print-sec="sec-form-04-4" title="列印此表">列印此表</button></div><div class="fc-doc-preview"><div class="fc-doc-title">廠商切結書</div><p class="fc-doc-desc">參展廠商搭建超高建築安全與拆除責任切結書</p></div></article><article class="form-card" id="card-sec-form-05" data-open-form="sec-form-05" tabindex="0" role="button" aria-label="檢視 【FORM-05】攤位內懸升氣球申請／切結書"><div class="fc-header"><div class="fc-doc-top"><span class="fc-code-pill">FORM-05</span><span class="fc-badge fc-badge-a4">單頁 A4</span></div><button type="button" class="fc-print-btn" data-print-sec="sec-form-05" title="列印單頁 A4">列印單頁 A4</button></div><div class="fc-doc-preview"><div class="fc-doc-title">懸升氣球申請書</div><p class="fc-doc-desc">大型廣告氣球（4–7m）與小型氣球（4m 以下）申請及保證金切結</p></div></article><article class="form-card" id="card-sec-form-06" data-open-form="sec-form-06" tabindex="0" role="button" aria-label="檢視 【FORM-06】設立電視牆申請表"><div class="fc-header"><div class="fc-doc-top"><span class="fc-code-pill">FORM-06</span></div><button type="button" class="fc-print-btn" data-print-sec="sec-form-06" title="列印此表">列印此表</button></div><div class="fc-doc-preview"><div class="fc-doc-title">電視牆申請表</div><p class="fc-doc-desc">攤位內設置電視牆安全防護與反傾倒設施申請表</p></div></article><article class="form-card" id="card-sec-form-07" data-open-form="sec-form-07" tabindex="0" role="button" aria-label="檢視 【FORM-07】攤位內設置舞台及音響設備申請書／切結書"><div class="fc-header"><div class="fc-doc-top"><span class="fc-code-pill">FORM-07</span></div><button type="button" class="fc-print-btn" data-print-sec="sec-form-07" title="列印此表">列印此表</button></div><div class="fc-doc-preview"><div class="fc-doc-title">舞台及音響申請書</div><p class="fc-doc-desc">攤位內設置舞台與音響設備（85 分貝上限）申請及保證金切結</p></div></article><article class="form-card" id="card-sec-form-08" data-open-form="sec-form-08" tabindex="0" role="button" aria-label="檢視 【FORM-08】重型車輛入場申請表"><div class="fc-header"><div class="fc-doc-top"><span class="fc-code-pill">FORM-08</span></div><button type="button" class="fc-print-btn" data-print-sec="sec-form-08" title="列印此表">列印此表</button></div><div class="fc-doc-preview"><div class="fc-doc-title">重型車輛入場表</div><p class="fc-doc-desc">15 公噸以上貨車、吊車及超過 4 公尺車輛入場申請（進場前 20 日）</p></div></article><article class="form-card" id="card-sec-form-09" data-open-form="sec-form-09" tabindex="0" role="button" aria-label="檢視 【FORM-09】展覽／活動期間車輛及摩托車入場申請表"><div class="fc-header"><div class="fc-doc-top"><span class="fc-code-pill">FORM-09</span></div><button type="button" class="fc-print-btn" data-print-sec="sec-form-09" title="列印此表">列印此表</button></div><div class="fc-doc-preview"><div class="fc-doc-title">車輛及摩托車入場表</div><p class="fc-doc-desc">展期展示用車輛及摩托車入場申請與離場管制切結（2/12 前）</p></div></article><article class="form-card" id="card-sec-form-10" data-open-form="sec-form-10" tabindex="0" role="button" aria-label="檢視 【FORM-10】包柱美化裝潢申請表"><div class="fc-header"><div class="fc-doc-top"><span class="fc-code-pill">FORM-10</span><span class="fc-badge fc-badge-a4">單頁 A4</span></div><button type="button" class="fc-print-btn" data-print-sec="sec-form-10" title="列印單頁 A4">列印單頁 A4</button></div><div class="fc-doc-preview"><div class="fc-doc-title">包柱美化裝潢表</div><p class="fc-doc-desc">攤位遇柱必繳｜包柱美化裝潢申請、高度限制與用印（2/12 前）</p></div></article><article class="form-card" id="card-sec-att-10-2" data-open-form="sec-att-10-2" tabindex="0" role="button" aria-label="檢視 【FORM-10－Ⅱ】台北南港展覽館 2 館 攤位臨柱示意圖"><div class="fc-header"><div class="fc-doc-top"><span class="fc-code-pill">FORM-10-Ⅱ</span></div><button type="button" class="fc-print-btn" data-print-sec="sec-att-10-2" title="列印此表">列印此表</button></div><div class="fc-doc-preview fc-doc-has-thumb"><div class="fc-doc-title">攤位臨柱示意圖</div><div class="fc-thumb-frame"><img src="assets/manual/image6.webp" alt="【FORM-10－Ⅱ】台北南港展覽館 2 館 攤位臨柱示意圖" loading="lazy" /></div></div></article><article class="form-card" id="card-sec-att-11" data-open-form="sec-att-11" tabindex="0" role="button" aria-label="檢視 【FORM-11】水電申請表、水電配置圖及收費標準"><div class="fc-header"><div class="fc-doc-top"><span class="fc-code-pill">FORM-11</span></div><button type="button" class="fc-print-btn" data-print-sec="sec-att-11" title="列印此表">列印此表</button></div><div class="fc-doc-preview fc-doc-has-thumb"><div class="fc-doc-title">水電申請與收費標準</div><div class="fc-thumb-frame"><img src="assets/manual/image8.webp" alt="【FORM-11】水電申請表、水電配置圖及收費標準" loading="lazy" /></div></div></article><article class="form-card" id="card-sec-att-12" data-open-form="sec-att-12" tabindex="0" role="button" aria-label="檢視 【FORM-12】租用攤位基本設備申請表"><div class="fc-header"><div class="fc-doc-top"><span class="fc-code-pill">FORM-12</span></div><button type="button" class="fc-print-btn" data-print-sec="sec-att-12" title="列印此表">列印此表</button></div><div class="fc-doc-preview fc-doc-has-thumb"><div class="fc-doc-title">攤位基本設備申請表</div><div class="fc-thumb-frame"><img src="assets/manual/image11.webp" alt="【FORM-12】租用攤位基本設備申請表" loading="lazy" /></div></div></article><article class="form-card" id="card-sec-att-13" data-open-form="sec-att-13" tabindex="0" role="button" aria-label="檢視 【FORM-13】中華電信南港展覽二館臨時電話租用申請書"><div class="fc-header"><div class="fc-doc-top"><span class="fc-code-pill">FORM-13</span></div><button type="button" class="fc-print-btn" data-print-sec="sec-att-13" title="列印此表">列印此表</button></div><div class="fc-doc-preview"><div class="fc-doc-title">臨時電話租用申請書</div><p class="fc-doc-desc">中華電信南港展覽二館臨時市話租用申請書與繳費歸還流程（2/26 前）</p></div></article><article class="form-card" id="card-sec-att-14" data-open-form="sec-att-14" tabindex="0" role="button" aria-label="檢視 【FORM-14】中華電信 台北南港展覽館 2 館臨時光纖業務租用申請書"><div class="fc-header"><div class="fc-doc-top"><span class="fc-code-pill">FORM-14</span></div><button type="button" class="fc-print-btn" data-print-sec="sec-att-14" title="列印此表">列印此表</button></div><div class="fc-doc-preview fc-doc-has-thumb"><div class="fc-doc-title">臨時光纖租用申請書</div><div class="fc-thumb-frame"><img src="assets/manual/image12.webp" alt="【FORM-14】中華電信 台北南港展覽館 2 館臨時光纖業務租用申請書" loading="lazy" /></div></div></article><article class="form-card" id="card-sec-att-15" data-open-form="sec-att-15" tabindex="0" role="button" aria-label="檢視 【FORM-15】2027 智慧城市展暨淨零城市展 放行條"><div class="fc-header"><div class="fc-doc-top"><span class="fc-code-pill">FORM-15</span></div><div class="att-action-wrap"><a class="att-dl-btn" href="assets/manual/forms/FORM-15.pdf" download="FORM-15_放行條.pdf" target="_blank" rel="noopener noreferrer" title="下載 FORM-15_放行條.pdf">⬇ 下載</a><button type="button" class="fc-print-btn" data-print-sec="sec-att-15" title="列印此表">列印此表</button></div></div><div class="fc-doc-preview"><div class="fc-doc-title">放行條</div><p class="fc-doc-desc">展期輕便展品攜出／入展場查驗放行單</p></div></article><article class="form-card" id="card-sec-att-16" data-open-form="sec-att-16" tabindex="0" role="button" aria-label="檢視 【FORM-16】2027 智慧城市展暨淨零城市展 進（撤）場加班申請表"><div class="fc-header"><div class="fc-doc-top"><span class="fc-code-pill">FORM-16</span></div><div class="att-action-wrap"><a class="att-dl-btn" href="assets/manual/forms/FORM-16.pdf" download="FORM-16_進撤場加班申請表.pdf" target="_blank" rel="noopener noreferrer" title="下載 FORM-16_進撤場加班申請表.pdf">⬇ 下載</a><button type="button" class="fc-print-btn" data-print-sec="sec-att-16" title="列印此表">列印此表</button></div></div><div class="fc-doc-preview"><div class="fc-doc-title">進撤場加班申請表</div><p class="fc-doc-desc">進場（3/15 15:00 前）及撤場（3/20 10:00 前）加班費申請表</p></div></article><article class="form-card" id="card-sec-att-17" data-open-form="sec-att-17" tabindex="0" role="button" aria-label="檢視 【FORM-17】2027 智慧城市展暨淨零城市展 進撤場檢查單"><div class="fc-header"><div class="fc-doc-top"><span class="fc-code-pill">FORM-17</span></div><button type="button" class="fc-print-btn" data-print-sec="sec-att-17" title="列印此表">列印此表</button></div><div class="fc-doc-preview"><div class="fc-doc-title">進撤場檢查單</div><p class="fc-doc-desc">3/15 進場與 3/20 撤場清點簽核單（未簽核各罰 3 萬元）</p></div></article><article class="form-card" id="card-sec-att-18-1" data-open-form="sec-att-18-1" tabindex="0" role="button" aria-label="檢視 【FORM-18－Ⅰ】2027 智慧城市展暨淨零城市展【廠商新聞稿】"><div class="fc-header"><div class="fc-doc-top"><span class="fc-code-pill">FORM-18-Ⅰ</span></div><button type="button" class="fc-print-btn" data-print-sec="sec-att-18-1" title="列印此表">列印此表</button></div><div class="fc-doc-preview"><div class="fc-doc-title">廠商新聞稿</div><p class="fc-doc-desc">展前媒體宣傳與新產品發表新聞稿投稿格式（2/12 前）</p></div></article><article class="form-card" id="card-sec-att-18-2" data-open-form="sec-att-18-2" tabindex="0" role="button" aria-label="檢視 【FORM-18－Ⅱ】2027 智慧城市展暨淨零城市展【攤位活動調查表】"><div class="fc-header"><div class="fc-doc-top"><span class="fc-code-pill">FORM-18-Ⅱ</span></div><button type="button" class="fc-print-btn" data-print-sec="sec-att-18-2" title="列印此表">列印此表</button></div><div class="fc-doc-preview"><div class="fc-doc-title">攤位活動調查表</div><p class="fc-doc-desc">展期（2027/3/16–3/19）攤位開幕式／記者會／論壇活動調查表（2/26 前）</p></div></article>
@@ -4426,121 +3788,14 @@
             </div>
           </div>
         </section>
-
-        <section id="sec-safety-upload" class="manual-section group-upload" data-group="upload">
-          <div class="sec-header">
-            <div class="sec-title-wrap">
-              <span class="sec-tag tag-upload">線上收件上傳</span>
-              <h2>📤 參展廠商安全承諾書暨施工申請表單上傳（FORM-01～FORM-10）</h2>
-            </div>
-          </div>
-          <div class="sec-body">
-            <div class="su-top-strip">
-              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-                <span class="su-status-pill">● 已連線至大會 Google 雲端硬碟收件服務</span>
-                <div id="suProgressPill" class="su-progress-pill" aria-live="polite">
-                  <span id="suReqLabel">必繳文件</span> <strong id="suReqCount">0/2</strong> · 已選 <strong id="suTotalFiles">0</strong> 份
-                </div>
-              </div>
-              <a class="su-ext-link" id="suStandaloneLink" href="safety-upload.html" target="_blank" rel="noopener">↗ 獨立頁面開啟（方便分享給裝潢商）</a>
-            </div>
-
-            <div id="suHandoffBanner" class="su-handoff-banner" aria-live="polite">
-              <h3 id="suHandoffTitle" class="su-handoff-title"></h3>
-              <p id="suHandoffDesc" class="su-handoff-desc"></p>
-              <div class="su-handoff-actions">
-                <button type="button" id="suJumpTargetBtn" class="su-btn-sm primary">⬇ 前往指定項目上傳區</button>
-                <button type="button" id="suModeToggleBtn" class="su-btn-sm">切換為整批繳交模式</button>
-              </div>
-            </div>
-
-            <form id="suForm" novalidate>
-              <div class="su-card" id="suBasicCard">
-                <h3 class="su-card-sec-title">一、參展廠商基本資料</h3>
-                <p class="su-card-sec-sub">自動與您在線上表單填寫的廠商資料同步，用於建立 Google 雲端硬碟專屬歸檔資料夾並寄發收執通知。</p>
-                <div class="su-info-grid">
-                  <div class="su-field full" data-su-field="company">
-                    <label class="su-label" for="su-company">參展廠商名稱（公司全銜） <span class="su-req">*</span></label>
-                    <input type="text" id="su-company" class="su-input" placeholder="例如：智慧城市科技股份有限公司" required />
-                    <div class="su-err-msg">請填寫參展廠商名稱</div>
-                  </div>
-                  <div class="su-field" data-su-field="booth">
-                    <label class="su-label" for="su-booth">攤位編號 <span class="su-req">*</span></label>
-                    <input type="text" id="su-booth" class="su-input" placeholder="例如：P101、Q205" required />
-                    <div class="su-err-msg">請填寫攤位編號</div>
-                  </div>
-                  <div class="su-field" data-su-field="contact">
-                    <label class="su-label" for="su-contact">聯絡人姓名 <span class="su-req">*</span></label>
-                    <input type="text" id="su-contact" class="su-input" placeholder="請輸入聯絡窗口姓名" required />
-                    <div class="su-err-msg">請填寫聯絡人姓名</div>
-                  </div>
-                  <div class="su-field" data-su-field="phone">
-                    <label class="su-label" for="su-phone">聯絡電話 / 手機 <span class="su-req">*</span></label>
-                    <input type="tel" id="su-phone" class="su-input" placeholder="例如：0912-345-678 或 02-2577-4249" required />
-                    <div class="su-err-msg">請填寫聯絡電話</div>
-                  </div>
-                  <div class="su-field" data-su-field="email">
-                    <label class="su-label" for="su-email">電子郵件 Email <span class="su-req">*</span></label>
-                    <input type="email" id="su-email" class="su-input" placeholder="name@company.com（寄發上傳收執聯用）" required />
-                    <div class="su-err-msg">請填寫有效的電子郵件地址</div>
-                  </div>
-                  <div class="su-field full" data-su-field="notes">
-                    <label class="su-label" for="su-notes">備註說明（選填）</label>
-                    <input type="text" id="su-notes" class="su-input" placeholder="如有裝潢商資訊、特殊進場時段或其他補充事項，可在此說明" />
-                  </div>
-                </div>
-              </div>
-
-              <div class="su-card" style="padding:14px 18px;margin-bottom:14px;">
-                <h3 class="su-card-sec-title" style="margin-bottom:2px;">二、上傳已用印（大小章）之表單掃描檔或照片</h3>
-                <p class="su-card-sec-sub" style="margin-bottom:0;">支援 <strong>PDF、JPG、PNG、WebP、DOC、DOCX</strong>（單檔 ≤ 15 MB，每項最多 5 份）。尚未填寫的表單可直接點選卡片上的「✏️ 線上填寫」開啟填報與列印。</p>
-              </div>
-
-              <div id="suDocCards"></div>
-
-              <div class="su-footer">
-                <button type="submit" id="suSubmitBtn" class="su-submit-btn">📤 提交並上傳至 Google 雲端硬碟</button>
-                <div class="su-progress-wrap">
-                  <div class="su-progress-track"><div id="suFooterFill" class="su-progress-fill"></div></div>
-                  <span id="suFooterText" class="su-progress-txt">必填完成 0 / 7</span>
-                </div>
-                <button type="button" id="suClearBtn" class="su-clear-btn">清除重填</button>
-              </div>
-            </form>
-
-            <div id="suReceiptView" class="su-receipt" aria-live="polite">
-              <div class="su-card" style="border-color:#10b981;">
-                <h3 class="su-card-sec-title" style="color:#059669;">✅ 已收到您的文件提交</h3>
-                <p class="su-card-sec-sub">您的安全承諾書與相關申請文件已成功上傳至大會 Google 雲端硬碟，並同步寄發收執通知至您的 Email。</p>
-                <div id="suReceiptMeta" class="su-receipt-grid"></div>
-                <strong style="font-size:13.5px;">已上傳文件明細</strong>
-                <ul id="suReceiptFiles" class="su-receipt-files"></ul>
-                <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;">
-                  <button type="button" id="suSubmitAnotherBtn" class="su-submit-btn">上傳其他表單</button>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
         
     </main>
   </div>
-
-  <div id="suUploadModal" class="su-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="suModalTitle">
-    <div class="su-modal-box">
-      <h3 id="suModalTitle" style="margin:0 0 6px;font-size:17px;">正在上傳至 Google 雲端硬碟...</h3>
-      <p id="suModalStatus" style="margin:0;font-size:13px;color:var(--ink-secondary,#64748b);">正在準備檔案，請勿關閉此視窗。</p>
-      <div class="su-bar-track"><div id="suModalFill" class="su-bar-fill"></div></div>
-      <ul id="suModalLog" class="su-log"></ul>
-    </div>
-  </div>
-  <div id="suToast" class="su-toast" role="status" aria-live="polite"></div>
 
   <button type="button" class="back-top" id="backTopBtn">↑ 回到頂端</button>
 
   <nav class="mobile-bottom-nav" aria-label="手機快速導覽">
     <button type="button" class="mbn-btn active" data-mbn-filter="overview"><span class="mbn-ico">📋</span><span>總覽</span></button>
-    <button type="button" class="mbn-btn" data-mbn-filter="upload"><span class="mbn-ico">📤</span><span>上傳</span></button>
     <button type="button" class="mbn-btn" data-mbn-filter="rules"><span class="mbn-ico">📘</span><span>規定</span></button>
     <button type="button" class="mbn-btn" data-mbn-filter="forms"><span class="mbn-ico">📝</span><span>表單</span></button>
     <button type="button" class="mbn-btn" data-mbn-filter="maps"><span class="mbn-ico">🗺️</span><span>附圖</span></button>
@@ -4596,7 +3851,7 @@
           </div>
           <input type="file" id="fmImportFile" accept=".json,application/json" style="display:none;" />
         </div>
-        <button type="button" class="fm-tool-btn upload" id="fmUploadBtn" style="display:none;" title="列印並加蓋公司大小章後，前往線上收件表單直接上傳（自動帶入已填廠商基本資料）">📤 用印後上傳</button>
+        <button type="button" class="fm-tool-btn upload" id="fmUploadBtn" style="display:none;" title="列印並加蓋公司大小章後，前往線上收件系統直接上傳（自動帶入已填廠商基本資料）">📤 用印後上傳</button>
       </div>
     </div>
     <div class="fm-upload-bar" id="fmUploadBar" style="display:none;">
@@ -5191,572 +4446,10 @@
         return `${SAFETY_UPLOAD_URL}?${params.toString()}`;
       }
 
-      // ===== Embedded Safety Upload Center Engine (in-page Step 5) =====
-      const SU_GAS_URL = 'https://script.google.com/macros/s/AKfycbzArnF8RnUkEdAwKFHg6fjgUb0kXjDljck-q1UoVahAFRAXVfjMocMhnx6dQFDLNz3nhA/exec';
-      const SU_MAX_MB = 15;
-      const SU_MAX_BYTES = SU_MAX_MB * 1024 * 1024;
-      const SU_MAX_FILES = 5;
-      const SU_EXTS = ['.pdf', '.jpg', '.jpeg', '.png', '.webp', '.doc', '.docx'];
-      const SU_ITEMS = [
-        { code: '01', title: '繳交施工前安全衛生承諾書', required: true, secId: 'sec-form-01', hint: '請上傳已簽署並加蓋公司大小章之施工前安全衛生承諾書掃描檔（PDF / 圖檔）。' },
-        { code: '02', title: '繳交裝潢切結書', required: true, secId: 'sec-form-02', hint: '請上傳參展廠商與裝潢商共同簽章之裝潢切結書。' },
-        { code: '03', title: '申請搭建二（多）層樓攤位', required: false, secId: 'sec-form-03-2', hint: '如需搭建二層或以上結構攤位，請檢附申請表與結構技師簽證圖說。' },
-        { code: '04', title: '申請搭建超高建築', required: false, secId: 'sec-form-04-2', hint: '攤位裝潢高度超過規定限高者，請檢附超高建築申請表及相關圖面。' },
-        { code: '05', title: '申請攤位內懸升汽球', required: false, secId: 'sec-form-05', hint: '如需於攤位上方懸升空飄汽球，請上傳申請表與安全固定說明。' },
-        { code: '06', title: '申請設立電視牆', required: false, secId: 'sec-form-06', hint: '如攤位內設有大型 LED 電視牆或視訊牆，請上傳申請表與配置圖。' },
-        { code: '07', title: '申請設置音響設備', required: false, secId: 'sec-form-07', hint: '如需於攤位內架設擴音或舞台音響設備，請檢附申請表並遵守音量規範。' },
-        { code: '08', title: '申請重型車輛入場', required: false, secId: 'sec-form-08', hint: '進退場期間如需大型貨車、吊車或堆高機等重型車輛入場，請上傳申請表。' },
-        { code: '09', title: '申請展期車輛及摩托車入場', required: false, secId: 'sec-form-09', hint: '展覽期間如需展示車輛或摩托車進駐攤位，請檢附相關入場申請文件。' },
-        { code: '10', title: '申請包柱美化裝潢', required: false, secId: 'sec-form-10', hint: '如攤位內有柱體並需進行包柱美化裝潢，請上傳申請表及設計示意圖。' }
-      ];
-
-      let suMode = 'batch'; // 'batch' | 'single'
-      let suFocusedCode = '';
-      const suFiles = {};
-      SU_ITEMS.forEach(it => { suFiles[it.code] = []; });
-
-      function suEsc(str) {
-        return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-      }
-      function suFmtBytes(b) {
-        if (b < 1024) return b + ' B';
-        if (b < 1024 * 1024) return (b / 1024).toFixed(1) + ' KB';
-        return (b / (1024 * 1024)).toFixed(2) + ' MB';
-      }
-      function suToast(msg) {
-        const el = document.getElementById('suToast');
-        if (!el) return;
-        el.textContent = msg;
-        el.classList.add('show');
-        clearTimeout(suToast._t);
-        suToast._t = setTimeout(() => el.classList.remove('show'), 2800);
-      }
-      function suValidEmail(v) {
-        return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
-      }
-      function suGetBasic() {
-        return {
-          company: (document.getElementById('su-company')?.value || '').trim(),
-          booth: (document.getElementById('su-booth')?.value || '').trim(),
-          contact: (document.getElementById('su-contact')?.value || '').trim(),
-          phone: (document.getElementById('su-phone')?.value || '').trim(),
-          email: (document.getElementById('su-email')?.value || '').trim(),
-          notes: (document.getElementById('su-notes')?.value || '').trim()
-        };
-      }
-      function suSyncProfileFromShared() {
-        const shared = loadSharedProfile();
-        const pairs = [
-          ['su-company', shared.company_name || ''],
-          ['su-booth', shared.booth_no || ''],
-          ['su-contact', shared.contact_name || ''],
-          ['su-phone', shared.contact_mobile || shared.company_phone || ''],
-          ['su-email', shared.email || '']
-        ];
-        let count = 0;
-        pairs.forEach(([id, val]) => {
-          const el = document.getElementById(id);
-          const v = String(val || '').trim();
-          if (el && v && !el.value.trim()) {
-            el.value = v;
-            count++;
-          }
-        });
-        const extLink = document.getElementById('suStandaloneLink');
-        if (extLink) extLink.href = buildSafetyUploadUrl('');
-        suUpdateProgress();
-        return count;
-      }
-      function suSyncSharedFromInputs() {
-        const info = suGetBasic();
-        const shared = loadSharedProfile();
-        let changed = false;
-        [
-          ['company_name', info.company],
-          ['booth_no', info.booth],
-          ['contact_name', info.contact],
-          ['contact_mobile', info.phone],
-          ['email', info.email]
-        ].forEach(([k, v]) => {
-          if (v && shared[k] !== v) {
-            shared[k] = v;
-            changed = true;
-          }
-        });
-        if (changed) saveSharedProfile(shared);
-      }
-
-      function suUpdateHandoffBanner() {
-        const banner = document.getElementById('suHandoffBanner');
-        const titleEl = document.getElementById('suHandoffTitle');
-        const descEl = document.getElementById('suHandoffDesc');
-        const jumpBtn = document.getElementById('suJumpTargetBtn');
-        const modeBtn = document.getElementById('suModeToggleBtn');
-        if (!banner) return;
-        const target = SU_ITEMS.find(d => d.code === suFocusedCode);
-        if (!target) {
-          banner.classList.remove('is-visible');
-          return;
-        }
-        banner.classList.add('is-visible');
-        const missingEmail = !suValidEmail((document.getElementById('su-email')?.value || '').trim());
-        titleEl.textContent = `📌 已定位至【項目 ${target.code} ${target.title}】`;
-        if (suMode === 'single') {
-          descEl.textContent =
-            (missingEmail ? '已自動帶入廠商資料，請補填接收收執聯的 Email 後，' : '已自動帶入廠商資料，確認無誤後') +
-            '即可於下方直接上傳加蓋大小章之掃描檔／照片（單表上傳模式不強制同時繳交其他必繳表單）。';
-          modeBtn.textContent = '切換為整批繳交模式（須含 01、02）';
-        } else {
-          descEl.textContent = '目前已切換為「整批繳交模式」，可一次上傳必繳項目 01、02 及其他申請表單。';
-          modeBtn.textContent = `切換回單表上傳模式（僅須上傳項目 ${target.code}）`;
-        }
-        jumpBtn.textContent = `⬇ 捲動至項目 ${target.code} 上傳區`;
-      }
-
-      function suRenderFileList(code) {
-        const listEl = document.getElementById(`su-file-list-${code}`);
-        const badgeEl = document.getElementById(`su-badge-${code}`);
-        const item = SU_ITEMS.find(d => d.code === code);
-        if (!listEl || !badgeEl || !item) return;
-        const entries = suFiles[code];
-        listEl.innerHTML = '';
-        entries.forEach(entry => {
-          const chip = document.createElement('div');
-          chip.className = 'su-file-chip';
-          const lower = entry.file.name.toLowerCase();
-          let ico = '<span class="su-file-ico">FILE</span>';
-          if (entry.previewUrl) ico = `<img class="su-file-thumb" src="${entry.previewUrl}" alt="" />`;
-          else if (lower.endsWith('.pdf')) ico = '<span class="su-file-ico pdf">PDF</span>';
-          else if (lower.endsWith('.doc') || lower.endsWith('.docx')) ico = '<span class="su-file-ico doc">DOC</span>';
-          chip.innerHTML = `
-            <div class="su-file-info">
-              ${ico}
-              <div class="su-file-meta">
-                <span class="su-file-name" title="${suEsc(entry.file.name)}">${suEsc(entry.file.name)}</span>
-                <span class="su-file-size">${suFmtBytes(entry.file.size)}</span>
-              </div>
-            </div>
-            <button type="button" class="su-file-rm" title="移除檔案" aria-label="移除檔案">✕</button>
-          `;
-          chip.querySelector('.su-file-rm').addEventListener('click', () => {
-            const idx = entries.findIndex(e => e.id === entry.id);
-            if (idx !== -1) {
-              if (entries[idx].previewUrl) URL.revokeObjectURL(entries[idx].previewUrl);
-              entries.splice(idx, 1);
-            }
-            suRenderFileList(code);
-            suUpdateProgress();
-          });
-          listEl.appendChild(chip);
-        });
-        if (entries.length > 0) {
-          badgeEl.className = 'su-badge uploaded';
-          badgeEl.textContent = `已附加 ${entries.length} 份`;
-        } else {
-          const isReq = suMode === 'single' ? suFocusedCode === code : item.required;
-          badgeEl.className = `su-badge ${isReq ? 'required' : 'optional'}`;
-          badgeEl.textContent = isReq ? (suMode === 'single' ? '指定上傳' : '必繳項目') : '選填申請';
-        }
-      }
-
-      function suAddFiles(code, incoming) {
-        if (!incoming.length) return;
-        const list = suFiles[code];
-        for (const file of incoming) {
-          if (list.length >= SU_MAX_FILES) { suToast(`單一項目最多上傳 ${SU_MAX_FILES} 份檔案`); break; }
-          const lower = file.name.toLowerCase();
-          if (!SU_EXTS.some(ext => lower.endsWith(ext))) { suToast(`不支援的檔案格式：${file.name}`); continue; }
-          if (file.size > SU_MAX_BYTES) { suToast(`「${file.name}」超過 ${SU_MAX_MB} MB 上限`); continue; }
-          if (list.some(e => e.file.name === file.name && e.file.size === file.size)) { suToast(`「${file.name}」已加入清單`); continue; }
-          list.push({
-            id: `${code}_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
-            file,
-            previewUrl: file.type && file.type.startsWith('image/') ? URL.createObjectURL(file) : null
-          });
-        }
-        const card = document.getElementById(`su-card-${code}`);
-        if (card) card.classList.remove('has-error');
-        suRenderFileList(code);
-        suUpdateProgress();
-      }
-
-      function suRenderDocCards() {
-        const box = document.getElementById('suDocCards');
-        if (!box) return;
-        box.innerHTML = '';
-        SU_ITEMS.forEach(item => {
-          const isTarget = suFocusedCode === item.code;
-          const isReq = suMode === 'single' ? isTarget : item.required;
-          const card = document.createElement('div');
-          card.className = 'su-card' + (isTarget ? ' is-target' : '');
-          card.id = `su-card-${item.code}`;
-          card.dataset.suCode = item.code;
-          card.innerHTML = `
-            <div class="su-q-head">
-              <div class="su-q-left">
-                <span class="su-q-code">${item.code}</span>
-                <h4 class="su-q-title">${item.title}${isReq ? ' <span class="su-req">*</span>' : ''}</h4>
-                ${isTarget ? '<span class="su-target-pill">📌 本次指定上傳</span>' : ''}
-              </div>
-              <div class="su-q-right">
-                <button type="button" class="su-fill-trigger" data-su-open-form="${item.secId}">✏️ 線上填寫</button>
-                <span id="su-badge-${item.code}" class="su-badge ${isReq ? 'required' : 'optional'}">${isReq ? (suMode === 'single' ? '指定上傳' : '必繳項目') : '選填申請'}</span>
-              </div>
-            </div>
-            <p class="su-q-hint">${item.hint}</p>
-            <div class="su-dropzone" id="su-drop-${item.code}">
-              <button type="button" class="su-pick-btn" data-su-pick="${item.code}">📎 新增檔案</button>
-              <span class="su-drop-hint">或拖曳檔案至此處（PDF / 圖檔 / Word，單檔 ≤ ${SU_MAX_MB} MB）</span>
-              <input type="file" id="su-input-${item.code}" style="display:none;" multiple accept="${SU_EXTS.join(',')}" />
-            </div>
-            <div class="su-file-list" id="su-file-list-${item.code}"></div>
-            <div class="su-card-err">${suMode === 'single' ? '請上傳至少一份已用印之表單檔案' : '此項目為必繳文件，請上傳至少一份檔案'}</div>
-          `;
-          const pickBtn = card.querySelector(`[data-su-pick="${item.code}"]`);
-          const fileInput = card.querySelector(`#su-input-${item.code}`);
-          const dropzone = card.querySelector(`#su-drop-${item.code}`);
-          const fillBtn = card.querySelector('[data-su-open-form]');
-          fillBtn.addEventListener('click', () => openFormModal(item.secId));
-          pickBtn.addEventListener('click', () => fileInput.click());
-          fileInput.addEventListener('change', (e) => {
-            suAddFiles(item.code, Array.from(e.target.files || []));
-            fileInput.value = '';
-          });
-          ['dragenter', 'dragover'].forEach(ev => dropzone.addEventListener(ev, (e) => {
-            e.preventDefault(); e.stopPropagation(); dropzone.classList.add('drag-over');
-          }));
-          ['dragleave', 'drop'].forEach(ev => dropzone.addEventListener(ev, (e) => {
-            e.preventDefault(); e.stopPropagation(); dropzone.classList.remove('drag-over');
-          }));
-          dropzone.addEventListener('drop', (e) => {
-            suAddFiles(item.code, Array.from(e.dataTransfer.files || []));
-          });
-          box.appendChild(card);
-          suRenderFileList(item.code);
-        });
-      }
-
-      function suUpdateProgress() {
-        const info = suGetBasic();
-        let basicDone = 0;
-        if (info.company) basicDone++;
-        if (info.booth) basicDone++;
-        if (info.contact) basicDone++;
-        if (info.phone) basicDone++;
-        if (suValidEmail(info.email)) basicDone++;
-        const totalFiles = Object.values(suFiles).reduce((s, a) => s + a.length, 0);
-        const labelEl = document.getElementById('suReqLabel');
-        const countEl = document.getElementById('suReqCount');
-        const totalEl = document.getElementById('suTotalFiles');
-        const pill = document.getElementById('suProgressPill');
-        const fill = document.getElementById('suFooterFill');
-        const txt = document.getElementById('suFooterText');
-        if (!labelEl || !countEl || !fill || !txt) return;
-        let totalReq, totalDone;
-        if (suMode === 'single') {
-          const docDone = totalFiles > 0 ? 1 : 0;
-          totalReq = 6;
-          totalDone = basicDone + docDone;
-          labelEl.textContent = suFocusedCode ? `單表上傳(${suFocusedCode})` : '單表上傳';
-          countEl.textContent = `${docDone}/1`;
-          pill.classList.toggle('all-ready', docDone === 1);
-        } else {
-          const reqItems = SU_ITEMS.filter(d => d.required);
-          const reqDone = reqItems.filter(d => suFiles[d.code].length > 0).length;
-          totalReq = 5 + reqItems.length;
-          totalDone = basicDone + reqDone;
-          labelEl.textContent = '必繳文件';
-          countEl.textContent = `${reqDone}/${reqItems.length}`;
-          pill.classList.toggle('all-ready', reqDone === reqItems.length);
-        }
-        totalEl.textContent = String(totalFiles);
-        fill.style.width = `${Math.round((totalDone / totalReq) * 100)}%`;
-        txt.textContent = `必填完成 ${totalDone} / ${totalReq}`;
-      }
-
-      function suValidate() {
-        let firstErr = null;
-        const info = suGetBasic();
-        const checks = [
-          ['company', Boolean(info.company)],
-          ['booth', Boolean(info.booth)],
-          ['contact', Boolean(info.contact)],
-          ['phone', Boolean(info.phone)],
-          ['email', suValidEmail(info.email)]
-        ];
-        let basicErr = false;
-        checks.forEach(([k, ok]) => {
-          const f = document.querySelector(`[data-su-field="${k}"]`);
-          if (f) f.classList.toggle('invalid', !ok);
-          if (!ok) { basicErr = true; if (!firstErr) firstErr = f; }
-        });
-        const basicCard = document.getElementById('suBasicCard');
-        if (basicCard) basicCard.classList.toggle('has-error', basicErr);
-        document.querySelectorAll('#suDocCards .su-card').forEach(c => c.classList.remove('has-error'));
-        if (suMode === 'single') {
-          const totalFiles = Object.values(suFiles).reduce((s, a) => s + a.length, 0);
-          if (totalFiles === 0) {
-            const card = document.getElementById(`su-card-${suFocusedCode || '01'}`);
-            if (card) { card.classList.add('has-error'); if (!firstErr) firstErr = card; }
-          }
-        } else {
-          SU_ITEMS.forEach(it => {
-            if (!it.required) return;
-            const ok = suFiles[it.code].length > 0;
-            const card = document.getElementById(`su-card-${it.code}`);
-            if (card) card.classList.toggle('has-error', !ok);
-            if (!ok && !firstErr) firstErr = card;
-          });
-        }
-        if (firstErr) {
-          firstErr.scrollIntoView({ behavior: 'smooth', block: 'center' });
-          suToast(suMode === 'single' ? '請完成必填基本資料，並上傳至少一份已用印之表單檔案' : '請完成所有標示 * 的必填資料與必繳文件');
-          return false;
-        }
-        return true;
-      }
-
-      function suFileToBase64(file) {
-        return new Promise((resolve, reject) => {
-          const reader = new FileReader();
-          reader.onload = () => {
-            const s = String(reader.result || '');
-            const i = s.indexOf(',');
-            resolve(i >= 0 ? s.slice(i + 1) : s);
-          };
-          reader.onerror = () => reject(new Error('讀取檔案失敗：' + file.name));
-          reader.readAsDataURL(file);
-        });
-      }
-
-      async function suPostGas(payload) {
-        const res = await fetch(SU_GAS_URL, {
-          method: 'POST',
-          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify(payload),
-          redirect: 'follow'
-        });
-        if (!res.ok) throw new Error(`伺服器回應錯誤 (HTTP ${res.status})`);
-        const data = await res.json();
-        if (!data.ok) throw new Error(data.error || 'Google 雲端硬碟處理失敗');
-        return data;
-      }
-
-      async function suHandleSubmit(e) {
-        e.preventDefault();
-        if (!suValidate()) return;
-        suSyncSharedFromInputs();
-        const info = suGetBasic();
-        const queue = [];
-        SU_ITEMS.forEach(item => {
-          suFiles[item.code].forEach(entry => queue.push({ item, entry }));
-        });
-        const modal = document.getElementById('suUploadModal');
-        const logEl = document.getElementById('suModalLog');
-        const fillEl = document.getElementById('suModalFill');
-        const statusEl = document.getElementById('suModalStatus');
-        logEl.innerHTML = '';
-        fillEl.style.width = '6%';
-        statusEl.textContent = '正在初始化上傳作業...';
-        modal.classList.add('is-open');
-
-        const addLog = (text, cls) => {
-          const li = document.createElement('li');
-          if (cls) li.className = cls;
-          li.textContent = text;
-          logEl.appendChild(li);
-          logEl.scrollTop = logEl.scrollHeight;
-          return li;
-        };
-
-        try {
-          const uploadedByItem = {};
-          SU_ITEMS.forEach(d => { uploadedByItem[d.code] = []; });
-
-          const s1 = addLog('• 正在建立廠商專屬雲端資料夾...');
-          const initRes = await suPostGas({ action: 'init', company: info.company, booth: info.booth });
-          s1.textContent = `✓ 已建立資料夾：${initRes.folderName}`;
-          s1.className = 'done';
-
-          for (let i = 0; i < queue.length; i++) {
-            const { item, entry } = queue[i];
-            fillEl.style.width = `${Math.round(15 + ((i + 0.4) / queue.length) * 70)}%`;
-            statusEl.textContent = `正在上傳 (${i + 1}/${queue.length})：${entry.file.name}`;
-            const li = addLog(`• 上傳中：${item.code}_${item.title}（${entry.file.name}）`);
-            const base64Data = await suFileToBase64(entry.file);
-            const upRes = await suPostGas({
-              action: 'upload',
-              folderId: initRes.folderId,
-              itemCode: item.code,
-              itemTitle: item.title,
-              fileName: entry.file.name,
-              mimeType: entry.file.type || 'application/octet-stream',
-              base64Data
-            });
-            uploadedByItem[item.code].push({
-              origName: entry.file.name,
-              fileName: upRes.fileName,
-              fileUrl: upRes.fileUrl,
-              size: entry.file.size
-            });
-            li.textContent = `✓ 已上傳：${upRes.fileName}`;
-            li.className = 'done';
-          }
-
-          fillEl.style.width = '92%';
-          statusEl.textContent = '正在寫入大會繳交紀錄並寄發收執通知...';
-          const s3 = addLog('• 正在更新大會試算表總表...');
-          await suPostGas({
-            action: 'complete',
-            receiptId: initRes.receiptId,
-            folderUrl: initRes.folderUrl,
-            company: info.company,
-            booth: info.booth,
-            contact: info.contact,
-            phone: info.phone,
-            email: info.email,
-            notes: info.notes,
-            totalFiles: queue.length,
-            uploadedByItem
-          });
-          s3.textContent = '✓ 已完成歸檔與紀錄寫入';
-          s3.className = 'done';
-          fillEl.style.width = '100%';
-          statusEl.textContent = '全部檔案上傳完成！';
-
-          setTimeout(() => {
-            modal.classList.remove('is-open');
-            document.getElementById('suForm').style.display = 'none';
-            const rv = document.getElementById('suReceiptView');
-            rv.classList.add('is-visible');
-            document.getElementById('suReceiptMeta').innerHTML = `
-              <div><span>收執編號</span><strong>${suEsc(initRes.receiptId)}</strong></div>
-              <div><span>提交時間</span><strong>${suEsc(new Date().toLocaleString('zh-TW', { hour12: false }))}</strong></div>
-              <div><span>參展廠商</span><strong>${suEsc(info.company)}</strong></div>
-              <div><span>攤位編號</span><strong>${suEsc(info.booth)}</strong></div>
-              <div><span>聯絡人 / 電話</span><strong>${suEsc(info.contact)}（${suEsc(info.phone)}）</strong></div>
-              <div><span>電子郵件 / 檔案總數</span><strong>${suEsc(info.email)} · 共 ${queue.length} 份</strong></div>
-            `;
-            const fl = document.getElementById('suReceiptFiles');
-            fl.innerHTML = '';
-            SU_ITEMS.forEach(it => {
-              (uploadedByItem[it.code] || []).forEach(f => {
-                const li = document.createElement('li');
-                li.className = 'su-receipt-row';
-                li.innerHTML = `<div><strong>${it.code} ${suEsc(it.title)}</strong><div style="font-size:12px;color:var(--ink-secondary,#64748b);">${suEsc(f.origName)}（${suFmtBytes(f.size)}）</div></div><span style="font-size:12px;font-weight:700;color:#059669;">已上傳 ✓</span>`;
-                fl.appendChild(li);
-              });
-            });
-            document.getElementById('sec-safety-upload')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-          }, 350);
-        } catch (err) {
-          addLog('✕ 上傳失敗：' + (err.message || err), 'err');
-          fillEl.style.width = '0%';
-          statusEl.textContent = '上傳過程發生錯誤，請檢查網路後重試。';
-          setTimeout(() => {
-            modal.classList.remove('is-open');
-            suToast('上傳失敗：' + (err.message || '請稍後再試'));
-          }, 2200);
-        }
-      }
-
-      function suResetFilesOnly() {
-        SU_ITEMS.forEach(it => {
-          suFiles[it.code].forEach(e => { if (e.previewUrl) URL.revokeObjectURL(e.previewUrl); });
-          suFiles[it.code] = [];
-          suRenderFileList(it.code);
-        });
-        document.getElementById('suReceiptView')?.classList.remove('is-visible');
-        const f = document.getElementById('suForm');
-        if (f) f.style.display = 'block';
-        suUpdateProgress();
-      }
-
-      function openEmbeddedSafetyUpload(secId) {
-        if (secId && formModal.classList.contains('open') && fmSheet.querySelector('[data-field]')) {
-          persistLiveForm(secId);
-        }
-        const uploadInfo = secId ? FORM_UPLOAD_ITEM_MAP[secId] : null;
-        if (formModal.classList.contains('open')) closeFormModal();
-
-        if (uploadInfo) {
-          suFocusedCode = uploadInfo.code;
-          suMode = 'single';
-        } else {
-          suFocusedCode = '';
-          suMode = 'batch';
-        }
-
-        applyFilter('upload');
-        document.getElementById('suReceiptView')?.classList.remove('is-visible');
-        const f = document.getElementById('suForm');
-        if (f) f.style.display = 'block';
-
-        suSyncProfileFromShared();
-        suRenderDocCards();
-        suUpdateHandoffBanner();
-        suUpdateProgress();
-
-        const secEl = document.getElementById('sec-safety-upload');
-        if (uploadInfo) {
-          const info = suGetBasic();
-          const allBasicReady = info.company && info.booth && info.contact && info.phone && suValidEmail(info.email);
-          setTimeout(() => {
-            const targetEl = allBasicReady ? document.getElementById(`su-card-${uploadInfo.code}`) : secEl;
-            if (targetEl) targetEl.scrollIntoView({ behavior: 'smooth', block: allBasicReady ? 'center' : 'start' });
-          }, 120);
-        } else if (secEl) {
-          secEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        }
-      }
-
-      // Initialize embedded upload center
-      suRenderDocCards();
-      suSyncProfileFromShared();
-
-      document.querySelectorAll('#suBasicCard .su-input').forEach(inp => {
-        inp.addEventListener('input', () => {
-          const field = inp.closest('.su-field');
-          if (field) field.classList.remove('invalid');
-          suSyncSharedFromInputs();
-          suUpdateProgress();
-        });
-      });
-      document.getElementById('suForm')?.addEventListener('submit', suHandleSubmit);
-      document.getElementById('suClearBtn')?.addEventListener('click', () => {
-        if (!confirm('確定要清除目前選取的檔案與備註嗎？')) return;
-        const notes = document.getElementById('su-notes');
-        if (notes) notes.value = '';
-        suResetFilesOnly();
-        suToast('已清除選取的檔案');
-      });
-      document.getElementById('suSubmitAnotherBtn')?.addEventListener('click', () => {
-        suResetFilesOnly();
-        document.getElementById('sec-safety-upload')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      });
-      document.getElementById('suJumpTargetBtn')?.addEventListener('click', () => {
-        if (!suFocusedCode) return;
-        document.getElementById(`su-card-${suFocusedCode}`)?.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      });
-      document.getElementById('suModeToggleBtn')?.addEventListener('click', () => {
-        suMode = suMode === 'single' ? 'batch' : 'single';
-        suRenderDocCards();
-        suUpdateHandoffBanner();
-        suUpdateProgress();
-        suToast(suMode === 'single' ? '已切換為單表上傳模式' : '已切換為整批繳交模式');
-      });
-
-      // Keep upload form synced whenever user clicks Step 5 tab directly
-      document.querySelectorAll('[data-filter="upload"], [data-mbn-filter="upload"], a.toc-link[data-target="sec-safety-upload"]').forEach(el => {
-        el.addEventListener('click', () => {
-          suSyncProfileFromShared();
-          suUpdateHandoffBanner();
-        });
-      });
-
       function openSafetyUploadForCurrentForm() {
         const secId = currentFormIdx >= 0 ? formIdOrder[currentFormIdx] : '';
-        openEmbeddedSafetyUpload(secId);
+        const url = buildSafetyUploadUrl(secId);
+        window.open(url, '_blank', 'noopener');
       }
 
       if (fmUploadBtn) fmUploadBtn.addEventListener('click', openSafetyUploadForCurrentForm);
@@ -5764,11 +4457,14 @@
       if (formsHubUploadLink) {
         formsHubUploadLink.addEventListener('click', (e) => {
           e.preventDefault();
-          openEmbeddedSafetyUpload('');
+          window.open(buildSafetyUploadUrl(''), '_blank', 'noopener');
         });
       }
-      document.getElementById('deadlinesUploadJumpBtn')?.addEventListener('click', () => {
-        openEmbeddedSafetyUpload('');
+      document.querySelectorAll('#sec-deadlines a[href*="safety-upload.html"]').forEach(link => {
+        link.addEventListener('click', (e) => {
+          e.preventDefault();
+          window.open(buildSafetyUploadUrl(''), '_blank', 'noopener');
+        });
       });
 
       // Support deep-link back from safety-upload.html (e.g. ?openForm=sec-form-01)
