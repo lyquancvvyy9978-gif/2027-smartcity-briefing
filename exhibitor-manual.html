@@ -3825,7 +3825,7 @@
         <button type="button" class="fm-tool-btn" id="fmAutoFill" title="將先前已填寫的公司名稱、攤位號碼、負責人、聯絡人等基本資料帶入此表單">⚡ 帶入共用廠商資料</button>
         <button type="button" class="fm-tool-btn danger" id="fmClear" title="清除本表單已填寫內容">🗑 清除重填</button>
         <div class="fm-export-wrap">
-          <button type="button" class="fm-tool-btn primary" id="fmExportBtn" aria-expanded="false" aria-haspopup="menu">💾 匯出存檔 ▾</button>
+          <button type="button" class="fm-tool-btn primary" id="fmExportBtn" aria-expanded="false" aria-haspopup="menu">💾 下載用印 ▾</button>
           <div class="fm-export-menu" id="fmExportMenu" role="menu">
             <button type="button" class="fm-export-item" data-export="html" role="menuitem">
               <strong>📄 匯出可列印網頁檔（.html）</strong>
@@ -3851,7 +3851,6 @@
           </div>
           <input type="file" id="fmImportFile" accept=".json,application/json" style="display:none;" />
         </div>
-        <button type="button" class="fm-tool-btn upload" id="fmUploadBtn" style="display:none;" title="列印並加蓋公司大小章後，前往線上收件系統直接上傳（自動帶入已填廠商基本資料）">📤 用印後上傳</button>
       </div>
     </div>
     <div class="fm-upload-bar" id="fmUploadBar" style="display:none;">
@@ -3862,7 +3861,6 @@
         <span class="fm-step-arrow">→</span>
         <span class="fm-step-chip active">③ 掃描／拍照後直接上傳</span>
       </div>
-      <button type="button" class="fm-upload-cta" id="fmUploadBarBtn">📤 用印後前往上傳 →</button>
     </div>
     <div class="fm-stage" id="fmStage">
       <div class="fm-sheet" id="fmSheet"></div>
@@ -4038,9 +4036,7 @@
       const fmExportBtn = document.getElementById('fmExportBtn');
       const fmExportMenu = document.getElementById('fmExportMenu');
       const fmImportFile = document.getElementById('fmImportFile');
-      const fmUploadBtn = document.getElementById('fmUploadBtn');
       const fmUploadBar = document.getElementById('fmUploadBar');
-      const fmUploadBarBtn = document.getElementById('fmUploadBarBtn');
       const formsHubUploadLink = document.getElementById('formsHubUploadLink');
 
       const SAFETY_UPLOAD_URL = 'safety-upload.html';
@@ -4389,18 +4385,8 @@
         fmExportMenu.classList.remove('open');
         fmExportBtn.setAttribute('aria-expanded', 'false');
 
-        if (uploadInfo) {
-          if (fmUploadBtn) {
-            fmUploadBtn.style.display = 'inline-flex';
-            fmUploadBtn.textContent = `📤 用印後上傳（項目 ${uploadInfo.code}）`;
-          }
-          if (fmUploadBar && fmUploadBarBtn) {
-            fmUploadBar.style.display = 'flex';
-            fmUploadBarBtn.textContent = `📤 已用印完成？前往上傳【項目 ${uploadInfo.code} ${uploadInfo.label}】→`;
-          }
-        } else {
-          if (fmUploadBtn) fmUploadBtn.style.display = 'none';
-          if (fmUploadBar) fmUploadBar.style.display = 'none';
+        if (fmUploadBar) {
+          fmUploadBar.style.display = uploadInfo ? 'flex' : 'none';
         }
 
         if (isFillable) {
@@ -4446,14 +4432,6 @@
         return `${SAFETY_UPLOAD_URL}?${params.toString()}`;
       }
 
-      function openSafetyUploadForCurrentForm() {
-        const secId = currentFormIdx >= 0 ? formIdOrder[currentFormIdx] : '';
-        const url = buildSafetyUploadUrl(secId);
-        window.open(url, '_blank', 'noopener');
-      }
-
-      if (fmUploadBtn) fmUploadBtn.addEventListener('click', openSafetyUploadForCurrentForm);
-      if (fmUploadBarBtn) fmUploadBarBtn.addEventListener('click', openSafetyUploadForCurrentForm);
       if (formsHubUploadLink) {
         formsHubUploadLink.addEventListener('click', (e) => {
           e.preventDefault();
