@@ -3879,7 +3879,7 @@
           <input type="file" id="fmImportFile" accept=".json,application/json" style="display:none;" />
         </span>
         <span class="fm-step-arrow">→</span>
-        <span class="fm-step-chip">③ 列印並蓋公司大小章<span id="fmStepUploadSuffix">，掃描後<a id="fmStepUploadLink" class="fm-step-upload-link" href="safety-upload.html" target="_blank" rel="noopener noreferrer" title="前往線上收件系統上傳用印檔案（自動帶入已填廠商基本資料）">上傳</a></span></span>
+        <span class="fm-step-chip">③ 列印並蓋公司大小章<span id="fmStepUploadSuffix">，掃描後<a id="fmStepUploadLink" class="fm-step-upload-link" href="https://lyquancvvyy9978-gif.github.io/2027-smartcity-briefing/safety-upload.html" target="_blank" rel="noopener noreferrer" title="前往線上收件系統上傳用印檔案">上傳</a></span></span>
       </div>
     </div>
     <div class="fm-stage" id="fmStage">
@@ -4458,10 +4458,11 @@
 
       const fmStepUploadLink = document.getElementById('fmStepUploadLink');
       if (fmStepUploadLink) {
-        fmStepUploadLink.addEventListener('click', (e) => {
-          e.preventDefault();
+        fmStepUploadLink.addEventListener('click', () => {
           const secId = currentFormIdx >= 0 ? formIdOrder[currentFormIdx] : '';
-          window.open(buildSafetyUploadUrl(secId), '_blank', 'noopener');
+          if (secId && formModal.classList.contains('open') && fmSheet.querySelector('[data-field]')) {
+            persistLiveForm(secId);
+          }
         });
       }
       if (formsHubUploadLink) {
