@@ -2127,6 +2127,28 @@
       font-size: 16px;
       font-weight: 800;
     }
+    .fm-step-upload-link {
+      color: #047857;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      font-weight: 800;
+      margin-left: 2px;
+      padding: 0 4px;
+      border-radius: 4px;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    .fm-step-upload-link:hover {
+      background: #059669;
+      color: #fff;
+      text-decoration: none;
+    }
+    [data-theme="dark"] .fm-step-upload-link {
+      color: #34d399;
+    }
+    [data-theme="dark"] .fm-step-upload-link:hover {
+      background: #10b981;
+      color: #0f172a;
+    }
     .fm-upload-cta {
       display: inline-flex;
       align-items: center;
@@ -3857,9 +3879,7 @@
           <input type="file" id="fmImportFile" accept=".json,application/json" style="display:none;" />
         </span>
         <span class="fm-step-arrow">→</span>
-        <span class="fm-step-chip">③ 列印並蓋公司大小章</span>
-        <span class="fm-step-arrow" id="fmStepUploadArrow">→</span>
-        <span class="fm-step-chip active" id="fmStepUploadChip">掃描／拍照後直接上傳</span>
+        <span class="fm-step-chip">③ 列印並蓋公司大小章<span id="fmStepUploadSuffix">，掃描後<a id="fmStepUploadLink" class="fm-step-upload-link" href="safety-upload.html" target="_blank" rel="noopener noreferrer" title="前往線上收件系統上傳用印檔案（自動帶入已填廠商基本資料）">上傳</a></span></span>
       </div>
     </div>
     <div class="fm-stage" id="fmStage">
@@ -4387,12 +4407,10 @@
           fmUploadBar.style.display = (isFillable || uploadInfo) ? 'flex' : 'none';
           const stepExportArrow = document.getElementById('fmStepExportArrow');
           const stepExportWrap = document.getElementById('fmStepExportWrap');
-          const stepUploadArrow = document.getElementById('fmStepUploadArrow');
-          const stepUploadChip = document.getElementById('fmStepUploadChip');
+          const stepUploadSuffix = document.getElementById('fmStepUploadSuffix');
           if (stepExportArrow) stepExportArrow.style.display = isFillable ? '' : 'none';
           if (stepExportWrap) stepExportWrap.style.display = isFillable ? 'inline-flex' : 'none';
-          if (stepUploadArrow) stepUploadArrow.style.display = uploadInfo ? '' : 'none';
-          if (stepUploadChip) stepUploadChip.style.display = uploadInfo ? 'inline-flex' : 'none';
+          if (stepUploadSuffix) stepUploadSuffix.style.display = uploadInfo ? '' : 'none';
         }
 
         if (isFillable) {
@@ -4438,6 +4456,14 @@
         return `${SAFETY_UPLOAD_URL}?${params.toString()}`;
       }
 
+      const fmStepUploadLink = document.getElementById('fmStepUploadLink');
+      if (fmStepUploadLink) {
+        fmStepUploadLink.addEventListener('click', (e) => {
+          e.preventDefault();
+          const secId = currentFormIdx >= 0 ? formIdOrder[currentFormIdx] : '';
+          window.open(buildSafetyUploadUrl(secId), '_blank', 'noopener');
+        });
+      }
       if (formsHubUploadLink) {
         formsHubUploadLink.addEventListener('click', (e) => {
           e.preventDefault();
