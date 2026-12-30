@@ -2216,10 +2216,20 @@
     }
 
     /* Export Dropdown */
-    .fm-export-wrap { position: relative; }
+    .fm-export-wrap { position: relative; display: inline-flex; align-items: center; }
+    .fm-upload-bar { position: relative; z-index: 30; overflow: visible; }
+    .fm-upload-steps #fmExportBtn {
+      padding: 4px 14px;
+      border-radius: 999px;
+      font-size: 14.5px;
+      font-weight: 700;
+      line-height: 1.4;
+      box-shadow: 0 2px 6px rgba(2, 132, 199, 0.25);
+    }
     .fm-export-menu {
       position: absolute;
-      right: 0;
+      left: 50%;
+      transform: translateX(-50%);
       top: calc(100% + 6px);
       min-width: 245px;
       background: #fff;
@@ -2231,6 +2241,7 @@
       display: none;
       flex-direction: column;
       gap: 2px;
+      text-align: left;
     }
     .fm-export-menu.open { display: flex; }
     [data-theme="dark"] .fm-export-menu {
@@ -3825,9 +3836,14 @@
         <div class="fm-subtabs" id="fmSubtabs" style="display:none;"></div>
         <span class="fm-save-status" id="fmSaveStatus" style="display:none;">✓ 已自動暫存</span>
       </div>
-      <div class="fm-action-right" id="fmEditTools" style="display:none;">
-        <div class="fm-export-wrap">
-          <button type="button" class="fm-tool-btn primary" id="fmExportBtn" aria-expanded="false" aria-haspopup="menu">💾 下載用印 ▾</button>
+      <div class="fm-action-right" id="fmEditTools" style="display:none;"></div>
+    </div>
+    <div class="fm-upload-bar" id="fmUploadBar" style="display:none;">
+      <div class="fm-upload-steps">
+        <span class="fm-step-chip">① 線上填寫</span>
+        <span class="fm-step-arrow" id="fmStepExportArrow">→</span>
+        <span class="fm-export-wrap" id="fmStepExportWrap">
+          <button type="button" class="fm-tool-btn primary" id="fmExportBtn" aria-expanded="false" aria-haspopup="menu">② 💾 下載用印 ▾</button>
           <div class="fm-export-menu" id="fmExportMenu" role="menu">
             <button type="button" class="fm-export-item" data-export="html" role="menuitem">
               <strong>📄 匯出可列印網頁檔（.html）</strong>
@@ -3839,16 +3855,11 @@
             </button>
           </div>
           <input type="file" id="fmImportFile" accept=".json,application/json" style="display:none;" />
-        </div>
-      </div>
-    </div>
-    <div class="fm-upload-bar" id="fmUploadBar" style="display:none;">
-      <div class="fm-upload-steps">
-        <span class="fm-step-chip">① 線上填寫</span>
+        </span>
         <span class="fm-step-arrow">→</span>
-        <span class="fm-step-chip">② 列印並蓋公司大小章</span>
-        <span class="fm-step-arrow">→</span>
-        <span class="fm-step-chip active">③ 掃描／拍照後直接上傳</span>
+        <span class="fm-step-chip">③ 列印並蓋公司大小章</span>
+        <span class="fm-step-arrow" id="fmStepUploadArrow">→</span>
+        <span class="fm-step-chip active" id="fmStepUploadChip">掃描／拍照後直接上傳</span>
       </div>
     </div>
     <div class="fm-stage" id="fmStage">
@@ -4373,7 +4384,15 @@
         fmExportBtn.setAttribute('aria-expanded', 'false');
 
         if (fmUploadBar) {
-          fmUploadBar.style.display = uploadInfo ? 'flex' : 'none';
+          fmUploadBar.style.display = (isFillable || uploadInfo) ? 'flex' : 'none';
+          const stepExportArrow = document.getElementById('fmStepExportArrow');
+          const stepExportWrap = document.getElementById('fmStepExportWrap');
+          const stepUploadArrow = document.getElementById('fmStepUploadArrow');
+          const stepUploadChip = document.getElementById('fmStepUploadChip');
+          if (stepExportArrow) stepExportArrow.style.display = isFillable ? '' : 'none';
+          if (stepExportWrap) stepExportWrap.style.display = isFillable ? 'inline-flex' : 'none';
+          if (stepUploadArrow) stepUploadArrow.style.display = uploadInfo ? '' : 'none';
+          if (stepUploadChip) stepUploadChip.style.display = uploadInfo ? 'inline-flex' : 'none';
         }
 
         if (isFillable) {
