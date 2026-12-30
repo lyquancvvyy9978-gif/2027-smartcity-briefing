@@ -3848,8 +3848,6 @@
       <div class="fm-controls">
         <button type="button" class="lb-btn" id="fmPrev">← 上一份</button>
         <button type="button" class="lb-btn" id="fmNext">下一份 →</button>
-        <a class="lb-btn" id="fmDownload" href="#" download="" target="_blank" rel="noopener noreferrer" style="display:none;text-decoration:none;background:#00896b;border-color:#00896b;color:#fff;">⬇ 空白 PDF</a>
-        <button type="button" class="lb-btn fm-btn-print" id="fmPrint">🖨️ 列印 / 另存 PDF</button>
         <button type="button" class="lb-btn" id="fmClose">關閉 ✕</button>
       </div>
     </div>
@@ -4001,8 +3999,6 @@
       const fmCounter = document.getElementById('fmCounter');
       const fmSheet = document.getElementById('fmSheet');
       const fmStage = document.getElementById('fmStage');
-      const fmPrintBtn = document.getElementById('fmPrint');
-      const fmDownloadBtn = document.getElementById('fmDownload');
       const FORM_PDF_MAP = {
         'sec-form-01': ['assets/manual/forms/FORM-01.pdf', 'FORM-01_施工前安全衛生承諾書.pdf'],
         'sec-form-02': ['assets/manual/forms/FORM-02.pdf', 'FORM-02_裝潢切結書.pdf'],
@@ -4383,15 +4379,6 @@
         const bodyEl = srcSec.querySelector('.sec-body');
         fmTitle.textContent = titleEl ? titleEl.textContent : secId;
         fmCounter.textContent = `${idx + 1} / ${formIdOrder.length}`;
-        fmPrintBtn.textContent = srcSec.classList.contains('print-one-page') ? '🖨️ 列印 / 另存 PDF（單頁 A4）' : '🖨️ 列印 / 另存 PDF';
-        const pdfInfo = FORM_PDF_MAP[secId];
-        if (pdfInfo) {
-          fmDownloadBtn.href = pdfInfo[0];
-          fmDownloadBtn.setAttribute('download', pdfInfo[1]);
-          fmDownloadBtn.style.display = 'inline-flex';
-        } else {
-          fmDownloadBtn.style.display = 'none';
-        }
         fmSheet.innerHTML = bodyEl ? bodyEl.innerHTML : '';
         bindLightboxFigures(fmSheet);
 
@@ -4822,9 +4809,6 @@
           e.stopPropagation();
           printSingleSection(btn.dataset.printSec);
         });
-      });
-      fmPrintBtn.addEventListener('click', () => {
-        if (currentFormIdx >= 0) printSingleSection(formIdOrder[currentFormIdx]);
       });
 
       // Full-text live search with highlight & next/prev navigation (including inside forms)
