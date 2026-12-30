@@ -3868,20 +3868,7 @@
     </div>
     <div class="fm-upload-bar" id="fmUploadBar" style="display:none;">
       <div class="fm-upload-steps">
-        <span class="fm-step-chip fm-step-combo">① 線上填寫<span id="fmStepExportGroup">及 <span class="fm-export-wrap" id="fmStepExportWrap">
-          <button type="button" class="fm-tool-btn primary" id="fmExportBtn" aria-expanded="false" aria-haspopup="menu">💾 下載用印 ▾</button>
-          <div class="fm-export-menu" id="fmExportMenu" role="menu">
-            <button type="button" class="fm-export-item" data-export="html" role="menuitem">
-              <strong>📄 匯出可列印網頁檔（.html）</strong>
-              <small>含完整填寫內容，可離線開啟、列印或另存 PDF</small>
-            </button>
-            <button type="button" class="fm-export-item" data-export="doc" role="menuitem">
-              <strong>📝 匯出 Word 文件（.doc）</strong>
-              <small>以 Word 開啟編輯、存檔或直接寄送承辦窗口</small>
-            </button>
-          </div>
-          <input type="file" id="fmImportFile" accept=".json,application/json" style="display:none;" />
-        </span></span></span>
+        <span class="fm-step-chip">① 線上填寫及下載用印</span>
         <span class="fm-step-arrow">→</span>
         <span class="fm-step-chip">② 蓋公司大小章<span id="fmStepUploadSuffix">並上傳</span></span>
       </div>
@@ -4393,14 +4380,12 @@
         const uploadInfo = FORM_UPLOAD_ITEM_MAP[secId] || null;
         fmActionBar.style.display = (isFillable || hasSubtabs) ? 'flex' : 'none';
         fmEditTools.style.display = isFillable ? 'flex' : 'none';
-        fmExportMenu.classList.remove('open');
-        fmExportBtn.setAttribute('aria-expanded', 'false');
+        if (fmExportMenu) fmExportMenu.classList.remove('open');
+        if (fmExportBtn) fmExportBtn.setAttribute('aria-expanded', 'false');
 
         if (fmUploadBar) {
           fmUploadBar.style.display = (isFillable || uploadInfo) ? 'flex' : 'none';
-          const stepExportGroup = document.getElementById('fmStepExportGroup');
           const stepUploadSuffix = document.getElementById('fmStepUploadSuffix');
-          if (stepExportGroup) stepExportGroup.style.display = isFillable ? 'inline-flex' : 'none';
           if (stepUploadSuffix) stepUploadSuffix.style.display = uploadInfo ? '' : 'none';
         }
 
@@ -4471,24 +4456,26 @@
       } catch (e) {}
 
       function closeFormModal() {
-        fmExportMenu.classList.remove('open');
-        fmExportBtn.setAttribute('aria-expanded', 'false');
+        if (fmExportMenu) fmExportMenu.classList.remove('open');
+        if (fmExportBtn) fmExportBtn.setAttribute('aria-expanded', 'false');
         formModal.classList.remove('open');
         if (!lb.classList.contains('open')) document.body.style.overflow = '';
       }
 
       // Export dropdown toggle & actions
-      fmExportBtn.addEventListener('click', (e) => {
-        e.stopPropagation();
-        const open = fmExportMenu.classList.toggle('open');
-        fmExportBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
-      });
-      document.addEventListener('click', (e) => {
-        if (!e.target.closest('.fm-export-wrap')) {
-          fmExportMenu.classList.remove('open');
-          fmExportBtn.setAttribute('aria-expanded', 'false');
-        }
-      });
+      if (fmExportBtn && fmExportMenu) {
+        fmExportBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const open = fmExportMenu.classList.toggle('open');
+          fmExportBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        });
+        document.addEventListener('click', (e) => {
+          if (!e.target.closest('.fm-export-wrap')) {
+            fmExportMenu.classList.remove('open');
+            fmExportBtn.setAttribute('aria-expanded', 'false');
+          }
+        });
+      }
 
       function sanitizeFilename(name) {
         return (name || 'form').replace(/[\\/:*?"<>|\s]+/g, '_').replace(/_+/g, '_').replace(/^_|_$/g, '');
@@ -4620,7 +4607,7 @@
         return lines.join('\n');
       }
 
-      fmExportMenu.querySelectorAll('.fm-export-item').forEach(item => {
+      if (fmExportMenu) fmExportMenu.querySelectorAll('.fm-export-item').forEach(item => {
         item.addEventListener('click', () => {
           if (currentFormIdx < 0) return;
           const secId = formIdOrder[currentFormIdx];
@@ -4629,7 +4616,7 @@
           const baseName = sanitizeFilename(company ? `${title}_${company}` : title);
           const mode = item.dataset.export;
           fmExportMenu.classList.remove('open');
-          fmExportBtn.setAttribute('aria-expanded', 'false');
+          if (fmExportBtn) fmExportBtn.setAttribute('aria-expanded', 'false');
 
           if (mode === 'html') {
             const doc = buildExportDocument(title, buildStaticFormMarkup(), false);
@@ -4649,14 +4636,14 @@
               data: collectRootData(fmSheet)
             };
             triggerDownload(JSON.stringify(payload, null, 2), `${baseName}.json`, 'application/json;charset=utf-8');
-          } else if (mode === 'import-json') {
+          } else if (mode === 'import-json' && fmImportFile) {
             fmImportFile.value = '';
             fmImportFile.click();
           }
         });
       });
 
-      fmImportFile.addEventListener('change', () => {
+      if (fmImportFile) fmImportFile.addEventListener('change', () => {
         const file = fmImportFile.files && fmImportFile.files[0];
         if (!file) return;
         const reader = new FileReader();
