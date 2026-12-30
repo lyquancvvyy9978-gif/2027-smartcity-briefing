@@ -3822,8 +3822,6 @@
         <span class="fm-save-status" id="fmSaveStatus" style="display:none;">✓ 已自動暫存</span>
       </div>
       <div class="fm-action-right" id="fmEditTools" style="display:none;">
-        <button type="button" class="fm-tool-btn" id="fmAutoFill" title="將先前已填寫的公司名稱、攤位號碼、負責人、聯絡人等基本資料帶入此表單">⚡ 帶入共用廠商資料</button>
-        <button type="button" class="fm-tool-btn danger" id="fmClear" title="清除本表單已填寫內容">🗑 清除重填</button>
         <div class="fm-export-wrap">
           <button type="button" class="fm-tool-btn primary" id="fmExportBtn" aria-expanded="false" aria-haspopup="menu">💾 下載用印 ▾</button>
           <div class="fm-export-menu" id="fmExportMenu" role="menu">
@@ -4031,8 +4029,6 @@
       const fmSubtabs = document.getElementById('fmSubtabs');
       const fmSaveStatus = document.getElementById('fmSaveStatus');
       const fmEditTools = document.getElementById('fmEditTools');
-      const fmAutoFillBtn = document.getElementById('fmAutoFill');
-      const fmClearBtn = document.getElementById('fmClear');
       const fmExportBtn = document.getElementById('fmExportBtn');
       const fmExportMenu = document.getElementById('fmExportMenu');
       const fmImportFile = document.getElementById('fmImportFile');
@@ -4461,48 +4457,6 @@
         formModal.classList.remove('open');
         if (!lb.classList.contains('open')) document.body.style.overflow = '';
       }
-
-      // Auto-fill shared company profile
-      fmAutoFillBtn.addEventListener('click', () => {
-        if (currentFormIdx < 0) return;
-        const secId = formIdOrder[currentFormIdx];
-        const shared = loadSharedProfile();
-        const keys = Object.keys(shared);
-        if (!keys.length) {
-          alert('目前尚未儲存共用廠商資料。\n請先於任一表單填寫公司名稱、攤位號碼、聯絡人等資料，系統即會自動記憶供其他表單一鍵帶入！');
-          return;
-        }
-        let filledCount = 0;
-        fmSheet.querySelectorAll('[data-shared]').forEach(el => {
-          const sk = el.dataset.shared;
-          if (shared[sk] && !el.value.trim()) {
-            el.value = shared[sk];
-            filledCount++;
-          }
-        });
-        runFormCalculators(fmSheet);
-        persistLiveForm(secId);
-        fmSaveStatus.textContent = filledCount > 0 ? `⚡ 已帶入 ${filledCount} 欄共用資料` : '✓ 欄位皆已填寫';
-      });
-
-      // Clear current form
-      fmClearBtn.addEventListener('click', () => {
-        if (currentFormIdx < 0) return;
-        if (!confirm('確定要清除本表單所有已填寫的欄位內容嗎？')) return;
-        const secId = formIdOrder[currentFormIdx];
-        fmSheet.querySelectorAll('[data-field]').forEach(el => {
-          if (el.type === 'checkbox' || el.type === 'radio') el.checked = false;
-          else el.value = '';
-        });
-        syncTextareaMirrors(fmSheet);
-        runFormCalculators(fmSheet);
-        const all = loadAllFormData();
-        delete all[secId];
-        saveAllFormData(all);
-        syncSheetToPrintSource(secId);
-        updateFilledBadges();
-        fmSaveStatus.textContent = '已清除本表內容';
-      });
 
       // Export dropdown toggle & actions
       fmExportBtn.addEventListener('click', (e) => {
