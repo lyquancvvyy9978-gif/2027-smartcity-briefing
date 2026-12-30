@@ -2537,7 +2537,6 @@
     </div>
     <div class="topbar-actions">
       <button type="button" class="theme-toggle" id="themeToggle" aria-pressed="false" title="切換淺色／深色模式"><span class="theme-ico">🌙</span><span class="theme-label"> 深色</span></button>
-      <button type="button" class="btn-primary" id="printAllBtn">列印<span class="print-full-label"> / 另存 PDF</span></button>
     </div>
   </header>
 
@@ -4772,11 +4771,6 @@
         window.print();
       }
       window.addEventListener('afterprint', cleanupSinglePrint);
-      document.getElementById('printAllBtn').addEventListener('click', () => {
-        formIdOrder.forEach(id => hydrateSourceFromStorage(id));
-        cleanupSinglePrint();
-        window.print();
-      });
       document.querySelectorAll('.print-one-btn, .fc-print-btn').forEach(btn => {
         btn.addEventListener('click', (e) => {
           e.stopPropagation();
